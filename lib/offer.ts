@@ -248,7 +248,7 @@ ${INCLUDED.map((x) => `    <li><span><b>${x[0]}</b> ${x[1]}</span></li>`).join("
     <button type="submit" class="btn go">Send</button>
   </form>
   <div class="done" role="status"></div>
-  <p class="own">Want to own it instead? <a href="/${slug}/own">Make me an offer &rarr;</a></p>
+  <p class="own">Want to own it instead? <a href="/${slug}/own">Make an offer &rarr;</a></p>
 </main>
 <p class="foot"><a href="${ABOUT_URL}">Who we are</a></p>
 </div>`;
