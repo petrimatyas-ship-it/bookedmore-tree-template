@@ -27,7 +27,7 @@ Data, every value already HTML-escaped:
 - `intro { eyebrow, h2a, h2b, paras[], checks[], review? { text, name } }`
 - `services { eyebrow, h2a, h2b, intro, items[{ value, icon, title, text, points[] }] }`; icons: `drop`, `roof`, `house`, `gutter`, `target`, `fence`, `truck`, `window`, or any other in the sprite
 - `band { title, text }`, `steps { eyebrow, h2a, h2b, items[{ title, text }] }`
-- `gallery` (optional) `{ eyebrow, h2a, h2b, intro, photos[{ file, caption, alt, width, height }], note, pairs? }`: first photo big; 3, 5 or 9 photos fill the grid. On the home page it comes right after the hero and the quick estimate, followed by the reviews (where a prospect on a phone still is); `first` is no longer needed. `pairs[{ caption, before: { file, alt, width, height }, after: { … } }]`: before / after photos of the same spot, side by side above the grid
+- `gallery` (optional) `{ eyebrow, h2a, h2b, intro, photos[{ file, caption, alt, width, height }], note }`: first photo big; 3, 5 or 9 photos fill the grid. On the home page it comes right after the hero and the quick estimate, followed by the reviews (where a prospect on a phone still is); `first` is no longer needed.
 - `reviews { eyebrow, h2a, h2b, items[{ text, name, date, initial }], ask? }`: `ask` replaces "Happy with your clean?" for trades that do not clean
 - `area { eyebrow, h2a, h2b, text, cities[], mapQuery, mapTitle }`, `hours` (as `hoursFrom` in loopfinity's `lib/site-maker-model.ts` builds it)
 - `faq { eyebrow, h2a, h2b, items[{ q, a }] }`
