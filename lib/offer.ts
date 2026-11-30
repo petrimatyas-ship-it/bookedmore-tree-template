@@ -1,5 +1,5 @@
 /**
- * The offer a prospect sees on their preview site: "Make it live · $99/mo".
+ * The offer a prospect sees on their preview site: "Make it live →" in the banner, the $99 offer behind it.
  *
  *   /<slug>/live    the offer, one phone screen: what they get, the price, Start now
  *                   (Stripe) and Ask me a question (a short form that emails the owner)

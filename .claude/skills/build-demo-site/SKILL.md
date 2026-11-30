@@ -211,8 +211,9 @@ without a template change, say so in the warnings.
   (gutters, curb painting) sets `reviews.ask` ("Happy with your gutters?"),
   `quote.ask`, `quote.placeholder` and `quote.textHint` (the text card's
   "Send a photo of what needs cleaning") in its own words.
-- **The preview's offer** is in every template: the banner's "Make it live ·
-  $99/mo" and the locked pages open `/<slug>/live`, the owner's offer page.
+- **The preview's offer** is in every template: the banner's "Make it live →"
+  (no price on it) and the locked pages open `/<slug>/live`, the owner's
+  offer page, where the $99 is.
   Nothing to set; never put another price on a site.
 - **Words**: plain, short, confident, their trade's language, US English.
   No buzzwords, no exclamation marks in headings. Every value in the data
