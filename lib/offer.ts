@@ -22,6 +22,15 @@ export const YEAR = "$1,188";
 export const REFUND_LINE = "Not happy in the first 30 days? Full refund, no questions asked.";
 /** Who we are: MoreBookedNow's own about page (the preview banner and the offer link to it). */
 export const ABOUT_URL = "https://morebookednow.com/about";
+/** What they get, short: a bold lead and the line after it. Kept in line with the Stripe product description. */
+export const INCLUDED: readonly (readonly [string, string])[] = [
+  ["This site, on your own domain.", "A new one, or the one you already have."],
+  ["Quote requests straight to you.", "Every form your customers send lands in your inbox, with their name, number and the job."],
+  ["A 24/7 assistant on your site.", "It answers your customers' questions day and night and takes their details."],
+  ["Found on Google.", "Set up for local search and connected to your Google Business Profile."],
+  ["Changes and fixes whenever you need them.", "Hosting included. Tell us what to change and we do it."]
+];
+
 export const LIVE_LINE = "Live within 48 hours. Already have a domain? We move it over with one quick step from you.";
 
 /** Where a paying site goes live first, within 48 hours: domingotreeservice.morebookednow.com. */
@@ -139,6 +148,29 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue)}
 .hp{position:absolute;left:-5000px}
 .done{display:none;margin-top:16px;padding:14px;border-radius:10px;background:#ecfdf3;border:1px solid #b7e4c7;color:#14532d}
 .done.err{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}
+h2.get{margin:20px 0 0;font-size:1.05rem}
+ul.ok li b{display:block;color:var(--ink)}
+ul.ok li{color:var(--soft);font-size:.95rem;line-height:1.45}
+.promise{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.promise span{display:inline-flex;align-items:center;gap:6px;background:#ecfdf3;border:1px solid #b7e4c7;color:#14532d;font-weight:700;font-size:.9rem;padding:7px 12px;border-radius:999px}
+.promise i{font-style:normal}
+.dom{margin-top:10px;font-size:.88rem;color:var(--muted)}
+.qa{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.qa h2{margin:0;font-size:1.05rem}
+.qa>p{color:var(--soft);font-size:.93rem;margin-top:2px}
+.msgs{margin-top:12px;display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.m{max-width:88%;padding:9px 12px;border-radius:12px;font-size:.93rem;line-height:1.45;white-space:pre-wrap}
+.m.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.m.me{background:var(--blue);color:#fff;align-self:flex-end}
+.m.wait{color:var(--muted)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sugg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font:600 .82rem/1.2 inherit;font-family:inherit;color:var(--blue);cursor:pointer}
+form.chat{display:flex;gap:8px;margin-top:10px}
+form.chat input{flex:1}
+form.chat .btn{min-height:48px;width:56px;padding:0}
+.write{margin-top:12px;font-size:.92rem;color:var(--soft)}
+.lnk{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--blue);text-decoration:underline;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .buy{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-size:.93rem;color:var(--soft)}
 .buy h2{margin:0 0 8px;font-size:1.02rem;color:var(--ink)}
 .buy p+p{margin-top:8px}
@@ -185,21 +217,28 @@ export function offerPage(slug: string, businessHtml: string): string {
 <main class="card">
   <h1>Your site, live on your own domain</h1>
   <p class="for">For <b>${businessHtml}</b></p>
+  <h2 class="get">What you get</h2>
   <ul class="ok">
-    <li>This site, on your domain (a new one, or the one you have)</li>
-    <li>Hosting, changes and fixes whenever you need them</li>
-    <li>Connected to your Google Business Profile</li>
+${INCLUDED.map((x) => `    <li><span><b>${x[0]}</b> ${x[1]}</span></li>`).join("\n")}
   </ul>
   <div class="price"><b>${PRICE} <small>/ month</small></b><p>No setup fee, no contract, cancel anytime.</p></div>
-  <div class="fine"><p>${LIVE_LINE}</p><p>${REFUND_LINE}</p></div>
+  <div class="promise"><span><i aria-hidden="true">&#9889;</i>Live within 48 hours</span><span><i aria-hidden="true">&#10003;</i>30-day money-back</span></div>
+  <p class="dom">Already have a domain? We move it over with one quick step from you. Not happy in the first 30 days? Full refund, no questions asked.</p>
   <div class="btns">
     ${pay ? `<a class="btn go" id="start" href="${esc(pay)}">Start now</a>` : `<button type="button" class="btn go" id="start">Start now</button>`}
-    <button type="button" class="btn q" id="ask">Ask me a question</button>
   </div>
-  <form id="askf" hidden data-thanks="Thanks! Your question is on its way. You will get an answer by email, usually the same day.">
+  <section class="qa" aria-labelledby="qa-h">
+    <h2 id="qa-h">Questions?</h2>
+    <p>Ask here and get an answer right away.</p>
+    <div class="msgs" id="msgs" role="log" aria-live="polite"><div class="m bot">Hi! Ask me anything about going live: what&#39;s included, the domain, how changes work, or the refund.</div></div>
+    <div class="sugg" id="sugg"><button type="button">What&#39;s included?</button><button type="button">I already have a domain</button><button type="button">How do changes work?</button></div>
+    <form class="chat" id="chat"><label class="sr" for="chatin">Your question</label><input id="chatin" maxlength="500" autocomplete="off" placeholder="Type your question"><button type="submit" class="btn go" aria-label="Send">&rarr;</button></form>
+    <p class="write">Rather write to me? <button type="button" class="lnk" id="ask">Send me a message</button></p>
+  </section>
+  <form id="askf" hidden data-thanks="Thanks! Your message is on its way. You will get an answer by email, usually the same day.">
     <label>Your name<input name="name" autocomplete="name" maxlength="120"></label>
     <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
-    <label>Your question<textarea name="question" required maxlength="3000"${pay ? "" : ' placeholder="Tell me you want to start, or ask anything."'}></textarea></label>
+    <label>Your message<textarea name="question" required maxlength="3000"${pay ? "" : ' placeholder="Tell me you want to start, or ask anything."'}></textarea></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit" class="btn go">Send</button>
   </form>
@@ -226,6 +265,18 @@ amt.addEventListener('input',function(){var v=amt.value.replace(/[^0-9]/g,'');if
 ownerForm(bf,'buyout',{slug:SLUG},function(d){track('cta:buyout',parseInt(d.amount,10))});
 function openAsk(){f.hidden=false;var i=f.querySelector('input[name=email]');try{f.scrollIntoView({block:'start',behavior:'smooth'})}catch(_){}setTimeout(function(){i.focus()},250)}
 document.getElementById('ask').addEventListener('click',function(){track('cta:ask');openAsk()});
+/* questions: answered by the offer assistant (/api/offer-chat) */
+var log=[],busy=false,msgs=document.getElementById('msgs'),ci=document.getElementById('chatin'),asked=false;
+function say(t,c){var d=document.createElement('div');d.className='m '+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+async function ask(q){q=(q||'').trim();if(!q||busy)return;busy=true;if(!asked){asked=true;track('cta:offer-chat')}
+  say(q,'me');log.push({role:'user',content:q});ci.value='';var w=say('…','bot wait');
+  try{var r=await fetch('/api/offer-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:SLUG,messages:log.slice(-12)})});
+    var d=await r.json().catch(function(){return{}});w.remove();
+    if(r.ok&&d.reply){say(d.reply,'bot');log.push({role:'assistant',content:d.reply})}else say('Sorry, I cannot answer right now. Tap "Send me a message" below and I will reply by email.','bot')}
+  catch(_){w.remove();say('Sorry, I cannot answer right now. Tap "Send me a message" below and I will reply by email.','bot')}
+  busy=false}
+document.getElementById('chat').addEventListener('submit',function(e){e.preventDefault();ask(ci.value)});
+document.querySelectorAll('#sugg button').forEach(function(b){b.addEventListener('click',function(){ask(b.textContent)})});
 var s=document.getElementById('start');s.addEventListener('click',function(e){track('cta:start-now');
   try{localStorage.setItem('mbn-start',JSON.stringify({slug:SLUG,at:Date.now()}))}catch(_){}
   if(s.tagName==='BUTTON'){openAsk()}});`;
