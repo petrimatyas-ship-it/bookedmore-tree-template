@@ -176,17 +176,8 @@ without a template change, say so in the warnings.
   them, not the first sheet. The templates show the gallery and the reviews
   right under the hero on the home page, where prospects actually look
   (they open on a phone and rarely scroll past halfway); nothing to set.
-- **Before / after** (pressure washing, soft washing, window and gutter
-  cleaning above all): look for two photos of the same spot, dirty then
-  clean (the same driveway, roof, wall or window, same angle near enough;
-  customers' review photos often carry them). Put each as
-  `gallery.pairs[{ caption, before: {file, alt, width, height}, after: {…} }]`,
-  caption like "Driveway, before / after", best first, at most 4. They show
-  above the gallery grid. Never pair two different places, and never make a
-  "before" by darkening an "after": no real pair, no pairs.
-- **Second about photo** (`pressure-washing`): `images.about2`, another photo of them at work, not the about photo and not in the gallery. It sits beside the about text on the home page.
 - **Generated pictures** stay the fallback only, for a service card with no
-  photo of theirs (below); never for the gallery or a pair.
+  photo of theirs (below); never for the gallery.
 - **Service cards** get the photo of theirs that shows that service. None
   fits: on `landscaping`, no photo (the card shows its icon); otherwise
   `node scripts/site-kit/draw.mjs` may make one (a service card only,

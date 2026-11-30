@@ -16,7 +16,7 @@ Every stored site is a preview for the business that replied, and carries the sa
 - Taps on Make it live, Start now and Ask me a question go into the site's visit log (`cta:make-live`,
   `cta:start-now`, `cta:ask`), with the scrolls and estimate taps.
 
-On the home page the gallery (with any `gallery.pairs`, before / after) and the reviews come right after the
+On the home page the gallery and the reviews come right after the
 hero, inside the first phone screens. On phones the chat bubble is smaller and tucked into the corner.
 
 After payment (`/welcome`): the site goes live within 48 hours on `<slug without dashes>.morebookednow.com` (add it to
