@@ -1,5 +1,5 @@
 import { getSite } from "@/lib/db";
-import { isTemplate, renderSite } from "@/lib/detailing-page";
+import { isTemplate, renderVisit } from "@/lib/detailing-page";
 
 /**
  * demo.morebookednow.com/<slug> for a site the Replymint site maker stored
@@ -19,7 +19,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const { slug } = await params;
   const site = await getSite(slug);
   if (!site) return notFound();
-  const html = renderSite(isTemplate(site.template) ? site.template : "detailing", site.data);
+  const html = renderVisit(isTemplate(site.template) ? site.template : "detailing", site.data);
   if (html === null) return notFound();
   return new Response(html, {
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" }

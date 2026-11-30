@@ -48,6 +48,20 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
   return viewed ? (render(templateHtml(name), viewed) as string) : null;
 }
 
+/**
+ * A whole site's other pages stay locked until it is bought: a preview (no `live: true` in
+ * its data) shows only the home page, and its menu and links open the "unlocks when your
+ * site goes live" box instead of the pages. They are still built and checked when stored
+ * (POST /api/sites renders every one), ready for the day it goes live.
+ */
+export const isLocked = (data: Record<string, unknown>) => Boolean(data.pages) && data.live !== true;
+
+/** What a visitor sees at a stored site's address: its home page, or the page at `path`, locked while a preview. */
+export function renderVisit(name: TemplateName, data: Record<string, unknown>, path = ""): string | null {
+  if (!isLocked(data)) return renderSite(name, data, path);
+  return path ? null : renderSite(name, { ...data, pages: false });
+}
+
 export function renderDetailing(data: Record<string, unknown>): string {
   return renderSite("detailing", data) ?? "";
 }

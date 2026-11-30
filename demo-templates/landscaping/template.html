@@ -610,7 +610,18 @@ footer .ci .ic{width:15px;height:15px}
   </div>
 </section>
 {{/if}}
-<!-- home: their photos and reviews straight after the hero and the quote, inside the first phone screens -->
+<!-- home: why choose us first after the hero (and the quote), then their photos and the reviews, inside the first phone screens -->
+{{#if view.home}}{{#if view.why}}<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sh ctr" style="text-align:center"><span class="tag">Why choose us</span><h2>{{why.h2}}</h2><p>{{why.intro}}</p></div>
+    <div class="why">
+      <div class="col">{{#each why.left}}<div class="rs"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i><h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
+      <div class="mid"><img src="{{why.photo.file}}" alt="{{why.photo.alt}}" width="{{why.photo.width}}" height="{{why.photo.height}}" loading="lazy" decoding="async"></div>
+      <div class="col">{{#each why.right}}<div class="rs"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i><h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
+    </div>
+    <div class="btns ctr" style="margin-top:22px"><a class="btn btn-acc" href="{{view.q}}">Get my free quote</a><a class="ph-link" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a></div>
+  </div>
+</section>{{/if}}{{/if}}
 {{#if view.home}}{{#if view.work}}{{#if gallery}}<section class="sec cream" id="work">
   <div class="wrap">
     <div class="sh ctr" style="text-align:center"><span class="tag">{{gallery.eyebrow}}</span><h2>{{gallery.h2}}</h2><p>{{gallery.intro}}</p></div>
@@ -709,7 +720,7 @@ footer .ci .ic{width:15px;height:15px}
   </div>
 </section>
 {{/if}}{{/if}}{{/if}}
-{{#if view.why}}<section class="sec" id="why" style="padding-top:0">
+{{#if view.home}}{{else}}{{#if view.why}}<section class="sec" id="why" style="padding-top:0">
   <div class="wrap">
     <div class="sh ctr" style="text-align:center"><span class="tag">Why choose us</span><h2>{{why.h2}}</h2><p>{{why.intro}}</p></div>
     <div class="why">
@@ -719,7 +730,7 @@ footer .ci .ic{width:15px;height:15px}
     </div>
     <div class="btns ctr" style="margin-top:22px"><a class="btn btn-acc" href="{{view.q}}">Get my free quote</a><a class="ph-link" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a></div>
   </div>
-</section>{{/if}}
+</section>{{/if}}{{/if}}
 
 {{#if view.band}}<section class="band">
   <img src="{{band.photo.file}}" alt="" width="{{band.photo.width}}" height="{{band.photo.height}}" loading="lazy" decoding="async">

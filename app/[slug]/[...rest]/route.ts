@@ -1,12 +1,13 @@
 import { getSite } from "@/lib/db";
-import { isTemplate, renderSite } from "@/lib/detailing-page";
-import { offerPage } from "@/lib/offer";
+import { isLocked, isTemplate, renderSite } from "@/lib/detailing-page";
+import { offerPage, ownPage } from "@/lib/offer";
 
 /**
  * demo.morebookednow.com/<slug>/<page> for a full stored site (`pages: true`,
  * scripts/site-pages.mjs): its about, services, service, gallery, reviews,
  * service areas, FAQ and contact pages; and on every stored site, /<slug>/live,
- * the offer that makes the preview live (lib/offer.ts). Anything else is not found.
+ * the offer that makes the preview live, and /<slug>/own, buying it outright
+ * (lib/offer.ts). Anything else is not found.
  */
 
 export const dynamic = "force-dynamic";
@@ -21,11 +22,14 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const { slug, rest } = await params;
   const site = await getSite(slug);
   if (!site || !Array.isArray(rest) || rest.length > 2) return notFound();
-  if (rest.length === 1 && rest[0] === "live") {
-    return new Response(offerPage(slug, String(site.data.name ?? slug)), {
+  if (rest.length === 1 && (rest[0] === "live" || rest[0] === "own")) {
+    const name = String(site.data.name ?? slug);
+    return new Response(rest[0] === "live" ? offerPage(slug, name) : ownPage(slug, name), {
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" }
     });
   }
+  // a preview's other pages are locked until it is bought: back to its home page
+  if (isLocked(site.data)) return Response.redirect(new URL(`/${slug}`, _request.url), 302);
   const html = renderSite(isTemplate(site.template) ? site.template : "detailing", site.data, rest.join("/"));
   if (html === null) return notFound();
   return new Response(html, {

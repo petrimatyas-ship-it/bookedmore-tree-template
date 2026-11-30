@@ -202,10 +202,17 @@ without a template change, say so in the warnings.
   (gutters, curb painting) sets `reviews.ask` ("Happy with your gutters?"),
   `quote.ask`, `quote.placeholder` and `quote.textHint` (the text card's
   "Send a photo of what needs cleaning") in its own words.
+- **Whole sites stay locked as previews**: build every page as before (`pages: true`), but never set
+  `live: true`; that is set by hand once the business pays, and only then do the pages open.
 - **The preview's offer** is in every template: the banner's "Make it live →"
   (no price on it) and the locked pages open `/<slug>/live`, the owner's
   offer page, where the $99 is.
   Nothing to set; never put another price on a site.
+- **Hero headline**: what they do, plainly, in a few words, the way a
+  customer would search for it ("Sprinklers and irrigation, done right.",
+  "Homes and businesses, washed clean."). No questions, puns or gimmicks
+  ("Tired of pulling a water hose?"); the lead under it says who, where and
+  "Free estimates".
 - **Words**: plain, short, confident, their trade's language, US English.
   No buzzwords, no exclamation marks in headings. Every value in the data
   is inserted as HTML: write `&amp;` for &, never raw `<` or `"` in text.

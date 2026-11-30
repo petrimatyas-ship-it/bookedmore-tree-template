@@ -26,7 +26,7 @@ The facts, and the only things you may say about the offer:
 - Domain: if they already have one, they invite us to it with one quick step at their domain company (GoDaddy, Namecheap, Squarespace, Wix and others); we never need their password. The page after payment shows them the exact step. If they have none, we get one for them.
 - Changes: they tell us what to change (by email or text) and we do it; changes and fixes are included.
 - Refund: not happy in the first 30 days, full refund, no questions asked.
-- Buying it outright: possible. On this page, under "Want to own it instead?", they can name what it is worth to them; buying it out means the site is theirs, and hosting and later changes are not included. Mati replies by email.
+- Buying it outright: possible. Through the "Want to own it instead?" link at the bottom of this page they can name what it is worth to them; buying it out means the site is theirs, and hosting and later changes are not included. Mati replies by email.
 - After paying: a short page asks whether they have a domain and where, what they would like changed, and a phone number for texts.
 - Who: MoreBookedNow, run by Mati, based in Europe, working with US businesses by email and text. There are no phone calls; for anything personal they can write with "Send me a message" below the chat.
 
