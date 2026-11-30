@@ -202,6 +202,8 @@ without a template change, say so in the warnings.
   (gutters, curb painting) sets `reviews.ask` ("Happy with your gutters?"),
   `quote.ask`, `quote.placeholder` and `quote.textHint` (the text card's
   "Send a photo of what needs cleaning") in its own words.
+- **Whole sites stay locked as previews**: build every page as before (`pages: true`), but never set
+  `live: true`; that is set by hand once the business pays, and only then do the pages open.
 - **The preview's offer** is in every template: the banner's "Make it live →"
   (no price on it) and the locked pages open `/<slug>/live`, the owner's
   offer page, where the $99 is.

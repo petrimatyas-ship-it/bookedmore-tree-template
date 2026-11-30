@@ -16,6 +16,11 @@ Every stored site is a preview for the business that replied, and carries the sa
 - Taps on Make it live, Start now and Ask me a question go into the site's visit log (`cta:make-live`,
   `cta:start-now`, `cta:ask`), with the scrolls and estimate taps.
 
+A whole site (`pages: true`) stays one page while it is a preview: the menu, the footer and every "see all" link open
+the locked box ("unlocks when your site goes live", to the offer page), and its other addresses send visitors back to the
+home page. The pages are still built and checked when the site is stored. Once it is bought, set `live: true` in its data
+and republish: every page opens (`lib/detailing-page.ts`, `isLocked` / `renderVisit`).
+
 On the home page the gallery and the reviews come right after the
 hero, inside the first phone screens. On phones the chat bubble is smaller and tucked into the corner.
 

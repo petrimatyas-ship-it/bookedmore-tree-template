@@ -1,5 +1,5 @@
 import { getSite } from "@/lib/db";
-import { isTemplate, renderSite } from "@/lib/detailing-page";
+import { isLocked, isTemplate, renderSite } from "@/lib/detailing-page";
 import { offerPage, ownPage } from "@/lib/offer";
 
 /**
@@ -28,6 +28,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" }
     });
   }
+  // a preview's other pages are locked until it is bought: back to its home page
+  if (isLocked(site.data)) return Response.redirect(new URL(`/${slug}`, _request.url), 302);
   const html = renderSite(isTemplate(site.template) ? site.template : "detailing", site.data, rest.join("/"));
   if (html === null) return notFound();
   return new Response(html, {
