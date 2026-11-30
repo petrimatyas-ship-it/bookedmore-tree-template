@@ -171,6 +171,11 @@ form.chat .btn{min-height:48px;width:56px;padding:0}
 .write{margin-top:12px;font-size:.92rem;color:var(--soft)}
 .lnk{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--blue);text-decoration:underline;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.own{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:.92rem;color:var(--soft)}
+.own a{color:var(--blue);font-weight:700}
+.buy.solo{margin-top:0;padding-top:0;border-top:0}
+.buy.solo h1{color:var(--ink);margin-bottom:2px}
+.buy.solo .for{margin-bottom:14px}
 .buy{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-size:.93rem;color:var(--soft)}
 .buy h2{margin:0 0 8px;font-size:1.02rem;color:var(--ink)}
 .buy p+p{margin-top:8px}
@@ -243,28 +248,16 @@ ${INCLUDED.map((x) => `    <li><span><b>${x[0]}</b> ${x[1]}</span></li>`).join("
     <button type="submit" class="btn go">Send</button>
   </form>
   <div class="done" role="status"></div>
-  <section class="buy">
-    <h2>Want to own it instead?</h2>
-    <p>On the monthly plan this site is ${PRICE} a month, ${YEAR} a year, with hosting, changes and fixes included.</p>
-    <p>If you&#39;d rather buy it outright, tell me what it&#39;s worth to you. Buying it out means the site is yours; hosting and later changes aren&#39;t included.</p>
-    <form id="buyf" data-thanks="Offer sent.">
-      <label class="amt">I&#39;d pay <span class="cur"><b>$</b><input name="amount" type="text" inputmode="numeric" pattern="[0-9]{1,7}" required maxlength="7" autocomplete="off" aria-label="Amount in dollars"></span> once</label>
-      <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
-      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" class="btn q">Send my offer &rarr;</button>
-    </form>
-    <div class="done" role="status"></div>
-  </section>
+  <p class="own">Want to own it instead? <a href="/${slug}/own">Make me an offer &rarr;</a></p>
 </main>
 <p class="foot"><a href="${ABOUT_URL}">Who we are</a></p>
 </div>`;
   const script = `${TRACK_SCRIPT(slug)}${FORM_SCRIPT}
 var f=document.getElementById('askf');ownerForm(f,'question',{slug:SLUG});
-var bf=document.getElementById('buyf'),amt=bf.querySelector('[name=amount]');
-amt.addEventListener('input',function(){var v=amt.value.replace(/[^0-9]/g,'');if(v!==amt.value)amt.value=v});
-ownerForm(bf,'buyout',{slug:SLUG},function(d){track('cta:buyout',parseInt(d.amount,10))});
 function openAsk(){f.hidden=false;var i=f.querySelector('input[name=email]');try{f.scrollIntoView({block:'start',behavior:'smooth'})}catch(_){}setTimeout(function(){i.focus()},250)}
 document.getElementById('ask').addEventListener('click',function(){track('cta:ask');openAsk()});
+/* "Want to own it instead?": the buyout page, in the same visit */
+var ol=document.querySelector('.own a');if(ol)ol.addEventListener('click',function(){track('cta:own');ol.href='/'+SLUG+'/own?v='+VISIT});
 /* questions: answered by the offer assistant (/api/offer-chat) */
 var log=[],busy=false,msgs=document.getElementById('msgs'),ci=document.getElementById('chatin'),asked=false;
 function say(t,c){var d=document.createElement('div');d.className='m '+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
@@ -281,6 +274,35 @@ var s=document.getElementById('start');s.addEventListener('click',function(e){tr
   try{localStorage.setItem('mbn-start',JSON.stringify({slug:SLUG,at:Date.now()}))}catch(_){}
   if(s.tagName==='BUTTON'){openAsk()}});`;
   return page(`Make it live | ${businessHtml}`, body, script);
+}
+
+/** /<slug>/own: buying the site outright, name your price. Linked from the offer page; no payment here. */
+export function ownPage(slug: string, businessHtml: string): string {
+  const body = `<div class="wrap">
+<div class="top"><a href="/${slug}/live">&larr; Back to the offer</a><span>MoreBookedNow</span></div>
+<main class="card">
+  <section class="buy solo">
+    <h1>Want to own it instead?</h1>
+    <p class="for">For <b>${businessHtml}</b></p>
+    <p>On the monthly plan this site is ${PRICE} a month, ${YEAR} a year, with hosting, changes and fixes included.</p>
+    <p>If you&#39;d rather buy it outright, tell me what it&#39;s worth to you. Buying it out means the site is yours; hosting and later changes aren&#39;t included.</p>
+    <form id="buyf" data-thanks="Offer sent.">
+      <label class="amt">I&#39;d pay <span class="cur"><b>$</b><input name="amount" type="text" inputmode="numeric" pattern="[0-9]{1,7}" required maxlength="7" autocomplete="off" aria-label="Amount in dollars"></span> once</label>
+      <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn q">Send my offer &rarr;</button>
+    </form>
+    <div class="done" role="status"></div>
+  </section>
+</main>
+<p class="foot"><a href="${ABOUT_URL}">Who we are</a></p>
+</div>`;
+  const script = `${TRACK_SCRIPT(slug)}${FORM_SCRIPT}
+var bf=document.getElementById('buyf'),amt=bf.querySelector('[name=amount]');
+amt.addEventListener('input',function(){var v=amt.value.replace(/[^0-9]/g,'');if(v!==amt.value)amt.value=v});
+ownerForm(bf,'buyout',{slug:SLUG},function(d){track('cta:buyout',parseInt(d.amount,10))});
+`;
+  return page(`Own it | ${businessHtml}`, body, script);
 }
 
 export function welcomePage(): string {
