@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSite, SLUG_RE } from "@/lib/db";
-import { INCLUDED, PRICE, liveHost } from "@/lib/offer";
+import { INCLUDED, PRICE, SETUP_FEE, WAS_PRICE, liveHost } from "@/lib/offer";
 
 /**
  * The offer page's questions box (/<slug>/live, lib/offer.ts): answers a prospect's
@@ -20,7 +20,7 @@ function prompt(business: string, host: string): string {
   return `You answer questions on MoreBookedNow's offer page, for the owner of ${business}, a local service business. MoreBookedNow built them a preview website and offers to put it live. The person asking is the business owner, not their customer.
 
 The facts, and the only things you may say about the offer:
-- Price: ${PRICE} a month. No setup fee, no contract, cancel anytime. Paid by card through Stripe when they tap "Start now" on this page.
+- Price: ${PRICE} a month, down from the usual ${WAS_PRICE}, and the usual ${SETUP_FEE} setup fee is waived for them: $0 setup. No contract, cancel anytime. Paid by card through Stripe when they tap "Start now" on this page.
 - What they get: ${INCLUDED.map((x) => `${x[0]} ${x[1]}`).join(" ")}
 - Timing: the site goes live within 48 hours of paying${host ? `, first at ${host}` : ""}, then on their own domain.
 - Domain: if they already have one, they invite us to it with one quick step at their domain company (GoDaddy, Namecheap, Squarespace, Wix and others); we never need their password. The page after payment shows them the exact step. If they have none, we get one for them.

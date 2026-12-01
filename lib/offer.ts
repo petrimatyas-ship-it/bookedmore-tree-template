@@ -17,6 +17,9 @@
  */
 
 export const PRICE = "$99";
+/** The list price and setup fee, shown crossed out on the offer page: what the site would cost, not what they pay. */
+export const WAS_PRICE = "$149";
+export const SETUP_FEE = "$249";
 /** The monthly price over a year, for the buyout block. */
 export const YEAR = "$1,188";
 export const REFUND_LINE = "Not happy in the first 30 days? Full refund, no questions asked.";
@@ -126,9 +129,13 @@ ul.ok{list-style:none;margin:20px 0;display:grid;gap:12px}
 ul.ok li{display:flex;gap:10px;align-items:flex-start}
 ul.ok li::before{content:"";flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E") center/14px no-repeat}
 .price{border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
-.price b{font-size:2rem;letter-spacing:-.02em}
+.price .now{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price .now s{font-size:1.35rem;font-weight:700;color:var(--muted);text-decoration:line-through;text-decoration-color:#dc2626;text-decoration-thickness:2px}
+.price .now b{font-size:2rem;letter-spacing:-.02em}
 .price b small{font-size:1rem;font-weight:600;color:var(--muted)}
-.price p{color:var(--soft);font-size:.95rem;margin-top:4px}
+.price p{color:var(--soft);font-size:.95rem;margin-top:6px}
+.price p s{color:var(--muted);text-decoration:line-through;text-decoration-color:#dc2626;text-decoration-thickness:1.5px}
+.price p b{color:#14532d}
 .fine{margin-top:14px;display:grid;gap:6px;font-size:.92rem;color:var(--soft)}
 .fine p::before{content:"· ";color:var(--muted)}
 .btns{display:grid;gap:10px;margin-top:22px}
@@ -226,7 +233,7 @@ export function offerPage(slug: string, businessHtml: string): string {
   <ul class="ok">
 ${INCLUDED.map((x) => `    <li><span><b>${x[0]}</b> ${x[1]}</span></li>`).join("\n")}
   </ul>
-  <div class="price"><b>${PRICE} <small>/ month</small></b><p>No setup fee, no contract, cancel anytime.</p></div>
+  <div class="price"><div class="now"><s>${WAS_PRICE}</s> <b>${PRICE} <small>/ month</small></b></div><p><s>${SETUP_FEE} setup fee</s> <b>$0 setup</b> &middot; no contract, cancel anytime.</p></div>
   <div class="promise"><span><i aria-hidden="true">&#9889;</i>Live within 48 hours</span><span><i aria-hidden="true">&#10003;</i>30-day money-back</span></div>
   <p class="dom">Already have a domain? We move it over with one quick step from you. Not happy in the first 30 days? Full refund, no questions asked.</p>
   <div class="btns">
