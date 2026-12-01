@@ -31,6 +31,8 @@ export function resolveAssets(data) {
   }
   for (const v of d.social?.tiktok?.videos ?? []) v.file = full(base, v.file);
   for (const g of d.gallery?.photos ?? []) g.file = full(base, g.file);
+  // the photo under "How it works" (landscaping)
+  if (d.steps?.photo?.file) d.steps.photo.file = full(base, d.steps.photo.file);
   // a full site's other pages (scripts/site-pages.mjs): more work photos, page heads, service pages
   for (const g of d.gallery?.more ?? []) g.file = full(base, g.file);
   for (const h of Object.values(d.pageHeads ?? {})) if (h?.photo?.file) h.photo.file = full(base, h.photo.file);
