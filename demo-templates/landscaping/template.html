@@ -209,6 +209,8 @@ nav.main a:hover{background:rgba(255,255,255,.16)}
 .why .mid{border-radius:16px;overflow:hidden;border:8px solid var(--acc);min-height:300px}
 .why .mid img{width:100%;height:100%;object-fit:cover}
 @media(max-width:899px){.why .mid{order:-1;aspect-ratio:4/3;min-height:0}}
+/* no why.photo: the four reasons in two columns */
+@media(min-width:900px){.why.np{grid-template-columns:1fr 1fr;max-width:920px;margin-left:auto;margin-right:auto}.why.np .col{display:contents}}
 
 /* the call-to-action band */
 .band{position:relative;isolation:isolate;padding:60px 0;color:#fff;text-align:center}
@@ -707,9 +709,9 @@ footer .ci .ic{width:15px;height:15px}
 {{#if view.why}}<section class="sec" id="why" style="padding-top:0">
   <div class="wrap">
     <div class="sh ctr" style="text-align:center"><span class="tag">Why choose us</span><h2>{{why.h2}}</h2><p>{{why.intro}}</p></div>
-    <div class="why">
+    <div class="why{{#if why.photo}}{{else}} np{{/if}}">
       <div class="col">{{#each why.left}}<div class="rs"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i><h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
-      <div class="mid"><img src="{{why.photo.file}}" alt="{{why.photo.alt}}" width="{{why.photo.width}}" height="{{why.photo.height}}" loading="lazy" decoding="async"></div>
+      {{#if why.photo}}<div class="mid"><img src="{{why.photo.file}}" alt="{{why.photo.alt}}" width="{{why.photo.width}}" height="{{why.photo.height}}" loading="lazy" decoding="async"></div>{{/if}}
       <div class="col">{{#each why.right}}<div class="rs"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i><h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
     </div>
     <div class="btns ctr" style="margin-top:22px"><a class="btn btn-acc" href="{{view.q}}">Get my free quote</a><a class="ph-link" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a></div>
