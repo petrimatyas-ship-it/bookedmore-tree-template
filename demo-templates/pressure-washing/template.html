@@ -93,6 +93,9 @@ nav.main a,.top-ph{white-space:nowrap}
 .hero .lead{font-size:1.12rem;max-width:600px;margin-top:16px;color:#e7f0f8}
 .hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .rate{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-weight:600;color:#fff}
+.rate .st{flex:none}
+.rate .tx{white-space:nowrap}
+.rate small{white-space:nowrap}
 .rate .st{display:flex;gap:2px;color:#ffc531}
 .rate .st .ic{width:18px;height:18px}
 .rate small{color:#cfe0ee;font-weight:500}
@@ -437,7 +440,7 @@ footer .btn{margin-top:14px}
       <a class="btn btn-red" href="{{view.q}}">Get a free estimate <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
       <a class="btn btn-ghost" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a>
     </div>
-{{#if rating}}    <a class="rate" href="{{links.googleReviews}}" target="_blank" rel="noopener"><span class="st" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span>{{rating.score}} on Google <small>· {{rating.count}} reviews</small></a>
+{{#if rating}}    <a class="rate" href="{{links.googleReviews}}" target="_blank" rel="noopener"><span class="st" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span><span class="tx">{{rating.score}} on Google</span> <small>· {{rating.count}} reviews</small></a>
 {{/if}}  </div>
 </section>{{else}}<section class="hero phero">
   <div class="hero-bg"><img src="{{view.page.photo.file}}" alt="{{view.page.photo.alt}}" width="{{view.page.photo.width}}" height="{{view.page.photo.height}}" fetchpriority="high" decoding="async"></div>

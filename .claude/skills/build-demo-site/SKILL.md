@@ -215,23 +215,25 @@ without a template change, say so in the warnings.
     label ("Pressure washing and curb painting.", "Tree service in
     Huntersville, NC."), not a list of services, not filler ("done right",
     "you can trust", "quality you deserve"). Say what the customer ends up
-    with, in their own words, in at most 7 words, as a statement: no
+    with, in their own words, in at most 5 short words, as a statement: no
     question, pun, slogan or exclamation mark. Where the template splits it
-    (`h1a` / `h1b`), the payoff goes in the highlighted second part.
-    Examples: pressure washing "Your home, looking new again." · tree
-    "Dangerous trees down, safely." · landscaping "A yard the neighbors
-    notice." · irrigation "A green lawn, every week of summer." · cleaning
-    "Come home to a clean house." · detailing "Your car, like the day you
-    bought it." · painting "Fresh paint, no mess left behind." · curb and
-    exterior work "Curb appeal, in a day."
-  - The lead under it is two short sentences, under 30 words: proof first
-    (their Google rating and count, years in business, the owners by name),
-    then exactly what they do for whom and where, then "Free estimates."
-    when they give them. Example: "Owensboro's 5.0-star pressure washing,
-    run by William and Missy: siding, driveways, decks and fences washed
-    clean, plus house numbers painted on your curb. Free estimates."
+    (`h1a` / `h1b`), the payoff goes in the highlighted second part, and
+    each part is at most 3 words, so a 360px phone shows two lines, never
+    a lone word on a third.
+    Examples: pressure washing "Your home, like new." · tree "Dangerous
+    trees down, safely." · landscaping "A yard neighbors notice." ·
+    irrigation "A green lawn, all summer." · cleaning "Come home to clean."
+    · detailing "Your car, like new." · painting "Fresh paint, no mess." ·
+    curb and exterior work "Curb appeal, in a day."
+  - The lead under it is one short sentence plus "Free estimates." when
+    they give them, at most 12 words in all: one proof (their Google rating,
+    years in business, or the owners by name), the trade and the town.
+    Nothing else; the services have their own section. Example:
+    "Owensboro's 5-star pressure washing, by William and Missy. Free
+    estimates." Never a list of what they do.
   - Before you move on, read the hero out loud as the owner: if it could be
-    on any competitor's site, or it only names the trade, rewrite it.
+    on any competitor's site, or it only names the trade, rewrite it. Then
+    look at it at 360px wide: headline two lines, lead two lines, or cut.
 - **Words**: plain, short, confident, their trade's language, US English.
   No buzzwords, no exclamation marks in headings. Every value in the data
   is inserted as HTML: write `&amp;` for &, never raw `<` or `"` in text.
