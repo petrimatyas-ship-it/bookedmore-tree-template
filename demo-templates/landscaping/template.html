@@ -572,7 +572,7 @@ footer .ci .ic{width:15px;height:15px}
 {{/each}}  </div></div>
 {{/if}}</section>
 {{/if}}
-{{#if view.article}}{{#each view.article.sections}}<section class="sec art{{#if alt}} cream{{/if}}">
+{{#if view.article}}{{#each view.article.sections}}<section class="sec art">
   <div class="wrap{{#if photo}} svd-g{{/if}}">
     <div class="svd-t">
 {{#if eyebrow}}      <span class="tag">{{eyebrow}}</span>
@@ -637,7 +637,7 @@ footer .ci .ic{width:15px;height:15px}
 </section>{{/if}}
 
 <!-- home: their photos straight after the services -->
-{{#if view.home}}{{#if view.work}}{{#if gallery}}<section class="sec cream" id="work">
+{{#if view.home}}{{#if view.work}}{{#if gallery}}<section class="sec" id="work">
   <div class="wrap">
     <div class="sh ctr" style="text-align:center"><span class="tag">{{gallery.eyebrow}}</span><h2>{{gallery.h2}}</h2><p>{{gallery.intro}}</p></div>
     <div class="gal{{#if view.all}} all{{/if}}">
@@ -680,7 +680,7 @@ footer .ci .ic{width:15px;height:15px}
   </div>
 </section>{{/if}}
 
-{{#if view.home}}{{else}}{{#if view.work}}{{#if gallery}}<section class="sec cream" id="work">
+{{#if view.home}}{{else}}{{#if view.work}}{{#if gallery}}<section class="sec" id="work">
   <div class="wrap">
     <div class="sh ctr" style="text-align:center"><span class="tag">{{gallery.eyebrow}}</span><h2>{{gallery.h2}}</h2><p>{{gallery.intro}}</p></div>
     <div class="gal{{#if view.all}} all{{/if}}">
@@ -747,7 +747,7 @@ footer .ci .ic{width:15px;height:15px}
   </div>
 </section>{{/if}}
 
-{{#if view.contact}}<section class="sec cream" id="{{#if quote.top}}contact{{else}}quote{{/if}}">
+{{#if view.contact}}<section class="sec" id="{{#if quote.top}}contact{{else}}quote{{/if}}">
   <div class="wrap">
 {{#if view.areas}}{{else}}    <div class="sh ctr" style="text-align:center"><span class="tag">Contact us</span><h2>{{quote.h2}}</h2><p>{{quote.intro}}</p></div>
 {{/if}}    <div class="contact">
