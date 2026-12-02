@@ -233,7 +233,7 @@ export function offerPage(slug: string, businessHtml: string): string {
   <ul class="ok">
 ${INCLUDED.map((x) => `    <li><span><b>${x[0]}</b> ${x[1]}</span></li>`).join("\n")}
   </ul>
-  <div class="price"><div class="now"><s>${WAS_PRICE}</s> <b>${PRICE} <small>/ month</small></b></div><p><s>${SETUP_FEE} setup fee</s> <b>$0 setup</b> &middot; no contract, cancel anytime.</p></div>
+  <div class="price"><div class="now"><b>${PRICE} <small>/ month</small></b> <s>${WAS_PRICE}</s></div><p><b>$0 setup</b> <s>${SETUP_FEE}</s> &middot; no contract, cancel anytime.</p></div>
   <div class="promise"><span><i aria-hidden="true">&#9889;</i>Live within 48 hours</span><span><i aria-hidden="true">&#10003;</i>30-day money-back</span></div>
   <p class="dom">Already have a domain? We move it over with one quick step from you. Not happy in the first 30 days? Full refund, no questions asked.</p>
   <div class="btns">
