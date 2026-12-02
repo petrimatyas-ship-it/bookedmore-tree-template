@@ -208,11 +208,30 @@ without a template change, say so in the warnings.
   (no price on it) and the locked pages open `/<slug>/live`, the owner's
   offer page, where the $99 is.
   Nothing to set; never put another price on a site.
-- **Hero headline**: what they do, plainly, in a few words, the way a
-  customer would search for it ("Sprinklers and irrigation, done right.",
-  "Homes and businesses, washed clean."). No questions, puns or gimmicks
-  ("Tired of pulling a water hose?"); the lead under it says who, where and
-  "Free estimates".
+- **Hero words** are the first thing the owner reads, and the part builds
+  most often get wrong. Write them last, once you know the business, and
+  hold them to this:
+  - The headline sells the result, never the category. Not the trade as a
+    label ("Pressure washing and curb painting.", "Tree service in
+    Huntersville, NC."), not a list of services, not filler ("done right",
+    "you can trust", "quality you deserve"). Say what the customer ends up
+    with, in their own words, in at most 7 words, as a statement: no
+    question, pun, slogan or exclamation mark. Where the template splits it
+    (`h1a` / `h1b`), the payoff goes in the highlighted second part.
+    Examples: pressure washing "Your home, looking new again." · tree
+    "Dangerous trees down, safely." · landscaping "A yard the neighbors
+    notice." · irrigation "A green lawn, every week of summer." · cleaning
+    "Come home to a clean house." · detailing "Your car, like the day you
+    bought it." · painting "Fresh paint, no mess left behind." · curb and
+    exterior work "Curb appeal, in a day."
+  - The lead under it is two short sentences, under 30 words: proof first
+    (their Google rating and count, years in business, the owners by name),
+    then exactly what they do for whom and where, then "Free estimates."
+    when they give them. Example: "Owensboro's 5.0-star pressure washing,
+    run by William and Missy: siding, driveways, decks and fences washed
+    clean, plus house numbers painted on your curb. Free estimates."
+  - Before you move on, read the hero out loud as the owner: if it could be
+    on any competitor's site, or it only names the trade, rewrite it.
 - **Words**: plain, short, confident, their trade's language, US English.
   No buzzwords, no exclamation marks in headings. Every value in the data
   is inserted as HTML: write `&amp;` for &, never raw `<` or `"` in text.
