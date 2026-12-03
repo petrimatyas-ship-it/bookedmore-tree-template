@@ -101,9 +101,27 @@ By what they actually do (Google category first, then their site):
 | landscaping, lawn care, hardscaping, landscape design | `landscaping` | as the template comes (gold, serif) |
 | tree service, tree removal, arborist, stump grinding | `landscaping` | tree-service setup below |
 | roofing contractor, roof repair, storm and hail restoration, exterior contractor | `landscaping` | `style: "direct"` like a tree service, but in their logo's colour (not green); a whole site with service and area pages; `logoWide: true` for a wide logo |
+| **any other trade**: painters, window tint and film, fencing, decks, concrete, handyman, plumbing, HVAC, electricians, flooring, junk removal, movers, pest control, pool service, cleaners of anything | `pressure-washing` | the general contractor layout, in their colours (below) |
 
-Anything else (or not a business you can find): report `skipped` with
-"no template for <trade> yet". Do not use the `contractor` template.
+Every trade gets a site. A trade not in the table is never a reason to
+skip: build it on `pressure-washing` as a general local contractor:
+
+- `colors { blue, blueD, sky, cta, ctaD }` from their logo or their trade
+  (a painter's brand colour, a tinter's slate), not the template's blue and red.
+- Their trade's words everywhere the template talks about cleaning:
+  `services` (`h2b` "install.", "paint.", "build."…), `steps`, `band`,
+  `faq`, `reviews.ask` ("Happy with your paint job?"), `quote.ask` ("What
+  needs painting?"), `quote.placeholder`, `quote.textHint` ("Send a photo
+  of the room"), `chat` and `assistant`. Read the page once for any
+  "clean", "wash" or "pressure" left over.
+- Service icons from the sprite that fit (`house`, `window`, `shield`,
+  `lock`, `spark`, `fence`, `truck`, `target`, `drop`…).
+- No logo of theirs anywhere: their name set as text beside a plain
+  monogram in their colours, and say so in the warnings.
+
+The only reasons to report `skipped` are a business you cannot find at
+all, or one that is not a local service business. Do not use the
+`contractor` template.
 
 Tree-service setup (the owner's choices for Tree Top Techs): `style:
 "direct"` (square corners, heavy condensed capitals), dark green `colors {
@@ -132,6 +150,7 @@ node scripts/site-kit/example.mjs <slug> $W/example.json
 | `csi-auto-detailing`, `let-it-shine-mobile-detailing` | detailing | classic theme |
 | `east-cobb-softwash`, `jurassic-pressure-washing` | pressure-washing | |
 | `kleen-whipz-pressure-washing` | pressure-washing | no website: Google only |
+| `g-shield-film-tint` | pressure-washing | another trade (window film) on the general layout: own colours, trade words, monogram logo |
 | `coreas-landscaping-services` | landscaping | |
 | `tree-top-techs` | landscaping | the tree-service setup, phone hero |
 | `domingo-tree-service` | landscaping | the tree-service setup as a whole site (`pages: true`), their logo's greens |
@@ -315,7 +334,8 @@ Always end with a report (`node scripts/site-kit/report.mjs <report url> '<json>
   photos), generated pictures and where, phone numbers that disagree,
   anything you were unsure of.
 - Not built: `{"id":"<job>","state":"skipped","reason":"..."}` (not a
-  trade with a template, not a real business; already has a great site is
+  real local service business; a trade without its own template is NOT a
+  reason, see step 2; already has a great site is
   NOT a reason, and neither is a reply that reads as a no, see step 0) or `{"id":"<job>","state":"failed","reason":"..."}`
   (couldn't find the business, publishing failed after fixing what you
   could).
