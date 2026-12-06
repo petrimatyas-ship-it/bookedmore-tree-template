@@ -247,14 +247,15 @@ without a template change, say so in the warnings.
   - The lead under it has one job: make the headline believable. The place
     is already in the kicker, the trade in the headline, the rating in the
     stars row below, so it repeats none of those. Three tiny sentences, no
-    commas, at most 12 words in all: WHO (the owners by name, doing the work
-    themselves) · the ONE thing customers keep praising in the reviews, in
-    plain words · the offer ("Free estimates." / "Free quotes."). Examples:
-    "Edgar and his brother paint it themselves. Floors and furniture
-    covered. Free estimates." · "Tyrnan shows up on time and cuts no
-    corners. Free quotes." · "Santiago brings samples and prices it on the
-    spot. Free quotes." Never a list of services, never "5-star", never the
-    town.
+    commas, at most 12 words in all: the ONE or TWO things customers keep
+    praising in the reviews, as plain promises · then the offer ("Free
+    estimates." / "Free quotes."). No names here (the owners are named in
+    the about section). Examples: "Clean prep and a sharp finish. Floors
+    and furniture covered. Free estimates." · "On time every time and no
+    corners cut. Free quotes." · "Samples brought to you and priced on the
+    spot. Free quotes." · "Sprinklers fixed without tearing up your lawn.
+    Free estimates." Never a list of services, never "5-star", never the
+    town, never a name.
   - Before you move on, read the hero out loud as the owner: if it could be
     on any competitor's site, or it only names the trade, rewrite it. Then
     look at it at 360px wide: headline two lines, lead two lines, or cut.
