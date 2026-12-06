@@ -248,14 +248,15 @@ without a template change, say so in the warnings.
     is already in the kicker, the trade in the headline, the rating in the
     stars row below, the free estimate on the button, so it repeats none of
     those. ONE plain sentence anyone understands at a glance, no commas,
-    at most 10 words: the one or two things customers keep praising in the
-    reviews, as a promise. No names here (the owners are named in the
-    about section) and no "Free estimates" (the buttons say it). Examples:
-    "Careful prep and a clean sharp finish every time." · "On time every
-    time and no corners cut." · "Samples brought to you and priced on the
-    spot." · "Sprinklers fixed without tearing up your lawn." · "Tight spots
-    handled and here within a day." Never two sentences, never a list of
-    services, never "5-star", never the town, never a name.
+    at most 10 words, that says what they are: "Quality <their trade> for
+    <whom or where>", with the one thing that sets them apart where there
+    is one. Examples: "Quality window film and tint for homes and
+    businesses." · "Quality tree service even in the tightest spaces." ·
+    "Quality pressure washing and custom curb painting for your home." ·
+    "Quality tree service with every job left spotless." No names (the
+    owners are named in the about section), no "Free estimates" (the
+    buttons say it), never two sentences, never a list of services, never
+    "5-star", never a clever line that leaves the trade unclear.
   - Before you move on, read the hero out loud as the owner: if it could be
     on any competitor's site, or it only names the trade, rewrite it. Then
     look at it at 360px wide: headline two lines, lead two lines, or cut.
