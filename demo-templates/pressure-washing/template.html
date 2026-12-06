@@ -489,7 +489,7 @@ footer .btn{margin-top:14px}
 </div>
 {{/if}}
 
-<!-- home: the services straight after the hero, then their photos, their photo with a review, the Google reviews and about us -->
+<!-- home: the services straight after the hero, how it works, then their photos, their photo with a review, the Google reviews and about us -->
 {{#if view.home}}{{#if view.services}}<section class="sec" id="services">
   <div class="wrap">
     <div class="sh"><span class="eb">{{services.eyebrow}}</span><h2>{{services.h2a}} <span class="a">{{services.h2b}}</span></h2><p>{{services.intro}}</p></div>
@@ -504,6 +504,16 @@ footer .btn{margin-top:14px}
       </article>
 {{/each}}    </div>
     <p class="swipe" aria-hidden="true">Swipe for more &rarr;</p>
+  </div>
+</section>{{/if}}{{/if}}
+
+<!-- home: how it works third, after the services -->
+{{#if view.home}}{{#if view.how}}<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sh ctr"><span class="eb">{{steps.eyebrow}}</span><h2>{{steps.h2a}} <span class="a">{{steps.h2b}}</span></h2></div>
+    <ol class="steps">
+{{#each steps.items}}      <li><h3>{{title}}</h3><p>{{text}}</p></li>
+{{/each}}    </ol>
   </div>
 </section>{{/if}}{{/if}}
 
@@ -619,14 +629,14 @@ footer .btn{margin-top:14px}
   </div>
 </section>{{/if}}
 
-{{#if view.how}}<section class="sec" id="how">
+{{#if view.home}}{{else}}{{#if view.how}}<section class="sec" id="how">
   <div class="wrap">
     <div class="sh ctr"><span class="eb">{{steps.eyebrow}}</span><h2>{{steps.h2a}} <span class="a">{{steps.h2b}}</span></h2></div>
     <ol class="steps">
 {{#each steps.items}}      <li><h3>{{title}}</h3><p>{{text}}</p></li>
 {{/each}}    </ol>
   </div>
-</section>{{/if}}
+</section>{{/if}}{{/if}}
 
 {{#if view.work}}{{#if view.all}}{{#if gallery}}<section class="sec" id="work">
   <div class="wrap">
