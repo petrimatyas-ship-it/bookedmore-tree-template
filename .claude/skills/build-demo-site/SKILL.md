@@ -246,16 +246,16 @@ without a template change, say so in the warnings.
     curb and exterior work "Curb appeal, in a day."
   - The lead under it has one job: make the headline believable. The place
     is already in the kicker, the trade in the headline, the rating in the
-    stars row below, so it repeats none of those. Three tiny sentences, no
-    commas, at most 12 words in all: the ONE or TWO things customers keep
-    praising in the reviews, as plain promises · then the offer ("Free
-    estimates." / "Free quotes."). No names here (the owners are named in
-    the about section). Examples: "Clean prep and a sharp finish. Floors
-    and furniture covered. Free estimates." · "On time every time and no
-    corners cut. Free quotes." · "Samples brought to you and priced on the
-    spot. Free quotes." · "Sprinklers fixed without tearing up your lawn.
-    Free estimates." Never a list of services, never "5-star", never the
-    town, never a name.
+    stars row below, the free estimate on the button, so it repeats none of
+    those. One or two tiny sentences, no
+    commas, at most 10 words in all: the ONE or TWO things customers keep
+    praising in the reviews, as plain promises. No names here (the owners
+    are named in the about section) and no "Free estimates" (the buttons
+    say it). Examples: "Clean prep and a sharp finish. Floors and furniture
+    covered." · "On time every time and no corners cut." · "Samples brought
+    to you and priced on the spot." · "Sprinklers fixed without tearing up
+    your lawn." Never a list of services, never "5-star", never the town,
+    never a name.
   - Before you move on, read the hero out loud as the owner: if it could be
     on any competitor's site, or it only names the trade, rewrite it. Then
     look at it at 360px wide: headline two lines, lead two lines, or cut.
