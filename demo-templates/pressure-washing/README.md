@@ -25,7 +25,7 @@ Data, every value already HTML-escaped:
 - `images.heroLogo` (their logo, header and footer), `images.hero` (behind the hero text; optional `position`), `images.heroMobile` (optional: a different photo for the hero on phones, up to 700px wide, usually an upright one; optional `position`), `images.about` (intro photo)
 - `rating { score, count }` (optional), `hero { kicker, h1a, h1b, lead }`, `quick { title }`
 - `intro { eyebrow, h2a, h2b, paras[], checks[], review? { text, name } }`
-- `services { eyebrow, h2a, h2b, intro, items[{ value, icon, title, text, points[] }] }`; icons: `drop`, `roof`, `house`, `gutter`, `target`, `fence`, `truck`, `window`, or any other in the sprite
+- `services { eyebrow, h2a, h2b, intro, items[{ value, icon, title, text, points[] }] }`; optional `items[].photo` (a file of theirs that shows that service, about 800×500) and `items[].position` put the photo across the top of the card with the icon in a badge; on phones the cards are one row to swipe; icons: `drop`, `roof`, `house`, `gutter`, `target`, `fence`, `truck`, `window`, or any other in the sprite
 - `band { title, text }`, `steps { eyebrow, h2a, h2b, items[{ title, text }] }`
 - `gallery` (optional) `{ eyebrow, h2a, h2b, intro, photos[{ file, caption, alt, width, height }], note }`: first photo big; 3, 5 or 9 photos fill the grid. On the home page it comes right after the hero and the quick estimate, followed by the reviews (where a prospect on a phone still is); `first` is no longer needed.
 - `reviews { eyebrow, h2a, h2b, items[{ text, name, date, initial }], ask? }`: `ask` replaces "Happy with your clean?" for trades that do not clean
