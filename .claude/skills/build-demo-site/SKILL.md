@@ -248,12 +248,14 @@ without a template change, say so in the warnings.
     is already in the kicker, the trade in the headline, the rating in the
     stars row below, the free estimate on the button, so it repeats none of
     those. ONE plain sentence anyone understands at a glance, no commas,
-    at most 10 words, that says what they are: "Quality <their trade> for
-    <whom or where>", with the one thing that sets them apart where there
-    is one. Examples: "Quality window film and tint for homes and
-    businesses." · "Quality tree service even in the tightest spaces." ·
-    "Quality pressure washing and custom curb painting for your home." ·
-    "Quality tree service with every job left spotless." No names (the
+    at most 10 words, that says what they are: their trade in plain words,
+    for whom or where, with the one thing that sets them apart where there
+    is one. Vary the opening; not every site starts with "Quality".
+    Examples: "Quality window film and tint for homes and businesses." ·
+    "Professional house painting inside and out." · "Quality tree service
+    even in the tightest spaces." · "Exterior cleaning that makes your home
+    look new again." · "Safe professional tree removal with every job left
+    spotless." No names (the
     owners are named in the about section), no "Free estimates" (the
     buttons say it), never two sentences, never a list of services, never
     "5-star", never a clever line that leaves the trade unclear.
