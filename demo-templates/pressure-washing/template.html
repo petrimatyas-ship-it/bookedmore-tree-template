@@ -157,6 +157,24 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .svc-l .more{margin-top:0;padding-top:0}
 .svc .learn{font-weight:600;font-size:.92rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .svc .learn:hover{color:var(--navy)}
+/* a service with its own photo: the photo across the top, the icon in a white badge on its edge */
+.svc{transition:transform .2s,box-shadow .2s}
+.svc-ph{position:relative;margin:-22px -22px 30px;aspect-ratio:16/10;background:var(--sky)}
+.svc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.svc-ph i{position:absolute;left:18px;bottom:-24px;margin:0;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(18,48,74,.18)}
+.svc.svp{overflow:hidden}
+/* among photo cards, a card without one gets a tinted panel with its icon in the same place */
+.svcs:has(.svp) .svc:not(.svp)>i:first-child{width:auto;height:auto;aspect-ratio:16/10;margin:-22px -22px 30px;border-radius:0;background:linear-gradient(135deg,var(--sky),#fff)}
+.svcs:has(.svp) .svc:not(.svp)>i:first-child .ic{width:64px;height:64px;opacity:.85}
+@media(hover:hover){.svc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(18,48,74,.12)}.svc.svp:hover .svc-ph img{transform:scale(1.04)}.svc-ph img{transition:transform .4s}}
+/* phones: the services in one row to swipe, the next card peeking in, so the photos below stay close */
+.swipe{display:none}
+@media(max-width:639px){
+.svcs{grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:2px 20px 12px;scroll-padding:0 20px;scrollbar-width:none}
+.svcs::-webkit-scrollbar{display:none}
+.svc{scroll-snap-align:start}
+.svcs:has(.svc:nth-child(2))+.swipe{display:block;margin-top:6px;font-size:.9rem;font-weight:600;color:var(--muted)}
+}
 
 /* one blue band */
 .band{background:var(--blue);color:#fff;text-align:center;padding:36px 0}
@@ -476,14 +494,16 @@ footer .btn{margin-top:14px}
   <div class="wrap">
     <div class="sh"><span class="eb">{{services.eyebrow}}</span><h2>{{services.h2a}} <span class="a">{{services.h2b}}</span></h2><p>{{services.intro}}</p></div>
     <div class="svcs">
-{{#each services.items}}      <article class="svc">
-        <i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>
-        <h3>{{title}}</h3>
+{{#each services.items}}      <article class="svc{{#if photo}} svp{{/if}}">
+{{#if photo}}        <figure class="svc-ph"><img src="{{photo}}" alt="" width="800" height="500" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i></figure>
+{{else}}        <i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>
+{{/if}}        <h3>{{title}}</h3>
         <p>{{text}}</p>
 {{#if points}}        <ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
 {{/if}}        <div class="svc-l"><a class="more" href="{{view.q}}" onclick="pick('{{value}}')">Get a free estimate <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a><a class="learn" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div>
       </article>
 {{/each}}    </div>
+    <p class="swipe" aria-hidden="true">Swipe for more &rarr;</p>
   </div>
 </section>{{/if}}{{/if}}
 
@@ -578,14 +598,16 @@ footer .btn{margin-top:14px}
   <div class="wrap">
     <div class="sh"><span class="eb">{{services.eyebrow}}</span><h2>{{services.h2a}} <span class="a">{{services.h2b}}</span></h2><p>{{services.intro}}</p></div>
     <div class="svcs">
-{{#each services.items}}      <article class="svc">
-        <i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>
-        <h3>{{title}}</h3>
+{{#each services.items}}      <article class="svc{{#if photo}} svp{{/if}}">
+{{#if photo}}        <figure class="svc-ph"><img src="{{photo}}" alt="" width="800" height="500" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i></figure>
+{{else}}        <i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>
+{{/if}}        <h3>{{title}}</h3>
         <p>{{text}}</p>
 {{#if points}}        <ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
 {{/if}}        <div class="svc-l"><a class="more" href="{{view.q}}" onclick="pick('{{value}}')">Get a free estimate <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a><a class="learn" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div>
       </article>
 {{/each}}    </div>
+    <p class="swipe" aria-hidden="true">Swipe for more &rarr;</p>
   </div>
 </section>{{/if}}{{/if}}
 
