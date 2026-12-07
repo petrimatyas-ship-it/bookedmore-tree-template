@@ -83,13 +83,19 @@ nav.main a,.top-ph{white-space:nowrap}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:var(--hp,50% 50%)}
 .hero-bg picture{display:block;height:100%}
 @media(max-width:700px){.hero-bg img{object-position:var(--hpm,var(--hp,50% 50%))}}
+/* no photo of theirs yet: their colours instead */
+.hero.nophoto{background:radial-gradient(120% 140% at 85% 10%,var(--blue) 0%,var(--navy) 55%,#0b1622 100%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,40,70,.78),rgba(9,40,70,.86))}
 @media(min-width:900px){.hero::after{background:linear-gradient(90deg,rgba(9,40,70,.92) 0%,rgba(9,40,70,.8) 48%,rgba(9,40,70,.35) 100%)}}
+.hero.nophoto::after{display:none}
+/* on their colours, the main button in their accent so it stands out */
+.hero.nophoto .btn-red{background:var(--blue)}
+.hero.nophoto .btn-red:hover{background:var(--blue-d)}
 .hero .wrap{padding-top:48px;padding-bottom:72px}
 @media(min-width:900px){.hero .wrap{padding-top:84px;padding-bottom:120px}}
-.hero .kick{display:block;font:700 .9rem/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9fd2ff;margin-bottom:14px}
+.hero .kick{display:block;font:700 .9rem/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--hk,#9fd2ff);margin-bottom:14px}
 .hero h1{color:#fff;font-size:clamp(2.3rem,7.6vw,3.9rem);font-weight:800;max-width:720px}
-.hero h1 .b{display:block;color:#7cc4ff}
+.hero h1 .b{display:block;color:var(--hb,#7cc4ff)}
 .hero .lead{font-size:1.12rem;max-width:600px;margin-top:16px;color:#e7f0f8}
 .hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .rate{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:22px;font-weight:600;color:#fff;max-width:100%}
@@ -396,7 +402,7 @@ footer .btn{margin-top:14px}
 </style>
 {{#if schema}}<script type="application/ld+json">{{json schema}}</script>
 {{/if}}</head>
-<body class="{{#if logoWide}}lw{{/if}}"{{#if colors}} style="--blue:{{colors.blue}};--blue-d:{{colors.blueD}};--sky:{{colors.sky}};--red:{{colors.cta}};--red-d:{{colors.ctaD}}"{{/if}}>
+<body class="{{#if logoWide}}lw{{/if}}"{{#if colors}} style="--blue:{{colors.blue}};--blue-d:{{colors.blueD}};--sky:{{colors.sky}};--red:{{colors.cta}};--red-d:{{colors.ctaD}}{{#if colors.navy}};--navy:{{colors.navy}};--navy-d:{{colors.navyD}}{{/if}}{{#if colors.heroAccent}};--hk:{{colors.heroAccent}};--hb:{{colors.heroAccent}}{{/if}}"{{/if}}>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
 <symbol id="i-text" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
@@ -448,8 +454,8 @@ footer .btn{margin-top:14px}
 </header>
 
 <main id="top">
-{{#if view.home}}<section class="hero"{{#if images.hero.position}} style="--hp:{{images.hero.position}}"{{/if}}>
-  <div class="hero-bg"{{#if images.heroMobile.position}} style="--hpm:{{images.heroMobile.position}}"{{/if}}><picture>{{#if images.heroMobile}}<source media="(max-width:700px)" srcset="{{images.heroMobile.file}}" width="{{images.heroMobile.width}}" height="{{images.heroMobile.height}}">{{/if}}<img src="{{images.hero.file}}" alt="{{images.hero.alt}}" width="{{images.hero.width}}" height="{{images.hero.height}}" fetchpriority="high" decoding="async"></picture></div>
+{{#if view.home}}<section class="hero{{#if images.hero}}{{else}} nophoto{{/if}}"{{#if images.hero.position}} style="--hp:{{images.hero.position}}"{{/if}}>
+{{#if images.hero}}  <div class="hero-bg"{{#if images.heroMobile.position}} style="--hpm:{{images.heroMobile.position}}"{{/if}}><picture>{{#if images.heroMobile}}<source media="(max-width:700px)" srcset="{{images.heroMobile.file}}" width="{{images.heroMobile.width}}" height="{{images.heroMobile.height}}">{{/if}}<img src="{{images.hero.file}}" alt="{{images.hero.alt}}" width="{{images.hero.width}}" height="{{images.hero.height}}" fetchpriority="high" decoding="async"></picture></div>{{/if}}
   <div class="wrap">
     <span class="kick">{{hero.kicker}}</span>
     <h1>{{hero.h1a}} <span class="b">{{hero.h1b}}</span></h1>
@@ -560,14 +566,14 @@ footer .btn{margin-top:14px}
 {{/each}}  </div></div>
 {{/if}}</section>
 {{/each}}{{/if}}
-{{#if view.home}}<section class="sec phq" aria-label="A customer on our work">
+{{#if view.home}}{{#if images.about}}<section class="sec phq" aria-label="A customer on our work">
   <div class="wrap intro solo">
     <div class="ph">
       <img src="{{images.about.file}}" alt="{{images.about.alt}}" width="{{images.about.width}}" height="{{images.about.height}}" loading="lazy" decoding="async">
 {{#if intro.review}}      <div class="q"><span class="st" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span>“{{intro.review.text}}”<b>{{intro.review.name}}, Google review</b></div>
 {{/if}}    </div>
   </div>
-</section>{{/if}}
+</section>{{/if}}{{/if}}
 {{#if view.home}}{{#if view.reviews}}{{#if reviews.items}}<section class="sec" id="reviews">
   <div class="wrap">
     <div class="rv-top">
@@ -586,11 +592,11 @@ footer .btn{margin-top:14px}
 </section>
 {{/if}}{{/if}}{{/if}}
 {{#if view.about}}<section class="sec" id="about">
-  <div class="wrap intro{{#if view.home}}{{#if images.about2}} txt-first{{else}} solo{{/if}}{{/if}}">
-{{#if view.home}}{{else}}    <div class="ph">
+  <div class="wrap intro{{#if view.home}}{{#if images.about2}} txt-first{{else}} solo{{/if}}{{else}}{{#if images.about}}{{else}} solo{{/if}}{{/if}}">
+{{#if view.home}}{{else}}{{#if images.about}}    <div class="ph">
       <img src="{{images.about.file}}" alt="{{images.about.alt}}" width="{{images.about.width}}" height="{{images.about.height}}" loading="lazy" decoding="async">
 {{#if intro.review}}      <div class="q"><span class="st" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span>“{{intro.review.text}}”<b>{{intro.review.name}}, Google review</b></div>
-{{/if}}    </div>{{/if}}
+{{/if}}    </div>{{/if}}{{/if}}
     <div class="txt">
       <span class="eb">{{intro.eyebrow}}</span>
       <h2>{{intro.h2a}} <span class="a">{{intro.h2b}}</span></h2>
@@ -739,7 +745,7 @@ footer .btn{margin-top:14px}
       </div>
       <div><h4>Services</h4><ul>{{#each services.items}}<li><a {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>{{title}}</a></li>{{/each}}</ul></div>
       <div><h4>Company</h4><ul><li><a {{#if pages}}href="{{pages.about}}"{{else}}href="#" data-lock="About"{{/if}}>About us</a></li><li><a {{#if pages}}href="{{pages.gallery}}"{{else}}href="#" data-lock="Gallery"{{/if}}>Gallery</a></li><li><a {{#if pages}}href="{{pages.reviews}}"{{else}}href="#" data-lock="Reviews"{{/if}}>Reviews</a></li><li><a {{#if pages}}href="{{pages.areas}}"{{else}}href="#" data-lock="Service Areas"{{/if}}>Service areas</a></li><li><a {{#if pages}}href="{{pages.faq}}"{{else}}href="#" data-lock="FAQ"{{/if}}>FAQ</a></li>{{#if pages}}{{#each pages.more}}<li><a href="{{href}}">{{nav}}</a></li>{{/each}}<li><a href="{{pages.contact}}">Contact</a></li>{{/if}}</ul></div>
-      <div><h4>Contact</h4><ul><li><a href="tel:{{phone.tel}}">Call {{phone.display}}</a></li><li><a href="sms:{{phone.tel}}">Text {{phone.display}}</a></li><li><a href="{{view.q}}">Free estimate</a></li><li><a href="{{links.googleReviews}}" target="_blank" rel="noopener">Google reviews</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:{{phone.tel}}">Call {{phone.display}}</a></li><li><a href="sms:{{phone.tel}}">Text {{phone.display}}</a></li><li><a href="{{view.q}}">Free estimate</a></li>{{#if links.googleReviews}}<li><a href="{{links.googleReviews}}" target="_blank" rel="noopener">Google reviews</a></li>{{/if}}</ul></div>
       <div><h4>Hours</h4><ul><li>{{hours.footerHtml}}</li></ul></div>
     </div>
     <div class="copy"><span>&copy; {{footer.year}} {{name}}. {{footer.copyNote}}</span><span>Website by MoreBookedNow</span></div>
