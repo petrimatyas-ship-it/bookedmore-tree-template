@@ -79,6 +79,14 @@ async function appendToFile(record: Lead) {
   }
 }
 
+/**
+ * A stored site's name as plain text: its data is HTML-escaped, so a lead
+ * email said "Caban Wash &amp; Restore" (8 December 2026). The email is text.
+ */
+export function plainText(v: string) {
+  return v.replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+}
+
 async function notify(record: Lead): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.LEADS_FROM;
@@ -86,7 +94,7 @@ async function notify(record: Lead): Promise<boolean> {
 
   const lines = [
     record.slug ? `Demo:     ${record.slug}` : null,
-    record.businessName ? `Business: ${record.businessName}` : null,
+    record.businessName ? `Business: ${plainText(record.businessName)}` : null,
     `Source:   ${record.source}`,
     "",
     `Name:     ${record.name}`,
