@@ -26,7 +26,7 @@ export const dynamic = "force-dynamic";
 
 /** Addresses already taken by the app itself or a hand-built page. */
 function taken(slug: string): boolean {
-  const fixed = ["about", "api", "demo", "demo-assets", "modern", "pricing", "quote", "reviews", "service-areas", "services", "tree-service", "angel-pro", "images", "review", "robots", "sitemap"];
+  const fixed = ["about", "api", "demo", "demo-assets", "modern", "pricing", "quote", "reviews", "service-areas", "services", "tree-service", "angel-pro", "images", "review", "robots", "sitemap", "sms-consent"];
   if (fixed.includes(slug)) return true;
   try {
     return readdirSync(path.join(process.cwd(), "demo-templates/detailing/businesses")).includes(`${slug}.json`);
