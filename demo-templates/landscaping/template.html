@@ -438,7 +438,11 @@ footer .ci .ic{width:15px;height:15px}
 /* style: "direct" — for trades that should read plain and blunt (a tree service): square corners everywhere,
    heavy condensed capitals for headings, buttons, labels and menu (Barlow Condensed), and a firm body (Barlow) */
 .direct{--sf:'Barlow Condensed','Arial Narrow',Impact,sans-serif;font-family:Barlow,Inter,system-ui,sans-serif;font-weight:500}
-.direct *,.direct *::before,.direct *::after{border-radius:0!important}
+.direct *,.direct *::before,.direct *::after{border-radius:var(--dr,0)!important}
+/* soft: the direct look with a touch of rounding on every corner */
+.direct.soft{--dr:5px}
+/* full-width bars and sections stay square: only boxes, buttons, photos and fields get the rounding */
+.direct.soft :is(section,header,footer,main,nav.main,#mnav,.tbar,.demo-ribbon,.wrap,.hwrap,.copy,picture,.hero-bg,.hero-bg img,.band > img,.band picture img),.direct.soft :is(section,header,footer)::before,.direct.soft :is(section,header,footer)::after{border-radius:0!important}
 .direct button,.direct input,.direct select,.direct textarea{font-family:inherit}
 .direct h1,.direct h2,.direct h3,.direct .brand .wm,.direct .stats b,.direct .abst b,.direct summary,.direct .rvask b,.direct .alock b,.direct .chat-h b,.direct footer h4,.direct .proc li::before,.direct .qp h3{font-family:var(--sf);font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:1.02}
 .direct h1{font-size:clamp(2.7rem,9vw,5.2rem);line-height:.95}
@@ -471,7 +475,7 @@ footer .ci .ic{width:15px;height:15px}
 </style>
 {{#if schema}}<script type="application/ld+json">{{json schema}}</script>
 {{/if}}</head>
-<body{{#if style}} class="{{style}}{{#if logoWide}} lw{{/if}}"{{else}}{{#if logoWide}} class="lw"{{/if}}{{/if}}{{#if colors}} style="--acc:{{colors.acc}};--acc-d:{{colors.accD}};--acc-l:{{colors.accL}};--cream:{{colors.cream}}"{{/if}}>
+<body{{#if style}} class="{{style}}{{#if soft}} soft{{/if}}{{#if logoWide}} lw{{/if}}"{{else}}{{#if logoWide}} class="lw"{{/if}}{{/if}}{{#if colors}} style="--acc:{{colors.acc}};--acc-d:{{colors.accD}};--acc-l:{{colors.accL}};--cream:{{colors.cream}}"{{/if}}>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
 <symbol id="i-text" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>

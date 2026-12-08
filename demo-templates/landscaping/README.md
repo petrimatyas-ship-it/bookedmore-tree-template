@@ -65,3 +65,4 @@ Also optional, on any stored site of this template:
 - `extraPages` (as on the pressure-washing page) are linked in the menus: those with `nav` in the header, all of them in the phone menu and the footer.
 - optional `hero.short` (phones: a shorter hero, both buttons side by side) and `quote.top.short` (the quote after the hero is one "Get my free quote" button until tapped, then the full form; links to #quote open it too; the contact page always shows the form).
 - optional `steps.photo { file, alt, width, height, position? }`: one of their photos under "How it works" on the home page, so the page is not all text there; without it, their first `gallery.more` photo (a whole site's extra work photos) is used, and with neither, none.
+- optional `soft: true` with `style: "direct"`: the same look with a slight rounding (5px) on every corner instead of square ones
