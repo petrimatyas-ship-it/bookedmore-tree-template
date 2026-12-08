@@ -152,7 +152,7 @@ all, or one that is not a local service business. Do not use the
 `contractor` template.
 
 Tree-service setup (the owner's choices for Tree Top Techs): `style:
-"direct"` (square corners, heavy condensed capitals), dark green `colors {
+"direct"` (small rounded corners, heavy condensed capitals), dark green `colors {
 acc: "#1e5530", accD: "#143d22", accL: "#e3eee5", cream: "#f1f5f1" }`
 (always green for a tree service: the shades of their logo when it has greens, never another colour), `quote.top: { photos:
 "Photos of the tree" }` with no `h2` or `intro`, so the free quote form

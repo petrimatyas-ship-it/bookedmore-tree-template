@@ -25,7 +25,7 @@ resolves every picture field below.
 Data, every value already HTML-escaped:
 
 - `slug`, `name`, `tagline`, `seo { title, description }`, `icons`, `phone { display, tel }`, optional `phone2`, `timezone`
-- optional `style: "direct"`: for trades that should read plain and practical (a tree service): square corners everywhere, and blunt contractor type in place of the serif: heavy condensed capitals (Barlow Condensed) for headings, buttons, labels and the menu, and a firm Barlow body
+- optional `style: "direct"`: for trades that should read plain and practical (a tree service): small rounded corners (5px) on boxes, buttons and photos with full-width bars square, and blunt contractor type in place of the serif: heavy condensed capitals (Barlow Condensed) for headings, buttons, labels and the menu, and a firm Barlow body
 - optional `colors { acc, accD, accL, cream }`: their brand colour in place of the gold (accent, its dark shade, a light tint, the section background), e.g. a tree service's forest green
 - `images.heroLogo` (round, header and footer), `images.hero` (optional `position`), `images.heroMobile` (optional: a different photo for the hero on phones, up to 700px wide, usually an upright one; optional `position`), `images.about`, `images.about2`
 - `hero { kicker, h1, lead }`, `stats[{ big, acc, label }]` (four; `acc` is the gold part, may be empty)
@@ -65,4 +65,3 @@ Also optional, on any stored site of this template:
 - `extraPages` (as on the pressure-washing page) are linked in the menus: those with `nav` in the header, all of them in the phone menu and the footer.
 - optional `hero.short` (phones: a shorter hero, both buttons side by side) and `quote.top.short` (the quote after the hero is one "Get my free quote" button until tapped, then the full form; links to #quote open it too; the contact page always shows the form).
 - optional `steps.photo { file, alt, width, height, position? }`: one of their photos under "How it works" on the home page, so the page is not all text there; without it, their first `gallery.more` photo (a whole site's extra work photos) is used, and with neither, none.
-- optional `soft: true` with `style: "direct"`: the same look with a slight rounding (5px) on every corner instead of square ones
