@@ -245,6 +245,11 @@ without a template change, say so in the warnings.
   `knowledge` (owner's first name if reviews name them, hours, area, what
   customers praise), `intake` (what to ask a customer for this trade),
   `example` (one reply in their voice), `priceDepends`.
+- **Service area map**: on every template that has one (`landscaping`,
+  `pressure-washing`), write `map.json` (their base town and the towns they
+  name, see the script), run `node scripts/site-kit/area-map.mjs $W` and set
+  `area.map` to the `area-map.json` it writes, so the page shows their towns
+  on real streets instead of an embedded Google map.
 - **Trade words**: on `pressure-washing`, a trade that does not clean
   (gutters, curb painting) sets `reviews.ask` ("Happy with your gutters?"),
   `quote.ask`, `quote.placeholder` and `quote.textHint` (the text card's
