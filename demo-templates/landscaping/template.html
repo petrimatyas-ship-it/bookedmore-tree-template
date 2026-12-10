@@ -556,9 +556,9 @@ footer .ci .ic{width:15px;height:15px}
   </div>
 </section>{{/if}}
 </div>
-{{#if view.home}}<div class="wrap"><div class="stats" role="list">
+{{#if view.home}}{{#if stats.0}}<div class="wrap"><div class="stats" role="list">
 {{#each stats}}  <div role="listitem"><b>{{big}}{{#if acc}}<i>{{acc}}</i>{{/if}}</b><small>{{label}}</small></div>
-{{/each}}</div></div>{{/if}}
+{{/each}}</div></div>{{/if}}{{/if}}
 
 {{#if view.service}}<section class="sec svd" id="service">
   <div class="wrap svd-g">

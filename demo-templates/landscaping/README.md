@@ -28,7 +28,7 @@ Data, every value already HTML-escaped:
 - optional `style: "direct"`: for trades that should read plain and practical (a tree service): small rounded corners (5px) on boxes, buttons and photos with full-width bars square, and blunt contractor type in place of the serif: heavy condensed capitals (Barlow Condensed) for headings, buttons, labels and the menu, and a firm Barlow body
 - optional `colors { acc, accD, accL, cream }`: their brand colour in place of the gold (accent, its dark shade, a light tint, the section background), e.g. a tree service's forest green
 - `images.heroLogo` (round, header and footer), `images.hero` (optional `position`), `images.heroMobile` (optional: a different photo for the hero on phones, up to 700px wide, usually an upright one; optional `position`), `images.about`, `images.about2`
-- `hero { kicker, h1, lead }`, `stats[{ big, acc, label }]` (four; `acc` is the gold part, may be empty)
+- `hero { kicker, h1, lead }`, `stats[{ big, acc, label }]` (four; `acc` is the gold part, may be empty; an empty list leaves the stat bar out)
 - `services { eyebrow, h2, intro, items[{ value, icon, title, text, photo, photoAlt }] }`: a card with a `photo` shows it; without one, a cream card with the icon (`leaf`, `sprout`, `scissors`, `tree`, `snow`, `drop`, `fence`, …)
 - `steps { eyebrow, h2, intro, items[{ title, text }] }` (four)
 - `about { h2, caption, paras[], stats[{ big, acc, label }], areaLine }`
