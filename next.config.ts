@@ -17,6 +17,15 @@ const ownDomains = Object.entries(
   JSON.parse(readFileSync(path.join(process.cwd(), "own-domains.json"), "utf8")) as Record<string, string>
 ).filter(([host, slug]) => /^[a-z0-9.-]+$/.test(host) && /^[a-z0-9][a-z0-9-]{1,80}$/.test(slug));
 
+/**
+ * A customer's payment link: morebookednow.com/pay/<customer> sends them on to
+ * their Stripe checkout (pay-links.json: customer -> Stripe URL), so the link
+ * in an email reads as ours and carries their name.
+ */
+const payLinks = Object.entries(JSON.parse(readFileSync(path.join(process.cwd(), "pay-links.json"), "utf8")) as Record<string, string>).filter(
+  ([slug, url]) => /^[a-z0-9][a-z0-9-]{1,80}$/.test(slug) && /^https:\/\/buy\.stripe\.com\//.test(url)
+);
+
 /** A hand-built page lives in public/<slug>/index.html; a stored one is the [slug] route. */
 const pageOf = (slug: string) =>
   existsSync(path.join(process.cwd(), "public", slug, "index.html")) ? `/${slug}/index.html` : `/${slug}`;
@@ -32,6 +41,9 @@ const nextConfig: NextConfig = {
     // Demo pages show the prospect's own logo, served from wherever their
     // site or Google keeps it. The host is not known ahead of time.
     remotePatterns: [{ protocol: "https", hostname: "**" }]
+  },
+  async redirects() {
+    return payLinks.map(([slug, url]) => ({ source: `/pay/${slug}`, destination: url, permanent: false }));
   },
   // Hand-built demo pages are plain HTML in public/<name>/index.html, so
   // demo.morebookednow.com/<name> serves them without the trailing file name.
