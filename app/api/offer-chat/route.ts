@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { openaiChat } from "@/lib/openai-chat";
 import { getSite, SLUG_RE } from "@/lib/db";
 import { INCLUDED, PRICE, SETUP_FEE, WAS_PRICE, liveHost } from "@/lib/offer";
 
@@ -9,7 +10,6 @@ import { INCLUDED, PRICE, SETUP_FEE, WAS_PRICE, liveHost } from "@/lib/offer";
  * and model as the sites' own chat (app/api/chat).
  */
 
-const MODEL = process.env.OPENAI_MODEL || "gpt-5";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -58,17 +58,12 @@ export async function POST(request: Request) {
     .map((m) => ({ role: m.role as Msg["role"], content: String(m.content).slice(0, 600) }));
   if (!messages.length || messages[messages.length - 1].role !== "user") return NextResponse.json({ error: "No question." }, { status: 400 });
 
-  const reasoning = /^(gpt-5|o\d)/.test(MODEL);
   const system = { role: "system", content: prompt(plain(site.data.name) || slug, liveHost(slug)) };
   try {
-    const r = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify(
-        reasoning
-          ? { model: MODEL, messages: [system, ...messages], reasoning_effort: "low", max_completion_tokens: 700 }
-          : { model: MODEL, messages: [system, ...messages], temperature: 0.3, max_tokens: 300 }
-      )
+    const { response: r } = await openaiChat(apiKey, [system, ...messages], {
+      temperature: 0.3,
+      maxTokens: 300,
+      reasoningTokens: 700
     });
     if (!r.ok) {
       console.error("[offer-chat] OpenAI", r.status, (await r.text().catch(() => "")).slice(0, 200));
