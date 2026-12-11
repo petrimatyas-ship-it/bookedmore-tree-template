@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { openaiChat } from "@/lib/openai-chat";
 import { business } from "@/lib/business";
 import { leadAddresses, saveLead } from "@/lib/leads-store";
 import { getDemo, getSite, isExpired } from "@/lib/db";
@@ -30,20 +31,6 @@ function toVisionContent(text: string, photos: ReadyAttachment[]): string | Part
 }
 
 const LEAD_BLOCK_RE = /```lead\s*([\s\S]*?)```/i;
-
-const MODEL = process.env.OPENAI_MODEL || "gpt-5";
-
-/**
- * gpt-5 is a reasoning model: it rejects a custom `temperature` and wants
- * `max_completion_tokens`, whose budget the hidden reasoning tokens also eat.
- * Older chat models take the classic parameters, so build the body per family.
- */
-function chatBody(model: string, messages: OutboundMessage[], temperature: number) {
-  const reasoning = /^(gpt-5|o\d)/.test(model);
-  return reasoning
-    ? { model, messages, reasoning_effort: "low", max_completion_tokens: 900 }
-    : { model, messages, temperature, max_tokens: 600 };
-}
 
 function buildSystemPrompt(config: SiteConfig, isDemo: boolean) {
   const services = config.serviceCards.map((s) => `- ${s.title} (${s.price}): ${s.description}`).join("\n");
@@ -155,21 +142,15 @@ export async function POST(request: Request) {
   );
 
   let completion: Response;
+  let tried: string[] = [];
   try {
-    completion = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`
-      },
-      body: JSON.stringify(
-        chatBody(
-          MODEL,
-          [{ role: "system", content: hand ? buildTradePrompt(hand) : buildSystemPrompt(config, Boolean(slug)) }, ...forModel],
-          0.6
-        )
-      )
-    });
+    const call = await openaiChat(
+      apiKey,
+      [{ role: "system", content: hand ? buildTradePrompt(hand) : buildSystemPrompt(config, Boolean(slug)) }, ...forModel],
+      { temperature: 0.6, maxTokens: 600, reasoningTokens: 900 }
+    );
+    completion = call.response;
+    tried = call.tried;
   } catch (err) {
     console.error("OpenAI request failed", err);
     return NextResponse.json({ error: "Couldn't reach the assistant. Please call us instead." }, { status: 502 });
@@ -188,7 +169,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error: "The assistant is having trouble right now. Please call us instead.",
-        upstream: { status: completion.status, code }
+        upstream: { status: completion.status, code, tried }
       },
       { status: 502 }
     );
