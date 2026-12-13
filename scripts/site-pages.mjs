@@ -40,6 +40,11 @@ const HEADS = {
 export function withView(data, path = "") {
   const p = String(path ?? "").replace(/^\/+|\/+$/g, "");
   const d = { ...data };
+  // the painting page's strip after the hero: their wide (landscape) work photos, three or more, else none
+  if (d.gallery?.photos) {
+    const wide = d.gallery.photos.filter((ph) => Number(ph.width) > Number(ph.height));
+    d.gallery = { ...d.gallery, wide: wide.length >= 3 ? wide : null };
+  }
   // qshort: the quote after the hero is one button until tapped (quote.top.short); the contact page always shows the form
   const qshort = Boolean(d.quote?.top?.short);
   const home = { home: true, qtop: Boolean(d.quote?.top), qshort, services: true, how: true, about: true, work: true, reviews: true, why: true, band: true, areaSec: true, faq: true, contact: true, q: "#quote" };
