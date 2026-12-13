@@ -129,11 +129,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 
 /* the strip: their work in a row to scroll, running off the right edge */
 .strip{overflow:hidden;padding:28px 0 6px;margin:0 -20px}
-.strip .track{display:flex;gap:14px;width:max-content;padding:0 20px;animation:mq var(--dur,40s) linear infinite}
-.strip.auto .track{padding:0;transform:translateX(var(--off,0px))}
-.strip:hover .track,.strip.hold .track{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(calc(-50% - 7px))}}
-@media(prefers-reduced-motion:reduce){.strip{overflow-x:auto}.strip .track{animation:none}}
+.strip .track{display:flex;gap:14px;width:max-content;padding:0 20px;will-change:transform}
+.strip.auto{cursor:grab;touch-action:pan-y}
+.strip.auto.hold{cursor:grabbing}
+.strip.auto .track{padding:0}
+@media(prefers-reduced-motion:reduce){.strip{overflow-x:auto}}
 @media(min-width:1200px){.strip{margin-left:calc((100vw - 1160px)/-2 - 20px);margin-right:calc((100vw - 1160px)/-2 - 20px)}}
 .strip .gi{flex:none;width:min(78vw,380px);aspect-ratio:3/2;border-radius:14px}
 .strip .gi button{aspect-ratio:3/2}
@@ -972,14 +972,26 @@ function spent(){
 }
 document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById('chatin');i.value=b.dataset.q;const f=i.form;if(f.requestSubmit)f.requestSubmit();else send()}));
 
-/* the strip goes round by itself: the photos are doubled so the loop has no seam; a finger or the mouse holds it */
+/* the strip goes round by itself; a finger or the mouse can drag it faster, and it rolls on after */
 (function(){var s=document.getElementById('strip');if(!s)return;var tr=s.querySelector('.track');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var items=[].slice.call(tr.children);if(items.length<2)return;
   items.forEach(function(f){var c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('button').tabIndex=-1;tr.appendChild(c)});
   s.classList.add('auto');
-  function dur(){tr.style.setProperty('--dur',Math.max(18,(tr.scrollWidth/2)/45)+'s')}dur();addEventListener('resize',dur);
-  s.addEventListener('pointerdown',function(){s.classList.add('hold')});['pointerup','pointercancel','pointerleave'].forEach(function(e){s.addEventListener(e,function(){s.classList.remove('hold')})});
+  var x=0,half=0,last=null,down=false,px=0,moved=0,vel=0,speed=45;
+  function measure(){half=tr.scrollWidth/2+7}measure();addEventListener('resize',measure);
+  function wrap(){if(half<=0)return;while(x<=-half)x+=half;while(x>0)x-=half}
+  function draw(){tr.style.transform='translate3d('+x+'px,0,0)'}
+  function tick(ts){if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
+    if(!down){if(Math.abs(vel)>8){x+=vel*dt;vel*=Math.pow(.08,dt)}else if(!s.matches(':hover'))x-=speed*dt}
+    wrap();draw();requestAnimationFrame(tick)}
+  requestAnimationFrame(tick);
+  s.addEventListener('pointerdown',function(e){down=true;px=e.clientX;moved=0;vel=0;s.classList.add('hold');try{s.setPointerCapture(e.pointerId)}catch(_){}});
+  s.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-px;px=e.clientX;x+=dx;moved+=Math.abs(dx);vel=dx*60;wrap();draw()});
+  function up(){down=false;s.classList.remove('hold')}
+  s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);
+  /* a drag is not a tap: no photo opens after one */
+  s.addEventListener('click',function(e){if(moved>6){e.preventDefault();e.stopPropagation()}},true);
 })();
 
 /* their photos: tap one to see it big */
