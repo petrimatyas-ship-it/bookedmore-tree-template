@@ -109,6 +109,8 @@ nav.main a,.top-ph{white-space:nowrap}
 @media(min-width:900px){.hero.hph{padding:110px 0 120px}}
 .hero.hph .kick{color:var(--hk,#fff);opacity:.85}
 .hero.hph h1{color:#fff}
+.hero.hph h1 .b{background:color-mix(in srgb,var(--hb,var(--red)) 88%,transparent);border-radius:8px;padding:.02em .22em .04em .22em;margin-left:-.22em}
+.hero.hph h1 .b::before{display:none}
 .hero.hph .lead{color:#efedf0}
 .hero.hph .go{color:#fff}
 .hero.hph .go i{border-color:#fff;color:#fff}
@@ -236,6 +238,51 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 @keyframes rise2{from{opacity:0;translate:0 110px}to{opacity:1;translate:0 0}}
 }}
 
+/* try a colour: a corner of a room built in 3D, the walls repainted with a tap, their work in the frame */
+.cg{display:grid;gap:30px;align-items:center;margin-top:30px}
+@media(min-width:900px){.cg{grid-template-columns:1.1fr .9fr;gap:56px}}
+.room{position:relative;width:100%;aspect-ratio:13/10;perspective:1000px;perspective-origin:62% 30%;overflow:visible;touch-action:pan-y}
+.scene{position:absolute;left:50%;top:50%;width:520px;height:400px;margin:-200px 0 0 -260px;transform-style:preserve-3d;transform:scale(var(--s,1)) rotateX(var(--rx,16deg)) rotateY(var(--ry,-26deg));transition:transform .5s ease-out}
+.scene *{position:absolute;transform-style:preserve-3d;backface-visibility:visible}
+.wall{top:40px;height:300px;--w:var(--wall,#d8c7ad);transition:background .6s}
+.wall.back{left:170px;width:330px;background:linear-gradient(90deg,color-mix(in srgb,var(--w) 78%,#000),var(--w) 35%,color-mix(in srgb,var(--w) 92%,#fff) 100%);box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.wall.side{left:170px;width:190px;transform-origin:left center;transform:rotateY(90deg) translateX(-100%);background:linear-gradient(90deg,color-mix(in srgb,var(--w) 62%,#000) 0%,color-mix(in srgb,var(--w) 78%,#000) 100%)}
+.floor{left:170px;top:340px;width:330px;height:260px;transform-origin:top center;transform:rotateX(90deg);background:repeating-linear-gradient(90deg,#a97b50 0 44px,#8f653f 44px 46px,#b5875a 46px 92px,#8f653f 92px 94px)}
+.floor::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.05) 45%,rgba(255,255,255,.1))}
+.floor .sh1{left:60px;top:106px;width:130px;height:44px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.35),transparent 70%)}
+.floor .sh2{left:272px;top:60px;width:50px;height:20px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.3),transparent 70%)}
+.rug{left:50px;top:36px;width:240px;height:130px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,#efe6dc 0%,#e4d6c8 60%,#d6c4b2 100%);box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.wall .base{left:0;right:0;bottom:0;height:14px;background:linear-gradient(#fff,#e9e6e2);box-shadow:0 2px 4px rgba(0,0,0,.25);transform:translateZ(1px)}
+.wall .crown{left:0;right:0;top:0;height:10px;background:#fff;box-shadow:0 2px 3px rgba(0,0,0,.12);transform:translateZ(1px)}
+.frame{left:140px;top:52px;width:132px;height:100px;background:#fff;padding:7px;box-shadow:0 8px 18px -6px rgba(0,0,0,.45);transform:translateZ(3px)}
+.frame img{position:static;width:100%;height:100%;object-fit:cover;display:block}
+.win{left:40px;top:44px;width:112px;height:124px;background:linear-gradient(180deg,#dcebf7,#f3f8fc);border:8px solid #fff;box-shadow:0 10px 24px -8px rgba(0,0,0,.4),inset 0 0 0 2px rgba(0,0,0,.06);transform:translateZ(3px)}
+.win::before,.win::after{content:"";position:absolute;background:#fff}
+.win::before{left:50%;top:0;bottom:0;width:6px;margin-left:-3px}
+.win::after{top:50%;left:0;right:0;height:6px;margin-top:-3px}
+.glow{left:0;top:0;width:100%;height:100%;background:radial-gradient(60% 55% at 0% 45%,rgba(255,255,255,.3),transparent 70%);pointer-events:none;transform:translateZ(2px)}
+.plant{left:452px;top:280px;width:34px;height:60px;transform:translateZ(70px) rotateY(26deg)}
+.plant i{position:absolute;left:5px;bottom:0;width:24px;height:30px;border-radius:4px 4px 8px 8px;background:linear-gradient(#c9b7a2,#a8957e)}
+.plant b{position:absolute;left:-6px;top:-18px;width:46px;height:46px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 40% 35%,#6f9a63,#3f6b3a)}
+.chair{left:230px;top:230px;width:110px;height:110px;transform:translateZ(120px) rotateY(26deg)}
+.chair .s{position:absolute;left:0;right:0;bottom:16px;height:54px;border-radius:14px;background:linear-gradient(#f0ece6,#d9d2c8);box-shadow:0 10px 20px -8px rgba(0,0,0,.45)}
+.chair .bk{position:absolute;left:8px;right:8px;top:0;height:64px;border-radius:14px 14px 4px 4px;background:linear-gradient(#f5f2ec,#e3ddd4)}
+.chair .l{position:absolute;bottom:0;width:8px;height:20px;background:#6b4b35;border-radius:2px}
+.chair .l.a{left:14px}.chair .l.b{right:14px}
+.roller{position:absolute;right:-6px;bottom:-6px;width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);pointer-events:none}
+.roller .ic{width:30px;height:30px}
+.shades{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.shade{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:600 .8rem/1.2 var(--hf);color:var(--soft);width:72px}
+.shade i{width:52px;height:52px;border-radius:50%;background:var(--c);box-shadow:inset 0 -3px 6px rgba(0,0,0,.12),0 0 0 3px #fff,0 0 0 4px var(--line);transition:transform .15s,box-shadow .15s}
+.shade:hover i{transform:scale(1.06)}
+.shade[aria-pressed="true"] i{box-shadow:inset 0 -3px 6px rgba(0,0,0,.12),0 0 0 3px #fff,0 0 0 6px var(--red)}
+.shade[aria-pressed="true"]{color:var(--ink)}
+.cg .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:26px}
+.cg .txt p{color:var(--soft);margin-top:12px;font-size:1.05rem}
+.cg .now{margin-top:18px;font-weight:700;color:var(--ink)}
+.cg .now span{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--wall);vertical-align:-1px;margin-right:6px;border:1px solid rgba(0,0,0,.1)}
+@media(max-width:899px){.cg .room{margin:0 auto 10px}}
+
 /* about: their photo with a customer's words over its bottom edge and the rating badge in the corner, the story beside it */
 .about{display:grid;gap:40px;align-items:center}
 @media(min-width:900px){.about{grid-template-columns:.95fr 1.05fr;gap:64px}}
@@ -282,14 +329,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 .rv .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:var(--red);font:800 1rem/1 var(--hf)}
 .rv .who b{display:block;color:var(--ink);font-size:.95rem}
 .rv .who small{color:var(--muted);font-size:.82rem}
-.trust{display:grid;margin-top:16px;background:#fff;border-radius:var(--r);overflow:hidden}
-@media(min-width:760px){.trust{grid-template-columns:repeat(3,1fr)}}
-.trust div{padding:26px 20px;text-align:center;border-bottom:1px solid var(--line)}
-@media(min-width:760px){.trust div{border-bottom:0;border-right:1px solid var(--line)}.trust div:last-child{border-right:0}}
-.trust i{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;margin-bottom:10px}
-.trust i .ic{width:22px;height:22px}
-.trust b{display:block;font:800 1.08rem/1.25 var(--hf);color:var(--ink)}
-.trust small{color:var(--muted);font-size:.9rem}
 .rvask{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;background:var(--sky);border-radius:var(--r);padding:20px 24px}
 .rvask .rs{display:flex;gap:3px;color:var(--red)}
 .rvask .rs .ic{width:22px;height:22px}
@@ -462,6 +501,8 @@ footer .btn{margin-top:14px}
 @media(min-width:760px){.gal.all{grid-template-columns:repeat(4,1fr)!important}}
 .gal.all .gi{grid-column:auto!important;grid-row:auto!important}
 .rvs.all{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+/* the home page shows six reviews; the reviews page all of them */
+.rvs:not(.all) .rv:nth-child(n+7){display:none}
 .names{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .names li{background:var(--sky);border-left:3px solid var(--red);padding:10px 14px;font-weight:600;color:var(--ink);border-radius:0 10px 10px 0}
 .alinks{display:grid;gap:8px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
@@ -644,6 +685,40 @@ footer .btn{margin-top:14px}
   </div>
 </section>{{/if}}
 
+{{#if view.home}}<section class="sec" id="colour" style="--wall:#d8c7ad">
+  <div class="wrap">
+    <div class="sh ctr"><span class="eb">Try a colour</span><h2>See your room <span class="a">in a new colour.</span></h2><p>Tap a shade and the walls change. Not sure which one? Ask us at the estimate.</p></div>
+    <div class="cg">
+      <div class="room" id="room" aria-hidden="true">
+        <div class="scene" id="scene">
+          <div class="wall back"><div class="glow"></div><div class="crown"></div><div class="base"></div>{{#if gallery}}<div class="frame"><img src="{{gallery.photos.0.file}}" alt="" width="240" height="180" loading="lazy" decoding="async"></div>{{else}}<div class="frame"><img src="{{images.about.file}}" alt="" width="240" height="180" loading="lazy" decoding="async"></div>{{/if}}</div>
+          <div class="wall side"><div class="crown"></div><div class="base"></div><div class="win"></div></div>
+          <div class="floor"><div class="rug"></div><div class="sh1"></div><div class="sh2"></div></div>
+          <div class="chair"><div class="bk"></div><div class="s"></div><i class="l a"></i><i class="l b"></i></div>
+          <div class="plant"><i></i><b></b></div>
+        </div>
+        <span class="roller"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-roller"/></svg></span>
+      </div>
+      <div class="txt">
+        <h3 style="font-size:1.4rem">Pick a shade</h3>
+        <p>Eight colours people ask us for most. The trim and ceiling stay white.</p>
+        <div class="shades" id="shades" role="group" aria-label="Wall colours">
+          <button type="button" class="shade" style="--c:#d8c7ad" data-c="#d8c7ad" aria-pressed="true"><i></i>Warm sand</button>
+          <button type="button" class="shade" style="--c:#ecebe6" data-c="#ecebe6"><i></i>Soft white</button>
+          <button type="button" class="shade" style="--c:#b7b2a7" data-c="#b7b2a7"><i></i>Greige</button>
+          <button type="button" class="shade" style="--c:#9fb39a" data-c="#9fb39a"><i></i>Sage</button>
+          <button type="button" class="shade" style="--c:#8fa8bf" data-c="#8fa8bf"><i></i>Dusty blue</button>
+          <button type="button" class="shade" style="--c:#2f4860" data-c="#2f4860"><i></i>Navy</button>
+          <button type="button" class="shade" style="--c:#c4826a" data-c="#c4826a"><i></i>Terracotta</button>
+          <button type="button" class="shade" style="--c:#4a4a4f" data-c="#4a4a4f"><i></i>Charcoal</button>
+        </div>
+        <p class="now" id="shadenow"><span></span>Warm sand</p>
+        <div class="acts"><a class="btn btn-red" href="{{view.q}}">Get a free estimate <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>{{/if}}
+
 {{#if view.service}}<section class="sec" id="service">
   <div class="wrap svd-g">
     <div class="svd-t">
@@ -706,8 +781,7 @@ footer .btn{margin-top:14px}
     <div class="rvs{{#if view.all}} all{{/if}}">
 {{#each reviews.items}}      <figure class="rv"><span class="st" aria-label="5 stars"><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg></span><p>{{text}}</p><figcaption class="who"><span class="av" aria-hidden="true">{{initial}}</span><span><b>{{name}}</b><small>Google review · {{date}}</small></span></figcaption></figure>
 {{/each}}    </div>
-{{#if intro.checks}}    <div class="trust">{{#each intro.checks}}<div><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i><b>{{this}}</b></div>{{/each}}</div>
-{{/if}}{{#if links.googleWriteReview}}    <div class="rvask">
+{{#if links.googleWriteReview}}    <div class="rvask">
       <span class="rs" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span>
       <div><b>{{#if reviews.ask}}{{reviews.ask}}{{else}}Happy with your new paint?{{/if}}</b><p>It takes a minute: open our Google listing, tap Write a review, pick the stars and write a line.</p></div>
       <a class="btn btn-blue" href="{{links.googleWriteReview}}" target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true" focusable="false"><use href="#i-google"/></svg>Review us on Google</a>
@@ -976,6 +1050,15 @@ document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()
   function show(r){if(!img)return;var p=r&&r.getAttribute('data-photo');if(p){if(img.getAttribute('src')!==p){img.style.opacity='0';setTimeout(function(){img.src=p;img.alt='';img.style.opacity='1'},120)}cap.textContent=r.getAttribute('data-cap')||''}else if(base){img.src=base.src;img.alt=base.alt;cap.textContent=base.cap}}
   rows.forEach(function(r){r.addEventListener('toggle',function(){if(r.open){rows.forEach(function(o){if(o!==r)o.open=false});show(r)}})});
   var first=[].filter.call(rows,function(r){return r.open})[0];if(first)show(first)})();
+
+/* the room: scaled to its box, tilting a little with the pointer, repainted by the swatches */
+(function(){var room=document.getElementById('room'),sc=document.getElementById('scene'),sec=document.getElementById('colour');if(!room||!sc)return;
+  function fit(){var w=room.clientWidth;sc.style.setProperty('--s',String(Math.min(1,w/560)))}fit();addEventListener('resize',fit);
+  if(matchMedia('(hover:hover)').matches&&!reduceMotion)room.addEventListener('mousemove',function(e){var r=room.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sc.style.setProperty('--ry',(-26+x*14)+'deg');sc.style.setProperty('--rx',(16-y*8)+'deg')});
+  room.addEventListener('mouseleave',function(){sc.style.removeProperty('--ry');sc.style.removeProperty('--rx')});
+  var now=document.getElementById('shadenow');
+  document.querySelectorAll('#shades .shade').forEach(function(b){b.addEventListener('click',function(){sec.style.setProperty('--wall',b.dataset.c);document.querySelectorAll('#shades .shade').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});if(now){now.lastChild.textContent=b.textContent}})});
+})();
 
 /* their photos: tap one to see it big */
 (function(){var box=document.getElementById('lbx');if(!box)return;var im=box.querySelector('img'),cap=box.querySelector('p');

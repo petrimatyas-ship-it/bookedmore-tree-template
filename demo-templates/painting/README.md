@@ -19,10 +19,13 @@ with the open service's photo in a panel beside them on desktop and inside
 the row on phones; their work (the same grid as pressure-washing, "See all
 our work" to the gallery page); how it works as three dark cards standing in
 a row, each with its number cut in 3D in their colour, rising into place as
-they scroll in; about: their photo with a
-customer's words over its bottom edge (`intro.review`) and the "5.0 stars on
-Google" badge in its corner, the story, the checks; the Google reviews as
-the pressure-washing cards and a trust strip (the three `intro.checks`); a dark band; the service area with the real map and
+they scroll in; "Try a colour": a corner of a room built in CSS 3D (walls,
+floor, a window, their first gallery photo in the frame on the wall) that a
+tap on one of eight swatches repaints, tilting a little with the mouse;
+about: their photo with a customer's words over its bottom edge
+(`intro.review`) and the "5.0 stars on Google" badge in its corner, the
+story, the checks; the first six Google reviews as the pressure-washing
+cards (the reviews page shows them all); a dark band; the service area with the real map and
 hours; the FAQ; the estimate form with the call, text and assistant cards;
 a light footer. The menu, the footer and each row's "Learn more" open the
 full site's other pages as locked, or the real pages with `pages: true`.
@@ -59,8 +62,7 @@ differences:
 - The defaults for a trade that does not paint: `quote.ask` ("What needs
   painting?"), `quote.textHint` ("Send a photo of the room or the house"),
   `quote.placeholder`, `reviews.ask` ("Happy with your new paint?").
-- `intro.checks`: exactly three, they are also the trust strip under the
-  reviews.
+- `intro.checks`: three, in the about section.
 
 Their own photos only, never stock. Icons for the rows: `brush`, `roller`,
 `bucket`, `wall`, plus the pressure-washing sprite (`house`, `roof`,
