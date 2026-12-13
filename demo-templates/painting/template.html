@@ -67,7 +67,6 @@ h3{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
 
 /* header: a white pill floating on the tint */
 header.top{position:sticky;top:0;z-index:40;padding:12px 12px 0;pointer-events:none}
-header.top::before{content:"";position:absolute;inset:0;height:60px;background:linear-gradient(var(--bg2),transparent)}
 .top .wrap{position:relative;pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;background:#fff;border-radius:999px;box-shadow:0 10px 30px -14px rgba(42,41,48,.35),0 1px 0 var(--line);padding:6px 10px 6px 18px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .brand img{height:44px;width:auto}
@@ -105,8 +104,8 @@ nav.main a,.top-ph{white-space:nowrap}
 @media(max-width:700px){.hero-bg img{object-position:var(--hpm,var(--hp,50% 50%))}}
 .hero.hph::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(27,26,31,.55),rgba(27,26,31,.8))}
 @media(min-width:900px){.hero.hph::after{background:linear-gradient(90deg,rgba(27,26,31,.86) 0%,rgba(27,26,31,.7) 50%,rgba(27,26,31,.35) 100%)}}
-.hero.hph{padding-bottom:84px;color:#fff}
-@media(min-width:900px){.hero.hph{padding:110px 0 120px}}
+.hero.hph{margin-top:-90px;padding:130px 0 84px;color:#fff}
+@media(min-width:900px){.hero.hph{margin-top:-90px;padding:200px 0 120px}}
 .hero.hph .kick{color:var(--hk,#fff);opacity:.85}
 .hero.hph h1{color:#fff}
 .hero.hph h1 .b{background:color-mix(in srgb,var(--hb,var(--red)) 88%,transparent);border-radius:8px;padding:.02em .22em .04em .22em;margin-left:-.22em}
@@ -393,6 +392,10 @@ footer .btn{margin-top:14px}
 .cw[hidden]{display:none}
 @media(max-width:520px){.cw{right:12px;left:12px;width:auto;bottom:84px;max-height:calc(100vh - 110px)}}
 .chat-h{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.chat-h>div{flex:1;min-width:0}
+.cw-x{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--bg2,#f3f3f3);color:inherit;cursor:pointer;display:grid;place-items:center}
+.cw-x .ic{width:20px;height:20px}
+.cw-x:hover{background:var(--line,#e5e5e5)}
 .chat-h img{width:40px;height:40px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid var(--line)}
 .chat-h b{display:block;color:var(--ink);font-family:var(--hf);font-size:1.05rem;font-weight:800}
 .chat-h small{color:var(--muted);font-size:.82rem}
@@ -820,7 +823,7 @@ footer .btn{margin-top:14px}
 <div class="lbx" id="lbx" hidden><button type="button" class="lbx-x" aria-label="Close photo">&times;</button><img alt=""><p></p></div>
 <button type="button" class="cw-b" id="cwb" aria-label="Chat with {{name}}" aria-expanded="false" aria-controls="cw" onclick="cw()"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><svg class="ic x" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
 <div class="cw" id="cw" role="dialog" aria-label="Chat with {{name}}" hidden>
-  <div class="chat-h"><img src="{{asset.icon96}}" alt="" width="40" height="40"><div><b>{{name}} assistant</b><small>Usually replies in seconds</small></div></div>
+  <div class="chat-h"><img src="{{asset.icon96}}" alt="" width="40" height="40"><div><b>{{name}} assistant</b><small>Usually replies in seconds</small></div><button type="button" class="cw-x" onclick="cw(false)" aria-label="Close chat"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
   <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
   <div class="qr" id="qr">
 {{#each chat.suggestions}}    <button type="button" data-q="{{q}}">{{label}}</button>
