@@ -259,3 +259,37 @@ export async function deleteSite(slug: string): Promise<void> {
   }
   await fs.rm(path.join(FILE_DIR, `site-${slug}.json`), { force: true });
 }
+
+/**
+ * A call time booked from a preview's How it works page (lib/calls.ts): taken
+ * once, never twice. Returns false when someone has it already.
+ */
+export async function takeCallSlot(iso: string, who: string): Promise<boolean> {
+  const key = `call:${iso}`;
+  if (usingKv) return (await kv(["SET", key, who, "NX", "EX", 60 * 60 * 24 * 21])) === "OK";
+  await fs.mkdir(FILE_DIR, { recursive: true });
+  try {
+    await fs.writeFile(path.join(FILE_DIR, `${key.replace(/[^a-z0-9]/gi, "_")}.txt`), who, { flag: "wx" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Which of these call times are booked already. */
+export async function takenCallSlots(isos: string[]): Promise<Set<string>> {
+  if (!isos.length) return new Set();
+  if (usingKv) {
+    const got = ((await kv(["MGET", ...isos.map((t) => `call:${t}`)])) as (string | null)[] | null) ?? [];
+    return new Set(isos.filter((_, i) => got[i]));
+  }
+  const taken = new Set<string>();
+  for (const t of isos)
+    try {
+      await fs.access(path.join(FILE_DIR, `call:${t}`.replace(/[^a-z0-9]/gi, "_") + ".txt"));
+      taken.add(t);
+    } catch {
+      /* free */
+    }
+  return taken;
+}
