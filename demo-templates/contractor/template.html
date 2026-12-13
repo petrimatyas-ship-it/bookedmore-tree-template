@@ -308,6 +308,10 @@ footer .ci .ic{color:var(--hi);width:15px;height:15px}
 .cw{position:fixed;right:16px;bottom:86px;z-index:46;width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 30px 60px -20px rgba(0,0,0,.45);padding:16px}
 .cw[hidden]{display:none}
 .chat-h{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.chat-h>div{flex:1;min-width:0}
+.cw-x{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--bg2,#f3f3f3);color:inherit;cursor:pointer;display:grid;place-items:center}
+.cw-x .ic{width:20px;height:20px}
+.cw-x:hover{background:var(--line,#e5e5e5)}
 .chat-h img{width:40px;height:40px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--line)}
 .chat-h b{display:block;color:var(--ink);font-weight:800;font-size:1.02rem}
 .chat-h small{color:var(--muted);font-size:.82rem}
@@ -569,7 +573,7 @@ footer .ci .ic{color:var(--hi);width:15px;height:15px}
 <div class="lbx" id="lbx" hidden><button type="button" class="lbx-x" aria-label="Close photo">&times;</button><img alt=""><p></p></div>
 <button type="button" class="cw-b" id="cwb" aria-label="Chat with {{name}}" aria-expanded="false" aria-controls="cw" onclick="cw()"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><svg class="ic x" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
 <div class="cw" id="cw" role="dialog" aria-label="Chat with {{name}}" hidden>
-  <div class="chat-h"><img src="{{asset.icon96}}" alt="" width="40" height="40"><div><b>{{name}} assistant</b><small>Usually replies in seconds</small></div></div>
+  <div class="chat-h"><img src="{{asset.icon96}}" alt="" width="40" height="40"><div><b>{{name}} assistant</b><small>Usually replies in seconds</small></div><button type="button" class="cw-x" onclick="cw(false)" aria-label="Close chat"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
   <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
   <div class="qr" id="qr">
 {{#each chat.suggestions}}    <button type="button" data-q="{{q}}">{{label}}</button>
