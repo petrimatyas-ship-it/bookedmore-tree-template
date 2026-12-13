@@ -1,14 +1,14 @@
 # Painting template
 
 The painters' page: a soft tinted page with white sections, charcoal
-headings in a heavy geometric sans (Figtree), one strong colour for the
+headings in a heavy geometric sans (Plus Jakarta Sans), one strong colour for the
 buttons and the highlighted words, round pills and 16px corners. Modelled
 on the kind of site painting companies like (Texas Professional Painting),
 mixed with the pressure-washing page's machinery, so it reads **the same
 data as `pressure-washing`** and every site-kit script works unchanged.
 
 Every section sits on the same tint; the cards are white. Top to bottom on
-the home page: a white pill header floating on the tint; their photo behind
+the home page: a white header bar; their photo behind
 the headline under a dark wash (`images.hero`, `images.heroMobile` on
 phones), its second half in a coloured block that runs off the left edge,
 the lead and the buttons beside it (without a photo of theirs: the words on
