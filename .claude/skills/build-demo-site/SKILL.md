@@ -129,7 +129,7 @@ By what they actually do (Google category first, then their site):
 | landscaping, lawn care, hardscaping, landscape design | `landscaping` | as the template comes (gold, serif) |
 | tree service, tree removal, arborist, stump grinding | `landscaping` | tree-service setup below |
 | roofing contractor, roof repair, storm and hail restoration, exterior contractor | `landscaping` | `style: "direct"` like a tree service, but in their logo's colour (not green); a whole site with service and area pages; `logoWide: true` for a wide logo |
-| painters, painting contractors, interior/exterior/cabinet painting, drywall and paint | `painting` | reads the same data as `pressure-washing`; `colors.cta` is their one brand colour (the block in the headline, the buttons); set `intro.label` (a fact from their reviews for the card on the about photo) and `items[].photo` on every service that has one (the panel beside the rows swaps to it); see `demo-templates/painting/README.md` |
+| painters, painting contractors, interior/exterior/cabinet painting, drywall and paint | `painting` | reads the same data as `pressure-washing`; `colors.cta` is their one brand colour (the block in the headline, the buttons); set `items[].photo` on every service that has one (the panel beside the rows swaps to it); see `demo-templates/painting/README.md` |
 | **any other trade**: window tint and film, fencing, decks, concrete, handyman, plumbing, HVAC, electricians, flooring, junk removal, movers, pest control, pool service, cleaners of anything | `pressure-washing` | the general contractor layout, in their colours (below) |
 
 Every trade gets a site. A trade not in the table is never a reason to
@@ -180,7 +180,7 @@ node scripts/site-kit/example.mjs <slug> $W/example.json
 | `east-cobb-softwash`, `jurassic-pressure-washing` | pressure-washing | |
 | `kleen-whipz-pressure-washing` | pressure-washing | no website: Google only |
 | `g-shield-film-tint` | pressure-washing | another trade (window film) on the general layout: own colours, trade words, monogram logo |
-| `ch-bross-painting` | painting | a painter: their orange as `colors.cta`, a photo on every service row, `intro.label` from a review |
+| `ch-bross-painting` | painting | a painter: their orange as `colors.cta`, a photo on every service row |
 | `coreas-landscaping-services` | landscaping | |
 | `tree-top-techs` | landscaping | the tree-service setup, phone hero |
 | `domingo-tree-service` | landscaping | the tree-service setup as a whole site (`pages: true`), their logo's greens |

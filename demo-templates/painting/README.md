@@ -7,19 +7,22 @@ on the kind of site painting companies like (Texas Professional Painting),
 mixed with the pressure-washing page's machinery, so it reads **the same
 data as `pressure-washing`** and every site-kit script works unchanged.
 
-Top to bottom on the home page: a white pill header floating on the tint;
-the headline with its second half in a coloured block that runs off the
-left edge, the lead and the buttons beside it, and under them a strip of
-their photos to scroll (`gallery.photos`; without a gallery, `images.hero`
-as one wide picture); the quick estimate card over the seam; the services
+Every section sits on the same tint; the cards are white. Top to bottom on
+the home page: a white pill header floating on the tint; their photo behind
+the headline under a dark wash (`images.hero`, `images.heroMobile` on
+phones), its second half in a coloured block that runs off the left edge,
+the lead and the buttons beside it (without a photo of theirs: the words on
+the tint and a strip of their gallery photos to scroll); the quick estimate
+card over the hero's bottom edge; the services
 as rows that open one at a time (icon, title, text, points, the buttons),
 with the open service's photo in a panel beside them on desktop and inside
 the row on phones; their work (the same grid as pressure-washing, "See all
-our work" to the gallery page); how it works as three tinted cards with
-numbered circles; about: their photo with a floating label card and the
-"5.0 stars on Google" badge, the story, the checks, a quote from a review;
-the Google reviews as centred cards and a trust strip (the three
-`intro.checks`); a dark band; the service area with the real map and
+our work" to the gallery page); how it works as three dark cards standing in
+a row, each with its number cut in 3D in their colour, rising into place as
+they scroll in; about: their photo with a
+customer's words over its bottom edge (`intro.review`) and the "5.0 stars on
+Google" badge in its corner, the story, the checks; the Google reviews as
+the pressure-washing cards and a trust strip (the three `intro.checks`); a dark band; the service area with the real map and
 hours; the FAQ; the estimate form with the call, text and assistant cards;
 a light footer. The menu, the footer and each row's "Learn more" open the
 full site's other pages as locked, or the real pages with `pages: true`.
@@ -38,18 +41,21 @@ differences:
   `blue` is kept for data that moves between templates. The page tint and
   the pale fills are mixed from `cta` automatically. `navy` replaces the
   charcoal of the headings and the band; `heroAccent` the block's colour.
-- `images.hero` is only shown when there is no gallery; `images.heroMobile`
-  is not used. `images.about` is the about photo and the services panel's
-  fallback picture; `images.about2` is not used.
+- `images.hero` and `images.heroMobile` as on pressure-washing; without
+  `images.hero` the hero shows the gallery as a strip instead. `images.about`
+  is the about photo and the services panel's fallback picture;
+  `images.about2` is not used.
 - optional `services.panel { file, alt, caption }`: the picture in the
   panel beside the service rows when no row is open with a photo of its
   own (default `images.about`). Rows with `items[].photo` swap it in.
 - optional `services.items[].tag`: a short line under the title in the
   closed row ("Walls, ceilings, trim and doors").
-- optional `intro.label`: the floating card on the about photo ("Floors and
-  furniture covered", "At your home within a week"); a fact from their
-  reviews or site, never invented. The badge under the photo is
-  `rating.score` + "stars on Google".
+- optional `intro.label`: a floating card at the top of the about photo
+  ("At your home within a week"); a fact from their reviews or site, never
+  invented. Usually left out: the review card over the photo's bottom edge
+  (`intro.review`) and the "stars on Google" badge are already there.
+- optional `steps.items[].icon`: the icon in each step's corner (default:
+  chat, clipboard, roller).
 - The defaults for a trade that does not paint: `quote.ask` ("What needs
   painting?"), `quote.textHint` ("Send a photo of the room or the house"),
   `quote.placeholder`, `reviews.ask` ("Happy with your new paint?").
