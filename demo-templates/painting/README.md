@@ -12,17 +12,16 @@ the home page: a white pill header floating on the tint; their photo behind
 the headline under a dark wash (`images.hero`, `images.heroMobile` on
 phones), its second half in a coloured block that runs off the left edge,
 the lead and the buttons beside it (without a photo of theirs: the words on
-the tint and a strip of their gallery photos to scroll); the quick estimate
-card over the hero's bottom edge; the services
+the tint); the quick estimate card over the hero's bottom edge; under it a
+strip of their wide (landscape) gallery photos to scroll, running off the
+right edge, when they have three or more (`gallery.wide`, computed in
+`scripts/site-pages.mjs`; upright photos stay out of the strip); the services
 as rows that open one at a time (icon, title, text, points, the buttons),
 with the open service's photo in a panel beside them on desktop and inside
 the row on phones; their work (the same grid as pressure-washing, "See all
 our work" to the gallery page); how it works as three dark cards standing in
 a row, each with its number cut in 3D in their colour, rising into place as
-they scroll in; "Try a colour": a corner of a room built in CSS 3D (walls,
-floor, a window, their first gallery photo in the frame on the wall) that a
-tap on one of eight swatches repaints, tilting a little with the mouse;
-about: their photo with a customer's words over its bottom edge
+they scroll in; about: their photo with a customer's words over its bottom edge
 (`intro.review`) and the "5.0 stars on Google" badge in its corner, the
 story, the checks; the first six Google reviews as the pressure-washing
 cards (the reviews page shows them all); a dark band; the service area with the real map and
@@ -44,8 +43,7 @@ differences:
   `blue` is kept for data that moves between templates. The page tint and
   the pale fills are mixed from `cta` automatically. `navy` replaces the
   charcoal of the headings and the band; `heroAccent` the block's colour.
-- `images.hero` and `images.heroMobile` as on pressure-washing; without
-  `images.hero` the hero shows the gallery as a strip instead. `images.about`
+- `images.hero` and `images.heroMobile` as on pressure-washing. `images.about`
   is the about photo and the services panel's fallback picture;
   `images.about2` is not used.
 - optional `services.panel { file, alt, caption }`: the picture in the
