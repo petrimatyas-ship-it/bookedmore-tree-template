@@ -1,5 +1,7 @@
 /**
- * The offer a prospect sees on their preview site: "Make it live →" in the banner, the $99 offer behind it.
+ * The offer a prospect sees on their preview site: "How it works →" in the banner, the page behind it
+ * (what we cover, what it costs, who we are, what happens next, a call to book; the owner's
+ * words of 13 December 2026), and the $99 offer.
  *
  *   /<slug>/live    the offer, one phone screen: what they get, the price, Start now
  *                   (Stripe) and Ask me a question (a short form that emails the owner)
@@ -200,8 +202,8 @@ h2{font-size:1.1rem;margin-top:22px}
 .card p+p{margin-top:10px}
 `;
 
-function page(title: string, body: string, script = ""): string {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>${title}</title><style>${STYLE}</style></head><body>${body}${script ? `<script>${script}</script>` : ""}</body></html>`;
+function page(title: string, body: string, script = "", extraStyle = ""): string {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>${title}</title><style>${STYLE}${extraStyle}</style></head><body>${body}${script ? `<script>${script}</script>` : ""}</body></html>`;
 }
 
 /** Posts a short form to /api/owner-message and says how it went. */
@@ -222,27 +224,163 @@ function track(ev,val){var fresh=!VISIT;if(fresh)VISIT=Math.random().toString(36
   if(fresh)one('view');one(ev,val)}
 `;
 
-export function offerPage(slug: string, businessHtml: string): string {
+/** A few previews to show what we build, by trade: never the visitor's own. */
+export const EXAMPLES: readonly (readonly [string, string])[] = [
+  ["wiesen-roofing-exteriors", "Roofing"],
+  ["milhouse-landscaping", "Landscaping"],
+  ["caban-wash-restore", "Pressure washing"],
+  ["rrj-painting-services", "Painting"]
+];
+
+/** The How it works page's own look: a quiet, editorial page, not a card in a box (the owner's word, 13 December 2026: "make it look professional"). */
+const HOW_STYLE = `
+.how{background:#fff;color:var(--ink)}
+.how .wrap{max-width:760px;padding:0 24px 72px}
+.how .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.how .bar .mark{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--ink);text-decoration:none}
+.how .bar a.back{color:var(--muted);text-decoration:none}
+.how .hero{padding:56px 0 40px}
+.how .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.how h1{font-size:2.6rem;line-height:1.08;letter-spacing:-.03em;font-weight:700;margin-top:12px}
+.how .lead{margin-top:22px;font-size:1.22rem;line-height:1.6;color:var(--soft);max-width:600px}
+.how .lead b{color:var(--ink);font-weight:600}
+.how .steps{border-top:1px solid var(--line)}
+.how .step{display:grid;grid-template-columns:72px 1fr;gap:12px 24px;padding:34px 0;border-bottom:1px solid var(--line)}
+.how .step .n{font-size:.82rem;font-weight:700;letter-spacing:.12em;color:var(--muted);padding-top:6px;font-variant-numeric:tabular-nums}
+.how .step h2{font-size:1.32rem;letter-spacing:-.015em;font-weight:650;margin:0 0 10px}
+.how .step p{font-size:1.06rem;line-height:1.7;color:var(--soft);max-width:580px}
+.how .step p+p{margin-top:10px}
+.how a.in{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b9c3d0}
+.how a.in:hover{text-decoration-color:var(--ink)}
+.how .tag{display:inline-flex;align-items:baseline;gap:10px;margin:6px 0 14px}
+.how .tag .was{font-size:1.2rem;color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+.how .tag .amt{font-size:1.9rem;font-weight:700;letter-spacing:-.03em;line-height:1}
+.how .tag .per{font-size:1rem;color:var(--muted)}
+.how .ex{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.how .ex a{display:block;padding:18px 18px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:#fff;transition:border-color .15s}
+.how .ex a:hover{border-color:#9aa8ba}
+.how .ex a b{display:block;font-weight:650;font-size:1rem}
+.how .ex a span{display:block;margin-top:6px;color:var(--muted);font-size:.9rem}
+.how .cta{margin-top:40px;padding:34px 32px;border-radius:18px;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.how .cta h2{font-size:1.5rem;letter-spacing:-.02em;font-weight:650;margin:0}
+.how .cta p{margin-top:6px;color:#b9c3d0;font-size:1rem}
+.how .cta .btns{display:flex;gap:10px;margin:0;flex-wrap:wrap}
+.how .btn{min-height:50px;padding:12px 22px;border-radius:12px;font-size:1rem;font-weight:650;border:1.5px solid transparent}
+.how .btn.go{background:#fff;color:var(--ink)}
+.how .btn.go:hover{background:#eef2f7}
+.how .btn.q{border-color:rgba(255,255,255,.35);color:#fff;background:transparent}
+.how .btn.q:hover{border-color:#fff}
+.how .call{margin-top:48px;padding-top:40px;border-top:1px solid var(--line)}
+.how .call h2{font-size:1.5rem;letter-spacing:-.02em;font-weight:650}
+.how .call>p{margin-top:8px;font-size:1.06rem;color:var(--soft)}
+.how .daysel{display:flex;gap:8px;margin-top:22px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.how .daysel button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font:600 .92rem/1.25 inherit;font-family:inherit;color:var(--ink);cursor:pointer;text-align:left;min-width:92px}
+.how .daysel button small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
+.how .daysel button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.how .daysel button[aria-pressed=true] small{color:#b9c3d0}
+.how .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.how .slots button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 4px;font:600 1rem/1 inherit;font-family:inherit;color:var(--ink);cursor:pointer;min-height:48px;white-space:nowrap}
+.how .slots button:hover{border-color:#9aa8ba}
+.how .slots button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.how .slots button:disabled{color:#b9c3d0;text-decoration:line-through;cursor:default;background:#f8fafc;border-color:#eef2f7}
+.how .tz{font-size:.88rem;color:var(--muted);margin-top:12px}
+.how #callf{margin-top:20px;max-width:460px}
+.how #callf .btn{background:var(--ink);color:#fff}
+.how label{font-size:.9rem}
+.how input,.how textarea{border-radius:12px}
+.how .qa{margin-top:48px;padding-top:40px;border-top:1px solid var(--line)}
+.how .qa h2{font-size:1.5rem;letter-spacing:-.02em;font-weight:650}
+.how .qa>p{font-size:1.06rem}
+.how .qa .btn.go{background:var(--ink);color:#fff}
+.how .sugg button{color:var(--ink);border-color:var(--line)}
+.how .m.me{background:var(--ink)}
+.how .msgs{background:#f8fafc}
+.how .foot{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);text-align:left;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.how .foot a{text-decoration:none}
+.how #askf .btn{background:var(--ink);color:#fff}
+@media (max-width:640px){
+  .how .wrap{padding:0 20px 56px}
+  .how .hero{padding:40px 0 30px}
+  .how h1{font-size:2.1rem}
+  .how .lead{font-size:1.12rem}
+  .how .step{grid-template-columns:1fr;gap:6px;padding:28px 0}
+  .how .ex{grid-template-columns:1fr}
+  .how .cta{padding:26px 22px}
+  .how .cta .btns{width:100%}
+  .how .cta .btn{flex:1;justify-content:center}
+}
+`;
+
+export function offerPage(slug: string, businessHtml: string, calls: { slots: string[]; taken: Set<string> } = { slots: [], taken: new Set() }): string {
   const pay = paymentLink(slug);
-  const body = `<div class="wrap">
-<div class="top"><a href="/${slug}">&larr; Back to your site</a><span>MoreBookedNow</span></div>
-<main class="card">
-  <h1>Your site, live on your own domain</h1>
-  <p class="for">For <b>${businessHtml}</b></p>
-  <h2 class="get">What you get</h2>
-  <ul class="ok">
-${INCLUDED.map((x) => `    <li><span><b>${x[0]}</b> ${x[1]}</span></li>`).join("\n")}
-  </ul>
-  <div class="price"><div class="now"><b>${PRICE} <small>/ month</small></b> <s>${WAS_PRICE}</s></div><p><b>$0 setup</b> <s>${SETUP_FEE}</s> &middot; no contract, cancel anytime.</p></div>
-  <div class="promise"><span><i aria-hidden="true">&#9889;</i>Live within 48 hours</span><span><i aria-hidden="true">&#10003;</i>30-day money-back</span></div>
-  <p class="dom">Already have a domain? We move it over with one quick step from you. Not happy in the first 30 days? Full refund, no questions asked.</p>
-  <div class="btns">
-    ${pay ? `<a class="btn go" id="start" href="${esc(pay)}">Start now</a>` : `<button type="button" class="btn go" id="start">Start now</button>`}
-  </div>
+  const examples = EXAMPLES.filter(([s]) => s !== slug).slice(0, 3);
+  const slotsJson = JSON.stringify(calls.slots.map((t) => [t, calls.taken.has(t)]));
+  const body = `<div class="how"><div class="wrap">
+<div class="bar"><a class="mark" href="${ABOUT_URL}">MoreBookedNow</a><a class="back" href="/${slug}">&larr; Back to your preview</a></div>
+<main>
+  <section class="hero">
+    <p class="eyebrow">How it works</p>
+    <h1>A website for ${businessHtml}, built the way you want it.</h1>
+    <p class="lead">What you&#39;re looking at is a preview. The real site is built the way you want it, with your photos, your services, your words, so it only gets better from here.</p>
+  </section>
+
+  <div class="steps">
+    <section class="step">
+      <div class="n">01</div>
+      <div><h2>What we cover</h2>
+      <p>We build the site for you. We do the hosting, the 24/7 booking assistant, every change you want and any update in the future. We handle all of it, so you don&#39;t have to worry about it. You focus on your job.</p></div>
+    </section>
+    <section class="step">
+      <div class="n">02</div>
+      <div><h2>What it costs</h2>
+      <div class="tag"><span class="amt">${PRICE}</span><span class="was">${WAS_PRICE}</span><span class="per">a month</span></div>
+      <p>$0 to start, cancel any month. If you&#39;d rather own the site outright, <a class="in" href="/${slug}/own">there&#39;s an option for that too</a>.</p></div>
+    </section>
+    <section class="step">
+      <div class="n">03</div>
+      <div><h2>Who we are</h2>
+      <p>We&#39;re a small team from Europe, working with US local businesses. Want to talk first? <a class="in" href="#call" id="tocall">Book a time</a> and we&#39;ll call you.</p></div>
+    </section>
+    <section class="step">
+      <div class="n">04</div>
+      <div><h2>What happens next</h2>
+      <p>You send us the details and any photos you want on it. If you have a domain, we put the site on it, that&#39;s better for visibility. If you don&#39;t, we get one for you, nothing for you to do.</p></div>
+    </section>
+${examples.length ? `    <section class="step">
+      <div class="n">05</div>
+      <div><h2>A few we&#39;ve built</h2>
+      <div class="ex">${examples.map(([s, trade]) => `<a href="/${s}" target="_blank" rel="noopener"><b>${esc(trade)}</b><span>View the site &rarr;</span></a>`).join("")}</div></div>
+    </section>
+` : ""}  </div>
+
+  <section class="cta">
+    <div><h2>Ready when you are.</h2><p>Live on your domain within days.</p></div>
+    <div class="btns">
+      ${pay ? `<a class="btn go" id="start" href="${esc(pay)}">Put it live</a>` : `<button type="button" class="btn go" id="start">Put it live</button>`}
+      <a class="btn q" href="#call" id="tocall2">Book a call</a>
+    </div>
+  </section>
+
+  <section class="call" id="call">
+    <h2>Book a call</h2>
+    <p>Pick a time that suits you. We&#39;ll call you then.</p>
+    <div class="daysel" id="daysel" role="tablist" aria-label="Day"></div>
+    <div class="slots" id="slots"></div>
+    <p class="tz" id="tz"></p>
+    <form id="callf" hidden data-thanks="">
+      <label>Your name<input name="name" autocomplete="name" maxlength="120"></label>
+      <label>Your phone<input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label>
+      <label>Your email, for a reminder<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn">Book this time</button>
+    </form>
+    <div class="done" role="status"></div>
+  </section>
+
   <section class="qa" aria-labelledby="qa-h">
     <h2 id="qa-h">Questions?</h2>
     <p>Ask here and get an answer right away.</p>
-    <div class="msgs" id="msgs" role="log" aria-live="polite"><div class="m bot">Hi! Ask me anything about going live: what&#39;s included, the domain, how changes work, or the refund.</div></div>
+    <div class="msgs" id="msgs" role="log" aria-live="polite"><div class="m bot">Hi! Ask me anything about going live: what&#39;s included, the domain, or how changes work.</div></div>
     <div class="sugg" id="sugg"><button type="button">What&#39;s included?</button><button type="button">I already have a domain</button><button type="button">How do changes work?</button></div>
     <form class="chat" id="chat"><label class="sr" for="chatin">Your question</label><input id="chatin" maxlength="500" autocomplete="off" placeholder="Type your question"><button type="submit" class="btn go" aria-label="Send">&rarr;</button></form>
     <p class="write">Rather write to me? <button type="button" class="lnk" id="ask">Send me a message</button></p>
@@ -252,19 +390,37 @@ ${INCLUDED.map((x) => `    <li><span><b>${x[0]}</b> ${x[1]}</span></li>`).join("
     <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
     <label>Your message<textarea name="question" required maxlength="3000"${pay ? "" : ' placeholder="Tell me you want to start, or ask anything."'}></textarea></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button type="submit" class="btn go">Send</button>
+    <button type="submit" class="btn">Send</button>
   </form>
   <div class="done" role="status"></div>
-  <p class="own">Want to own it instead? <a href="/${slug}/own">Make an offer &rarr;</a></p>
 </main>
-<p class="foot"><a href="${ABOUT_URL}">Who we are</a></p>
-</div>`;
+<p class="foot"><span>MoreBookedNow</span><a href="${ABOUT_URL}">Who we are</a></p>
+</div></div>`;
   const script = `${TRACK_SCRIPT(slug)}${FORM_SCRIPT}
 var f=document.getElementById('askf');ownerForm(f,'question',{slug:SLUG});
 function openAsk(){f.hidden=false;var i=f.querySelector('input[name=email]');try{f.scrollIntoView({block:'start',behavior:'smooth'})}catch(_){}setTimeout(function(){i.focus()},250)}
 document.getElementById('ask').addEventListener('click',function(){track('cta:ask');openAsk()});
-/* "Want to own it instead?": the buyout page, in the same visit */
-var ol=document.querySelector('.own a');if(ol)ol.addEventListener('click',function(){track('cta:own');ol.href='/'+SLUG+'/own?v='+VISIT});
+var ol=document.querySelector('a.in[href$="/own"]');if(ol)ol.addEventListener('click',function(){track('cta:own');ol.href='/'+SLUG+'/own?v='+VISIT});
+['tocall','tocall2'].forEach(function(id){var a=document.getElementById(id);if(a)a.addEventListener('click',function(){track('cta:book-call')})});
+/* booking: the owner's evening, shown in their own time; one day at a time */
+var SLOTS=${slotsJson},daysel=document.getElementById('daysel'),slotsEl=document.getElementById('slots'),cf=document.getElementById('callf'),picked='';
+var zone='';try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}
+var dayFmt=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}),wdFmt=new Intl.DateTimeFormat(undefined,{weekday:'short'}),mdFmt=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}),timeFmt=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'});
+var groups={},order=[];SLOTS.forEach(function(s){var d=new Date(s[0]),k=dayFmt.format(d);if(!groups[k]){groups[k]=[];order.push(k)}groups[k].push(s)});
+function showDay(k){[].forEach.call(daysel.children,function(x){x.setAttribute('aria-pressed',x.dataset.k===k?'true':'false')});slotsEl.innerHTML='';picked='';cf.hidden=true;
+  groups[k].forEach(function(s){var bt=document.createElement('button');bt.type='button';bt.textContent=timeFmt.format(new Date(s[0]));bt.dataset.at=s[0];if(s[1]){bt.disabled=true;bt.title='Taken'}
+    bt.addEventListener('click',function(){picked=s[0];[].forEach.call(slotsEl.children,function(x){x.setAttribute('aria-pressed',x===bt?'true':'false')});cf.hidden=false;track('cta:call-time');setTimeout(function(){var i=cf.querySelector('input[name=phone]');try{cf.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}i.focus()},150)});
+    slotsEl.appendChild(bt)})}
+order.forEach(function(k,i){var d=new Date(groups[k][0][0]),b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML=wdFmt.format(d)+'<small>'+mdFmt.format(d)+'</small>';b.addEventListener('click',function(){showDay(k)});daysel.appendChild(b)});
+if(order.length)showDay(order[0]);else slotsEl.innerHTML='<p>No times free this week. Send me a message below and we will find one.</p>';
+try{document.getElementById('tz').textContent='Times are shown in your time zone'+(zone?' ('+zone.replace(/_/g,' ')+')':'')+'.'}catch(_){}
+cf.addEventListener('submit',async function(e){e.preventDefault();if(!picked)return;var b=cf.querySelector('[type=submit]'),ok=cf.parentNode.querySelector('.done');b.disabled=true;
+  var d={kind:'call',slug:SLUG,at:picked,zone:zone};[].forEach.call(cf.elements,function(x){if(x.name)d[x.name]=x.value});
+  try{var r=await fetch('/api/owner-message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+    if(r.status===409){ok.className='done err';ok.textContent='Sorry, that time was just taken. Please pick another.';ok.style.display='block';var t=slotsEl.querySelector('[data-at="'+picked+'"]');if(t){t.disabled=true;t.setAttribute('aria-pressed','false')}picked='';b.disabled=false;return}
+    if(!r.ok)throw 0;track('cta:call-booked');
+    ok.className='done';ok.textContent='Booked for '+dayFmt.format(new Date(d.at))+', '+timeFmt.format(new Date(d.at))+'. We will call you on '+d.phone+' from (469) 966-6609.';ok.style.display='block';cf.hidden=true;daysel.hidden=true;slotsEl.hidden=true}
+  catch(_){ok.className='done err';ok.textContent='Sorry, that did not go through. Please try again in a minute.';ok.style.display='block';b.disabled=false}});
 /* questions: answered by the offer assistant (/api/offer-chat) */
 var log=[],busy=false,msgs=document.getElementById('msgs'),ci=document.getElementById('chatin'),asked=false;
 function say(t,c){var d=document.createElement('div');d.className='m '+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
@@ -280,7 +436,7 @@ document.querySelectorAll('#sugg button').forEach(function(b){b.addEventListener
 var s=document.getElementById('start');s.addEventListener('click',function(e){track('cta:start-now');
   try{localStorage.setItem('mbn-start',JSON.stringify({slug:SLUG,at:Date.now()}))}catch(_){}
   if(s.tagName==='BUTTON'){openAsk()}});`;
-  return page(`Make it live | ${businessHtml}`, body, script);
+  return page(`How it works | ${businessHtml}`, body, script, HOW_STYLE);
 }
 
 /** /<slug>/own: buying the site outright, name your price. Linked from the offer page; no payment here. */

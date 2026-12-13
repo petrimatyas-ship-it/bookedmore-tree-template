@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { getSite, SLUG_RE } from "@/lib/db";
+import { getSite, SLUG_RE, takeCallSlot } from "@/lib/db";
+import { callSlots, OWNER_ZONE, sayTime } from "@/lib/calls";
 import { REGISTRARS, delegateEmail, domainGuide, liveHost } from "@/lib/offer";
 
 /**
@@ -8,6 +9,8 @@ import { REGISTRARS, delegateEmail, domainGuide, liveHost } from "@/lib/offer";
  *
  *   { kind: "question", slug, name, email, question }        "Ask me a question" on /<slug>/live
  *   { kind: "buyout", slug, amount, email }                   "Want to own it instead?" on /<slug>/live: whole dollars, no payment here
+ *   { kind: "call", slug, at, zone, name, phone, email }     "Book a call" on /<slug>/live: one of the free call times
+ *                                                            (lib/calls.ts), taken once; they get a reminder when they gave an email
  *   { kind: "new-customer", slug, hasDomain, domain, registrar, changes, phone, email, session }
  *                                                            the questions on /welcome, after Stripe; with a domain,
  *                                                            they also get that registrar's one step by email
@@ -32,7 +35,7 @@ export async function POST(request: Request) {
   }
   if (field(b.website, 200)) return NextResponse.json({ ok: true });
 
-  const kind = b.kind === "new-customer" || b.kind === "question" || b.kind === "buyout" ? b.kind : null;
+  const kind = b.kind === "new-customer" || b.kind === "question" || b.kind === "buyout" || b.kind === "call" ? b.kind : null;
   if (!kind) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
 
   const slug = field(b.slug, 90).toLowerCase();
@@ -45,7 +48,44 @@ export async function POST(request: Request) {
   let replyTo: string | undefined;
   // with a domain: the registrar's one step (lib/offer.ts), emailed to the new customer too
   let guideMail: { to: string; subject: string; text: string } | null = null;
-  if (kind === "buyout") {
+  if (kind === "call") {
+    const at = field(b.at, 40);
+    const phone = field(b.phone, 40);
+    const email = field(b.email, 200);
+    const zone = field(b.zone, 60);
+    if (!callSlots().includes(at)) return NextResponse.json({ error: "That time is not open any more. Please pick another." }, { status: 400 });
+    if (!/\d{6}/.test(phone.replace(/\D/g, ""))) return NextResponse.json({ error: "A phone number is needed." }, { status: 400 });
+    if (!(await takeCallSlot(at, slug || "unknown").catch(() => false))) return NextResponse.json({ error: "That time was just taken." }, { status: 409 });
+    if (EMAIL_RE.test(email)) replyTo = email;
+    const theirs = sayTime(at, zone || "America/Chicago");
+    subject = `CALL · ${business} · ${sayTime(at, OWNER_ZONE)}`;
+    lines = [
+      `Business:   ${business}`,
+      !!siteUrl && `Site:       ${siteUrl}`,
+      `When:       ${sayTime(at, OWNER_ZONE)} (your time)`,
+      `            ${theirs} (their time${zone ? `, ${zone}` : ""})`,
+      `Call them:  ${phone}`,
+      `Name:       ${field(b.name, 120) || "(not given)"}`,
+      `Email:      ${email || "(not given)"}`,
+      "",
+      "They were told: we call you on this number from (469) 966-6609."
+    ];
+    if (replyTo)
+      guideMail = {
+        to: replyTo,
+        subject: `Your call with MoreBookedNow: ${theirs}`,
+        text: [
+          `You're booked for ${theirs}.`,
+          "",
+          `We'll call you on ${phone} from (469) 966-6609.`,
+          "",
+          "If the time doesn't work any more, just reply to this email.",
+          "",
+          "Matt",
+          "MoreBookedNow"
+        ].join("\n")
+      };
+  } else if (kind === "buyout") {
     const email = field(b.email, 200);
     const digits = field(b.amount, 20).replace(/[\s,$]/g, "");
     const amount = /^\d{1,7}$/.test(digits) ? Number(digits) : 0;

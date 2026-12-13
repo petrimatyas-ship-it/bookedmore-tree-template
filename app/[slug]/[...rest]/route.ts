@@ -1,4 +1,5 @@
-import { getSite } from "@/lib/db";
+import { getSite, takenCallSlots } from "@/lib/db";
+import { callSlots } from "@/lib/calls";
 import { isLocked, isTemplate, renderSite } from "@/lib/detailing-page";
 import { offerPage, ownPage } from "@/lib/offer";
 
@@ -24,7 +25,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   if (!site || !Array.isArray(rest) || rest.length > 2) return notFound();
   if (rest.length === 1 && (rest[0] === "live" || rest[0] === "own")) {
     const name = String(site.data.name ?? slug);
-    return new Response(rest[0] === "live" ? offerPage(slug, name) : ownPage(slug, name), {
+    // the call times still free (lib/calls.ts): a slot booked by someone is shown taken
+    const slots = rest[0] === "live" ? callSlots() : [];
+    const taken = slots.length ? await takenCallSlots(slots).catch(() => new Set<string>()) : new Set<string>();
+    return new Response(rest[0] === "live" ? offerPage(slug, name, { slots, taken }) : ownPage(slug, name), {
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" }
     });
   }
