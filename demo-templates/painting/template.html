@@ -43,7 +43,7 @@ h3{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
 .ctr{text-align:center;margin-left:auto;margin-right:auto}
 .sec{padding:48px 0}
 @media(min-width:900px){.sec{padding:72px 0}}
-.sec.white{background:#fff}
+.sec.white{background:transparent}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 24px;border-radius:999px;border:2px solid transparent;font:700 1rem/1.2 var(--hf);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .15s}
 .btn-red{background:var(--red);color:#fff}
 .btn-red:hover{background:var(--red-d)}
@@ -95,9 +95,27 @@ nav.main a,.top-ph{white-space:nowrap}
 @media(max-width:520px){.lw .top .brand img{height:42px}}
 .lw footer .brand img{height:64px}
 
-/* hero: the words on the tint, the coloured block running off the left edge, their photos in a strip */
-.hero{position:relative;overflow:hidden;padding:40px 0 0}
+/* hero: their photo behind the words under a dark wash, the coloured block running off the left edge;
+   without a photo of theirs, the words on the tint with their photos in a strip */
+.hero{position:relative;overflow:hidden;padding:40px 0 0;isolation:isolate}
 @media(min-width:900px){.hero{padding-top:64px}}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:var(--ink)}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:var(--hp,50% 50%)}
+.hero-bg picture{display:block;height:100%}
+@media(max-width:700px){.hero-bg img{object-position:var(--hpm,var(--hp,50% 50%))}}
+.hero.hph::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(27,26,31,.55),rgba(27,26,31,.8))}
+@media(min-width:900px){.hero.hph::after{background:linear-gradient(90deg,rgba(27,26,31,.86) 0%,rgba(27,26,31,.7) 50%,rgba(27,26,31,.35) 100%)}}
+.hero.hph{padding-bottom:84px;color:#fff}
+@media(min-width:900px){.hero.hph{padding:110px 0 120px}}
+.hero.hph .kick{color:var(--hk,#fff);opacity:.85}
+.hero.hph h1{color:#fff}
+.hero.hph .lead{color:#efedf0}
+.hero.hph .go{color:#fff}
+.hero.hph .go i{border-color:#fff;color:#fff}
+.hero.hph .go:hover i{background:#fff;color:var(--ink)}
+.hero.hph .rate{color:#fff}
+.hero.hph .rate .st{color:#ffc531}
+.hero.hph .rate small{color:#d9d6dd}
 .hero .hg{display:grid;gap:22px;align-items:end}
 @media(min-width:900px){.hero .hg{grid-template-columns:1.15fr .85fr;gap:48px}}
 .hero .kick{display:block;font:700 .82rem/1.2 var(--hf);letter-spacing:.1em;text-transform:uppercase;color:var(--hk,var(--red));margin-bottom:14px}
@@ -124,6 +142,7 @@ nav.main a,.top-ph{white-space:nowrap}
 .hero .solo-ph{margin:34px 0 44px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/8;background:var(--sky)}
 .hero .solo-ph img{width:100%;height:100%;object-fit:cover;object-position:var(--hp,50% 50%)}
 .hero .nothing{height:36px}
+.hero.hph .hg{align-items:end}
 
 /* quick estimate: a white card over the seam */
 .qbar{position:relative;z-index:2;margin-top:-30px}
@@ -141,11 +160,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 /* services: rows that open, their photo beside them */
 .svg2{display:grid;gap:28px;margin-top:34px;align-items:start}
 @media(min-width:900px){.svg2{grid-template-columns:1.05fr .95fr;gap:48px}.svg2.one{grid-template-columns:1fr;max-width:780px;margin-left:auto;margin-right:auto}}
-.srow{background:var(--bg2);border-radius:var(--r);border:1px solid transparent;margin-bottom:12px;transition:background .15s,border-color .15s}
+.srow{background:#fff;border-radius:var(--r);border:1px solid transparent;margin-bottom:12px;transition:background .15s,border-color .15s}
 .srow[open]{background:#fff;border-color:var(--line);box-shadow:0 18px 40px -30px rgba(42,41,48,.4)}
 .srow summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px}
 .srow summary::-webkit-details-marker{display:none}
-.srow .si{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#fff;color:var(--red);flex:none;box-shadow:0 1px 0 var(--line)}
+.srow .si{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);color:var(--red);flex:none;box-shadow:0 1px 0 var(--line)}
 .srow[open] .si{background:var(--sky)}
 .srow .si .ic{width:24px;height:24px}
 .srow .st{flex:1;min-width:0}
@@ -189,25 +208,51 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 .lbx p{color:#fff;font-weight:600}
 .lbx-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer}
 
-/* how it works */
-.steps{list-style:none;display:grid;gap:16px;margin-top:34px;counter-reset:s}
-@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
-.steps li{position:relative;background:var(--bg2);border-radius:var(--r);padding:26px 24px 24px;counter-increment:s}
-.steps li::before{content:"0" counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font:800 1.05rem/1 var(--hf);margin-bottom:18px}
-.steps p{color:var(--soft);margin-top:8px;font-size:.97rem}
+/* how it works: three dark cards standing in a row, each with a big number cut in 3D */
+.stepw{position:relative;margin-top:40px}
+.steps{position:relative;z-index:1;list-style:none;display:grid;gap:18px;counter-reset:s;perspective:1400px}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr);gap:22px}}
+.steps li{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--ink) 86%,#fff) 0%,var(--ink) 45%,var(--ink-d) 100%);color:#fff;border-radius:22px;padding:34px 26px 28px;counter-increment:s;box-shadow:0 30px 60px -30px rgba(27,26,31,.7),inset 0 1px 0 rgba(255,255,255,.12);transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease}
+.steps li::after{content:"";position:absolute;inset:0;background:radial-gradient(140% 90% at 100% 0%,color-mix(in srgb,var(--red) 32%,transparent),transparent 55%);pointer-events:none}
+@media(min-width:800px){
+.steps li:nth-child(1){transform:rotateY(9deg) translateZ(0)}
+.steps li:nth-child(2){transform:translateY(-14px) scale(1.03)}
+.steps li:nth-child(3){transform:rotateY(-9deg) translateZ(0)}
+@media(hover:hover){.steps li:hover{transform:translateY(-10px) scale(1.04)!important;box-shadow:0 44px 70px -30px rgba(27,26,31,.8),inset 0 1px 0 rgba(255,255,255,.14)}}
+}
+.steps .num{display:block;font:900 clamp(4rem,9vw,5.6rem)/.9 var(--hf);letter-spacing:-.05em;color:var(--red);margin:0 0 14px -3px;text-shadow:1px 1px 0 var(--red-d),2px 2px 0 var(--red-d),3px 3px 0 var(--red-d),4px 4px 0 var(--red-d),5px 5px 0 var(--red-d),6px 6px 0 var(--red-d),7px 7px 0 var(--red-d),8px 8px 0 var(--red-d),10px 12px 24px rgba(0,0,0,.45)}
+.steps .num::before{content:"0" counter(s)}
+.steps .sic{position:absolute;right:22px;top:22px;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.steps .sic .ic{width:26px;height:26px;display:none}
+.steps li:nth-child(1) .sic .ic.a,.steps li:nth-child(2) .sic .ic.b,.steps li:nth-child(3) .sic .ic.c,.steps .sic .ic.own{display:block}
+.steps h3{color:#fff;font-size:1.3rem;position:relative}
+.steps p{color:#d9d6dd;margin-top:8px;font-size:.97rem;position:relative}
+@supports (animation-timeline: view()){
+@media(prefers-reduced-motion:no-preference){
+.steps li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.steps li:nth-child(2){animation-name:rise2}
+.steps li:nth-child(3){animation-delay:0s}
+@keyframes rise{from{opacity:0;translate:0 70px}to{opacity:1;translate:0 0}}
+@keyframes rise2{from{opacity:0;translate:0 110px}to{opacity:1;translate:0 0}}
+}}
 
-/* about: their photo with a floating card and the rating badge, the story beside it */
+/* about: their photo with a customer's words over its bottom edge and the rating badge in the corner, the story beside it */
 .about{display:grid;gap:40px;align-items:center}
-@media(min-width:900px){.about{grid-template-columns:.9fr 1.1fr;gap:64px}}
-.aph{position:relative;margin:26px 0 30px}
-@media(min-width:900px){.aph{margin:30px 0 30px 28px}}
-.aph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
-@media(min-width:900px){.aph img{aspect-ratio:5/6}}
+@media(min-width:900px){.about{grid-template-columns:.95fr 1.05fr;gap:64px}}
+.aph{position:relative;margin:26px 0 10px}
+@media(min-width:900px){.aph{margin:30px 0 30px 24px}}
+.aph img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);border:6px solid #fff;box-shadow:0 24px 50px -28px rgba(42,41,48,.55)}
+@media(min-width:900px){.aph img{aspect-ratio:5/5}}
 .aph .lbl{position:absolute;left:-10px;top:-24px;max-width:min(78%,300px);background:#fff;border-radius:14px;padding:14px 18px;font:800 1.08rem/1.25 var(--hf);color:var(--ink);box-shadow:0 18px 40px -22px rgba(42,41,48,.5)}
-@media(min-width:900px){.aph .lbl{left:-28px}}
-.aph .bdg{position:absolute;left:-10px;bottom:-22px;display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;border-radius:14px;padding:12px 18px;font:800 1.02rem/1.2 var(--hf);box-shadow:0 14px 30px -14px rgba(42,41,48,.5)}
-@media(min-width:900px){.aph .bdg{left:-28px}}
-.aph .bdg .ic{width:20px;height:20px}
+@media(min-width:900px){.aph .lbl{left:-24px}}
+.aph .bdg{position:absolute;right:14px;top:14px;display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border-radius:999px;padding:9px 14px;font:800 .92rem/1.2 var(--hf);box-shadow:0 14px 30px -14px rgba(42,41,48,.5)}
+.aph .bdg .ic{width:17px;height:17px}
+.aph .q{position:absolute;left:-10px;bottom:-24px;max-width:320px;background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 18px 40px -20px rgba(42,41,48,.5);font-size:.92rem;color:var(--soft)}
+@media(min-width:900px){.aph .q{left:-24px}}
+@media(max-width:899px){.aph .q{position:relative;left:auto;bottom:auto;max-width:none;margin:-40px 14px 0}}
+.aph .q .st{display:flex;gap:2px;color:var(--red);margin-bottom:6px}
+.aph .q .st .ic{width:16px;height:16px}
+.aph .q b{display:block;margin-top:6px;color:var(--ink);font-size:.88rem}
 .about .txt p{color:var(--soft);margin-top:14px}
 .checks{list-style:none;display:grid;gap:10px;margin:20px 0 24px}
 .checks li{display:flex;gap:12px;align-items:center;font-weight:600;color:var(--ink)}
@@ -220,7 +265,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 
 /* reviews */
 .rv-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
-.score{display:flex;align-items:center;gap:16px;background:var(--bg2);border-radius:var(--r);padding:14px 20px}
+.score{display:flex;align-items:center;gap:16px;background:#fff;border-radius:var(--r);padding:14px 20px}
 .score b{font:900 2.6rem/1 var(--hf);color:var(--ink)}
 .score .st{display:flex;gap:2px;color:var(--red)}
 .score .st .ic{width:18px;height:18px}
@@ -229,18 +274,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 .rvs{display:grid;gap:16px;margin-top:30px}
 @media(min-width:700px){.rvs{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.rvs{grid-template-columns:repeat(3,1fr)}}
-.rv{background:var(--bg2);border-radius:var(--r);padding:26px 24px 22px;display:flex;flex-direction:column;text-align:center}
-.rv .st{display:flex;justify-content:center;gap:4px;color:var(--red)}
-.rv .st .ic{width:20px;height:20px}
-.rv .who{display:block;margin-top:12px}
-.rv .who b{display:block;color:var(--ink);font-size:1.12rem;font-weight:800}
-.rv .who small{color:var(--muted);font-size:.84rem}
-.rv p{margin:14px 0 0;color:var(--soft);font-size:.96rem}
-.rv .av{display:none}
-.trust{display:grid;margin-top:16px;background:var(--bg2);border-radius:var(--r);overflow:hidden}
+.rv{background:#fff;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line)}
+.rv .st{display:flex;gap:2px;color:var(--red)}
+.rv .st .ic{width:16px;height:16px}
+.rv p{margin:10px 0 16px;color:var(--soft);font-size:.96rem}
+.rv .who{margin-top:auto;display:flex;align-items:center;gap:10px}
+.rv .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:var(--red);font:800 1rem/1 var(--hf)}
+.rv .who b{display:block;color:var(--ink);font-size:.95rem}
+.rv .who small{color:var(--muted);font-size:.82rem}
+.trust{display:grid;margin-top:16px;background:#fff;border-radius:var(--r);overflow:hidden}
 @media(min-width:760px){.trust{grid-template-columns:repeat(3,1fr)}}
-.trust div{padding:26px 20px;text-align:center;border-bottom:1px solid #fff}
-@media(min-width:760px){.trust div{border-bottom:0;border-right:1px solid #fff}.trust div:last-child{border-right:0}}
+.trust div{padding:26px 20px;text-align:center;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.trust div{border-bottom:0;border-right:1px solid var(--line)}.trust div:last-child{border-right:0}}
 .trust i{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;margin-bottom:10px}
 .trust i .ic{width:22px;height:22px}
 .trust b{display:block;font:800 1.08rem/1.25 var(--hf);color:var(--ink)}
@@ -299,12 +344,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 /* faq */
 .faqg{display:grid;gap:26px}
 @media(min-width:900px){.faqg{grid-template-columns:.8fr 1.2fr;gap:48px}}
-.ask{margin-top:20px;background:var(--bg2);border-radius:var(--r);padding:20px}
+.ask{margin-top:20px;background:#fff;border-radius:var(--r);padding:20px}
 .ask b{display:block;color:var(--ink);font-family:var(--hf);font-size:1.15rem;font-weight:800}
 .ask p{color:var(--soft);font-size:.94rem;margin:4px 0 14px}
 .ask .btns{display:flex;flex-wrap:wrap;gap:10px}
 .ask .btn{min-height:44px;padding:9px 18px}
-.faqs details{background:var(--bg2);border-radius:var(--r);margin-bottom:10px;padding:0 20px}
+.faqs details{background:#fff;border-radius:var(--r);margin-bottom:10px;padding:0 20px}
 .faqs summary{list-style:none;cursor:pointer;padding:18px 44px 18px 0;position:relative;font:800 1.05rem/1.3 var(--hf);color:var(--ink)}
 .faqs summary::-webkit-details-marker{display:none}
 .faqs summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:grid;place-items:center;font:600 1.2rem/1 var(--hf)}
@@ -333,7 +378,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 .fine{margin-top:10px;text-align:center;color:var(--muted);font-size:.85rem}
 
 /* footer: light */
-footer{background:#fff;border-top:1px solid var(--line);color:var(--soft);padding:48px 0 22px;font-size:.95rem}
+footer{background:transparent;border-top:1px solid var(--line);color:var(--soft);padding:48px 0 22px;font-size:.95rem}
 .fg{display:grid;gap:28px}
 @media(min-width:800px){.fg{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr}}
 footer .brand img{height:56px}
@@ -359,7 +404,7 @@ footer .btn{margin-top:14px}
 .chat-h small{color:var(--muted);font-size:.82rem}
 .msgs{flex:1;min-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 8px}
 .msg{max-width:86%;padding:10px 14px;border-radius:14px;font-size:.95rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.bot{background:var(--bg2);color:var(--text);border-bottom-left-radius:4px}
+.msg.bot{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-bottom-left-radius:4px}
 .msg.me{background:var(--red);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
 .msg.err a{color:var(--red);font-weight:600;text-decoration:underline}
 .msg.note{align-self:center;max-width:100%;font-size:.84rem;background:#eef8f1;border:1px solid #b9e2c6;color:#1f5133;text-align:center}
@@ -493,8 +538,9 @@ footer .btn{margin-top:14px}
 </header>
 
 <main id="top">
-{{#if view.home}}<section class="hero"{{#if images.hero.position}} style="--hp:{{images.hero.position}}"{{/if}}>
-  <div class="wrap">
+{{#if view.home}}<section class="hero{{#if images.hero}} hph{{else}} nophoto{{/if}}"{{#if images.hero.position}} style="--hp:{{images.hero.position}}"{{/if}}>
+{{#if images.hero}}  <div class="hero-bg"{{#if images.heroMobile.position}} style="--hpm:{{images.heroMobile.position}}"{{/if}}><picture>{{#if images.heroMobile}}<source media="(max-width:700px)" srcset="{{images.heroMobile.file}}" width="{{images.heroMobile.width}}" height="{{images.heroMobile.height}}">{{/if}}<img src="{{images.hero.file}}" alt="{{images.hero.alt}}" width="{{images.hero.width}}" height="{{images.hero.height}}" fetchpriority="high" decoding="async"></picture></div>
+{{/if}}  <div class="wrap">
     <div class="hg">
       <div class="ht">
         <span class="kick">{{hero.kicker}}</span>
@@ -509,10 +555,9 @@ footer .btn{margin-top:14px}
 {{#if rating}}        <a class="rate" href="{{links.googleReviews}}" target="_blank" rel="noopener"><span class="st" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span><span class="tx">{{rating.score}} on Google</span> <small>· {{rating.count}} reviews</small></a>
 {{/if}}      </div>
     </div>
-{{#if gallery}}    <div class="strip" aria-label="Our recent work">
+{{#if images.hero}}{{else}}{{#if gallery}}    <div class="strip" aria-label="Our recent work">
 {{#each gallery.photos}}      <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}"{{#if @first}} fetchpriority="high"{{else}} loading="lazy"{{/if}} decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
 {{/each}}    </div>
-{{else}}{{#if images.hero}}    <div class="solo-ph"><img src="{{images.hero.file}}" alt="{{images.hero.alt}}" width="{{images.hero.width}}" height="{{images.hero.height}}" fetchpriority="high" decoding="async"></div>
 {{else}}    <div class="nothing"></div>
 {{/if}}{{/if}}  </div>
 </section>
@@ -545,7 +590,7 @@ footer .btn{margin-top:14px}
 {{/if}}  </div>
 </section>{{/if}}
 
-{{#if view.services}}<section class="sec white" id="services">
+{{#if view.services}}<section class="sec" id="services">
   <div class="wrap">
     <div class="sh ctr"><span class="eb">{{services.eyebrow}}</span><h2>{{services.h2a}} <span class="a">{{services.h2b}}</span></h2><p>{{services.intro}}</p></div>
     <div class="svg2{{#if services.panel}}{{else}}{{#if images.about}}{{else}} one{{/if}}{{/if}}" id="svg2">
@@ -588,16 +633,18 @@ footer .btn{margin-top:14px}
 </section>
 {{/if}}{{/if}}{{/if}}{{/if}}
 
-{{#if view.how}}<section class="sec{{#if view.home}}{{else}} white{{/if}}" id="how">
+{{#if view.how}}<section class="sec" id="how">
   <div class="wrap">
     <div class="sh ctr"><span class="eb">{{steps.eyebrow}}</span><h2>{{steps.h2a}} <span class="a">{{steps.h2b}}</span></h2></div>
-    <ol class="steps">
-{{#each steps.items}}      <li><h3>{{title}}</h3><p>{{text}}</p></li>
-{{/each}}    </ol>
+    <div class="stepw">
+      <ol class="steps">
+{{#each steps.items}}        <li><span class="num" aria-hidden="true"></span><span class="sic" aria-hidden="true">{{#if icon}}<svg class="ic own"><use href="#i-{{icon}}"/></svg>{{else}}<svg class="ic a"><use href="#i-chat"/></svg><svg class="ic b"><use href="#i-clip"/></svg><svg class="ic c"><use href="#i-roller"/></svg>{{/if}}</span><h3>{{title}}</h3><p>{{text}}</p></li>
+{{/each}}      </ol>
+    </div>
   </div>
 </section>{{/if}}
 
-{{#if view.service}}<section class="sec white" id="service">
+{{#if view.service}}<section class="sec" id="service">
   <div class="wrap svd-g">
     <div class="svd-t">
       <span class="eb">Our services</span>
@@ -613,7 +660,7 @@ footer .btn{margin-top:14px}
 {{/each}}  </div></div>
 {{/if}}</section>
 {{/if}}
-{{#if view.article}}{{#each view.article.sections}}<section class="sec{{#if alt}}{{else}} white{{/if}}">
+{{#if view.article}}{{#each view.article.sections}}<section class="sec">
   <div class="wrap{{#if photo}} svd-g{{/if}}">
     <div class="svd-t">
 {{#if eyebrow}}      <span class="eb">{{eyebrow}}</span>
@@ -630,12 +677,13 @@ footer .btn{margin-top:14px}
 {{/if}}</section>
 {{/each}}{{/if}}
 
-{{#if view.about}}<section class="sec{{#if view.home}} white{{/if}}" id="about">
+{{#if view.about}}<section class="sec" id="about">
   <div class="wrap about">
 {{#if images.about}}    <div class="aph">
       <img src="{{images.about.file}}" alt="{{images.about.alt}}" width="{{images.about.width}}" height="{{images.about.height}}" loading="lazy" decoding="async">
 {{#if intro.label}}      <span class="lbl">{{intro.label}}</span>
 {{/if}}{{#if rating}}      <span class="bdg"><svg class="ic f" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>{{rating.score}} stars on Google</span>
+{{/if}}{{#if intro.review}}      <div class="q"><span class="st" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span>“{{intro.review.text}}”<b>{{intro.review.name}}, Google review</b></div>
 {{/if}}    </div>
 {{/if}}    <div class="txt">
       <span class="eb">{{intro.eyebrow}}</span>
@@ -645,19 +693,18 @@ footer .btn{margin-top:14px}
 {{#each intro.checks}}        <li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>
 {{/each}}      </ul>
       <div class="acts"><a class="btn btn-red" href="{{view.q}}">Get a free estimate <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>{{#if gallery}}<a class="go" {{#if view.home}}href="#work"{{else}}{{#if pages}}href="{{pages.gallery}}"{{else}}href="#" data-lock="Gallery"{{/if}}{{/if}}><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></i>View our work</a>{{/if}}</div>
-{{#if intro.review}}      <blockquote class="quo"><span class="st" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span>“{{intro.review.text}}”<b>{{intro.review.name}}, Google review</b></blockquote>
-{{/if}}    </div>
+    </div>
   </div>
 </section>{{/if}}
 
-{{#if view.reviews}}{{#if reviews.items}}<section class="sec{{#if view.home}}{{else}} white{{/if}}" id="reviews">
+{{#if view.reviews}}{{#if reviews.items}}<section class="sec" id="reviews">
   <div class="wrap">
     <div class="rv-top">
       <div class="sh"><span class="eb">{{reviews.eyebrow}}</span><h2>{{reviews.h2a}} <span class="a">{{reviews.h2b}}</span></h2></div>
 {{#if rating}}      <div class="score"><b>{{rating.score}}</b><div><span class="st" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span><small>{{rating.count}} Google reviews</small><a href="{{links.googleReviews}}" target="_blank" rel="noopener">Read them on Google</a></div></div>
 {{/if}}    </div>
     <div class="rvs{{#if view.all}} all{{/if}}">
-{{#each reviews.items}}      <figure class="rv"><span class="st" aria-label="5 stars"><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg></span><figcaption class="who"><b>{{name}}</b><small>Google review · {{date}}</small></figcaption><p>{{text}}</p></figure>
+{{#each reviews.items}}      <figure class="rv"><span class="st" aria-label="5 stars"><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg></span><p>{{text}}</p><figcaption class="who"><span class="av" aria-hidden="true">{{initial}}</span><span><b>{{name}}</b><small>Google review · {{date}}</small></span></figcaption></figure>
 {{/each}}    </div>
 {{#if intro.checks}}    <div class="trust">{{#each intro.checks}}<div><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i><b>{{this}}</b></div>{{/each}}</div>
 {{/if}}{{#if links.googleWriteReview}}    <div class="rvask">
@@ -706,7 +753,7 @@ footer .btn{margin-top:14px}
 {{/if}}  </div>
 </section>{{/if}}
 
-{{#if view.faq}}<section class="sec white" id="faq">
+{{#if view.faq}}<section class="sec" id="faq">
   <div class="wrap faqg">
     <div>
       <span class="eb">{{faq.eyebrow}}</span>
