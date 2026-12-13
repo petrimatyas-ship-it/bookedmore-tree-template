@@ -24,9 +24,12 @@ import { withView } from "@/scripts/site-pages.mjs";
  *   painting           demo-templates/painting/template.html (painters: a soft
  *                      tinted page, round pills, a coloured block in the headline;
  *                      reads pressure-washing data)
+ *   window-cleaning    demo-templates/window-cleaning/template.html (light and cool:
+ *                      their photo behind glass with a squeegee to drag; reads
+ *                      pressure-washing data)
  */
 
-export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "contractor", "cleaning", "painting"] as const;
+export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "contractor", "cleaning", "painting", "window-cleaning"] as const;
 export type TemplateName = (typeof TEMPLATES)[number];
 
 export const isTemplate = (v: unknown): v is TemplateName => typeof v === "string" && (TEMPLATES as readonly string[]).includes(v);
