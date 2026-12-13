@@ -125,7 +125,8 @@ By what they actually do (Google category first, then their site):
 | They are | Template | Look |
 | --- | --- | --- |
 | car detailing, mobile detailing, ceramic coating, paint correction | `detailing` | `theme: "classic"` (light, brown) unless the brand is clearly dark and automotive |
-| pressure washing, soft washing, exterior/house/roof washing, window cleaning | `pressure-washing` | as the template comes |
+| pressure washing, soft washing, exterior/house/roof washing | `pressure-washing` | as the template comes |
+| window cleaning, window washing, glass cleaning | `window-cleaning` | reads the same data as `pressure-washing`; `images.hero` is a clean, sharp, wide photo of a house front, storefront or window (the page makes the grimy half itself, for the squeegee); `colors.cta` is their one colour; see `demo-templates/window-cleaning/README.md` |
 | landscaping, lawn care, hardscaping, landscape design | `landscaping` | as the template comes (gold, serif) |
 | tree service, tree removal, arborist, stump grinding | `landscaping` | tree-service setup below |
 | roofing contractor, roof repair, storm and hail restoration, exterior contractor | `landscaping` | `style: "direct"` like a tree service, but in their logo's colour (not green); a whole site with service and area pages; `logoWide: true` for a wide logo |
@@ -219,8 +220,8 @@ without a template change, say so in the warnings.
   the best before/after shots of their jobs (the `r` photos). Use them like
   listing photos.
 - **"Proud of our work"** gallery: their best job photos, best first.
-  Fill the grid exactly: detailing 13, 9, 5 or 3; pressure-washing and
-  painting 9, 5 or 3; landscaping 9 or 5. Fewer good photos than the smallest size: leave
+  Fill the grid exactly: detailing 13, 9, 5 or 3; pressure-washing,
+  painting and window-cleaning 9, 5 or 3; landscaping 9 or 5. Fewer good photos than the smallest size: leave
   the gallery out. `gather.mts` pulls every photo on their Google listing
   (up to about 50) and their customers' review photos: go through all of
   them, not the first sheet. The templates show the gallery and the reviews
@@ -249,7 +250,7 @@ without a template change, say so in the warnings.
   customers praise), `intake` (what to ask a customer for this trade),
   `example` (one reply in their voice), `priceDepends`.
 - **Service area map**: on every template that has one (`landscaping`,
-  `pressure-washing`, `painting`), write `map.json` (their base town and the towns they
+  `pressure-washing`, `painting`, `window-cleaning`), write `map.json` (their base town and the towns they
   name, see the script), run `node scripts/site-kit/area-map.mjs $W` and set
   `area.map` to the `area-map.json` it writes, so the page shows their towns
   on real streets instead of an embedded Google map.
