@@ -100,6 +100,7 @@ nav.main a,.top-ph{white-space:nowrap}
 @media(min-width:900px){.hero{padding-top:64px}}
 .hero-bg{position:absolute;inset:0;z-index:-2;background:var(--ink)}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:var(--hp,50% 50%)}
+@media(min-width:1200px){.hero-bg img{transform:scale(1.08)}}
 .hero-bg picture{display:block;height:100%}
 @media(max-width:700px){.hero-bg img{object-position:var(--hpm,var(--hp,50% 50%))}}
 .hero.hph::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(27,26,31,.55),rgba(27,26,31,.8))}
@@ -134,12 +135,15 @@ nav.main a,.top-ph{white-space:nowrap}
 .rate:hover small{text-decoration:underline}
 @media(max-width:899px){.hero .ht{text-align:center}.hero .lead{margin:0 auto}.hero .btns{justify-content:center}.hero .hg{gap:14px}}
 /* the strip: their work in a row to scroll, running off the right edge */
-.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 20px 6px;margin:0 -20px;scrollbar-width:none}
-.strip::-webkit-scrollbar{display:none}
-@media(min-width:1200px){.strip{margin-left:calc((100vw - 1160px)/-2 - 20px);padding-left:calc((100vw - 1160px)/2 + 20px)}}
-.strip .gi{flex:none;width:min(78vw,380px);aspect-ratio:3/2;scroll-snap-align:start;border-radius:var(--r)}
+.strip{overflow:hidden;padding:28px 0 6px;margin:0 -20px}
+.strip .track{display:flex;gap:14px;width:max-content;padding:0 20px;animation:mq var(--dur,40s) linear infinite}
+.strip.auto .track{padding:0;transform:translateX(var(--off,0px))}
+.strip:hover .track,.strip.hold .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 7px))}}
+@media(prefers-reduced-motion:reduce){.strip{overflow-x:auto}.strip .track{animation:none}}
+@media(min-width:1200px){.strip{margin-left:calc((100vw - 1160px)/-2 - 20px);margin-right:calc((100vw - 1160px)/-2 - 20px)}}
+.strip .gi{flex:none;width:min(78vw,380px);aspect-ratio:3/2;border-radius:var(--r)}
 .strip .gi button{aspect-ratio:3/2}
-.strip .gi:last-child{margin-right:20px}
 .hero .solo-ph{margin:34px 0 44px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/8;background:var(--sky)}
 .hero .solo-ph img{width:100%;height:100%;object-fit:cover;object-position:var(--hp,50% 50%)}
 .hero.nophoto{padding-bottom:60px}
@@ -186,8 +190,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 .srow .rph{margin:0 0 16px;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:var(--sky)}
 .srow .rph img{width:100%;height:100%;object-fit:cover}
 @media(min-width:900px){.svg2:not(.one) .srow .rph{display:none}}
-.spanel{display:none;position:sticky;top:96px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--sky)}
-.spanel img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.spanel{display:none;position:sticky;top:96px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--sky)}
+.spanel img{width:100%;height:100%;object-fit:cover;transition:opacity .2s}
 .spanel figcaption{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:12px;padding:10px 14px;font-weight:700;color:var(--ink);box-shadow:0 10px 30px -14px rgba(42,41,48,.5);font-size:.95rem}
 @media(min-width:900px){.svg2:not(.one) .spanel{display:block}}
 
@@ -570,9 +574,9 @@ footer .btn{margin-top:14px}
     </div>
   </div>
 </div>
-{{#if gallery.wide}}<div class="wrap"><div class="strip" aria-label="Our recent work">
-{{#each gallery.wide}}  <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
-{{/each}}</div></div>
+{{#if gallery.wide}}<div class="wrap"><div class="strip" id="strip" aria-label="Our recent work"><div class="track">
+{{#each gallery.wide}}  <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
+{{/each}}</div></div></div>
 {{/if}}{{else}}<section class="phero">
   <div class="wrap pg">
     <div>
@@ -596,7 +600,7 @@ footer .btn{margin-top:14px}
 {{#each services.items}}        <details class="srow"{{#if @first}} open{{/if}}{{#if photo}} data-photo="{{photo}}" data-cap="{{title}}"{{/if}}>
           <summary><span class="si"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span><span class="st"><h3>{{title}}</h3>{{#if tag}}<span class="tag">{{tag}}</span>{{/if}}</span><span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
           <div class="sb">
-{{#if photo}}            <figure class="rph"><img src="{{photo}}" alt="" width="800" height="500" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}></figure>
+{{#if photo}}            <figure class="rph"><img src="{{photo}}" alt="" width="800" height="500" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}></figure>
 {{/if}}            <p>{{text}}</p>
 {{#if points}}            <ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
 {{/if}}            <div class="acts"><a class="btn btn-red" href="{{view.q}}" onclick="pick('{{value}}')">Get a free estimate</a><a class="go" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></i>Learn more</a></div>
@@ -970,9 +974,22 @@ document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()
 /* the service rows: one open at a time, its photo in the panel beside them */
 (function(){var rows=document.querySelectorAll('.srow'),pan=document.getElementById('spanel'),img=pan&&pan.querySelector('img'),cap=document.getElementById('spcap');
   var base=img?{src:img.getAttribute('src'),alt:img.alt,cap:cap.textContent}:null;
-  function show(r){if(!img)return;var p=r&&r.getAttribute('data-photo');if(p){if(img.getAttribute('src')!==p){img.style.opacity='0';setTimeout(function(){img.src=p;img.alt='';img.style.opacity='1'},120)}cap.textContent=r.getAttribute('data-cap')||''}else if(base){img.src=base.src;img.alt=base.alt;cap.textContent=base.cap}}
+  var ready={};rows.forEach(function(r){var p=r.getAttribute('data-photo');if(p){var i=new Image();i.onload=function(){ready[p]=true};i.src=p}});
+  var want=null;
+  function swap(p,alt){if(img.getAttribute('src')===p)return;img.style.opacity='0';var go=function(){if(want!==p)return;img.src=p;img.alt=alt||'';requestAnimationFrame(function(){img.style.opacity='1'})};want=p;if(ready[p])go();else{var i=new Image();i.onload=function(){ready[p]=true;go()};i.onerror=go;i.src=p}}
+  function show(r){if(!img)return;var p=r&&r.getAttribute('data-photo');if(p){swap(p,'');cap.textContent=r.getAttribute('data-cap')||''}else if(base){swap(base.src,base.alt);cap.textContent=base.cap}}
   rows.forEach(function(r){r.addEventListener('toggle',function(){if(r.open){rows.forEach(function(o){if(o!==r)o.open=false});show(r)}})});
   var first=[].filter.call(rows,function(r){return r.open})[0];if(first)show(first)})();
+
+/* the strip goes round by itself: the photos are doubled so the loop has no seam; a finger or the mouse holds it */
+(function(){var s=document.getElementById('strip');if(!s)return;var tr=s.querySelector('.track');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var items=[].slice.call(tr.children);if(items.length<2)return;
+  items.forEach(function(f){var c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('button').tabIndex=-1;tr.appendChild(c)});
+  s.classList.add('auto');
+  function dur(){tr.style.setProperty('--dur',Math.max(18,(tr.scrollWidth/2)/45)+'s')}dur();addEventListener('resize',dur);
+  s.addEventListener('pointerdown',function(){s.classList.add('hold')});['pointerup','pointercancel','pointerleave'].forEach(function(e){s.addEventListener(e,function(){s.classList.remove('hold')})});
+})();
 
 /* their photos: tap one to see it big */
 (function(){var box=document.getElementById('lbx');if(!box)return;var im=box.querySelector('img'),cap=box.querySelector('p');
