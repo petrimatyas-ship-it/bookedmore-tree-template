@@ -126,7 +126,7 @@ By what they actually do (Google category first, then their site):
 | --- | --- | --- |
 | car detailing, mobile detailing, ceramic coating, paint correction | `detailing` | `theme: "classic"` (light, brown) unless the brand is clearly dark and automotive |
 | pressure washing, soft washing, exterior/house/roof washing | `pressure-washing` | as the template comes |
-| window cleaning, window washing, glass cleaning | `window-cleaning` | reads the same data as `pressure-washing`; `images.hero` is a clean, sharp, wide photo of a house front, storefront or window (the page makes the grimy half itself, for the squeegee); `colors.cta` is their one colour; see `demo-templates/window-cleaning/README.md` |
+| window cleaning, window washing, glass cleaning | `window-cleaning` | reads the same data as `pressure-washing`; the pressure-washing page in the look of the big window cleaning brands (sky blue, navy, pills); see `demo-templates/window-cleaning/README.md` |
 | landscaping, lawn care, hardscaping, landscape design | `landscaping` | as the template comes (gold, serif) |
 | tree service, tree removal, arborist, stump grinding | `landscaping` | tree-service setup below |
 | roofing contractor, roof repair, storm and hail restoration, exterior contractor | `landscaping` | `style: "direct"` like a tree service, but in their logo's colour (not green); a whole site with service and area pages; `logoWide: true` for a wide logo |
