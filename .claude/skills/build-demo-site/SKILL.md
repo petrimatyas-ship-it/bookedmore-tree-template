@@ -129,7 +129,8 @@ By what they actually do (Google category first, then their site):
 | landscaping, lawn care, hardscaping, landscape design | `landscaping` | as the template comes (gold, serif) |
 | tree service, tree removal, arborist, stump grinding | `landscaping` | tree-service setup below |
 | roofing contractor, roof repair, storm and hail restoration, exterior contractor | `landscaping` | `style: "direct"` like a tree service, but in their logo's colour (not green); a whole site with service and area pages; `logoWide: true` for a wide logo |
-| **any other trade**: painters, window tint and film, fencing, decks, concrete, handyman, plumbing, HVAC, electricians, flooring, junk removal, movers, pest control, pool service, cleaners of anything | `pressure-washing` | the general contractor layout, in their colours (below) |
+| painters, painting contractors, interior/exterior/cabinet painting, drywall and paint | `painting` | reads the same data as `pressure-washing`; `colors.cta` is their one brand colour (the block in the headline, the buttons); set `intro.label` (a fact from their reviews for the card on the about photo) and `items[].photo` on every service that has one (the panel beside the rows swaps to it); see `demo-templates/painting/README.md` |
+| **any other trade**: window tint and film, fencing, decks, concrete, handyman, plumbing, HVAC, electricians, flooring, junk removal, movers, pest control, pool service, cleaners of anything | `pressure-washing` | the general contractor layout, in their colours (below) |
 
 Every trade gets a site. A trade not in the table is never a reason to
 skip: build it on `pressure-washing` as a general local contractor:
@@ -179,6 +180,7 @@ node scripts/site-kit/example.mjs <slug> $W/example.json
 | `east-cobb-softwash`, `jurassic-pressure-washing` | pressure-washing | |
 | `kleen-whipz-pressure-washing` | pressure-washing | no website: Google only |
 | `g-shield-film-tint` | pressure-washing | another trade (window film) on the general layout: own colours, trade words, monogram logo |
+| `ch-bross-painting` | painting | a painter: their orange as `colors.cta`, a photo on every service row, `intro.label` from a review |
 | `coreas-landscaping-services` | landscaping | |
 | `tree-top-techs` | landscaping | the tree-service setup, phone hero |
 | `domingo-tree-service` | landscaping | the tree-service setup as a whole site (`pages: true`), their logo's greens |
@@ -211,13 +213,14 @@ without a template change, say so in the warnings.
   full width (at least ~1200px wide), behind the text. On `landscaping`
   and `pressure-washing`, when a good upright shot exists (a climber, a
   crane, a long clean driveway), use it as `images.heroMobile` (phones)
-  and a wide one as `images.hero`.
+  and a wide one as `images.hero`. On `painting` the hero is their photo
+  strip (the gallery), so `images.hero` only shows when there is no gallery.
 - **Customers' review photos count as theirs**: Google reviews often carry
   the best before/after shots of their jobs (the `r` photos). Use them like
   listing photos.
 - **"Proud of our work"** gallery: their best job photos, best first.
-  Fill the grid exactly: detailing 13, 9, 5 or 3; pressure-washing 9, 5 or
-  3; landscaping 9 or 5. Fewer good photos than the smallest size: leave
+  Fill the grid exactly: detailing 13, 9, 5 or 3; pressure-washing and
+  painting 9, 5 or 3; landscaping 9 or 5. Fewer good photos than the smallest size: leave
   the gallery out. `gather.mts` pulls every photo on their Google listing
   (up to about 50) and their customers' review photos: go through all of
   them, not the first sheet. The templates show the gallery and the reviews
@@ -246,11 +249,11 @@ without a template change, say so in the warnings.
   customers praise), `intake` (what to ask a customer for this trade),
   `example` (one reply in their voice), `priceDepends`.
 - **Service area map**: on every template that has one (`landscaping`,
-  `pressure-washing`), write `map.json` (their base town and the towns they
+  `pressure-washing`, `painting`), write `map.json` (their base town and the towns they
   name, see the script), run `node scripts/site-kit/area-map.mjs $W` and set
   `area.map` to the `area-map.json` it writes, so the page shows their towns
   on real streets instead of an embedded Google map.
-- **Trade words**: on `pressure-washing`, a trade that does not clean
+- **Trade words**: on `pressure-washing` (and `painting`, for a trade that does not paint), a trade that does not clean
   (gutters, curb painting) sets `reviews.ask` ("Happy with your gutters?"),
   `quote.ask`, `quote.placeholder` and `quote.textHint` (the text card's
   "Send a photo of what needs cleaning") in its own words.

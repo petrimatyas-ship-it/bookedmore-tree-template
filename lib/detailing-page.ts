@@ -21,9 +21,12 @@ import { withView } from "@/scripts/site-pages.mjs";
  *                      direct, Bert Roofing style, colours from the data)
  *   cleaning           demo-templates/cleaning/template.html (exterior cleaning:
  *                      navy and aqua, Sora headings; reads pressure-washing data)
+ *   painting           demo-templates/painting/template.html (painters: a soft
+ *                      tinted page, round pills, a coloured block in the headline;
+ *                      reads pressure-washing data)
  */
 
-export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "contractor", "cleaning"] as const;
+export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "contractor", "cleaning", "painting"] as const;
 export type TemplateName = (typeof TEMPLATES)[number];
 
 export const isTemplate = (v: unknown): v is TemplateName => typeof v === "string" && (TEMPLATES as readonly string[]).includes(v);
