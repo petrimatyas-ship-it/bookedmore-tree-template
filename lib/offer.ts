@@ -316,7 +316,7 @@ export function offerPage(slug: string, businessHtml: string, calls: { slots: st
   const examples = EXAMPLES.filter(([s]) => s !== slug).slice(0, 3);
   const slotsJson = JSON.stringify(calls.slots.map((t) => [t, calls.taken.has(t)]));
   const body = `<div class="how"><div class="wrap">
-<div class="bar"><a class="mark" href="${ABOUT_URL}">MoreBookedNow</a><a class="back" href="/${slug}">&larr; Back to your preview</a></div>
+<div class="bar"><a class="mark" href="https://morebookednow.com" target="_blank" rel="noopener">MoreBookedNow</a><a class="back" href="/${slug}">&larr; Back to your preview</a></div>
 <main>
   <section class="hero">
     <p class="eyebrow">How it works</p>
@@ -339,7 +339,7 @@ export function offerPage(slug: string, businessHtml: string, calls: { slots: st
     <section class="step">
       <div class="n">03</div>
       <div><h2>Who we are</h2>
-      <p>We&#39;re a small team from Europe, working with US local businesses. Want to talk first? <a class="in" href="#call" id="tocall">Book a time</a> and we&#39;ll call you.</p></div>
+      <p>We&#39;re <a class="in" href="https://morebookednow.com" target="_blank" rel="noopener">MoreBookedNow</a>, a small team from Europe, working with US local businesses. Want to talk first? <a class="in" href="#call" id="tocall">Book a time</a> and we&#39;ll call you.</p></div>
     </section>
     <section class="step">
       <div class="n">04</div>
@@ -394,7 +394,7 @@ ${examples.length ? `    <section class="step">
   </form>
   <div class="done" role="status"></div>
 </main>
-<p class="foot"><span>MoreBookedNow</span><a href="${ABOUT_URL}">Who we are</a></p>
+<p class="foot"><a href="https://morebookednow.com" target="_blank" rel="noopener">morebookednow.com</a><a href="${ABOUT_URL}">Who we are</a></p>
 </div></div>`;
   const script = `${TRACK_SCRIPT(slug)}${FORM_SCRIPT}
 var f=document.getElementById('askf');ownerForm(f,'question',{slug:SLUG});
