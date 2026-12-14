@@ -20,6 +20,8 @@ export function resolveAssets(data) {
   // every named picture (heroLogo, about, hero, and the landscaping page's about2)
   for (const k of Object.keys(d.images ?? {})) if (d.images[k]?.file) d.images[k].file = full(base, d.images[k].file);
   for (const s of d.services?.items ?? []) if (s.photo) s.photo = full(base, s.photo);
+  // the painting page's photo panel beside the service rows
+  if (d.services?.panel?.file) d.services.panel.file = full(base, d.services.panel.file);
   for (const k of ["why", "band"]) if (d[k]?.photo?.file) d[k].photo.file = full(base, d[k].photo.file);
   for (const p of d.results?.photos ?? []) {
     p.before = full(base, p.before);
