@@ -43,9 +43,21 @@ differences:
   `blue` is kept for data that moves between templates. The page tint and
   the pale fills are mixed from `cta` automatically. `navy` replaces the
   charcoal of the headings and the band; `heroAccent` the block's colour.
+- `why { eyebrow, h2a, h2b, intro?, items[{ icon, title, text }], stats?[{ n, label }] }`
+  (optional): a tile grid after the about block on the home and about pages and
+  on the reviews page, with a dark numbers strip under it. `icon` is one of the
+  template's symbols without `i-` (check, clock, shield, star, award, spark,
+  target, user, brush, roller, bucket, pin, chat, clip, house).
+- Whole sites: a standard page (about, services, reviews, service-areas, faq)
+  takes its own sections as `extraPages` do, under `pageHeads[key]`: `top[]`
+  renders first, `sections[]` after the about block (before the why tiles) and
+  `after[]` after the reviews. Every section takes `paras[]`; a section may also
+  carry `cards[{ icon?, title, text }]` (a tile grid) and `pull { text, name }`
+  (a pull quote). Area pages' sections take the same.
 - `images.hero` and `images.heroMobile` as on pressure-washing. `images.about`
   is the about photo and the services panel's fallback picture;
-  `images.about2` is not used.
+  `images.about2` is not used. `images.about.full: true` shows the about photo
+  whole (its own shape) instead of cropped square.
 - optional `services.panel { file, alt, caption }`: the picture in the
   panel beside the service rows when no row is open with a photo of its
   own (default `images.about`). Rows with `items[].photo` swap it in.

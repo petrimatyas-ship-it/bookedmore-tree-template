@@ -120,13 +120,19 @@ export function withView(data, path = "") {
     about: { about: true, why: true, reviews: true, band: true },
     services: { services: true, grid: true, how: true, band: true, faq: true },
     gallery: { work: true, all: true, band: true },
-    reviews: { reviews: true, all: true, why: true, band: true },
+    reviews: { reviews: true, all: true, band: true },
     "service-areas": { areas: true, areaSec: true, contact: true },
     faq: { faq: true, band: true },
     contact: { qtop: true, contact: true }
   };
   const q = first === "contact" ? "#quote" : pages.contact;
-  d.view = { page, ...views[first], q };
+  // a standard page's own extra content (sections as extraPages have): pageHeads[key].top renders first,
+  // .sections after the about block (before the why tiles), .after after the reviews
+  const own = heads[first] ?? {};
+  const article = own.top?.length ? { sections: own.top } : undefined;
+  const mid = own.sections?.length ? { sections: own.sections } : undefined;
+  const article2 = own.after?.length ? { sections: own.after } : undefined;
+  d.view = { page, ...views[first], article, mid, article2, q };
   return d;
 }
 
