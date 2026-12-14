@@ -93,6 +93,7 @@ nav.main a,.top-ph{white-space:nowrap}
 .lw .top .brand .wm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:520px){.lw .top .brand img{height:42px}}
 .lw footer .brand img{height:64px}
+.lw footer .brand .wm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* hero: their photo behind the words under a dark wash, the coloured block running off the left edge;
    without a photo of theirs, the words on the tint with their photos in a strip */
@@ -165,6 +166,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 /* services: rows that open, their photo beside them */
 .svg2{display:grid;gap:28px;margin-top:34px;align-items:start}
 @media(min-width:900px){.svg2{grid-template-columns:1.05fr .95fr;gap:48px}.svg2.one{grid-template-columns:1fr;max-width:780px;margin-left:auto;margin-right:auto}}
+/* the rows never push the page wider than the screen, whatever the line under a title says */
+.svg2>*{min-width:0}
 .srow{background:#fff;border-radius:var(--r);border:1px solid transparent;margin-bottom:12px;transition:background .15s,border-color .15s}
 .srow[open]{background:#fff;border-color:var(--line);box-shadow:0 18px 40px -30px rgba(42,41,48,.4)}
 .srow summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px}
@@ -453,6 +456,8 @@ footer .btn{margin-top:14px}
 .crumb b{font-weight:600;color:var(--ink)}
 .svd-g{display:grid;gap:28px;align-items:start}
 @media(min-width:900px){.svd-g{grid-template-columns:1.05fr .95fr;gap:44px}}
+.svd-g>*{min-width:0}
+.svd-t .btn{white-space:normal;text-align:center}
 .svd-t p{color:var(--soft);margin-top:12px}
 .svd-t .checks{margin-top:16px}
 .svd-p img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
