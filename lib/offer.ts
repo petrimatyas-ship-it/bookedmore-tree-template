@@ -226,10 +226,10 @@ function track(ev,val){var fresh=!VISIT;if(fresh)VISIT=Math.random().toString(36
 
 /** A few previews to show what we build, by trade: never the visitor's own. */
 export const EXAMPLES: readonly (readonly [string, string])[] = [
-  ["wiesen-roofing-exteriors", "Roofing"],
-  ["milhouse-landscaping", "Landscaping"],
+  ["sublime-construction", "Roofing"],
+  ["coreas-landscaping-services", "Landscaping"],
   ["caban-wash-restore", "Pressure washing"],
-  ["rrj-painting-services", "Painting"]
+  ["ch-bross-painting", "Painting"]
 ];
 
 /** The How it works page's own look: a quiet, editorial page, not a card in a box (the owner's word, 13 December 2026: "make it look professional"). */
