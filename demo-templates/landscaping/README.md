@@ -30,7 +30,11 @@ Data, every value already HTML-escaped:
 - `images.heroLogo` (round, header and footer), `images.hero` (optional `position`), `images.heroMobile` (optional: a different photo for the hero on phones, up to 700px wide, usually an upright one; optional `position`), `images.about`, `images.about2`
 - `hero { kicker, h1, lead }`, `stats[{ big, acc, label }]` (four; `acc` is the gold part, may be empty)
 - `services { eyebrow, h2, intro, items[{ value, icon, title, text, photo, photoAlt }] }`: a card with a `photo` shows it; without one, a cream card with the icon (`leaf`, `sprout`, `scissors`, `tree`, `snow`, `drop`, `fence`, …)
-- `steps { eyebrow, h2, intro, items[{ title, text }] }` (four)
+- `steps { eyebrow, h2, intro, items[{ title, text, href? }] }` (four). Each step's
+  arrow and title are a link: `href` (`tel:…` for "call or text", `#services`,
+  `#work`, `#reviews`…), or the quote form when left out
+- `stats[]` never say "Free estimates": the buttons say it. Use what is true of
+  them instead (years, reviews, "Weekly" mowing, "Insured", crew size, towns)
 - `about { h2, caption, paras[], stats[{ big, acc, label }], areaLine }`
 - `gallery` (optional) `{ eyebrow, h2, intro, photos[{ file, caption, alt, width, height }], note }`: first photo big; 5 or 9 fill the grid; on the home page it comes right after the hero (and the quote, with `quote.top`), followed by the reviews
 - `reviews { h2, intro, items[{ text, name, date, initial }], ask? }` (`ask`: the review box's question, "Happy with your yard?" when not given)
