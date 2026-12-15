@@ -152,8 +152,8 @@ skip: build it on `pressure-washing` as a general local contractor:
   "clean", "wash" or "pressure" left over.
 - Service icons from the sprite that fit (`house`, `window`, `shield`,
   `lock`, `spark`, `fence`, `truck`, `target`, `drop`…).
-- No logo of theirs anywhere: their name set as text beside a plain
-  monogram in their colours, and say so in the warnings.
+- No logo of theirs anywhere: draw one (the next rule). A plain monogram
+  only when the drawing fails, and say so in the warnings.
 
 The only reasons to report `skipped` are a business you cannot find at
 all, or one that is not a local service business. Do not use the
@@ -326,8 +326,21 @@ Crop each to the spot it fills (cards 1200×900, hero about 1600 wide,
 work photos up to 1600 on the long side), `.rotate()` first, quality about
 78, each under ~500 KB. Cut off black bars from phone screenshots. Logo:
 their real logo (`photos/logo.jpg`, or from the contact sheets); no logo
-found: their Google thumbnail (`icon.jpg`) or leave the logo spot to the
-template's fallback if it has one.
+found, and their Google thumbnail is not one either: draw a real one, the
+kind an owner says "wow" to. `node scripts/site-kit/draw.mjs logo.png
+"<brief>" logo` (the demo site draws it on a transparent background). The
+brief: "a wide horizontal logo for '<NAME>', a <trade> company in <town>:
+on the left <a bold emblem of the trade: a drop and a flame in a shield
+for restoration, a house and roller for painting, a tree in a circle…>,
+on the right the name <NAME> in strong condensed sans-serif capitals with
+the small words <WHAT THEY DO> underneath; <their two colours as hex>
+only, with white accents". Read the png: the name must be spelled right
+and the mark must fit the trade; else draw again with a tighter brief, at
+most three tries. Then trim it, `logo.png` 1060×300 (fit contain,
+transparent), set `images.heroLogo` to it with `logoWide: true`, and cut
+the emblem alone for `icon.png` (512, transparent) and `icon-96.webp`
+(white background). Say in the warnings that the logo is drawn, so the
+owner can ask for the real one.
 
 Look at the contact sheets (Read the jpg) and at the full photos you
 consider. Choose deliberately: this is what the owner judges most.
