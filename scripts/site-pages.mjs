@@ -110,7 +110,7 @@ export function withView(data, path = "") {
   const extra = extras.find((x) => x.slug === first);
   if (extra) {
     const page = { key: extra.slug, title: extra.title, lead: extra.lead ?? "", photo: extra.photo ?? d.images?.hero, crumb: extra.crumb ?? extra.nav ?? extra.title };
-    d.view = { page, article: extra, band: true, q: pages.contact };
+    d.view = { page, article: extra, band: true, ...formHere(d), q: "#quote" };
     return d;
   }
   const known = HEADS[first];
@@ -125,15 +125,26 @@ export function withView(data, path = "") {
     faq: { faq: true, band: true },
     contact: { qtop: true, contact: true }
   };
-  const q = first === "contact" ? "#quote" : pages.contact;
+  const q = "#quote";
   // a standard page's own extra content (sections as extraPages have): pageHeads[key].top renders first,
   // .sections after the about block (before the why tiles), .after after the reviews
   const own = heads[first] ?? {};
   const article = own.top?.length ? { sections: own.top } : undefined;
   const mid = own.sections?.length ? { sections: own.sections } : undefined;
   const article2 = own.after?.length ? { sections: own.after } : undefined;
-  d.view = { page, ...views[first], article, mid, article2, q };
+  d.view = { page, ...views[first], ...formHere(d), article, mid, article2, q };
   return d;
+}
+
+/**
+ * The estimate form on every page, so a "Get a free estimate" button scrolls
+ * down to it instead of sending the visitor to another page (the owner's
+ * word, 15 December 2026: less friction, fewer lost customers). Where the
+ * form sits at the top (landscaping's quote.top) that is the one carrying
+ * #quote, so it comes along too.
+ */
+function formHere(d) {
+  return d.quote?.top ? { contact: true, qtop: true } : { contact: true };
 }
 
 /** A site's area pages (area.pages[]), with a usable slug each. */
