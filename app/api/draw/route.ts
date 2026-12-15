@@ -12,7 +12,25 @@ import { siteMakerKeyOk } from "@/lib/site-maker-key";
 
 export const maxDuration = 120;
 
-const MODELS = ["gpt-image-1", "gpt-image-1-mini", "dall-e-3"];
+const MODELS = ["gpt-image-2", "gpt-image-1.5", "gpt-image-1", "gpt-image-1-mini", "dall-e-3"];
+
+/** The image models this key's project lists, newest and fullest first; the static list when the listing fails. */
+async function candidates(apiKey: string): Promise<string[]> {
+  try {
+    const r = await fetch("https://api.openai.com/v1/models", { headers: { Authorization: `Bearer ${apiKey}` } });
+    if (!r.ok) return MODELS;
+    const data = (await r.json()) as { data?: { id?: string }[] };
+    const ids = (data.data ?? []).map((m) => m.id ?? "").filter((id) => /^(gpt-image|dall-e)/.test(id) && !/edit|preview/.test(id));
+    const rank = (id: string) => {
+      const v = Number((id.match(/(\d+(?:\.\d+)?)/) ?? [])[1] ?? 0);
+      return (id.startsWith("dall-e") ? -100 : 0) + v * 10 - (/mini|nano/.test(id) ? 1 : 0);
+    };
+    const listed = [...new Set(ids)].sort((a, b) => rank(b) - rank(a));
+    return listed.length ? [...listed, ...MODELS.filter((m) => !listed.includes(m))] : MODELS;
+  } catch {
+    return MODELS;
+  }
+}
 const SIZES = new Set(["1536x1024", "1024x1536", "1024x1024"]);
 let working: string | null = null;
 
@@ -25,6 +43,13 @@ async function missingModel(r: Response): Promise<string | null> {
   if (r.status !== 404 && r.status !== 403 && r.status !== 400) return null;
   const text = await r.clone().text().catch(() => "");
   return /model_not_found|does not exist|do not have access to (the )?model|invalid model|must be verified|not verified/i.test(text) ? text.slice(0, 200) : null;
+}
+
+export async function GET(request: Request) {
+  if (!siteMakerKeyOk(request.headers.get("authorization"))) return no("Not allowed.", 403);
+  const apiKey = process.env.OPENAI_API_KEY?.trim();
+  if (!apiKey) return no("OPENAI_API_KEY is not set.", 500);
+  return NextResponse.json({ models: await candidates(apiKey), working });
 }
 
 export async function POST(request: Request) {
@@ -44,7 +69,8 @@ export async function POST(request: Request) {
   const quality = (process.env.SITE_MAKER_IMAGE_QUALITY || "medium").trim().toLowerCase();
   const tried: string[] = [];
   const skipped: Record<string, string> = {};
-  for (const model of new Set([working, ...MODELS].filter((m): m is string => Boolean(m)))) {
+  const list = working ? [working] : await candidates(apiKey);
+  for (const model of new Set(list.filter((m): m is string => Boolean(m)))) {
     tried.push(model);
     const isDalle = model.startsWith("dall-e");
     const req = isDalle
