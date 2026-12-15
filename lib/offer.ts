@@ -311,6 +311,29 @@ const HOW_STYLE = `
 }
 `;
 
+/** The booking part of the How it works page and of /book: day buttons, free times, the form. Needs `track` and `SLUG`. */
+const callScript = (slotsJson: string) => `
+/* booking: the owner's evening, shown in their own time; one day at a time */
+var SLOTS=${slotsJson},daysel=document.getElementById('daysel'),slotsEl=document.getElementById('slots'),cf=document.getElementById('callf'),picked='';
+var zone='';try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}
+var dayFmt=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}),wdFmt=new Intl.DateTimeFormat(undefined,{weekday:'short'}),mdFmt=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}),timeFmt=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'});
+var groups={},order=[];SLOTS.forEach(function(s){var d=new Date(s[0]),k=dayFmt.format(d);if(!groups[k]){groups[k]=[];order.push(k)}groups[k].push(s)});
+function showDay(k){[].forEach.call(daysel.children,function(x){x.setAttribute('aria-pressed',x.dataset.k===k?'true':'false')});slotsEl.innerHTML='';picked='';cf.hidden=true;
+  groups[k].forEach(function(s){var bt=document.createElement('button');bt.type='button';bt.textContent=timeFmt.format(new Date(s[0]));bt.dataset.at=s[0];if(s[1]){bt.disabled=true;bt.title='Taken'}
+    bt.addEventListener('click',function(){picked=s[0];[].forEach.call(slotsEl.children,function(x){x.setAttribute('aria-pressed',x===bt?'true':'false')});cf.hidden=false;track('cta:call-time');setTimeout(function(){var i=cf.querySelector('input[name=phone]');try{cf.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}i.focus()},150)});
+    slotsEl.appendChild(bt)})}
+order.forEach(function(k,i){var d=new Date(groups[k][0][0]),b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML=wdFmt.format(d)+'<small>'+mdFmt.format(d)+'</small>';b.addEventListener('click',function(){showDay(k)});daysel.appendChild(b)});
+if(order.length)showDay(order[0]);else slotsEl.innerHTML='<p>No times free this week. Send me a message below and we will find one.</p>';
+try{document.getElementById('tz').textContent='Times are shown in your time zone'+(zone?' ('+zone.replace(/_/g,' ')+')':'')+'.'}catch(_){}
+cf.addEventListener('submit',async function(e){e.preventDefault();if(!picked)return;var b=cf.querySelector('[type=submit]'),ok=cf.parentNode.querySelector('.done');b.disabled=true;
+  var d={kind:'call',slug:SLUG,at:picked,zone:zone};[].forEach.call(cf.elements,function(x){if(x.name)d[x.name]=x.value});
+  try{var r=await fetch('/api/owner-message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+    if(r.status===409){ok.className='done err';ok.textContent='Sorry, that time was just taken. Please pick another.';ok.style.display='block';var t=slotsEl.querySelector('[data-at="'+picked+'"]');if(t){t.disabled=true;t.setAttribute('aria-pressed','false')}picked='';b.disabled=false;return}
+    if(!r.ok)throw 0;track('cta:call-booked');
+    ok.className='done';ok.textContent='Booked for '+dayFmt.format(new Date(d.at))+', '+timeFmt.format(new Date(d.at))+'. We will call you on '+d.phone+' from (469) 966-6609.';ok.style.display='block';cf.hidden=true;daysel.hidden=true;slotsEl.hidden=true}
+  catch(_){ok.className='done err';ok.textContent='Sorry, that did not go through. Please try again in a minute.';ok.style.display='block';b.disabled=false}});
+`;
+
 export function offerPage(slug: string, businessHtml: string, calls: { slots: string[]; taken: Set<string> } = { slots: [], taken: new Set() }): string {
   const pay = paymentLink(slug);
   const examples = EXAMPLES.filter(([s]) => s !== slug).slice(0, 3);
@@ -402,26 +425,7 @@ function openAsk(){f.hidden=false;var i=f.querySelector('input[name=email]');try
 document.getElementById('ask').addEventListener('click',function(){track('cta:ask');openAsk()});
 var ol=document.querySelector('a.in[href$="/own"]');if(ol)ol.addEventListener('click',function(){track('cta:own');ol.href='/'+SLUG+'/own?v='+VISIT});
 ['tocall','tocall2'].forEach(function(id){var a=document.getElementById(id);if(a)a.addEventListener('click',function(){track('cta:book-call')})});
-/* booking: the owner's evening, shown in their own time; one day at a time */
-var SLOTS=${slotsJson},daysel=document.getElementById('daysel'),slotsEl=document.getElementById('slots'),cf=document.getElementById('callf'),picked='';
-var zone='';try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}
-var dayFmt=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}),wdFmt=new Intl.DateTimeFormat(undefined,{weekday:'short'}),mdFmt=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}),timeFmt=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'});
-var groups={},order=[];SLOTS.forEach(function(s){var d=new Date(s[0]),k=dayFmt.format(d);if(!groups[k]){groups[k]=[];order.push(k)}groups[k].push(s)});
-function showDay(k){[].forEach.call(daysel.children,function(x){x.setAttribute('aria-pressed',x.dataset.k===k?'true':'false')});slotsEl.innerHTML='';picked='';cf.hidden=true;
-  groups[k].forEach(function(s){var bt=document.createElement('button');bt.type='button';bt.textContent=timeFmt.format(new Date(s[0]));bt.dataset.at=s[0];if(s[1]){bt.disabled=true;bt.title='Taken'}
-    bt.addEventListener('click',function(){picked=s[0];[].forEach.call(slotsEl.children,function(x){x.setAttribute('aria-pressed',x===bt?'true':'false')});cf.hidden=false;track('cta:call-time');setTimeout(function(){var i=cf.querySelector('input[name=phone]');try{cf.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}i.focus()},150)});
-    slotsEl.appendChild(bt)})}
-order.forEach(function(k,i){var d=new Date(groups[k][0][0]),b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML=wdFmt.format(d)+'<small>'+mdFmt.format(d)+'</small>';b.addEventListener('click',function(){showDay(k)});daysel.appendChild(b)});
-if(order.length)showDay(order[0]);else slotsEl.innerHTML='<p>No times free this week. Send me a message below and we will find one.</p>';
-try{document.getElementById('tz').textContent='Times are shown in your time zone'+(zone?' ('+zone.replace(/_/g,' ')+')':'')+'.'}catch(_){}
-cf.addEventListener('submit',async function(e){e.preventDefault();if(!picked)return;var b=cf.querySelector('[type=submit]'),ok=cf.parentNode.querySelector('.done');b.disabled=true;
-  var d={kind:'call',slug:SLUG,at:picked,zone:zone};[].forEach.call(cf.elements,function(x){if(x.name)d[x.name]=x.value});
-  try{var r=await fetch('/api/owner-message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
-    if(r.status===409){ok.className='done err';ok.textContent='Sorry, that time was just taken. Please pick another.';ok.style.display='block';var t=slotsEl.querySelector('[data-at="'+picked+'"]');if(t){t.disabled=true;t.setAttribute('aria-pressed','false')}picked='';b.disabled=false;return}
-    if(!r.ok)throw 0;track('cta:call-booked');
-    ok.className='done';ok.textContent='Booked for '+dayFmt.format(new Date(d.at))+', '+timeFmt.format(new Date(d.at))+'. We will call you on '+d.phone+' from (469) 966-6609.';ok.style.display='block';cf.hidden=true;daysel.hidden=true;slotsEl.hidden=true}
-  catch(_){ok.className='done err';ok.textContent='Sorry, that did not go through. Please try again in a minute.';ok.style.display='block';b.disabled=false}});
-/* questions: answered by the offer assistant (/api/offer-chat) */
+${callScript(slotsJson)}/* questions: answered by the offer assistant (/api/offer-chat) */
 var log=[],busy=false,msgs=document.getElementById('msgs'),ci=document.getElementById('chatin'),asked=false;
 function say(t,c){var d=document.createElement('div');d.className='m '+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 async function ask(q){q=(q||'').trim();if(!q||busy)return;busy=true;if(!asked){asked=true;track('cta:offer-chat')}
@@ -440,6 +444,40 @@ var s=document.getElementById('start');s.addEventListener('click',function(e){tr
 }
 
 /** /<slug>/own: buying the site outright, name your price. Linked from the offer page; no payment here. */
+/**
+ * demo.morebookednow.com/book: the same call booking as a preview's How it
+ * works page, for anyone coming from morebookednow.com, with their business
+ * asked for since there is no preview behind it.
+ */
+export function bookPage(calls: { slots: string[]; taken: Set<string> }): string {
+  const slotsJson = JSON.stringify(calls.slots.map((t) => [t, calls.taken.has(t)]));
+  const body = `<div class="how"><div class="wrap">
+<div class="bar"><a class="mark" href="https://morebookednow.com">MoreBookedNow</a><a class="back" href="https://morebookednow.com">&larr; Back to morebookednow.com</a></div>
+<main>
+  <section class="call" id="call" style="margin-top:0;border-top:0">
+    <h2>Book a call</h2>
+    <p>Pick a time that suits you. We&#39;ll call you then.</p>
+    <div class="daysel" id="daysel" role="tablist" aria-label="Day"></div>
+    <div class="slots" id="slots"></div>
+    <p class="tz" id="tz"></p>
+    <form id="callf" hidden data-thanks="">
+      <label>Your name<input name="name" autocomplete="name" maxlength="120"></label>
+      <label>Your business<input name="business" autocomplete="organization" maxlength="120"></label>
+      <label>Your phone<input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label>
+      <label>Your email, for a reminder<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn">Book this time</button>
+    </form>
+    <div class="done" role="status"></div>
+  </section>
+</main>
+<p class="foot"><a href="https://morebookednow.com">morebookednow.com</a></p>
+</div></div>`;
+  const script = `var SLUG="";function track(){}
+${callScript(slotsJson)}`;
+  return page("Book a call | MoreBookedNow", body, script, HOW_STYLE);
+}
+
 export function ownPage(slug: string, businessHtml: string): string {
   const body = `<div class="wrap">
 <div class="top"><a href="/${slug}/live">&larr; Back to the offer</a><span>MoreBookedNow</span></div>
