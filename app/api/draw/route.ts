@@ -20,10 +20,11 @@ function no(error: string, status: number) {
   return NextResponse.json({ error }, { status });
 }
 
-async function missingModel(r: Response): Promise<boolean> {
-  if (r.status !== 404 && r.status !== 403 && r.status !== 400) return false;
+/** The reason this key cannot use a model (missing, retired, unverified organization), or null when the failure is something else. */
+async function missingModel(r: Response): Promise<string | null> {
+  if (r.status !== 404 && r.status !== 403 && r.status !== 400) return null;
   const text = await r.clone().text().catch(() => "");
-  return /model_not_found|does not exist|do not have access to (the )?model|invalid model/i.test(text);
+  return /model_not_found|does not exist|do not have access to (the )?model|invalid model|must be verified|not verified/i.test(text) ? text.slice(0, 200) : null;
 }
 
 export async function POST(request: Request) {
@@ -42,11 +43,12 @@ export async function POST(request: Request) {
   const prompt = `Realistic photo, ${size === "1024x1536" ? "portrait" : "landscape"}: ${subject}. Natural colors, sharp focus, the light of a real job site. No text, no lettering, no logos, no brand names, no license plates, no people's faces.`;
   const quality = (process.env.SITE_MAKER_IMAGE_QUALITY || "medium").trim().toLowerCase();
   const tried: string[] = [];
+  const skipped: Record<string, string> = {};
   for (const model of new Set([working, ...MODELS].filter((m): m is string => Boolean(m)))) {
     tried.push(model);
     const isDalle = model.startsWith("dall-e");
     const req = isDalle
-      ? { model, prompt, size: size === "1024x1536" ? "1024x1792" : size === "1024x1024" ? "1024x1024" : "1792x1024", response_format: "b64_json", n: 1 }
+      ? { model, prompt, size: size === "1024x1536" ? "1024x1792" : size === "1024x1024" ? "1024x1024" : "1792x1024", n: 1 }
       : { model, prompt, size, quality: ["low", "medium", "high"].includes(quality) ? quality : "medium", output_format: "jpeg", output_compression: 85, n: 1 };
     const r = await fetch("https://api.openai.com/v1/images/generations", {
       method: "POST",
@@ -54,19 +56,29 @@ export async function POST(request: Request) {
       body: JSON.stringify(req),
     });
     if (!r.ok) {
-      if (await missingModel(r)) continue;
+      const why = await missingModel(r);
+      if (why) {
+        skipped[model] = why;
+        continue;
+      }
       const text = (await r.text().catch(() => "")).slice(0, 300);
-      return NextResponse.json({ error: `OpenAI ${r.status}: ${text}`, model, tried }, { status: 502 });
+      return NextResponse.json({ error: `OpenAI ${r.status}: ${text}`, model, tried, skipped }, { status: 502 });
     }
-    const data = (await r.json()) as { data?: { b64_json?: string }[] };
-    const b64 = data.data?.[0]?.b64_json;
-    if (!b64) return NextResponse.json({ error: "OpenAI sent no picture.", model, tried }, { status: 502 });
+    const data = (await r.json()) as { data?: { b64_json?: string; url?: string }[] };
+    const first = data.data?.[0];
+    let bytes: Buffer;
+    if (first?.b64_json) bytes = Buffer.from(first.b64_json, "base64");
+    else if (first?.url) {
+      // dall-e answers a short-lived link to the picture
+      const pic = await fetch(first.url);
+      if (!pic.ok) return NextResponse.json({ error: `OpenAI's picture link answered ${pic.status}.`, model, tried, skipped }, { status: 502 });
+      bytes = Buffer.from(await pic.arrayBuffer());
+    } else return NextResponse.json({ error: "OpenAI sent no picture.", model, tried, skipped }, { status: 502 });
     working = model;
-    const bytes = Buffer.from(b64, "base64");
     return new NextResponse(new Uint8Array(bytes), {
       status: 200,
       headers: { "Content-Type": isDalle ? "image/png" : "image/jpeg", "X-Model": model, "Cache-Control": "no-store" },
     });
   }
-  return NextResponse.json({ error: "No image model this key can use.", tried }, { status: 502 });
+  return NextResponse.json({ error: "No image model this key can use.", tried, skipped }, { status: 502 });
 }
