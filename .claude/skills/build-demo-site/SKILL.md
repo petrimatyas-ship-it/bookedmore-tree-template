@@ -97,12 +97,18 @@ meaning someone else's. Check, and write in the warnings what matched:
 
 If none of them matches, search for the business by the prospect's email,
 name and phone, and build for the business they lead to, even in another
-town or state, with no Google listing if it has none (Facebook posts and
-directories for its facts, `their_files` for its photos). Say so first in
-the warnings: "The payload's business was <X> in <town>; the prospect is
-<Y> in <town>, built for them." If the prospect cannot be tied to any
-business, report `failed` with that reason rather than build for a guess.
-Build from the wrong business and the whole site is wrong.
+town or state, in another trade, or in no trade we have a template for
+(a vacation rental host, a dentist, a caterer: pick the layout that fits
+best, pressure-washing for most, and write the words for what they do),
+with no Google listing if it has none (Facebook posts and directories for
+its facts, `their_files` for its photos, the reviews on their own site
+with `reviews.source` naming where they come from). Say so first in the
+warnings: "The payload's business was <X> in <town>; the prospect is <Y>
+in <town>, built for them." The mix-up was ours, not theirs: they replied
+interested, so they get a site. Only when the prospect cannot be tied to
+any business at all, report `failed` with that reason rather than build
+for a guess. Build from the wrong business and the whole site is wrong;
+build nothing and we lose a prospect who said yes.
 
 **Their site is only one of two:** the payload's `business.website`, or the
 website their matched Google listing links to. Never one you found by
