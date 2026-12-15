@@ -103,7 +103,7 @@ export function withView(data, path = "") {
       photo: pg.photo ?? (item.photo ? { file: item.photo, alt: item.photoAlt, width: "1200", height: "900" } : null)
     };
     const h = { key: "service", title: item.title, lead: pg.lead ?? item.text, photo: pg.hero ?? service.photo ?? d.images?.hero, crumb: item.title };
-    d.view = { page: h, parent: { title: "Services", href: pages.services }, service, qtop: true, qshort, services: true, grid: true, others: true, faq: true, q: "#quote" };
+    d.view = { page: h, parent: { title: "Services", href: pages.services }, service, qtop: true, qshort, services: true, grid: true, others: true, faq: true, contact: true, q: "#quote" };
     return d;
   }
   if (second !== undefined) return null;

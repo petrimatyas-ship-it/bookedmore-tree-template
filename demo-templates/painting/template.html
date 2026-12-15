@@ -612,6 +612,22 @@ footer .btn{margin-top:14px}
 {{/if}}  </div>
 </section>{{/if}}
 
+{{#if view.service}}<section class="sec" id="service">
+  <div class="wrap svd-g">
+    <div class="svd-t">
+      <span class="eb">Our services</span>
+      <h2>{{view.service.h2}}</h2>
+{{#each view.service.paras}}      <p>{{this}}</p>
+{{/each}}{{#if view.service.points}}      <ul class="checks">{{#each view.service.points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
+{{/if}}      <div class="btns" style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-red" href="#quote" onclick="pick('{{view.service.value}}')">Free estimate for {{view.service.title}}</a><a class="btn btn-line" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a></div>
+    </div>
+{{#if view.service.photo}}    <div class="svd-p"><img src="{{view.service.photo.file}}" alt="{{view.service.photo.alt}}" width="{{view.service.photo.width}}" height="{{view.service.photo.height}}" decoding="async"></div>
+{{/if}}  </div>
+{{#if view.service.photos}}  <div class="wrap"><div class="sgal">
+{{#each view.service.photos}}    <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
+{{/each}}  </div></div>
+{{/if}}</section>
+{{/if}}
 {{#if view.services}}<section class="sec" id="services">
   <div class="wrap">
     <div class="sh ctr"><span class="eb">{{services.eyebrow}}</span><h2>{{services.h2a}} <span class="a">{{services.h2b}}</span></h2><p>{{services.intro}}</p></div>
@@ -666,22 +682,7 @@ footer .btn{margin-top:14px}
   </div>
 </section>{{/if}}
 
-{{#if view.service}}<section class="sec" id="service">
-  <div class="wrap svd-g">
-    <div class="svd-t">
-      <span class="eb">Our services</span>
-      <h2>{{view.service.h2}}</h2>
-{{#each view.service.paras}}      <p>{{this}}</p>
-{{/each}}{{#if view.service.points}}      <ul class="checks">{{#each view.service.points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
-{{/if}}      <div class="btns" style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-red" href="#quote" onclick="pick('{{view.service.value}}')">Free estimate for {{view.service.title}}</a><a class="btn btn-line" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a></div>
-    </div>
-{{#if view.service.photo}}    <div class="svd-p"><img src="{{view.service.photo.file}}" alt="{{view.service.photo.alt}}" width="{{view.service.photo.width}}" height="{{view.service.photo.height}}" decoding="async"></div>
-{{/if}}  </div>
-{{#if view.service.photos}}  <div class="wrap"><div class="sgal">
-{{#each view.service.photos}}    <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
-{{/each}}  </div></div>
-{{/if}}</section>
-{{/if}}
+
 {{#if view.article}}{{#each view.article.sections}}<section class="sec">
   <div class="wrap{{#if photo}} svd-g{{/if}}">
     <div class="svd-t">
