@@ -1,4 +1,6 @@
 // node scripts/site-kit/draw.mjs <out.jpg> "<what the picture shows>" [portrait]
+// node scripts/site-kit/draw.mjs <out.png> "<the logo: name, trade, colours, the mark>" logo
+//   (a flat logo on a transparent background, for a business with no logo of its own; through the demo site only)
 // A last-resort picture from OpenAI's image model, for a service card none of their photos fits. Never for
 // the hero, the work gallery or the about section, at most five a site, and every one named in the report's
 // warnings. Drawn by the demo site (POST /api/draw, bearer SITE_MAKER_KEY; DEMO_ORIGIN for another instance),
@@ -9,6 +11,7 @@ const [out, subject, shape] = process.argv.slice(2);
 const k = (process.env.OPENAI_API_KEY || "").trim();
 const quality = (process.env.SITE_MAKER_IMAGE_QUALITY || "low").trim().toLowerCase();
 const size = shape === "portrait" ? "1024x1536" : "1536x1024";
+const kind = shape === "logo" ? "logo" : "photo";
 if (!k) {
   const key = (process.env.SITE_MAKER_KEY || "").trim();
   if (!key) {
@@ -19,7 +22,7 @@ if (!k) {
   const r = await fetch(`${origin}/api/draw`, {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ subject, size }),
+    body: JSON.stringify({ subject, size, kind }),
   });
   if (!r.ok) {
     console.log("No picture:", r.status, (await r.text()).slice(0, 300));
