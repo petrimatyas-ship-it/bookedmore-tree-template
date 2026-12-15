@@ -56,7 +56,7 @@ export async function POST(request: Request) {
   if (!siteMakerKeyOk(request.headers.get("authorization"))) return no("Not allowed.", 403);
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   if (!apiKey) return no("OPENAI_API_KEY is not set.", 500);
-  let body: { subject?: unknown; size?: unknown };
+  let body: { subject?: unknown; size?: unknown; kind?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -65,7 +65,11 @@ export async function POST(request: Request) {
   const subject = typeof body.subject === "string" ? body.subject.trim().slice(0, 600) : "";
   if (subject.length < 8) return no("Say what the picture shows (subject).", 400);
   const size = typeof body.size === "string" && SIZES.has(body.size) ? body.size : "1536x1024";
-  const prompt = `Realistic photo, ${size === "1024x1536" ? "portrait" : "landscape"}: ${subject}. Natural colors, sharp focus, the light of a real job site. No text, no lettering, no logos, no brand names, no license plates, no people's faces.`;
+  // kind "logo": a flat logo on a transparent background, for a business that has none; else a photo
+  const logo = body.kind === "logo";
+  const prompt = logo
+    ? `Logo design: ${subject}. Flat vector style, clean shapes, bold and legible, professional like a real company's logo. Nothing but the logo, centered, on a fully transparent background. No mockup, no photo, no shadow, no extra text, no watermark.`
+    : `Realistic photo, ${size === "1024x1536" ? "portrait" : "landscape"}: ${subject}. Natural colors, sharp focus, the light of a real job site. No text, no lettering, no logos, no brand names, no license plates, no people's faces.`;
   const quality = (process.env.SITE_MAKER_IMAGE_QUALITY || "medium").trim().toLowerCase();
   const tried: string[] = [];
   const skipped: Record<string, string> = {};
@@ -75,7 +79,9 @@ export async function POST(request: Request) {
     const isDalle = model.startsWith("dall-e");
     const req = isDalle
       ? { model, prompt, size: size === "1024x1536" ? "1024x1792" : size === "1024x1024" ? "1024x1024" : "1792x1024", n: 1 }
-      : { model, prompt, size, quality: ["low", "medium", "high"].includes(quality) ? quality : "medium", output_format: "jpeg", output_compression: 85, n: 1 };
+      : logo
+        ? { model, prompt, size, quality: "high", output_format: "png", background: "transparent", n: 1 }
+        : { model, prompt, size, quality: ["low", "medium", "high"].includes(quality) ? quality : "medium", output_format: "jpeg", output_compression: 85, n: 1 };
     const r = await fetch("https://api.openai.com/v1/images/generations", {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
@@ -103,7 +109,7 @@ export async function POST(request: Request) {
     working = model;
     return new NextResponse(new Uint8Array(bytes), {
       status: 200,
-      headers: { "Content-Type": isDalle ? "image/png" : "image/jpeg", "X-Model": model, "Cache-Control": "no-store" },
+      headers: { "Content-Type": isDalle || logo ? "image/png" : "image/jpeg", "X-Model": model, "Cache-Control": "no-store" },
     });
   }
   return NextResponse.json({ error: "No image model this key can use.", tried, skipped }, { status: 502 });
