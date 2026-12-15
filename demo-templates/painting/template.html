@@ -597,7 +597,7 @@ footer .btn{margin-top:14px}
   </div>
 </div>
 {{#if gallery.wide}}<div class="wrap"><div class="strip" id="strip" aria-label="Our recent work"><div class="track">
-{{#each gallery.wide}}  <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
+{{#each gallery.wide}}  <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
 {{/each}}</div></div></div>
 {{/if}}{{else}}<section class="phero">
   <div class="wrap pg">
@@ -638,7 +638,7 @@ footer .btn{margin-top:14px}
 {{#each services.items}}        <details class="srow"{{#if @first}} open{{/if}}{{#if photo}} data-photo="{{photo}}" data-cap="{{title}}"{{/if}}>
           <summary><span class="si"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span><span class="st"><h3>{{title}}</h3>{{#if tag}}<span class="tag">{{tag}}</span>{{/if}}</span><span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
           <div class="sb">
-{{#if photo}}            <figure class="rph"><img src="{{photo}}" alt="" width="800" height="500" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}></figure>
+{{#if photo}}            <figure class="rph"><img src="{{photo}}" alt="" width="800" height="500" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}></figure>
 {{/if}}            <p>{{text}}</p>
 {{#if points}}            <ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
 {{/if}}            <div class="acts"><a class="btn btn-red" href="{{view.q}}" onclick="pick('{{value}}')">Get a free estimate</a><a class="go" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></i>Learn more</a></div>

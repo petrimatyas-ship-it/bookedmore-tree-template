@@ -544,7 +544,7 @@ footer .btn{margin-top:14px}
   </div>
 </div>
 {{#if gallery.wide}}<div class="wrap"><div class="strip" id="strip" aria-label="Our recent work"><div class="track">
-{{#each gallery.wide}}  <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
+{{#each gallery.wide}}  <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
 {{/each}}</div></div></div>
 {{/if}}{{/if}}
 

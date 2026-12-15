@@ -53,7 +53,8 @@ function templateHtml(name: TemplateName): string {
 const STORE = /^https:\/\/loopfinity2\.petrimatyas\.workers\.dev\/api\/site-files\/([a-z0-9][a-z0-9-]{0,80})\/?$/;
 const fastAssets = (data: Record<string, unknown>) => {
   const m = typeof data.assets === "string" ? STORE.exec(data.assets) : null;
-  return m ? { ...data, assets: `/f/${m[1]}/` } : data;
+  // phone-sized (at most 1080 wide, never larger than the original) WebP, cached at the edge
+  return m ? { ...data, assets: `/f/${m[1]}/w1080/` } : data;
 };
 
 export function renderSite(name: TemplateName, data: Record<string, unknown>, path = ""): string | null {
