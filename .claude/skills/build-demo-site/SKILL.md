@@ -296,6 +296,13 @@ without a template change, say so in the warnings.
     owners are named in the about section), no "Free estimates" (the
     buttons say it), never two sentences, never a list of services, never
     "5-star", never a clever line that leaves the trade unclear.
+  - The same goes for the numbers box under the hero (landscaping's
+    `stats[]`): never "Free estimates" there either. Four things that are
+    true of them: the rating, the review count, years in business, "Weekly"
+    mowing, crews, towns served, "Insured" when they say so.
+  - Landscaping's "How it works" steps are links: give each `href` (the
+    call step `tel:…`, the estimate step `#quote`, the work step
+    `#services`, the last one `#work` or `#reviews`).
   - Before you move on, read the hero out loud as the owner: if it could be
     on any competitor's site, or it only names the trade, rewrite it. Then
     look at it at 360px wide: headline two lines, lead two lines, or cut.

@@ -135,7 +135,10 @@ nav.main a:hover{background:rgba(255,255,255,.16)}
 .proc li{list-style:none;position:relative;counter-increment:p}
 .proc{counter-reset:p}
 .proc li::before{content:"0" counter(p);position:absolute;right:0;top:-4px;font:500 2.4rem/1 var(--sf);color:color-mix(in srgb,var(--acc) 38%,#fff)}
-.proc .arr{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);display:grid;place-items:center;margin-bottom:18px}
+.proc .go{display:block;color:inherit;text-decoration:none}
+.proc .go:hover .arr{background:var(--acc);color:#fff}
+.proc .go:hover h3{color:var(--acc)}
+.proc .arr{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);display:grid;place-items:center;margin-bottom:18px;transition:background .15s,color .15s}
 .proc h3{font-size:1.25rem}
 .proc p{font-size:.92rem;color:var(--soft);margin-top:8px}
 
@@ -661,7 +664,7 @@ footer .ci .ic{width:15px;height:15px}
   <div class="wrap">
     <div class="sh ctr" style="text-align:center"><span class="tag">{{steps.eyebrow}}</span><h2>{{steps.h2}}</h2><p>{{steps.intro}}</p></div>
     <ol class="proc">
-{{#each steps.items}}      <li><span class="arr"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span><h3>{{title}}</h3><p>{{text}}</p></li>
+{{#each steps.items}}      <li><a class="go" href="{{#if href}}{{href}}{{else}}{{view.q}}{{/if}}"><span class="arr"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span><h3>{{title}}</h3></a><p>{{text}}</p></li>
 {{/each}}    </ol>
 {{#if view.home}}{{#if steps.photo}}    <figure class="proc-ph"{{#if steps.photo.position}} style="--pp:{{steps.photo.position}}"{{/if}}><img src="{{steps.photo.file}}" alt="{{steps.photo.alt}}" width="{{steps.photo.width}}" height="{{steps.photo.height}}" loading="lazy" decoding="async"></figure>
 {{else}}{{#if gallery.more.0}}    <figure class="proc-ph"><img src="{{gallery.more.0.file}}" alt="{{gallery.more.0.alt}}" width="{{gallery.more.0.width}}" height="{{gallery.more.0.height}}" loading="lazy" decoding="async"></figure>
