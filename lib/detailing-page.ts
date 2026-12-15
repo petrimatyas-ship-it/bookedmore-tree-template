@@ -49,8 +49,15 @@ function templateHtml(name: TemplateName): string {
  * (`pages: true`) has its other pages too (scripts/site-pages.mjs). Null when
  * the site has no page at that path.
  */
+/** Replymint's file store, as stored sites' `assets` name it: served through /f/ instead (app/f/[slug]/[file]). */
+const STORE = /^https:\/\/loopfinity2\.petrimatyas\.workers\.dev\/api\/site-files\/([a-z0-9][a-z0-9-]{0,80})\/?$/;
+const fastAssets = (data: Record<string, unknown>) => {
+  const m = typeof data.assets === "string" ? STORE.exec(data.assets) : null;
+  return m ? { ...data, assets: `/f/${m[1]}/` } : data;
+};
+
 export function renderSite(name: TemplateName, data: Record<string, unknown>, path = ""): string | null {
-  const viewed = withView(resolveAssets(data), path);
+  const viewed = withView(resolveAssets(fastAssets(data)), path);
   return viewed ? (render(templateHtml(name), viewed) as string) : null;
 }
 

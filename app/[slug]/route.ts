@@ -1,5 +1,6 @@
 import { getSite } from "@/lib/db";
 import { isTemplate, renderVisit } from "@/lib/detailing-page";
+import { ownDomainSlug, pageHeaders } from "@/lib/own-domains";
 
 /**
  * demo.morebookednow.com/<slug> for a site the Replymint site maker stored
@@ -15,13 +16,12 @@ const notFound = () =>
     headers: { "Content-Type": "text/html; charset=utf-8" }
   });
 
-export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
+export async function GET(request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const site = await getSite(slug);
   if (!site) return notFound();
-  const html = renderVisit(isTemplate(site.template) ? site.template : "detailing", site.data);
+  const own = ownDomainSlug(request) === slug;
+  const html = renderVisit(isTemplate(site.template) ? site.template : "detailing", own ? { ...site.data, ownDomain: true } : site.data);
   if (html === null) return notFound();
-  return new Response(html, {
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" }
-  });
+  return new Response(html, { headers: pageHeaders(own) });
 }

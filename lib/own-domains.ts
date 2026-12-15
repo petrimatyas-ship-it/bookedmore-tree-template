@@ -1,0 +1,21 @@
+import own from "../own-domains.json";
+
+/**
+ * A stored site on a host of its own (own-domains.json: host -> slug), such as
+ * www.tgpaint.com for True Glaze. next.config.ts sends that host's every path
+ * to the site; here the page learns it is being shown there, so its links
+ * drop the /<slug> prefix, the sales bar goes and search engines may index it.
+ */
+const map = own as Record<string, string>;
+
+export function ownDomainSlug(request: Request): string | null {
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").toLowerCase().replace(/:\d+$/, "");
+  return map[host] ?? null;
+}
+
+/** The headers a stored site's page goes out with: never indexed at demo.morebookednow.com, indexed on its own host. */
+export function pageHeaders(onOwnHost: boolean): Record<string, string> {
+  return onOwnHost
+    ? { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
+    : { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
+}
