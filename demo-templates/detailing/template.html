@@ -1189,7 +1189,7 @@ body:has(.mbnr-bar) .cw{bottom:166px}
   </defs>
 </svg>
 
-<div class="demo-ribbon"><a class="mk" href="/{{slug}}/live" data-track="make-live">How it works &rarr;</a></div>
+{{#if ownDomain}}{{else}}<div class="demo-ribbon"><a class="mk" href="/{{slug}}/live" data-track="make-live">How it works &rarr;</a></div>{{/if}}
 
 <header class="top">
   <div class="wrap hdr">
@@ -1623,7 +1623,7 @@ body:has(.mbnr-bar) .cw{bottom:166px}
       <div><h4>Company</h4><ul><li><a href="#" data-lock="Services">Services</a></li>{{#if ceramic}}<li><a href="#" data-lock="Ceramic Coating">Ceramic Coating</a></li>{{/if}}<li><a href="#" data-lock="Pricing">Pricing</a></li><li><a href="#" data-lock="Reviews">Reviews</a></li><li><a href="#" data-lock="Service Areas">Service Areas</a></li><li><a href="#" data-lock="About">About</a></li></ul></div>
       <div><h4>Get in touch</h4><ul><li><a href="tel:{{phone.tel}}">Call {{phone.display}}</a></li><li><a href="sms:{{phone.tel}}">Text {{phone.display}}</a></li>{{#if links.noBooking}}<li><a href="#quote">Get a quote</a></li>{{else}}<li><a href="{{links.booking}}" target="_blank" rel="noopener">Book online</a></li>{{/if}}<li>{{hours.footerHtml}}</li></ul><a class="btn btn-blue" href="#quote" onclick="tab('form')" style="margin-top:8px">Get a Quote</a></div>
     </div>
-    <div class="copy"><span>© {{footer.year}} {{name}}. {{footer.copyNote}}</span><span>Website by MoreBookedNow</span></div>
+    <div class="copy"><span>© {{footer.year}} {{name}}. {{footer.copyNote}}</span><span>Website by <a href="https://morebookednow.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">MoreBookedNow</a></span></div>
   </div>
 </footer>
 

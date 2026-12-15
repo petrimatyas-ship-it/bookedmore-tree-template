@@ -54,10 +54,11 @@ export function withView(data, path = "") {
     d.view = home;
     return d;
   }
-  const base = `/${d.slug}`;
+  // on its own host (www.tgpaint.com) the site is at "/", not "/<slug>" (lib/own-domains.ts)
+  const base = d.ownDomain ? "" : `/${d.slug}`;
   const extras = (d.extraPages ?? []).filter((x) => x && /^[a-z0-9-]{2,40}$/.test(x.slug ?? "") && !HEADS[x.slug] && x.slug !== "services");
   const pages = {
-    home: base, about: `${base}/about`, services: `${base}/services`, gallery: `${base}/gallery`, reviews: `${base}/reviews`, areas: `${base}/service-areas`, faq: `${base}/faq`, contact: `${base}/contact`,
+    home: base || "/", about: `${base}/about`, services: `${base}/services`, gallery: `${base}/gallery`, reviews: `${base}/reviews`, areas: `${base}/service-areas`, faq: `${base}/faq`, contact: `${base}/contact`,
     extra: extras.filter((x) => x.nav).map((x) => ({ href: `${base}/${x.slug}`, nav: x.nav })),
     more: extras.map((x) => ({ href: `${base}/${x.slug}`, nav: x.nav ?? x.title }))
   };

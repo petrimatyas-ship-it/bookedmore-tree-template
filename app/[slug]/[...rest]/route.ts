@@ -2,6 +2,7 @@ import { getSite, takenCallSlots } from "@/lib/db";
 import { callSlots } from "@/lib/calls";
 import { isLocked, isTemplate, renderSite } from "@/lib/detailing-page";
 import { offerPage, ownPage } from "@/lib/offer";
+import { ownDomainSlug, pageHeaders } from "@/lib/own-domains";
 
 /**
  * demo.morebookednow.com/<slug>/<page> for a full stored site (`pages: true`,
@@ -34,9 +35,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   }
   // a preview's other pages are locked until it is bought: back to its home page
   if (isLocked(site.data)) return Response.redirect(new URL(`/${slug}`, _request.url), 302);
-  const html = renderSite(isTemplate(site.template) ? site.template : "detailing", site.data, rest.join("/"));
+  const own = ownDomainSlug(_request) === slug;
+  const html = renderSite(isTemplate(site.template) ? site.template : "detailing", own ? { ...site.data, ownDomain: true } : site.data, rest.join("/"));
   if (html === null) return notFound();
-  return new Response(html, {
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" }
-  });
+  return new Response(html, { headers: pageHeaders(own) });
 }

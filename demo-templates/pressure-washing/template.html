@@ -459,7 +459,7 @@ footer .btn{margin-top:14px}
 <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
 </svg>
 
-<div class="demo-ribbon"><a class="mk" href="/{{slug}}/live" data-track="make-live">How it works &rarr;</a></div>
+{{#if ownDomain}}{{else}}<div class="demo-ribbon"><a class="mk" href="/{{slug}}/live" data-track="make-live">How it works &rarr;</a></div>{{/if}}
 
 <header class="top">
   <div class="wrap">
@@ -783,7 +783,7 @@ footer .btn{margin-top:14px}
       <div><h4>Contact</h4><ul><li><a href="tel:{{phone.tel}}">Call {{phone.display}}</a></li><li><a href="sms:{{phone.tel}}">Text {{phone.display}}</a></li><li><a href="{{view.q}}">Free estimate</a></li>{{#if links.googleReviews}}<li><a href="{{links.googleReviews}}" target="_blank" rel="noopener">Google reviews</a></li>{{/if}}</ul></div>
       <div><h4>Hours</h4><ul><li>{{hours.footerHtml}}</li></ul></div>
     </div>
-    <div class="copy"><span>&copy; {{footer.year}} {{name}}. {{footer.copyNote}}</span><span>Website by MoreBookedNow</span></div>
+    <div class="copy"><span>&copy; {{footer.year}} {{name}}. {{footer.copyNote}}</span><span>Website by <a href="https://morebookednow.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">MoreBookedNow</a></span></div>
   </div>
 </footer>
 

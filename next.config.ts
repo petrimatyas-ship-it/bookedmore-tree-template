@@ -50,11 +50,23 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       // Before the app's own pages, or "/" would be the home page on every host.
-      beforeFiles: ownDomains.map(([host, slug]) => ({
-        source: "/",
-        has: [{ type: "host" as const, value: host.replace(/\./g, "\\.") }],
-        destination: pageOf(slug)
-      })),
+      beforeFiles: [
+        // a stored site's other pages on its own host: /about -> /<slug>/about (not the app's
+        // api, its scripts, the pictures at /f/, robots.txt or the sitemap, nor /<slug> itself: the
+        // rules are checked again after "/" -> "/<slug>", which would otherwise double the slug).
+        ...ownDomains
+          .filter(([, slug]) => pageOf(slug) === `/${slug}`)
+          .map(([host, slug]) => ({
+            source: `/:path((?!api/|_next/|f/|${slug}(?:/|$)|robots\\.txt|sitemap\\.xml|favicon\\.ico).+)`,
+            has: [{ type: "host" as const, value: host.replace(/\./g, "\\.") }],
+            destination: `/${slug}/:path`
+          })),
+        ...ownDomains.map(([host, slug]) => ({
+          source: "/",
+          has: [{ type: "host" as const, value: host.replace(/\./g, "\\.") }],
+          destination: pageOf(slug)
+        }))
+      ],
       afterFiles: [
         { source: "/angel-pro", destination: "/angel-pro/index.html" },
         ...detailingSlugs.map((slug) => ({ source: `/${slug}`, destination: `/${slug}/index.html` }))
