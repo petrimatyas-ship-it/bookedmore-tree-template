@@ -1122,6 +1122,8 @@ body:has(.mbnr-bar) .cw{bottom:166px}
 @media(max-width:600px){.demo-ribbon{justify-content:space-between;flex-wrap:nowrap;text-align:left;padding:6px 10px}.demo-ribbon .rl{display:none}.demo-ribbon .rs{display:inline}}
 /* phones: a smaller chat bubble, tucked into the corner, so it covers less of the cards */
 @media(max-width:600px){.cw-b{width:46px;height:46px;right:10px;bottom:10px}.cw-b .ic{width:21px;height:21px}.cw{right:8px;bottom:64px}}
+/* ribbon: button only */
+.demo-ribbon{justify-content:center!important}
 </style>
 </head>
 <body{{#if theme}} class="th-{{theme}}"{{/if}}>
@@ -1187,7 +1189,7 @@ body:has(.mbnr-bar) .cw{bottom:166px}
   </defs>
 </svg>
 
-<div class="demo-ribbon"><span class="rl">Preview website made for {{name}} by <a class="by" href="https://morebookednow.com/about" target="_blank" rel="noopener">MoreBookedNow</a></span><span class="rs">Preview by <a class="by" href="https://morebookednow.com/about" target="_blank" rel="noopener">MoreBookedNow</a></span><a class="mk" href="/{{slug}}/live" data-track="make-live">How it works &rarr;</a></div>
+<div class="demo-ribbon"><a class="mk" href="/{{slug}}/live" data-track="make-live">How it works &rarr;</a></div>
 
 <header class="top">
   <div class="wrap hdr">
