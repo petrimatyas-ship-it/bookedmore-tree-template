@@ -401,7 +401,9 @@ asks the chat for the phone number: the answer must give theirs. Read
 
 Always end with a report (`node scripts/site-kit/report.mjs <report url> '<json>'`):
 
-- Live: `{"id":"<job>","state":"review","slug":"<slug>","url":"https://demo.morebookednow.com/<slug>","business":"<their name>","warnings":[...]}`.
+- Live: `{"id":"<job>","state":"review","slug":"<slug>","url":"https://demo.morebookednow.com/<slug>","business":"<their name>","warnings":[...]}`,
+  plus `"logo":"drawn"` when you drew the logo (Replymint's reply then
+  points the owner at it).
   Warnings are for the owner, short: no prices found, no gallery (too few
   photos), generated pictures and where, phone numbers that disagree,
   anything you were unsure of.
