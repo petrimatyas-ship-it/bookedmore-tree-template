@@ -15,7 +15,10 @@ export function ownDomainSlug(request: Request): string | null {
 
 /** The headers a stored site's page goes out with: never indexed at demo.morebookednow.com, indexed on its own host. */
 export function pageHeaders(onOwnHost: boolean): Record<string, string> {
+  // on its own host the page is the customer's real site: kept at the edge near each visitor for
+  // five minutes, then served from there while it refreshes, so a tap answers from the nearest
+  // edge instead of rendering in the US each time; a republish shows within about five minutes
   return onOwnHost
-    ? { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
+    ? { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=0, s-maxage=300, stale-while-revalidate=604800", Vary: "Host" }
     : { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
 }
