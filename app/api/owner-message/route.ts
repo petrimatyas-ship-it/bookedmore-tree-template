@@ -40,7 +40,7 @@ export async function POST(request: Request) {
 
   const slug = field(b.slug, 90).toLowerCase();
   const site = SLUG_RE.test(slug) ? await getSite(slug) : null;
-  const business = site ? plainName(site.data.name) || slug : slug || "(site not known)";
+  const business = site ? plainName(site.data.name) || slug : field(b.business, 120) || slug || "(site not known)";
   const siteUrl = site ? `https://demo.morebookednow.com/${slug}` : "";
 
   let subject: string;
