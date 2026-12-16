@@ -2,6 +2,7 @@ import { readFileSync } from "fs";
 import path from "path";
 import { render } from "@/scripts/render-template.mjs";
 import { resolveAssets } from "@/scripts/detailing-assets.mjs";
+import { thumbsBar } from "./thumbs-bar";
 import { withView } from "@/scripts/site-pages.mjs";
 
 /**
@@ -59,7 +60,11 @@ const fastAssets = (data: Record<string, unknown>) => {
 
 export function renderSite(name: TemplateName, data: Record<string, unknown>, path = ""): string | null {
   const viewed = withView(resolveAssets(fastAssets(data)), path);
-  return viewed ? (render(templateHtml(name), viewed) as string) : null;
+  if (!viewed) return null;
+  const html = render(templateHtml(name), viewed) as string;
+  // A preview asks for a thumbs up or down (lib/thumbs-bar.ts); a site on its own domain does not.
+  const slug = typeof viewed.slug === "string" ? viewed.slug : "";
+  return viewed.ownDomain || !slug || !html.includes("</body>") ? html : html.replace("</body>", thumbsBar(slug) + "</body>");
 }
 
 /**

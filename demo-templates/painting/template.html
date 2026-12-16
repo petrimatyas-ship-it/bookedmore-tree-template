@@ -1095,7 +1095,7 @@ document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()
 /* Visit tracking, same events as the other demos, recorded as engagement:<slug>.
    Only the shape of the visit: page, scroll depth, buttons. Nothing typed. */
 (function(){
-  var slug={{json slug}},page=location.pathname,visit=Math.random().toString(36).slice(2,12),sent={};
+  var slug={{json slug}},page=location.pathname,visit=(window.__mbnVisit=window.__mbnVisit||Math.random().toString(36).slice(2,12)),sent={};
   function send(ev,val){if(document.prerendering){document.addEventListener('prerenderingchange',function(){send(ev,val)},{once:true});return}
     var k=ev+':'+(val==null?'':val);if(sent[k])return;sent[k]=1;
     var body=JSON.stringify({slug:slug,event:ev,page:page,value:val,visit:visit});

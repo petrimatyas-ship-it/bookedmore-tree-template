@@ -10,6 +10,23 @@ import { recordEngagement, SLUG_RE } from "@/lib/db";
  */
 
 const EVENTS = /^(view|scroll|dwell|assistant|cta:[a-z-]{1,24})$/;
+/** The thumbs on a preview (lib/thumbs-bar.ts): told to Replymint straight away, so its pages show who liked their site. */
+const THUMBS = new Set(["cta:like", "cta:dislike", "cta:change"]);
+async function tellReplymint(slug: string, event: string, text: string | undefined, at: string) {
+  const key = process.env.SITE_MAKER_KEY;
+  if (!key) return;
+  const origin = (process.env.REPLYMINT_ORIGIN || "https://loopfinity.app").replace(/\/$/, "");
+  try {
+    await fetch(`${origin}/api/outreach/sites/thumbs`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ slug, liked: event === "cta:like", text, at }),
+      signal: AbortSignal.timeout(5000)
+    });
+  } catch (err) {
+    console.warn("[track] Replymint could not be told about the thumbs", slug, err);
+  }
+}
 const VISIT_RE = /^[a-z0-9]{4,16}$/;
 
 /**
@@ -74,21 +91,26 @@ export async function POST(request: Request) {
       page?: string;
       value?: number;
       visit?: string;
+      text?: string;
     };
     const slug = String(body.slug ?? "");
     const event = String(body.event ?? "");
 
     if (!SLUG_RE.test(slug) || !EVENTS.test(event)) return new NextResponse(null, { status: 204 });
 
+    const at = new Date().toISOString();
+    const text = event === "cta:change" && typeof body.text === "string" ? body.text.trim().slice(0, 300) || undefined : undefined;
     await recordEngagement(slug, {
       event,
+      ...(text ? { text } : {}),
       page: String(body.page ?? "").slice(0, 120),
       value: typeof body.value === "number" && Number.isFinite(body.value) ? Math.round(body.value) : undefined,
-      at: new Date().toISOString(),
+      at,
       visit: VISIT_RE.test(String(body.visit ?? "")) ? String(body.visit) : undefined,
       where: whereFrom(request.headers),
       device: deviceFrom(request.headers.get("user-agent") ?? "")
     });
+    if (THUMBS.has(event)) await tellReplymint(slug, event, text, at);
   } catch {
     /* Never surface a tracking failure to the visitor. */
   }
