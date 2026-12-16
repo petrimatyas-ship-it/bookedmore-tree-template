@@ -75,7 +75,7 @@ export async function GET(request: Request) {
   if (!site) return no("Not found.", 404);
   // Page loads grouped into visits, for "has the prospect opened it?", and what
   // each one did: how far down they scrolled, how long they stayed, what they tapped.
-  type Visit = { at: string; where?: string; device?: string; page?: string; scrolled?: number; seconds?: number; actions?: string[]; chat?: boolean };
+  type Visit = { at: string; where?: string; device?: string; page?: string; scrolled?: number; seconds?: number; actions?: string[]; chat?: boolean; liked?: boolean; change?: string };
   const visits = new Map<string, Visit>();
   const events = await getEngagement(slug);
   for (const e of events) {
@@ -88,7 +88,12 @@ export async function GET(request: Request) {
     if (e.event === "scroll" && typeof e.value === "number") v.scrolled = Math.max(v.scrolled ?? 0, e.value);
     else if (e.event === "dwell" && typeof e.value === "number") v.seconds = Math.max(v.seconds ?? 0, e.value);
     else if (e.event === "assistant") v.chat = true;
-    else if (e.event.startsWith("cta:")) {
+    else if (e.event === "cta:like") v.liked = true;
+    else if (e.event === "cta:dislike") v.liked = false;
+    else if (e.event === "cta:change") {
+      v.liked = false;
+      if (e.text) v.change = e.text;
+    } else if (e.event.startsWith("cta:")) {
       // a buyout offer carries its amount: "buyout:1500"
       const action = e.event.slice(4) + (e.event === "cta:buyout" && typeof e.value === "number" ? `:${e.value}` : "");
       if (!(v.actions ??= []).includes(action)) v.actions.push(action);

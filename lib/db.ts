@@ -100,6 +100,8 @@ export type EngagementEvent = {
   where?: string;
   /** "iPhone, Safari", from the user agent. */
   device?: string;
+  /** What they would change, with a thumbs down (cta:change, lib/thumbs-bar.ts). */
+  text?: string;
 };
 
 /** Plenty to judge interest; short enough that a bored tab cannot bloat it. */
