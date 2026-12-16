@@ -485,6 +485,12 @@ footer .btn{margin-top:14px}
 .svd-t .tiles{margin-top:22px}
 .pq{margin:22px 0 0;padding:22px 26px;background:#fff;border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;font:600 1.12rem/1.5 var(--hf);color:var(--ink)}
 .pq b{display:block;margin-top:10px;font-size:.88rem;color:var(--muted);font-weight:700}
+.bdgs{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:28px}
+.bdgs figure{margin:0;flex:0 0 calc(50% - 7px);max-width:200px;background:#fff;border-radius:var(--r);box-shadow:0 1px 0 var(--line),0 18px 36px -28px rgba(7,29,69,.45);padding:18px 14px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;min-height:150px;transition:transform .2s,box-shadow .2s}
+@media(min-width:760px){.bdgs figure{flex-basis:180px}}
+.bdgs figure:hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--line),0 24px 40px -26px rgba(7,29,69,.55)}
+.bdgs img{max-width:100%;max-height:70px;width:auto;height:auto;object-fit:contain}
+.bdgs figcaption{font:700 .78rem/1.3 var(--hf);color:var(--soft);text-align:center;letter-spacing:.01em}
 .names{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .names li{background:var(--sky);border-left:3px solid var(--red);padding:10px 14px;font-weight:600;color:var(--ink);border-radius:0 10px 10px 0}
 .alinks{display:grid;gap:8px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
@@ -769,6 +775,13 @@ footer .btn{margin-top:14px}
 {{/if}}  </div>
 </section>
 {{/if}}{{/if}}
+
+{{#if view.home}}{{#if badges}}<section class="sec" id="badges">
+  <div class="wrap">
+    <div class="sh" style="text-align:center;margin:0 auto"><span class="eb">{{badges.eyebrow}}</span><h2>{{badges.h2a}} <span class="a">{{badges.h2b}}</span></h2>{{#if badges.intro}}<p>{{badges.intro}}</p>{{/if}}</div>
+    <div class="bdgs">{{#each badges.items}}<figure><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"><figcaption>{{caption}}</figcaption></figure>{{/each}}</div>
+  </div>
+</section>{{/if}}{{/if}}
 
 {{#if view.article2}}{{#each view.article2.sections}}<section class="sec">
   <div class="wrap{{#if photo}} svd-g{{/if}}">
