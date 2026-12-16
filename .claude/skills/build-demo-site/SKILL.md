@@ -308,6 +308,9 @@ without a template change, say so in the warnings.
     mowing, crews, towns served, "Insured" when they say so. The big word
     reads on its own: never a state's letters ("OK", "TX") as the big text;
     a license is "Licensed" with "Oklahoma roofer #80006953" under it.
+    Only two strong ones (rating and review count, nothing else that
+    reads as a real number)? Give two: the box shows two. Never a town
+    name, a season or a filler word to make up four.
   - Landscaping's "How it works" steps are links: give each `href` (the
     call step `tel:…`, the estimate step `#quote`, the work step
     `#services`, the last one `#work` or `#reviews`).

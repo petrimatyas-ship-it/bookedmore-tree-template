@@ -107,6 +107,9 @@ nav.main a:hover{background:rgba(255,255,255,.16)}
 .stats b i{font-style:normal;color:var(--acc)}
 .stats small{display:block;font-size:.8rem;color:var(--soft);margin-top:3px;line-height:1.3}
 @media(max-width:760px){.stats{grid-template-columns:1fr 1fr;border-radius:20px;margin:-48px 16px 0;gap:12px 0}.stats>div:nth-child(3){border-left:0}}
+/* only two numbers worth showing: the two, centred, in a narrower box */
+.stats.two{grid-template-columns:1fr 1fr;max-width:520px}
+@media(max-width:760px){.stats.two{margin:-48px auto 0;width:calc(100% - 32px)}}
 
 /* services: photo cards in a row that scrolls sideways */
 .svc-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
@@ -565,7 +568,7 @@ footer .ci .ic{width:15px;height:15px}
   </div>
 </section>{{/if}}
 </div>
-{{#if view.home}}<div class="wrap"><div class="stats" role="list">
+{{#if view.home}}<div class="wrap"><div class="stats{{#if stats.2}}{{else}} two{{/if}}" role="list">
 {{#each stats}}  <div role="listitem"><b>{{big}}{{#if acc}}<i>{{acc}}</i>{{/if}}</b><small>{{label}}</small></div>
 {{/each}}</div></div>{{/if}}
 
