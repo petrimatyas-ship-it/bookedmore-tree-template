@@ -305,7 +305,9 @@ without a template change, say so in the warnings.
   - The same goes for the numbers box under the hero (landscaping's
     `stats[]`): never "Free estimates" there either. Four things that are
     true of them: the rating, the review count, years in business, "Weekly"
-    mowing, crews, towns served, "Insured" when they say so.
+    mowing, crews, towns served, "Insured" when they say so. The big word
+    reads on its own: never a state's letters ("OK", "TX") as the big text;
+    a license is "Licensed" with "Oklahoma roofer #80006953" under it.
   - Landscaping's "How it works" steps are links: give each `href` (the
     call step `tel:…`, the estimate step `#quote`, the work step
     `#services`, the last one `#work` or `#reviews`).
