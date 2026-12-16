@@ -54,6 +54,9 @@ differences:
   `after[]` after the reviews. Every section takes `paras[]`; a section may also
   carry `cards[{ icon?, title, text }]` (a tile grid) and `pull { text, name }`
   (a pull quote). Area pages' sections take the same.
+- optional `badges { eyebrow, h2a, h2b, intro?, items[{ file, alt, caption, width, height }] }`:
+  their memberships, certifications and platform badges (only ones they show
+  themselves), as logo tiles on the home page after the reviews.
 - `images.hero` and `images.heroMobile` as on pressure-washing. `images.about`
   is the about photo and the services panel's fallback picture;
   `images.about2` is not used. `images.about.full: true` shows the about photo
