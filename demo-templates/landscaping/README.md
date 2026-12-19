@@ -31,7 +31,7 @@ Data, every value already HTML-escaped:
 - `hero { kicker, h1, lead }`, optional `stats[{ big, acc, label }]` (four, or two when only two are strong: the box then shows the two, centred; `acc` is the gold part, may be empty; leave `stats` out when nothing true and specific fits, and set `hero.tall` so the photo fills most of the phone screen instead)
 - `services { eyebrow, h2, intro, items[{ value, icon, title, text, photo, photoAlt }] }`: a card with a `photo` shows it; without one, a cream card with the icon (`leaf`, `sprout`, `scissors`, `tree`, `snow`, `drop`, `fence`, …)
 - optional `services.rows: true`: the painting page's layout instead of the swipe cards: rows that open one at a time (icon, title, optional `tag` line, plus button), each with its photo, text, optional `points[]` and the two buttons; on wide screens a sticky photo beside the rows swaps to the open row's photo (`services.panel { file, alt, caption }`, else `images.about`). Use it when a business has six or more services, or good photos worth showing big
-- `steps { eyebrow, h2, intro, items[{ title, text, href? }] }` (four). Each step's
+- `steps { eyebrow, h2, intro, items[{ title, text, href? }] }` (four). Optional `steps.tiktok` (their TikTok username, no @): on the home page their TikTok profile, TikTok's own embed with their latest videos, takes the place of the photo and the button row under the steps Each step's
   arrow and title are a link: `href` (`tel:…` for "call or text", `#services`,
   `#work`, `#reviews`…), or the quote form when left out
 - `stats[]` never say "Free estimates": the buttons say it. Use what is true of

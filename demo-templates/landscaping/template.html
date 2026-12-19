@@ -200,6 +200,11 @@ nav.main a:hover{background:rgba(255,255,255,.16)}
 .gi{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#dfe3d6}
 /* how it works, home page: one of their photos under the steps (steps.photo, else their first extra work photo) */
 .proc-ph{margin:28px auto 0;max-width:920px;border-radius:14px;overflow:hidden;background:#dfe3d6}
+/* steps.tiktok: their TikTok profile (TikTok's own creator embed: name, counts, a row of their latest videos) in place of the photo;
+   the frame's content is 388px tall on a phone and 457px from 600px wide */
+.tt-wrap{margin:28px auto 0;max-width:780px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tt-wrap iframe{display:block;width:100%;height:392px;border:0}
+@media(min-width:600px){.tt-wrap iframe{height:462px}}
 .proc-ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:var(--pp,50% 50%)}
 @media(min-width:900px){.proc-ph img{aspect-ratio:21/8}}
 .direct .proc-ph{border-radius:0}
@@ -737,10 +742,12 @@ footer .ci .ic{width:15px;height:15px}
     <ol class="proc">
 {{#each steps.items}}      <li><a class="go" href="{{#if href}}{{href}}{{else}}{{view.q}}{{/if}}"><span class="arr"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span><h3>{{title}}</h3></a><p>{{text}}</p></li>
 {{/each}}    </ol>
-{{#if view.home}}{{#if steps.photo}}    <figure class="proc-ph"{{#if steps.photo.position}} style="--pp:{{steps.photo.position}}"{{/if}}><img src="{{steps.photo.file}}" alt="{{steps.photo.alt}}" width="{{steps.photo.width}}" height="{{steps.photo.height}}" loading="lazy" decoding="async"></figure>
+{{#if view.home}}{{#if steps.tiktok}}    <div class="tt-wrap"><iframe src="https://www.tiktok.com/embed/@{{steps.tiktok}}" title="{{name}} on TikTok" loading="lazy" allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+{{else}}{{#if steps.photo}}    <figure class="proc-ph"{{#if steps.photo.position}} style="--pp:{{steps.photo.position}}"{{/if}}><img src="{{steps.photo.file}}" alt="{{steps.photo.alt}}" width="{{steps.photo.width}}" height="{{steps.photo.height}}" loading="lazy" decoding="async"></figure>
 {{else}}{{#if gallery.more.0}}    <figure class="proc-ph"><img src="{{gallery.more.0.file}}" alt="{{gallery.more.0.alt}}" width="{{gallery.more.0.width}}" height="{{gallery.more.0.height}}" loading="lazy" decoding="async"></figure>
-{{/if}}{{/if}}{{/if}}    <div class="btns ctr" style="margin-top:22px"><a class="btn btn-acc" href="{{view.q}}">Get my free quote</a><a class="ph-link" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a></div>
-  </div>
+{{/if}}{{/if}}{{/if}}{{/if}}{{#if view.home}}{{#if steps.tiktok}}{{else}}    <div class="btns ctr" style="margin-top:22px"><a class="btn btn-acc" href="{{view.q}}">Get my free quote</a><a class="ph-link" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a></div>
+{{/if}}{{else}}    <div class="btns ctr" style="margin-top:22px"><a class="btn btn-acc" href="{{view.q}}">Get my free quote</a><a class="ph-link" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a></div>
+{{/if}}  </div>
 </section>{{/if}}
 
 {{#if view.about}}<section class="sec" id="about" style="padding-top:0">
