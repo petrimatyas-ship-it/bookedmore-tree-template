@@ -38,7 +38,7 @@ Data, every value already HTML-escaped:
 - `about { h2, caption, paras[], stats[{ big, acc, label }], areaLine }`
 - `gallery` (optional) `{ eyebrow, h2, intro, photos[{ file, caption, alt, width, height }], note }`: first photo big; 5 or 9 fill the grid; on the home page it comes right after the hero (and the quote, with `quote.top`), followed by the reviews
 - `reviews { h2, intro, items[{ text, name, date, initial }], ask? }` (`ask`: the review box's question, "Happy with your yard?" when not given)
-- `why { h2, intro, left[2], right[2] ({ icon, title, text }), photo? { file, alt, width, height } }`: without the photo the four reasons sit in two columns
+- `why { h2, intro, left[2], right[2] ({ icon, title, text }), photo? { file, alt, width, height }, review? { text, name } }`: without the photo the four reasons sit in two columns; `review` is one short Google review (under ~120 characters) shown as a white card over the photo's lower edge, five stars and the reviewer's name, like the pressure-washing page's about photo
 - `band { h2, text, photo }`, `faq { intro, items[{ q, a }] }`
 - `area { short, cities[], mapQuery, mapTitle }`, `hours` (as `hoursFrom` in loopfinity's `lib/site-maker-model.ts` builds it)
 - `quote { h2, intro, services[{ value, label }], serviceNames, placeholder? }` (`placeholder`: the form's message box hint)
