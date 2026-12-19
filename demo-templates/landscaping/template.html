@@ -90,6 +90,7 @@ nav.main a:hover{background:rgba(255,255,255,.16)}
 
 /* hero: their photo, a centred serif headline, a stat bar laid over its bottom edge */
 .hero{position:relative;min-height:600px;display:flex;align-items:center;text-align:center;padding:130px 0 120px}
+.hero.tall{min-height:min(88vh,860px);padding-bottom:90px}
 .hero-bg{position:absolute;inset:0;z-index:-2}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:var(--hp,50% 50%)}
 .hero-bg picture{display:block;height:100%}
@@ -594,7 +595,7 @@ footer .ci .ic{width:15px;height:15px}
 </header>
 
 <main id="top">
-{{#if view.home}}<section class="hero{{#if hero.short}} short{{/if}}"{{#if images.hero.position}} style="--hp:{{images.hero.position}}"{{/if}}>
+{{#if view.home}}<section class="hero{{#if hero.short}} short{{/if}}{{#if hero.tall}} tall{{/if}}"{{#if images.hero.position}} style="--hp:{{images.hero.position}}"{{/if}}>
   <div class="hero-bg"{{#if images.heroMobile.position}} style="--hpm:{{images.heroMobile.position}}"{{/if}}><picture>{{#if images.heroMobile}}<source media="(max-width:700px)" srcset="{{images.heroMobile.file}}" width="{{images.heroMobile.width}}" height="{{images.heroMobile.height}}">{{/if}}<img src="{{images.hero.file}}" alt="{{images.hero.alt}}" width="{{images.hero.width}}" height="{{images.hero.height}}" fetchpriority="high" decoding="async"></picture></div>
   <div class="wrap">
     <span class="kick">{{hero.kicker}}</span>
@@ -618,9 +619,9 @@ footer .ci .ic{width:15px;height:15px}
   </div>
 </section>{{/if}}
 </div>
-{{#if view.home}}<div class="wrap"><div class="stats{{#if stats.2}}{{else}} two{{/if}}" role="list">
+{{#if view.home}}{{#if stats}}<div class="wrap"><div class="stats{{#if stats.2}}{{else}} two{{/if}}" role="list">
 {{#each stats}}  <div role="listitem"><b>{{big}}{{#if acc}}<i>{{acc}}</i>{{/if}}</b><small>{{label}}</small></div>
-{{/each}}</div></div>{{/if}}
+{{/each}}</div></div>{{/if}}{{/if}}
 
 {{#if view.service}}<section class="sec svd" id="service">
   <div class="wrap svd-g">
