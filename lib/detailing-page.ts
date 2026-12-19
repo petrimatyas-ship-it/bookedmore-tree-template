@@ -61,7 +61,10 @@ const fastAssets = (data: Record<string, unknown>) => {
 export function renderSite(name: TemplateName, data: Record<string, unknown>, path = ""): string | null {
   const viewed = withView(resolveAssets(fastAssets(data)), path);
   if (!viewed) return null;
-  const html = render(templateHtml(name), viewed) as string;
+  let html = render(templateHtml(name), viewed) as string;
+  // The templates keep a preview out of Google; on its own domain the page is the customer's real
+  // site and may be indexed (19 December 2026: tgpaint.com went live still carrying "noindex").
+  if (viewed.ownDomain) html = html.replace(/<meta name="robots" content="noindex, nofollow">/g, '<meta name="robots" content="index, follow">');
   // A preview asks for a thumbs up or down (lib/thumbs-bar.ts); a site on its own domain does not.
   const slug = typeof viewed.slug === "string" ? viewed.slug : "";
   return viewed.ownDomain || !slug || !html.includes("</body>") ? html : html.replace("</body>", thumbsBar(slug) + "</body>");

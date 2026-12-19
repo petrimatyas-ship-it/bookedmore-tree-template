@@ -8,9 +8,11 @@ import own from "../own-domains.json";
  */
 const map = own as Record<string, string>;
 
+/** The host a request came to, lowercased, without a port. */
+export const ownHost = (request: Request) => (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").toLowerCase().replace(/:\d+$/, "");
+
 export function ownDomainSlug(request: Request): string | null {
-  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").toLowerCase().replace(/:\d+$/, "");
-  return map[host] ?? null;
+  return map[ownHost(request)] ?? null;
 }
 
 /** The headers a stored site's page goes out with: never indexed at demo.morebookednow.com, indexed on its own host. */
