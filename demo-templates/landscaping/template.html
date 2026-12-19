@@ -244,13 +244,14 @@ nav.main a:hover{background:rgba(255,255,255,.16)}
 .why .rs p{font-size:.9rem;color:var(--soft);margin-top:6px}
 .why .mid{border-radius:16px;overflow:hidden;border:8px solid var(--acc);min-height:300px}
 .why .mid img{width:100%;height:100%;object-fit:cover}
-.why .mid.wq{position:relative;overflow:visible;border-radius:16px}
-.why .mid.wq img{border-radius:8px;display:block}
-.why .mid .q{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 14px 30px -16px rgba(0,0,0,.55);font-size:.9rem;color:var(--soft);line-height:1.45}
+.why .mid.wq{position:relative;overflow:visible;border-radius:16px;display:block}
+.why .mid.wq img{border-radius:8px;display:block;height:auto;aspect-ratio:4/3}
+/* the card sits on the photo's lower edge, so the picture stays whole: pulled 34px up over it on phones, hanging off the corner on wide screens */
+.why .mid .q{position:relative;margin:-34px 12px 12px;background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 14px 30px -16px rgba(0,0,0,.55);font-size:.9rem;color:var(--soft);line-height:1.45}
 .why .mid .q .st{display:flex;gap:2px;color:#ffc531;margin-bottom:6px}
 .why .mid .q .st .ic{width:16px;height:16px}
 .why .mid .q b{display:block;margin-top:6px;color:var(--ink);font-size:.88rem}
-@media(min-width:900px){.why .mid .q{left:-20px;right:auto;max-width:300px;bottom:-18px}}
+@media(min-width:900px){.why .mid.wq img{height:100%;aspect-ratio:auto}.why .mid .q{position:absolute;margin:0;left:-20px;bottom:-18px;max-width:300px}}
 @media(max-width:899px){.why .mid{order:-1;aspect-ratio:4/3;min-height:0}}
 /* no why.photo: the four reasons in two columns */
 @media(min-width:900px){.why.np{grid-template-columns:1fr 1fr;max-width:920px;margin-left:auto;margin-right:auto}.why.np .col{display:contents}}
