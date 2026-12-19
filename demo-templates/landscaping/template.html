@@ -214,6 +214,13 @@ nav.main a:hover{background:rgba(255,255,255,.16)}
 .why .rs p{font-size:.9rem;color:var(--soft);margin-top:6px}
 .why .mid{border-radius:16px;overflow:hidden;border:8px solid var(--acc);min-height:300px}
 .why .mid img{width:100%;height:100%;object-fit:cover}
+.why .mid.wq{position:relative;overflow:visible;border-radius:16px}
+.why .mid.wq img{border-radius:8px;display:block}
+.why .mid .q{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 14px 30px -16px rgba(0,0,0,.55);font-size:.9rem;color:var(--soft);line-height:1.45}
+.why .mid .q .st{display:flex;gap:2px;color:#ffc531;margin-bottom:6px}
+.why .mid .q .st .ic{width:16px;height:16px}
+.why .mid .q b{display:block;margin-top:6px;color:var(--ink);font-size:.88rem}
+@media(min-width:900px){.why .mid .q{left:-20px;right:auto;max-width:300px;bottom:-18px}}
 @media(max-width:899px){.why .mid{order:-1;aspect-ratio:4/3;min-height:0}}
 /* no why.photo: the four reasons in two columns */
 @media(min-width:900px){.why.np{grid-template-columns:1fr 1fr;max-width:920px;margin-left:auto;margin-right:auto}.why.np .col{display:contents}}
@@ -727,7 +734,7 @@ footer .ci .ic{width:15px;height:15px}
     <div class="sh ctr" style="text-align:center"><span class="tag">Why choose us</span><h2>{{why.h2}}</h2><p>{{why.intro}}</p></div>
     <div class="why{{#if why.photo}}{{else}} np{{/if}}">
       <div class="col">{{#each why.left}}<div class="rs"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i><h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
-      {{#if why.photo}}<div class="mid"><img src="{{why.photo.file}}" alt="{{why.photo.alt}}" width="{{why.photo.width}}" height="{{why.photo.height}}" loading="lazy" decoding="async"></div>{{/if}}
+      {{#if why.photo}}<div class="mid{{#if why.review}} wq{{/if}}"><img src="{{why.photo.file}}" alt="{{why.photo.alt}}" width="{{why.photo.width}}" height="{{why.photo.height}}" loading="lazy" decoding="async">{{#if why.review}}<div class="q"><span class="st" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span>“{{why.review.text}}”<b>{{why.review.name}}, Google review</b></div>{{/if}}</div>{{/if}}
       <div class="col">{{#each why.right}}<div class="rs"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i><h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
     </div>
     <div class="btns ctr" style="margin-top:22px"><a class="btn btn-acc" href="{{view.q}}">Get my free quote</a><a class="ph-link" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a></div>
