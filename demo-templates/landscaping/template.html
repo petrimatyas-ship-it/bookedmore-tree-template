@@ -129,6 +129,36 @@ nav.main a:hover{background:rgba(255,255,255,.16)}
 .svc .btns{margin-top:16px;gap:8px}
 .svc .btn{min-height:40px;padding:8px 16px;font-size:.88rem}
 .swipe{margin-top:6px;color:var(--muted);font-size:.85rem}
+/* services.rows: the painting page's rows that open one at a time; on wide screens the photo beside them swaps to the open row's */
+.svg2{display:grid;gap:28px;margin-top:30px;align-items:start}
+@media(min-width:900px){.svg2{grid-template-columns:1.05fr .95fr;gap:48px}.svg2.one{grid-template-columns:1fr;max-width:780px;margin-left:auto;margin-right:auto}}
+.svg2>*{min-width:0}
+.srow{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;transition:box-shadow .15s,border-color .15s}
+.srow[open]{box-shadow:0 18px 40px -30px rgba(0,0,0,.4);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.srow summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:16px 18px;font:inherit}
+.srow summary::after{content:none}
+.srow .si{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--cream);color:var(--acc);flex:none}
+.srow .si .ic{width:24px;height:24px}
+.srow .st{flex:1;min-width:0}
+.srow h3{font-size:1.2rem}
+.srow .tg{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+.srow .pl{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:grid;place-items:center;flex:none;transition:transform .2s}
+.srow .pl .ic{width:16px;height:16px}
+.srow[open] .pl{transform:rotate(45deg);border-color:var(--acc);color:var(--acc)}
+.srow .sb{padding:0 18px 20px}
+.srow .sb p{color:var(--soft)}
+.srow .sb ul{list-style:none;margin-top:12px;display:grid;gap:8px 18px;font-size:.95rem;color:var(--soft)}
+@media(min-width:600px){.srow .sb ul{grid-template-columns:1fr 1fr}}
+.srow .sb li{display:flex;gap:8px;align-items:flex-start}
+.srow .sb li .ic{color:var(--acc);width:17px;height:17px;margin-top:4px;flex:none}
+.srow .sb .btns{margin-top:18px}
+.srow .rph{margin:0 0 16px;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:var(--cream)}
+.srow .rph img{width:100%;height:100%;object-fit:cover}
+@media(min-width:900px){.svg2:not(.one) .srow .rph{display:none}}
+.spanel{display:none;position:sticky;top:96px;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--cream);margin:0}
+.spanel img{width:100%;height:100%;object-fit:cover;transition:opacity .2s}
+.spanel figcaption{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:12px;padding:10px 14px;font-weight:600;color:var(--ink);box-shadow:0 10px 30px -14px rgba(0,0,0,.5);font-size:.95rem}
+@media(min-width:900px){.svg2:not(.one) .spanel{display:block}}
 @media(min-width:1000px){.swipe{display:none}}
 
 /* process */
@@ -457,25 +487,36 @@ footer .ci .ic{width:15px;height:15px}
 .direct{--sf:'Barlow Condensed','Arial Narrow',Impact,sans-serif;font-family:Barlow,Inter,system-ui,sans-serif;font-weight:500}
 .direct *,.direct *::before,.direct *::after{border-radius:var(--dr,0)!important}
 /* the direct look: a touch of rounding on every corner (5px, the owner's choice of 8 December 2026) */
-.direct{--dr:5px}
+.direct{--dr:10px}
 /* full-width bars and sections stay square: only boxes, buttons, photos and fields get the rounding */
 .direct :is(section,header,footer,main,nav.main,#mnav,.tbar,.demo-ribbon,.wrap,.hwrap,.copy,picture,.hero-bg,.hero-bg img,.band > img,.band picture img),.direct :is(section,header,footer)::before,.direct :is(section,header,footer)::after{border-radius:0!important}
 .direct button,.direct input,.direct select,.direct textarea{font-family:inherit}
-.direct h1,.direct h2,.direct h3,.direct .brand .wm,.direct .stats b,.direct .abst b,.direct summary,.direct .rvask b,.direct .alock b,.direct .chat-h b,.direct footer h4,.direct .proc li::before,.direct .qp h3{font-family:var(--sf);font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:1.02}
-.direct h1{font-size:clamp(2.7rem,9vw,5.2rem);line-height:.95}
-.direct h2{font-size:clamp(2.2rem,6.4vw,3.4rem)}
-.direct h3,.direct .qp h3{font-size:1.45rem}
-.direct summary{font-weight:700;font-size:1.25rem;line-height:1.2}
+/* 19 December 2026: the look read as dirty next to the painting page. What made it so: three dark bars stacked
+   at the top, capitals on everything, boxes in pale tints on white, a thick frame around the why photo.
+   Now: the page is one pale tint and every box is white with a thin line, only h1 and h2 shout, the phone bar is white. */
+.direct{--bg2:color-mix(in srgb,var(--acc) 4%,#f7f7f5);background:var(--bg2)}
+.direct .tbar{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.direct .tbar .ic{color:var(--acc)}
+.direct .tbar a{font-weight:600}
+.direct :is(.rs,.proc,.rv,.svc.noimg,.contact,.qp,.stats,.cbox,.rvask,.faq){background:#fff}
+.direct :is(.rs,.proc,.rv,.rvask){border:1px solid var(--line)}
+.direct .why .mid{border-width:0;background:#fff;padding:0}
+.direct h1,.direct h2,.direct .brand .wm,.direct .proc li::before{font-family:var(--sf);font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+.direct h3,.direct .qp h3,.direct summary,.direct .rvask b,.direct .alock b,.direct .chat-h b,.direct footer h4,.direct .stats b,.direct .abst b{font-family:Barlow,Inter,sans-serif;font-weight:700;letter-spacing:-.01em}
+.direct h1{font-size:clamp(2.6rem,8.6vw,5rem);line-height:.98}
+.direct h2{font-size:clamp(2rem,6vw,3.2rem)}
+.direct h3,.direct .qp h3{font-size:1.3rem}
+.direct summary{font-size:1.15rem;line-height:1.25}
 .direct .brand .wm{font-size:1.45rem}
-.direct .brand .wm small{font-family:Barlow,Inter,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
-.direct .stats b,.direct .abst b{font-size:clamp(2rem,4vw,2.6rem)}
-.direct .stats small,.direct .abst small{font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
-.direct .tag{font:700 1rem/1.2 var(--sf);text-transform:uppercase;letter-spacing:.14em;border:0;padding:0;margin-bottom:8px;color:var(--acc)}
-.direct .hero .kick{font:700 1.05rem/1.2 var(--sf);letter-spacing:.16em}
-.direct .hero .lead{font-weight:500;font-size:1.12rem}
-.direct .btn{font:700 1.05rem/1 var(--sf);text-transform:uppercase;letter-spacing:.08em}
-.direct nav.main a{font:700 1.08rem/1 var(--sf);text-transform:uppercase;letter-spacing:.08em}
-.direct #mnav a{font:700 1.1rem/1 var(--sf);text-transform:uppercase;letter-spacing:.06em}
+.direct .brand .wm small{font-family:Barlow,Inter,sans-serif;font-weight:600;letter-spacing:.02em}
+.direct .stats b,.direct .abst b{font-size:clamp(1.8rem,4vw,2.4rem)}
+.direct .stats small,.direct .abst small{font-weight:500;font-size:.84rem;color:var(--soft)}
+.direct .tag{font:600 .82rem/1.2 Barlow,Inter,sans-serif;text-transform:uppercase;letter-spacing:.14em;border:0;padding:0;margin-bottom:8px;color:var(--acc)}
+.direct .hero .kick{font:600 .95rem/1.2 Barlow,Inter,sans-serif;letter-spacing:.16em}
+.direct .hero .lead{font-weight:400;font-size:1.1rem}
+.direct .btn{font:700 1rem/1.2 Barlow,Inter,sans-serif;letter-spacing:.01em}
+.direct nav.main a{font:700 1rem/1 Barlow,Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.direct #mnav a{font:700 1.05rem/1 Barlow,Inter,sans-serif}
 .direct footer em{font-style:normal}
 
 /* the offer for the owner (lib/offer.ts): "How it works" in the preview banner, "by MoreBookedNow" to who we are */
@@ -501,6 +542,7 @@ footer .ci .ic{width:15px;height:15px}
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
 <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
@@ -646,7 +688,21 @@ footer .ci .ic{width:15px;height:15px}
       <div class="sh"><span class="tag">{{services.eyebrow}}</span><h2>{{#if view.others}}Our other services{{else}}{{services.h2}}{{/if}}</h2>{{#if view.others}}{{else}}<p>{{services.intro}}</p>{{/if}}</div>
       {{#if view.grid}}{{else}}<a class="btn btn-acc" {{#if pages}}href="{{pages.services}}"{{else}}href="#" data-lock="Services"{{/if}}>Explore our services</a>{{/if}}
     </div>
-    <div class="svcs{{#if view.grid}} grid{{/if}}" tabindex="0" role="region" aria-label="Our services, scroll sideways for more">
+{{#if services.rows}}    <div class="svg2{{#if services.panel}}{{else}}{{#if images.about}}{{else}} one{{/if}}{{/if}}" id="svg2">
+      <div class="srows">
+{{#each services.items}}        <details class="srow"{{#if @first}} open{{/if}}{{#if photo}} data-photo="{{photo}}" data-cap="{{title}}"{{/if}}>
+          <summary><span class="si"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span><span class="st"><h3>{{title}}</h3>{{#if tag}}<span class="tg">{{tag}}</span>{{/if}}</span><span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="sb">
+{{#if photo}}            <figure class="rph"><img src="{{photo}}" alt="{{photoAlt}}" width="800" height="500" loading="lazy" decoding="async"></figure>
+{{/if}}            <p>{{text}}</p>
+{{#if points}}            <ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
+{{/if}}            <div class="btns"><a class="btn btn-acc" href="{{view.q}}" onclick="pick('{{value}}')">Free quote</a><a class="btn btn-line" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div>
+          </div>
+        </details>
+{{/each}}      </div>
+      <figure class="spanel" id="spanel"><img src="{{#if services.panel}}{{services.panel.file}}{{else}}{{images.about.file}}{{/if}}" alt="{{#if services.panel}}{{services.panel.alt}}{{else}}{{images.about.alt}}{{/if}}" width="800" height="600" loading="lazy" decoding="async"><figcaption id="spcap">{{#if services.panel}}{{services.panel.caption}}{{else}}Our work{{/if}}</figcaption></figure>
+    </div>
+{{else}}    <div class="svcs{{#if view.grid}} grid{{/if}}" tabindex="0" role="region" aria-label="Our services, scroll sideways for more">
 {{#each services.items}}      <article class="svc{{#if photo}}{{else}} noimg{{/if}}">
 {{#if photo}}        <img src="{{photo}}" alt="{{photoAlt}}" width="1200" height="900" loading="lazy" decoding="async">
 {{else}}        <i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>
@@ -656,6 +712,7 @@ footer .ci .ic{width:15px;height:15px}
       </article>
 {{/each}}    </div>
     {{#if view.grid}}{{else}}<p class="swipe" aria-hidden="true">Swipe for more services →</p>{{/if}}
+{{/if}}
   </div>
 </section>{{/if}}
 
@@ -1036,5 +1093,16 @@ document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()
 })();
 </script>
 <script>/* review mode: ?review=<key> (see public/review.js) */(function(){try{var k=new URLSearchParams(location.search).get("review");if(k)localStorage.setItem("mbn-review",k);if(k||localStorage.getItem("mbn-review")){var s=document.createElement("script");s.src="/review.js";s.defer=true;document.head.appendChild(s)}}catch(e){}})()</script>
+<script>
+/* services.rows: one row open at a time; on wide screens the photo beside the rows follows the open one */
+(function(){var rows=document.querySelectorAll('.srow'),pan=document.getElementById('spanel'),img=pan&&pan.querySelector('img'),cap=document.getElementById('spcap');if(!rows.length)return;
+  var base=img?{src:img.getAttribute('src'),alt:img.alt,cap:cap.textContent}:null;
+  var ready={};rows.forEach(function(r){var p=r.getAttribute('data-photo');if(p){var i=new Image();i.onload=function(){ready[p]=true};i.src=p}});
+  var want=null;
+  function swap(p,alt){if(img.getAttribute('src')===p)return;img.style.opacity='0';var go=function(){if(want!==p)return;img.src=p;img.alt=alt||'';requestAnimationFrame(function(){img.style.opacity='1'})};want=p;if(ready[p])go();else{var i=new Image();i.onload=function(){ready[p]=true;go()};i.onerror=go;i.src=p}}
+  function show(r){if(!img)return;var p=r&&r.getAttribute('data-photo');if(p){swap(p,'');cap.textContent=r.getAttribute('data-cap')||''}else if(base){swap(base.src,base.alt);cap.textContent=base.cap}}
+  rows.forEach(function(r){r.addEventListener('toggle',function(){if(r.open){rows.forEach(function(o){if(o!==r)o.open=false});show(r)}})});
+  var first=[].filter.call(rows,function(r){return r.open})[0];if(first)show(first)})();
+</script>
 </body>
 </html>

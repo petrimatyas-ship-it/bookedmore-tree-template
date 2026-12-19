@@ -25,11 +25,12 @@ resolves every picture field below.
 Data, every value already HTML-escaped:
 
 - `slug`, `name`, `tagline`, `seo { title, description }`, `icons`, `phone { display, tel }`, optional `phone2`, `timezone`
-- optional `style: "direct"`: for trades that should read plain and practical (a tree service): small rounded corners (5px) on boxes, buttons and photos with full-width bars square, and blunt contractor type in place of the serif: heavy condensed capitals (Barlow Condensed) for headings, buttons, labels and the menu, and a firm Barlow body
+- optional `style: "direct"`: for trades that should read plain and practical (a tree service, a roofer): one pale page tinted from the brand colour with white boxes and a thin line around them, rounded corners (10px) on boxes, buttons and photos with full-width bars square, a white phone bar, no frame around the why photo, and contractor type in place of the serif: heavy condensed capitals (Barlow Condensed) for the h1 and h2 only, bold mixed-case Barlow for everything else (buttons, labels, h3, stats, menu)
 - optional `colors { acc, accD, accL, cream }`: their brand colour in place of the gold (accent, its dark shade, a light tint, the section background), e.g. a tree service's forest green
 - `images.heroLogo` (round, header and footer), `images.hero` (optional `position`), `images.heroMobile` (optional: a different photo for the hero on phones, up to 700px wide, usually an upright one; optional `position`), `images.about`, `images.about2`
 - `hero { kicker, h1, lead }`, `stats[{ big, acc, label }]` (four, or two when only two are strong: the box then shows the two, centred; `acc` is the gold part, may be empty)
 - `services { eyebrow, h2, intro, items[{ value, icon, title, text, photo, photoAlt }] }`: a card with a `photo` shows it; without one, a cream card with the icon (`leaf`, `sprout`, `scissors`, `tree`, `snow`, `drop`, `fence`, …)
+- optional `services.rows: true`: the painting page's layout instead of the swipe cards: rows that open one at a time (icon, title, optional `tag` line, plus button), each with its photo, text, optional `points[]` and the two buttons; on wide screens a sticky photo beside the rows swaps to the open row's photo (`services.panel { file, alt, caption }`, else `images.about`). Use it when a business has six or more services, or good photos worth showing big
 - `steps { eyebrow, h2, intro, items[{ title, text, href? }] }` (four). Each step's
   arrow and title are a link: `href` (`tel:…` for "call or text", `#services`,
   `#work`, `#reviews`…), or the quote form when left out
