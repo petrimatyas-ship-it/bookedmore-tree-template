@@ -67,15 +67,20 @@ export async function POST(request: Request) {
     return no("Send JSON.", 400);
   }
   const upscale = body.kind === "upscale";
+  // kind "logo" with `image`: a rough cutout of the business's real logo (from a flyer, a photo)
+  // redrawn clean, same shapes and lettering, on a transparent background
+  const cleanLogo = body.kind === "logo" && typeof body.image === "string";
   const subject = typeof body.subject === "string" ? body.subject.trim().slice(0, 600) : "";
   if (!upscale && subject.length < 8) return no("Say what the picture shows (subject).", 400);
-  const input = upscale && typeof body.image === "string" ? Buffer.from(body.image.replace(/^data:[^,]*,/, ""), "base64") : null;
-  if (upscale && (!input || input.length < 1000 || input.length > 3_000_000)) return no("Send the picture to upscale as base64 (image), under 3 MB.", 400);
+  const input = (upscale || cleanLogo) && typeof body.image === "string" ? Buffer.from(body.image.replace(/^data:[^,]*,/, ""), "base64") : null;
+  if ((upscale || cleanLogo) && (!input || input.length < 1000 || input.length > 3_000_000)) return no("Send the picture as base64 (image), under 3 MB.", 400);
   const size = typeof body.size === "string" && SIZES.has(body.size) ? body.size : "1536x1024";
   // kind "logo": a flat logo on a transparent background, for a business that has none; else a photo
   const logo = body.kind === "logo";
   const prompt = upscale
     ? `Reproduce this exact photograph at a higher resolution. Same scene, same framing, same objects, same dirt, stains, colours and light: change nothing, add nothing, remove nothing. Only sharper and more detailed, as if taken with a better camera.${subject ? ` The photo shows ${subject}.` : ""}`
+    : cleanLogo
+    ? `Redraw this exact logo clean: the same shapes, the same lettering, the same colours and layout, nothing added, nothing removed, nothing reworded. Crisp edges, flat and sharp like the original vector file. Nothing but the logo, centered, on a fully transparent background: no background scene, no photo, no texture, no shadow.${subject ? ` The logo: ${subject}.` : ""}`
     : logo
     ? `Logo design: ${subject}. Flat vector style, clean shapes, bold and legible, professional like a real company's logo. Nothing but the logo, centered, on a fully transparent background. No mockup, no photo, no shadow, no extra text, no watermark.`
     : `Realistic photo, ${size === "1024x1536" ? "portrait" : "landscape"}: ${subject}. Natural colors, sharp focus, the light of a real job site. No text, no lettering, no logos, no brand names, no license plates, no people's faces.`;
@@ -86,15 +91,19 @@ export async function POST(request: Request) {
   for (const model of new Set(list.filter((m): m is string => Boolean(m)))) {
     tried.push(model);
     const isDalle = model.startsWith("dall-e");
-    if (upscale && isDalle) continue;
-    if (upscale && input) {
+    if ((upscale || cleanLogo) && isDalle) continue;
+    if ((upscale || cleanLogo) && input) {
       const fd = new FormData();
       fd.append("model", model);
-      fd.append("image", new Blob([new Uint8Array(input)], { type: "image/jpeg" }), "in.jpg");
+      fd.append("image", new Blob([new Uint8Array(input)], { type: cleanLogo ? "image/png" : "image/jpeg" }), cleanLogo ? "in.png" : "in.jpg");
       fd.append("prompt", prompt);
       fd.append("size", size);
-      fd.append("quality", ["low", "medium", "high"].includes(quality) ? quality : "medium");
+      fd.append("quality", cleanLogo ? "high" : ["low", "medium", "high"].includes(quality) ? quality : "medium");
       fd.append("n", "1");
+      if (cleanLogo) {
+        fd.append("output_format", "png");
+        fd.append("background", "transparent");
+      }
       // the newest models reject input_fidelity; the gpt-image-1 line wants it high to keep the photo as it is
       if (/^gpt-image-1(\b|\.|-)/.test(model)) fd.append("input_fidelity", "high");
       const r = await fetch("https://api.openai.com/v1/images/edits", { method: "POST", headers: { Authorization: `Bearer ${apiKey}` }, body: fd });
