@@ -215,10 +215,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .bapair figcaption.af{background:var(--blue)}
 .svd-g .bapair{margin-top:0}
 @media(max-width:639px){
-.svcs{grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:2px 20px 12px;scroll-padding:0 20px;scrollbar-width:none}
+.svcs{grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:2px 20px 12px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
 .svcs::-webkit-scrollbar{display:none}
-.svc{scroll-snap-align:start}
-.svcs:has(.svc:nth-child(2))+.swipe{display:block;margin-top:6px;font-size:.9rem;font-weight:600;color:var(--muted)}
+.svc{scroll-snap-align:start;scroll-snap-stop:always}
+.svcs:has(.svc:nth-child(2))+.swipe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;font-size:.9rem;font-weight:600;color:var(--muted)}
+.swipe .dots{display:flex;gap:6px}
+.swipe .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
+.swipe .dots i.on{background:var(--blue);transform:scale(1.3)}
 }
 
 /* one blue band */
@@ -456,6 +459,13 @@ footer .btn{margin-top:14px}
 .tile .tic .ic{width:24px;height:24px}
 .tile h3{font-size:1.08rem;color:var(--navy)}
 .tile p{color:var(--soft);margin-top:8px;font-size:.95rem}
+.tile ul{list-style:none;margin-top:12px;display:grid;gap:6px;font-size:.92rem;color:var(--soft)}
+.tile li{display:flex;gap:8px;align-items:flex-start}
+.tile li .ic{color:var(--blue);width:16px;height:16px;margin-top:3px;flex:none}
+.tile.lnk{display:flex;flex-direction:column;color:inherit;text-decoration:none;border-top:4px solid var(--blue);transition:transform .15s,box-shadow .15s}
+.tile.lnk:hover{transform:translateY(-2px);box-shadow:0 16px 30px -22px rgba(18,48,74,.5)}
+.tile.lnk .go{margin-top:auto;padding-top:16px;font-weight:700;color:var(--red);display:inline-flex;align-items:center;gap:6px;font-family:var(--hf)}
+.tile.lnk .go .ic{width:17px;height:17px}
 .nums{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
 @media(min-width:700px){.nums{grid-template-columns:repeat(4,1fr)}}
 .nums div{background:var(--navy);color:#fff;border-radius:6px;padding:20px 14px;text-align:center;min-width:0}
@@ -587,7 +597,7 @@ footer .btn{margin-top:14px}
 {{#if view.home}}{{#if view.services}}<section class="sec" id="services">
   <div class="wrap">
     <div class="sh"><span class="eb">{{services.eyebrow}}</span><h2>{{services.h2a}} <span class="a">{{services.h2b}}</span></h2><p>{{services.intro}}</p></div>
-{{#if services.rows}}    <div class="svg2{{#if services.panel}}{{else}}{{#if images.about}}{{else}} one{{/if}}{{/if}}" id="svg2">
+{{#if services.rowsHome}}    <div class="svg2{{#if services.panel}}{{else}}{{#if images.about}}{{else}} one{{/if}}{{/if}}" id="svg2">
       <div class="srows">
 {{#each services.items}}        <details class="srow"{{#if @first}} open{{/if}}{{#if photo}} data-photo="{{photo}}" data-cap="{{title}}"{{/if}}>
           <summary><span class="si"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span><span class="st"><h3>{{title}}</h3>{{#if tag}}<span class="tg">{{tag}}</span>{{/if}}</span><span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
@@ -611,7 +621,7 @@ footer .btn{margin-top:14px}
 {{/if}}        <div class="svc-l"><a class="more" href="{{view.q}}" onclick="pick('{{value}}')">Get a free estimate <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a><a class="learn" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div>
       </article>
 {{/each}}    </div>
-    <p class="swipe" aria-hidden="true">Swipe for more &rarr;</p>
+    <p class="swipe" aria-hidden="true"><span class="dots"></span><span class="cnt">Swipe for more &rarr;</span></p>
 {{/if}}
   </div>
 </section>{{/if}}{{/if}}
@@ -662,7 +672,7 @@ footer .btn{margin-top:14px}
 {{/each}}{{#if points}}      <ul class="checks">{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
 {{/if}}{{#if list}}      <ul class="names">{{#each list}}<li>{{this}}</li>{{/each}}</ul>
 {{/if}}{{#if pull}}      <blockquote class="pq">“{{pull.text}}”<b>{{pull.name}}</b></blockquote>
-{{/if}}{{#if cards}}      <div class="tiles">{{#each cards}}<div class="tile">{{#if icon}}<span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span>{{/if}}<h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
+{{/if}}{{#if cards}}      <div class="tiles">{{#each cards}}{{#if href}}<a class="tile lnk" href="{{href}}"{{#if pick}} onclick="pick('{{pick}}')"{{/if}}>{{#if icon}}<span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span>{{/if}}<h3>{{title}}</h3><p>{{text}}</p>{{#if points}}<ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>{{/if}}<span class="go">{{#if cta}}{{cta}}{{else}}Get a free estimate{{/if}} <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></a>{{else}}<div class="tile">{{#if icon}}<span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span>{{/if}}<h3>{{title}}</h3><p>{{text}}</p>{{#if points}}<ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>{{/if}}</div>{{/if}}{{/each}}</div>
 {{/if}}    </div>
 {{#if photo}}    <div class="svd-p"><img src="{{photo.file}}" alt="{{photo.alt}}" width="{{photo.width}}" height="{{photo.height}}" loading="lazy" decoding="async"></div>
 {{/if}}{{#if pair}}    <div class="bapair"><figure><img src="{{pair.before.file}}" alt="{{pair.before.alt}}" width="{{pair.before.width}}" height="{{pair.before.height}}" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="{{pair.after.file}}" alt="{{pair.after.alt}}" width="{{pair.after.width}}" height="{{pair.after.height}}" loading="lazy" decoding="async"><figcaption class="af">After</figcaption></figure></div>
@@ -725,7 +735,7 @@ footer .btn{margin-top:14px}
 {{/each}}{{#if points}}      <ul class="checks">{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
 {{/if}}{{#if list}}      <ul class="names">{{#each list}}<li>{{this}}</li>{{/each}}</ul>
 {{/if}}{{#if pull}}      <blockquote class="pq">“{{pull.text}}”<b>{{pull.name}}</b></blockquote>
-{{/if}}{{#if cards}}      <div class="tiles">{{#each cards}}<div class="tile">{{#if icon}}<span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span>{{/if}}<h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
+{{/if}}{{#if cards}}      <div class="tiles">{{#each cards}}{{#if href}}<a class="tile lnk" href="{{href}}"{{#if pick}} onclick="pick('{{pick}}')"{{/if}}>{{#if icon}}<span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span>{{/if}}<h3>{{title}}</h3><p>{{text}}</p>{{#if points}}<ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>{{/if}}<span class="go">{{#if cta}}{{cta}}{{else}}Get a free estimate{{/if}} <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></a>{{else}}<div class="tile">{{#if icon}}<span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span>{{/if}}<h3>{{title}}</h3><p>{{text}}</p>{{#if points}}<ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>{{/if}}</div>{{/if}}{{/each}}</div>
 {{/if}}    </div>
 {{#if photo}}    <div class="svd-p"><img src="{{photo.file}}" alt="{{photo.alt}}" width="{{photo.width}}" height="{{photo.height}}" loading="lazy" decoding="async"></div>
 {{/if}}{{#if pair}}    <div class="bapair"><figure><img src="{{pair.before.file}}" alt="{{pair.before.alt}}" width="{{pair.before.width}}" height="{{pair.before.height}}" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="{{pair.after.file}}" alt="{{pair.after.alt}}" width="{{pair.after.width}}" height="{{pair.after.height}}" loading="lazy" decoding="async"><figcaption class="af">After</figcaption></figure></div>
@@ -778,7 +788,7 @@ footer .btn{margin-top:14px}
 {{/if}}        <div class="svc-l"><a class="more" href="{{view.q}}" onclick="pick('{{value}}')">Get a free estimate <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a><a class="learn" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div>
       </article>
 {{/each}}    </div>
-    <p class="swipe" aria-hidden="true">Swipe for more &rarr;</p>
+    <p class="swipe" aria-hidden="true"><span class="dots"></span><span class="cnt">Swipe for more &rarr;</span></p>
 {{/if}}
   </div>
 </section>{{/if}}{{/if}}
@@ -840,7 +850,7 @@ footer .btn{margin-top:14px}
 {{/each}}{{#if points}}      <ul class="checks">{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
 {{/if}}{{#if list}}      <ul class="names">{{#each list}}<li>{{this}}</li>{{/each}}</ul>
 {{/if}}{{#if pull}}      <blockquote class="pq">“{{pull.text}}”<b>{{pull.name}}</b></blockquote>
-{{/if}}{{#if cards}}      <div class="tiles">{{#each cards}}<div class="tile">{{#if icon}}<span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span>{{/if}}<h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
+{{/if}}{{#if cards}}      <div class="tiles">{{#each cards}}{{#if href}}<a class="tile lnk" href="{{href}}"{{#if pick}} onclick="pick('{{pick}}')"{{/if}}>{{#if icon}}<span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span>{{/if}}<h3>{{title}}</h3><p>{{text}}</p>{{#if points}}<ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>{{/if}}<span class="go">{{#if cta}}{{cta}}{{else}}Get a free estimate{{/if}} <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></a>{{else}}<div class="tile">{{#if icon}}<span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span>{{/if}}<h3>{{title}}</h3><p>{{text}}</p>{{#if points}}<ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>{{/if}}</div>{{/if}}{{/each}}</div>
 {{/if}}    </div>
 {{#if photo}}    <div class="svd-p"><img src="{{photo.file}}" alt="{{photo.alt}}" width="{{photo.width}}" height="{{photo.height}}" loading="lazy" decoding="async"></div>
 {{/if}}{{#if pair}}    <div class="bapair"><figure><img src="{{pair.before.file}}" alt="{{pair.before.alt}}" width="{{pair.before.width}}" height="{{pair.before.height}}" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="{{pair.after.file}}" alt="{{pair.after.alt}}" width="{{pair.after.width}}" height="{{pair.after.height}}" loading="lazy" decoding="async"><figcaption class="af">After</figcaption></figure></div>
@@ -1137,6 +1147,13 @@ document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()
 })();
 </script>
 <script>/* review mode: ?review=<key> (see public/review.js) */(function(){try{var k=new URLSearchParams(location.search).get("review");if(k)localStorage.setItem("mbn-review",k);if(k||localStorage.getItem("mbn-review")){var s=document.createElement("script");s.src="/review.js";s.defer=true;document.head.appendChild(s)}}catch(e){}})()</script>
+<script>
+/* the phone swipe row: a dot per card, the current one lit */
+(function(){document.querySelectorAll('.svcs').forEach(function(row){var hint=row.nextElementSibling;if(!hint||!hint.classList.contains('swipe'))return;var dots=hint.querySelector('.dots'),cnt=hint.querySelector('.cnt');var cards=[].slice.call(row.children);if(cards.length<2)return;
+  dots.innerHTML=cards.map(function(){return '<i></i>'}).join('');var is=dots.querySelectorAll('i');
+  function upd(){var x=row.scrollLeft+row.clientWidth*0.3;var k=0;cards.forEach(function(c,i){if(c.offsetLeft-row.offsetLeft<=x)k=i});is.forEach(function(d,i){d.classList.toggle('on',i===k)});cnt.textContent=(k+1)+' of '+cards.length+(k<cards.length-1?' \u00b7 swipe \u2192':'')}
+  row.addEventListener('scroll',upd,{passive:true});upd()})})();
+</script>
 <script>
 (function(){var rows=document.querySelectorAll('.srow'),pan=document.getElementById('spanel'),img=pan&&pan.querySelector('img'),cap=document.getElementById('spcap');if(!rows.length)return;
   var base=img?{src:img.getAttribute('src'),alt:img.alt,cap:cap.textContent}:null;
