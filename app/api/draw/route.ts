@@ -94,8 +94,9 @@ export async function POST(request: Request) {
       fd.append("prompt", prompt);
       fd.append("size", size);
       fd.append("quality", ["low", "medium", "high"].includes(quality) ? quality : "medium");
-      fd.append("input_fidelity", "high");
       fd.append("n", "1");
+      // the newest models reject input_fidelity; the gpt-image-1 line wants it high to keep the photo as it is
+      if (/^gpt-image-1(\b|\.|-)/.test(model)) fd.append("input_fidelity", "high");
       const r = await fetch("https://api.openai.com/v1/images/edits", { method: "POST", headers: { Authorization: `Bearer ${apiKey}` }, body: fd });
       if (!r.ok) {
         const why = await missingModel(r);
