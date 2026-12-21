@@ -421,3 +421,5 @@ Always end with a report (`node scripts/site-kit/report.mjs <report url> '<json>
 
 A report must answer 200. Then finish with two lines: the link and the
 warnings.
+
+- `chat.greeting` and `chat.suggestions[].label` are plain text put into the chat by script: never HTML-escape them (no `&amp;`, no `&#x27;`), or the visitor sees the code.

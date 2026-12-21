@@ -918,7 +918,7 @@ async function quote(e,id){
 
 /* site assistant: real replies from /api/chat */
 const PHONE={{json phone.display}};
-const GREETING={{json chat.greeting}};
+const GREETING=(s=>{const t=document.createElement('textarea');t.innerHTML=s;return t.value})({{json chat.greeting}});
 const chatLog=[{role:'assistant',content:GREETING}];
 let busy=false,leadShown=false,replies=0;
 const REPLY_LIMIT=3;
