@@ -175,6 +175,44 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 @media(hover:hover){.svc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(18,48,74,.12)}.svc.svp:hover .svc-ph img{transform:scale(1.04)}.svc-ph img{transition:transform .4s}}
 /* phones: the services in one row to swipe, the next card peeking in, so the photos below stay close */
 .swipe{display:none}
+/* services.rows: rows that open one at a time (the painting page's layout); on wide screens a sticky photo beside them follows the open row */
+.svg2{display:grid;gap:28px;margin-top:28px;align-items:start}
+@media(min-width:900px){.svg2{grid-template-columns:1.05fr .95fr;gap:44px}.svg2.one{grid-template-columns:1fr;max-width:780px;margin-left:auto;margin-right:auto}}
+.svg2>*{min-width:0}
+.srow{background:#fff;border:1px solid var(--line);border-radius:6px;margin-bottom:10px;transition:box-shadow .15s,border-color .15s}
+.srow[open]{box-shadow:0 18px 40px -30px rgba(18,48,74,.45);border-color:var(--blue)}
+.srow summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:15px 16px}
+.srow summary::-webkit-details-marker{display:none}
+.srow .si{width:46px;height:46px;border-radius:6px;display:grid;place-items:center;background:var(--sky);color:var(--blue);flex:none}
+.srow .si .ic{width:24px;height:24px}
+.srow .st{flex:1;min-width:0}
+.srow h3{font-size:1.12rem;color:var(--navy)}
+.srow .tg{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+.srow .pl{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--navy);color:var(--navy);display:grid;place-items:center;flex:none;transition:transform .2s}
+.srow .pl .ic{width:16px;height:16px}
+.srow[open] .pl{transform:rotate(45deg);border-color:var(--red);color:var(--red)}
+.srow .sb{padding:0 16px 18px}
+.srow .sb p{color:var(--soft)}
+.srow .sb ul{list-style:none;margin-top:12px;display:grid;gap:8px 18px;font-size:.95rem;color:var(--soft)}
+@media(min-width:600px){.srow .sb ul{grid-template-columns:1fr 1fr}}
+.srow .sb li{display:flex;gap:8px;align-items:flex-start}
+.srow .sb li .ic{color:var(--blue);width:17px;height:17px;margin-top:4px;flex:none}
+.srow .svc-l{margin-top:16px;padding-top:0}
+.srow .svc-l .btn{min-height:44px;padding:10px 18px;font-size:.95rem}
+.srow .rph{margin:0 0 14px;border-radius:6px;overflow:hidden;aspect-ratio:16/10;background:var(--sky)}
+.srow .rph img{width:100%;height:100%;object-fit:cover}
+@media(min-width:900px){.svg2:not(.one) .srow .rph{display:none}}
+.spanel{display:none;position:sticky;top:90px;border-radius:6px;overflow:hidden;aspect-ratio:4/3;background:var(--sky);margin:0}
+.spanel img{width:100%;height:100%;object-fit:cover;transition:opacity .2s}
+.spanel figcaption{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:6px;padding:9px 13px;font-weight:700;color:var(--navy);box-shadow:0 10px 30px -14px rgba(18,48,74,.5);font-size:.92rem}
+@media(min-width:900px){.svg2:not(.one) .spanel{display:block}}
+/* a before/after pair in a page section: two framed photos with a label each */
+.bapair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.bapair figure{margin:0;position:relative;border-radius:6px;overflow:hidden;background:var(--sky);border:1px solid var(--line)}
+.bapair img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.bapair figcaption{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font:700 .72rem/1 var(--hf);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px}
+.bapair figcaption.af{background:var(--blue)}
+.svd-g .bapair{margin-top:0}
 @media(max-width:639px){
 .svcs{grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:2px 20px 12px;scroll-padding:0 20px;scrollbar-width:none}
 .svcs::-webkit-scrollbar{display:none}
@@ -457,6 +495,7 @@ footer .btn{margin-top:14px}
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
 <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
@@ -547,7 +586,21 @@ footer .btn{margin-top:14px}
 {{#if view.home}}{{#if view.services}}<section class="sec" id="services">
   <div class="wrap">
     <div class="sh"><span class="eb">{{services.eyebrow}}</span><h2>{{services.h2a}} <span class="a">{{services.h2b}}</span></h2><p>{{services.intro}}</p></div>
-    <div class="svcs">
+{{#if services.rows}}    <div class="svg2{{#if services.panel}}{{else}}{{#if images.about}}{{else}} one{{/if}}{{/if}}" id="svg2">
+      <div class="srows">
+{{#each services.items}}        <details class="srow"{{#if @first}} open{{/if}}{{#if photo}} data-photo="{{photo}}" data-cap="{{title}}"{{/if}}>
+          <summary><span class="si"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span><span class="st"><h3>{{title}}</h3>{{#if tag}}<span class="tg">{{tag}}</span>{{/if}}</span><span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="sb">
+{{#if photo}}            <figure class="rph"><img src="{{photo}}" alt="" width="800" height="500" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}></figure>
+{{/if}}            <p>{{text}}</p>
+{{#if points}}            <ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
+{{/if}}            <div class="svc-l"><a class="btn btn-red" href="{{view.q}}" onclick="pick('{{value}}')">Get a free estimate <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a><a class="learn" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div>
+          </div>
+        </details>
+{{/each}}      </div>
+      <figure class="spanel" id="spanel"><img src="{{#if services.panel}}{{services.panel.file}}{{else}}{{images.about.file}}{{/if}}" alt="{{#if services.panel}}{{services.panel.alt}}{{else}}{{images.about.alt}}{{/if}}" width="800" height="600" loading="lazy" decoding="async"><figcaption id="spcap">{{#if services.panel}}{{services.panel.caption}}{{else}}Our work{{/if}}</figcaption></figure>
+    </div>
+{{else}}    <div class="svcs">
 {{#each services.items}}      <article class="svc{{#if photo}} svp{{/if}}">
 {{#if photo}}        <figure class="svc-ph"><img src="{{photo}}" alt="" width="800" height="500" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i></figure>
 {{else}}        <i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>
@@ -558,6 +611,7 @@ footer .btn{margin-top:14px}
       </article>
 {{/each}}    </div>
     <p class="swipe" aria-hidden="true">Swipe for more &rarr;</p>
+{{/if}}
   </div>
 </section>{{/if}}{{/if}}
 
@@ -610,6 +664,7 @@ footer .btn{margin-top:14px}
 {{/if}}{{#if cards}}      <div class="tiles">{{#each cards}}<div class="tile">{{#if icon}}<span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span>{{/if}}<h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
 {{/if}}    </div>
 {{#if photo}}    <div class="svd-p"><img src="{{photo.file}}" alt="{{photo.alt}}" width="{{photo.width}}" height="{{photo.height}}" loading="lazy" decoding="async"></div>
+{{/if}}{{#if pair}}    <div class="bapair"><figure><img src="{{pair.before.file}}" alt="{{pair.before.alt}}" width="{{pair.before.width}}" height="{{pair.before.height}}" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="{{pair.after.file}}" alt="{{pair.after.alt}}" width="{{pair.after.width}}" height="{{pair.after.height}}" loading="lazy" decoding="async"><figcaption class="af">After</figcaption></figure></div>
 {{/if}}  </div>
 {{#if photos}}  <div class="wrap"><div class="sgal">
 {{#each photos}}    <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
@@ -631,7 +686,7 @@ footer .btn{margin-top:14px}
 {{#if rating}}      <div class="score"><b>{{rating.score}}</b><div><span class="st" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span><small>{{rating.count}} {{#if reviews.source}}{{reviews.source}}{{else}}Google{{/if}} reviews</small>{{#if links.googleReviews}}<a href="{{links.googleReviews}}" target="_blank" rel="noopener">Read them {{#if reviews.sourceAt}}{{reviews.sourceAt}}{{else}}on Google{{/if}}</a>{{/if}}</div></div>
 {{/if}}    </div>
     <div class="rvs{{#if view.all}} all{{/if}}">
-{{#each reviews.items}}      <figure class="rv"><span class="st" aria-label="5 stars"><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg></span><p>{{text}}</p><figcaption class="who"><span class="av" aria-hidden="true">{{initial}}</span><span><b>{{name}}</b><small>{{#if reviews.source}}{{reviews.source}}{{else}}Google{{/if}} review · {{date}}</small></span></figcaption></figure>
+{{#each reviews.items}}      <figure class="rv"><span class="st" aria-label="5 stars"><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg></span><p>{{text}}</p><figcaption class="who"><span class="av" aria-hidden="true">{{initial}}</span><span><b>{{name}}</b><small>{{#if source}}{{source}}{{else}}{{#if reviews.source}}{{reviews.source}}{{else}}Google{{/if}}{{/if}} review · {{date}}</small></span></figcaption></figure>
 {{/each}}    </div>
 {{#if links.googleWriteReview}}    <div class="rvask">
       <span class="rs" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span>
@@ -672,6 +727,7 @@ footer .btn{margin-top:14px}
 {{/if}}{{#if cards}}      <div class="tiles">{{#each cards}}<div class="tile">{{#if icon}}<span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span>{{/if}}<h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
 {{/if}}    </div>
 {{#if photo}}    <div class="svd-p"><img src="{{photo.file}}" alt="{{photo.alt}}" width="{{photo.width}}" height="{{photo.height}}" loading="lazy" decoding="async"></div>
+{{/if}}{{#if pair}}    <div class="bapair"><figure><img src="{{pair.before.file}}" alt="{{pair.before.alt}}" width="{{pair.before.width}}" height="{{pair.before.height}}" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="{{pair.after.file}}" alt="{{pair.after.alt}}" width="{{pair.after.width}}" height="{{pair.after.height}}" loading="lazy" decoding="async"><figcaption class="af">After</figcaption></figure></div>
 {{/if}}  </div>
 {{#if photos}}  <div class="wrap"><div class="sgal">
 {{#each photos}}    <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
@@ -697,7 +753,21 @@ footer .btn{margin-top:14px}
 {{#if view.home}}{{else}}{{#if view.services}}<section class="sec" id="services">
   <div class="wrap">
     <div class="sh"><span class="eb">{{services.eyebrow}}</span><h2>{{services.h2a}} <span class="a">{{services.h2b}}</span></h2><p>{{services.intro}}</p></div>
-    <div class="svcs">
+{{#if services.rows}}    <div class="svg2{{#if services.panel}}{{else}}{{#if images.about}}{{else}} one{{/if}}{{/if}}" id="svg2">
+      <div class="srows">
+{{#each services.items}}        <details class="srow"{{#if @first}} open{{/if}}{{#if photo}} data-photo="{{photo}}" data-cap="{{title}}"{{/if}}>
+          <summary><span class="si"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span><span class="st"><h3>{{title}}</h3>{{#if tag}}<span class="tg">{{tag}}</span>{{/if}}</span><span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="sb">
+{{#if photo}}            <figure class="rph"><img src="{{photo}}" alt="" width="800" height="500" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}></figure>
+{{/if}}            <p>{{text}}</p>
+{{#if points}}            <ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
+{{/if}}            <div class="svc-l"><a class="btn btn-red" href="{{view.q}}" onclick="pick('{{value}}')">Get a free estimate <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a><a class="learn" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div>
+          </div>
+        </details>
+{{/each}}      </div>
+      <figure class="spanel" id="spanel"><img src="{{#if services.panel}}{{services.panel.file}}{{else}}{{images.about.file}}{{/if}}" alt="{{#if services.panel}}{{services.panel.alt}}{{else}}{{images.about.alt}}{{/if}}" width="800" height="600" loading="lazy" decoding="async"><figcaption id="spcap">{{#if services.panel}}{{services.panel.caption}}{{else}}Our work{{/if}}</figcaption></figure>
+    </div>
+{{else}}    <div class="svcs">
 {{#each services.items}}      <article class="svc{{#if photo}} svp{{/if}}">
 {{#if photo}}        <figure class="svc-ph"><img src="{{photo}}" alt="" width="800" height="500" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i></figure>
 {{else}}        <i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>
@@ -708,6 +778,7 @@ footer .btn{margin-top:14px}
       </article>
 {{/each}}    </div>
     <p class="swipe" aria-hidden="true">Swipe for more &rarr;</p>
+{{/if}}
   </div>
 </section>{{/if}}{{/if}}
 
@@ -748,7 +819,7 @@ footer .btn{margin-top:14px}
 {{#if rating}}      <div class="score"><b>{{rating.score}}</b><div><span class="st" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span><small>{{rating.count}} {{#if reviews.source}}{{reviews.source}}{{else}}Google{{/if}} reviews</small>{{#if links.googleReviews}}<a href="{{links.googleReviews}}" target="_blank" rel="noopener">Read them {{#if reviews.sourceAt}}{{reviews.sourceAt}}{{else}}on Google{{/if}}</a>{{/if}}</div></div>
 {{/if}}    </div>
     <div class="rvs{{#if view.all}} all{{/if}}">
-{{#each reviews.items}}      <figure class="rv"><span class="st" aria-label="5 stars"><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg></span><p>{{text}}</p><figcaption class="who"><span class="av" aria-hidden="true">{{initial}}</span><span><b>{{name}}</b><small>{{#if reviews.source}}{{reviews.source}}{{else}}Google{{/if}} review · {{date}}</small></span></figcaption></figure>
+{{#each reviews.items}}      <figure class="rv"><span class="st" aria-label="5 stars"><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg></span><p>{{text}}</p><figcaption class="who"><span class="av" aria-hidden="true">{{initial}}</span><span><b>{{name}}</b><small>{{#if source}}{{source}}{{else}}{{#if reviews.source}}{{reviews.source}}{{else}}Google{{/if}}{{/if}} review · {{date}}</small></span></figcaption></figure>
 {{/each}}    </div>
 {{#if links.googleWriteReview}}    <div class="rvask">
       <span class="rs" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span>
@@ -771,6 +842,7 @@ footer .btn{margin-top:14px}
 {{/if}}{{#if cards}}      <div class="tiles">{{#each cards}}<div class="tile">{{#if icon}}<span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span>{{/if}}<h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
 {{/if}}    </div>
 {{#if photo}}    <div class="svd-p"><img src="{{photo.file}}" alt="{{photo.alt}}" width="{{photo.width}}" height="{{photo.height}}" loading="lazy" decoding="async"></div>
+{{/if}}{{#if pair}}    <div class="bapair"><figure><img src="{{pair.before.file}}" alt="{{pair.before.alt}}" width="{{pair.before.width}}" height="{{pair.before.height}}" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure><figure><img src="{{pair.after.file}}" alt="{{pair.after.alt}}" width="{{pair.after.width}}" height="{{pair.after.height}}" loading="lazy" decoding="async"><figcaption class="af">After</figcaption></figure></div>
 {{/if}}  </div>
 {{#if photos}}  <div class="wrap"><div class="sgal">
 {{#each photos}}    <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
@@ -1064,5 +1136,15 @@ document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()
 })();
 </script>
 <script>/* review mode: ?review=<key> (see public/review.js) */(function(){try{var k=new URLSearchParams(location.search).get("review");if(k)localStorage.setItem("mbn-review",k);if(k||localStorage.getItem("mbn-review")){var s=document.createElement("script");s.src="/review.js";s.defer=true;document.head.appendChild(s)}}catch(e){}})()</script>
+<script>
+(function(){var rows=document.querySelectorAll('.srow'),pan=document.getElementById('spanel'),img=pan&&pan.querySelector('img'),cap=document.getElementById('spcap');if(!rows.length)return;
+  var base=img?{src:img.getAttribute('src'),alt:img.alt,cap:cap.textContent}:null;
+  var ready={};rows.forEach(function(r){var p=r.getAttribute('data-photo');if(p){var i=new Image();i.onload=function(){ready[p]=true};i.src=p}});
+  var want=null;
+  function swap(p,alt){if(!img||img.getAttribute('src')===p)return;img.style.opacity='0';var go=function(){if(want!==p)return;img.src=p;img.alt=alt||'';requestAnimationFrame(function(){img.style.opacity='1'})};want=p;if(ready[p])go();else{var i=new Image();i.onload=function(){ready[p]=true;go()};i.onerror=go;i.src=p}}
+  function show(r){if(!img)return;var p=r&&r.getAttribute('data-photo');if(p){swap(p,'');cap.textContent=r.getAttribute('data-cap')||''}else if(base){swap(base.src,base.alt);cap.textContent=base.cap}}
+  rows.forEach(function(r){r.addEventListener('toggle',function(){if(r.open){rows.forEach(function(o){if(o!==r)o.open=false});show(r)}})});
+  var first=[].filter.call(rows,function(r){return r.open})[0];if(first)show(first)})();
+</script>
 </body>
 </html>
