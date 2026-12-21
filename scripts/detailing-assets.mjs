@@ -38,6 +38,8 @@ export function resolveAssets(data) {
   // a full site's other pages (scripts/site-pages.mjs): more work photos, page heads, service pages
   for (const g of d.gallery?.more ?? []) g.file = full(base, g.file);
   for (const h of Object.values(d.pageHeads ?? {})) if (h?.photo?.file) h.photo.file = full(base, h.photo.file);
+  // the home page's before/after pairs (pressure-washing `proof`)
+  for (const it of d.proof?.items ?? []) for (const k of ["before", "after"]) if (it?.pair?.[k]?.file) it.pair[k].file = full(base, it.pair[k].file);
   for (const g of d.gallery?.groups ?? []) for (const ph of g.photos ?? []) ph.file = full(base, ph.file);
   if (d.area?.map?.file) d.area.map.file = full(base, d.area.map.file);
   for (const b of d.badges?.items ?? []) if (b?.file) b.file = full(base, b.file);
