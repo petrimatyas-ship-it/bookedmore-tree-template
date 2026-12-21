@@ -15,6 +15,15 @@ export function ownDomainSlug(request: Request): string | null {
   return map[ownHost(request)] ?? null;
 }
 
+/**
+ * A stored site's data as rendered on its own host: `ownDomain` drops the /<slug>
+ * prefix and the sales bar, `ownUrl` (https://www.tgpaint.com) is what the page's
+ * canonical link and its structured data name instead of the demo address.
+ */
+export function ownSiteData(request: Request, data: Record<string, unknown>): Record<string, unknown> {
+  return { ...data, ownDomain: true, ownUrl: `https://${ownHost(request)}` };
+}
+
 /** The headers a stored site's page goes out with: never indexed at demo.morebookednow.com, indexed on its own host. */
 export function pageHeaders(onOwnHost: boolean): Record<string, string> {
   // on its own host the page is the customer's real site: kept at the edge near each visitor for

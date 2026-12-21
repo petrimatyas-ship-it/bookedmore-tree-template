@@ -65,6 +65,16 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
   // The templates keep a preview out of Google; on its own domain the page is the customer's real
   // site and may be indexed (19 December 2026: tgpaint.com went live still carrying "noindex").
   if (viewed.ownDomain) html = html.replace(/<meta name="robots" content="noindex, nofollow">/g, '<meta name="robots" content="index, follow">');
+  // On its own host the page names that host: a canonical link for the page, and the business's
+  // structured data points at the real site, not the demo address it was built with.
+  const ownUrl = viewed.ownDomain && typeof viewed.ownUrl === "string" ? viewed.ownUrl.replace(/\/$/, "") : "";
+  if (ownUrl) {
+    const canonical = `<link rel="canonical" href="${ownUrl}${path ? `/${path.replace(/^\/+|\/+$/g, "")}` : ""}">`;
+    html = html.replace('<meta name="robots" content="index, follow">', (m) => `${m}\n${canonical}`);
+    html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, (block) =>
+      block.replace(/https:\/\/demo\.morebookednow\.com\/[a-z0-9-]+/g, ownUrl)
+    );
+  }
   // A preview asks for a thumbs up or down (lib/thumbs-bar.ts); a site on its own domain does not.
   const slug = typeof viewed.slug === "string" ? viewed.slug : "";
   return viewed.ownDomain || !slug || !html.includes("</body>") ? html : html.replace("</body>", thumbsBar(slug) + "</body>");
