@@ -48,6 +48,8 @@ export function resolveAssets(data) {
     for (const s of x?.sections ?? []) {
       if (s?.photo?.file) s.photo.file = full(base, s.photo.file);
       for (const ph of s?.photos ?? []) ph.file = full(base, ph.file);
+      // a before/after pair in a section (pressure-washing)
+      for (const k of ["before", "after"]) if (s?.pair?.[k]?.file) s.pair[k].file = full(base, s.pair[k].file);
     }
   }
   for (const s of d.services?.items ?? []) {
