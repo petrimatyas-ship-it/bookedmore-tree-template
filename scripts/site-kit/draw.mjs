@@ -1,5 +1,7 @@
 // node scripts/site-kit/draw.mjs <out.jpg> "<what the picture shows>" [portrait]
 // node scripts/site-kit/draw.mjs <out.png> "<the logo: name, trade, colours, the mark>" logo
+// node scripts/site-kit/draw.mjs <out.png> "<the logo, or ->" logo <rough-cutout.png>
+//   (the business's own logo, cut roughly from a flyer or a photo, redrawn clean on a transparent background)
 // node scripts/site-kit/draw.mjs <out.png> "<what the photo shows, or ->" upscale <in.jpg> [portrait|square]
 //   (the same photo at a higher resolution, for a business's own small pictures; through the demo site only)
 //   (a flat logo on a transparent background, for a business with no logo of its own; through the demo site only)
@@ -14,9 +16,11 @@ const subject = subject0 === "-" ? "" : subject0;
 const k = (process.env.OPENAI_API_KEY || "").trim();
 const quality = (process.env.SITE_MAKER_IMAGE_QUALITY || "low").trim().toLowerCase();
 const up = shape === "upscale";
-const size = (up ? inShape : shape) === "portrait" ? "1024x1536" : (up ? inShape : shape) === "square" ? "1024x1024" : "1536x1024";
+// `logo` with a file after it: that rough logo cutout, redrawn clean on a transparent background
+const cleanLogo = shape === "logo" && Boolean(inFile);
+const size = cleanLogo ? "1024x1024" : (up ? inShape : shape) === "portrait" ? "1024x1536" : (up ? inShape : shape) === "square" ? "1024x1024" : "1536x1024";
 const kind = shape === "logo" ? "logo" : up ? "upscale" : "photo";
-const image = up ? (await import("node:fs")).readFileSync(inFile).toString("base64") : undefined;
+const image = up || cleanLogo ? (await import("node:fs")).readFileSync(inFile).toString("base64") : undefined;
 if (!k) {
   const key = (process.env.SITE_MAKER_KEY || "").trim();
   if (!key) {
