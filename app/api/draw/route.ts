@@ -8,6 +8,10 @@ import { siteMakerKeyOk } from "@/lib/site-maker-key";
  * builder needs no OpenAI key of its own: `POST { subject, size? }` with
  * `Authorization: Bearer <SITE_MAKER_KEY>` answers the JPEG bytes. The model
  * is walked like the chat's: the first one the key can use is kept.
+ *
+ * `kind: "upscale"` with `image` (a base64 JPEG or PNG, under 3 MB) asks the
+ * image editor for the same photo at a higher resolution: for a business's own
+ * small pictures (an Instagram collage cut in half) that must stay what they are.
  */
 
 export const maxDuration = 120;
@@ -56,18 +60,23 @@ export async function POST(request: Request) {
   if (!siteMakerKeyOk(request.headers.get("authorization"))) return no("Not allowed.", 403);
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   if (!apiKey) return no("OPENAI_API_KEY is not set.", 500);
-  let body: { subject?: unknown; size?: unknown; kind?: unknown };
+  let body: { subject?: unknown; size?: unknown; kind?: unknown; image?: unknown };
   try {
     body = await request.json();
   } catch {
     return no("Send JSON.", 400);
   }
+  const upscale = body.kind === "upscale";
   const subject = typeof body.subject === "string" ? body.subject.trim().slice(0, 600) : "";
-  if (subject.length < 8) return no("Say what the picture shows (subject).", 400);
+  if (!upscale && subject.length < 8) return no("Say what the picture shows (subject).", 400);
+  const input = upscale && typeof body.image === "string" ? Buffer.from(body.image.replace(/^data:[^,]*,/, ""), "base64") : null;
+  if (upscale && (!input || input.length < 1000 || input.length > 3_000_000)) return no("Send the picture to upscale as base64 (image), under 3 MB.", 400);
   const size = typeof body.size === "string" && SIZES.has(body.size) ? body.size : "1536x1024";
   // kind "logo": a flat logo on a transparent background, for a business that has none; else a photo
   const logo = body.kind === "logo";
-  const prompt = logo
+  const prompt = upscale
+    ? `Reproduce this exact photograph at a higher resolution. Same scene, same framing, same objects, same dirt, stains, colours and light: change nothing, add nothing, remove nothing. Only sharper and more detailed, as if taken with a better camera.${subject ? ` The photo shows ${subject}.` : ""}`
+    : logo
     ? `Logo design: ${subject}. Flat vector style, clean shapes, bold and legible, professional like a real company's logo. Nothing but the logo, centered, on a fully transparent background. No mockup, no photo, no shadow, no extra text, no watermark.`
     : `Realistic photo, ${size === "1024x1536" ? "portrait" : "landscape"}: ${subject}. Natural colors, sharp focus, the light of a real job site. No text, no lettering, no logos, no brand names, no license plates, no people's faces.`;
   const quality = (process.env.SITE_MAKER_IMAGE_QUALITY || "medium").trim().toLowerCase();
@@ -77,6 +86,37 @@ export async function POST(request: Request) {
   for (const model of new Set(list.filter((m): m is string => Boolean(m)))) {
     tried.push(model);
     const isDalle = model.startsWith("dall-e");
+    if (upscale && isDalle) continue;
+    if (upscale && input) {
+      const fd = new FormData();
+      fd.append("model", model);
+      fd.append("image", new Blob([new Uint8Array(input)], { type: "image/jpeg" }), "in.jpg");
+      fd.append("prompt", prompt);
+      fd.append("size", size);
+      fd.append("quality", ["low", "medium", "high"].includes(quality) ? quality : "medium");
+      fd.append("input_fidelity", "high");
+      fd.append("n", "1");
+      const r = await fetch("https://api.openai.com/v1/images/edits", { method: "POST", headers: { Authorization: `Bearer ${apiKey}` }, body: fd });
+      if (!r.ok) {
+        const why = await missingModel(r);
+        if (why) {
+          skipped[model] = why;
+          continue;
+        }
+        // a model that cannot edit, or rejects the fidelity flag: try the next one
+        const text = (await r.text().catch(() => "")).slice(0, 300);
+        if (r.status === 400) {
+          skipped[model] = text;
+          continue;
+        }
+        return NextResponse.json({ error: `OpenAI ${r.status}: ${text}`, model, tried, skipped }, { status: 502 });
+      }
+      const data = (await r.json()) as { data?: { b64_json?: string }[] };
+      const b64 = data.data?.[0]?.b64_json;
+      if (!b64) return NextResponse.json({ error: "OpenAI sent no picture.", model, tried, skipped }, { status: 502 });
+      working = model;
+      return new NextResponse(new Uint8Array(Buffer.from(b64, "base64")), { status: 200, headers: { "Content-Type": "image/png", "X-Model": model, "Cache-Control": "no-store" } });
+    }
     const req = isDalle
       ? { model, prompt, size: size === "1024x1536" ? "1024x1792" : size === "1024x1024" ? "1024x1024" : "1792x1024", n: 1 }
       : logo

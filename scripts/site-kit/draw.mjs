@@ -1,5 +1,7 @@
 // node scripts/site-kit/draw.mjs <out.jpg> "<what the picture shows>" [portrait]
 // node scripts/site-kit/draw.mjs <out.png> "<the logo: name, trade, colours, the mark>" logo
+// node scripts/site-kit/draw.mjs <out.png> "<what the photo shows, or ->" upscale <in.jpg> [portrait|square]
+//   (the same photo at a higher resolution, for a business's own small pictures; through the demo site only)
 //   (a flat logo on a transparent background, for a business with no logo of its own; through the demo site only)
 // A last-resort picture from OpenAI's image model, for a service card none of their photos fits. Never for
 // the hero, the work gallery or the about section, at most five a site, and every one named in the report's
@@ -7,11 +9,14 @@
 // which holds the OpenAI key; with OPENAI_API_KEY set here it asks OpenAI directly instead
 // (quality SITE_MAKER_IMAGE_QUALITY, low by default, about $0.005 each).
 import { writeFileSync } from "node:fs";
-const [out, subject, shape] = process.argv.slice(2);
+const [out, subject0, shape, inFile, inShape] = process.argv.slice(2);
+const subject = subject0 === "-" ? "" : subject0;
 const k = (process.env.OPENAI_API_KEY || "").trim();
 const quality = (process.env.SITE_MAKER_IMAGE_QUALITY || "low").trim().toLowerCase();
-const size = shape === "portrait" ? "1024x1536" : "1536x1024";
-const kind = shape === "logo" ? "logo" : "photo";
+const up = shape === "upscale";
+const size = (up ? inShape : shape) === "portrait" ? "1024x1536" : (up ? inShape : shape) === "square" ? "1024x1024" : "1536x1024";
+const kind = shape === "logo" ? "logo" : up ? "upscale" : "photo";
+const image = up ? (await import("node:fs")).readFileSync(inFile).toString("base64") : undefined;
 if (!k) {
   const key = (process.env.SITE_MAKER_KEY || "").trim();
   if (!key) {
@@ -22,7 +27,7 @@ if (!k) {
   const r = await fetch(`${origin}/api/draw`, {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ subject, size, kind }),
+    body: JSON.stringify({ subject, size, kind, image }),
   });
   if (!r.ok) {
     console.log("No picture:", r.status, (await r.text()).slice(0, 300));
