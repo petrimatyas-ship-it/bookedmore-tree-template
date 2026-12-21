@@ -36,7 +36,8 @@ Data, every value already HTML-escaped:
 - optional `colors { blue, blueD, sky, cta, ctaD, navy?, navyD? }`: their brand colours in place of the blue and the red buttons (`navy`/`navyD` replace the dark navy of headings and the footer, for a brand that is not blue; `heroAccent` replaces the light blue of the hero's small line and highlighted words); optional `logoWide: true` for a wide logo that already says the name (the name beside it is then left out, kept for screen readers)
 - optional `phone2 { display, tel }`, a second line beside the call and text cards
 - optional whole site, as on the landscaping page: `pages: true` with `services.items[].page`, `gallery.more` or `gallery.groups[{ title, intro?, photos[] }]` (the gallery page), `pageHeads`, and `extraPages[{ slug, nav?, title, lead, photo, sections[{ eyebrow?, h2, paras[], points[], list[], photo?, photos[], alt? }] }]` for pages of their own (commercial work, soft wash vs pressure wash); see `scripts/site-pages.mjs`
-- `links { googleReviews, googleWriteReview }`, `footer { about, year, copyNote }`, `chat { greeting, suggestions[{ label, q }] }`
+- optional `why { eyebrow, h2a, h2b, intro?, items[{ icon, title, text }], stats[{ n, label }] }` (tiles and a dark numbers strip on the home and about pages), `badges { eyebrow, h2a, h2b, intro?, items[{ file, alt, caption, width, height }] }` (memberships, platforms, payment: only what is true of them, on the home and about pages), and `pageHeads[key].sections` / `.after` (sections with `pull { text, name }` quotes and `cards[{ icon, title, text }]` tiles, as the painting page has)
+- `links { googleReviews, googleWriteReview }", `footer { about, year, copyNote }`, `chat { greeting, suggestions[{ label, q }] }`
 - `assistant { trade, description, serviceAreas, services, knowledge, intake, example, priceDepends }`
 
 Their own photos only, never stock. Many of these businesses' own sites

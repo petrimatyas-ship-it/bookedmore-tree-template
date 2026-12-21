@@ -406,6 +406,27 @@ footer .btn{margin-top:14px}
 .art.alt{background:var(--bg2)}
 .names{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .names li{background:var(--sky);border-left:3px solid var(--blue);padding:10px 14px;font-weight:600;color:var(--navy)}
+/* page sections (pageHeads, extraPages): a pull quote, card tiles, the why tiles with a numbers strip, the badges */
+.pq{margin:22px 0 0;padding:20px 24px;background:#fff;border-left:4px solid var(--red);border:1px solid var(--line);border-left-width:4px;border-left-color:var(--red);border-radius:0 6px 6px 0;font:600 1.1rem/1.5 Inter,sans-serif;color:var(--navy)}
+.pq b{display:block;margin-top:10px;font-size:.86rem;color:var(--muted);font-weight:700}
+.tiles{display:grid;gap:14px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.tile{background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px;min-width:0}
+.tile .tic{width:46px;height:46px;border-radius:6px;background:var(--sky);color:var(--blue);display:grid;place-items:center;margin-bottom:14px}
+.tile .tic .ic{width:24px;height:24px}
+.tile h3{font-size:1.08rem;color:var(--navy)}
+.tile p{color:var(--soft);margin-top:8px;font-size:.95rem}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+@media(min-width:700px){.nums{grid-template-columns:repeat(4,1fr)}}
+.nums div{background:var(--navy);color:#fff;border-radius:6px;padding:20px 14px;text-align:center;min-width:0}
+.nums b{display:block;font:800 clamp(1.7rem,5vw,2.2rem)/1 Inter,sans-serif;color:#fff}
+.nums b i{font-style:normal;color:var(--heroAccent,#8fc5f0)}
+.nums span{display:block;margin-top:8px;font-size:.88rem;color:#d6e3ee}
+.bdgs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.bdgs figure{margin:0;flex:0 0 calc(50% - 6px);max-width:200px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 12px 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;min-height:128px}
+.bdgs img{max-width:100%;max-height:68px;width:auto;height:auto;object-fit:contain}
+.bdgs figcaption{font:700 .78rem/1.3 Inter,sans-serif;color:var(--soft);text-align:center}
+.svd-t .tiles{grid-template-columns:1fr}
+@media(min-width:900px){.svd-g{grid-template-columns:1.1fr .9fr}.svd-t .tiles{grid-template-columns:1fr 1fr}}
 .alinks{display:grid;gap:8px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 .alinks a{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:4px;font-weight:700;color:var(--navy)}
 .alinks a .ic{width:16px;height:16px;color:var(--blue);flex:none}
@@ -583,6 +604,8 @@ footer .btn{margin-top:14px}
 {{#each paras}}      <p>{{this}}</p>
 {{/each}}{{#if points}}      <ul class="checks">{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
 {{/if}}{{#if list}}      <ul class="names">{{#each list}}<li>{{this}}</li>{{/each}}</ul>
+{{/if}}{{#if pull}}      <blockquote class="pq">“{{pull.text}}”<b>{{pull.name}}</b></blockquote>
+{{/if}}{{#if cards}}      <div class="tiles">{{#each cards}}<div class="tile">{{#if icon}}<span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span>{{/if}}<h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
 {{/if}}    </div>
 {{#if photo}}    <div class="svd-p"><img src="{{photo.file}}" alt="{{photo.alt}}" width="{{photo.width}}" height="{{photo.height}}" loading="lazy" decoding="async"></div>
 {{/if}}  </div>
@@ -634,6 +657,40 @@ footer .btn{margin-top:14px}
 {{#if view.home}}{{#if images.about2}}    <div class="ph ph2"><img src="{{images.about2.file}}" alt="{{images.about2.alt}}" width="{{images.about2.width}}" height="{{images.about2.height}}" loading="lazy" decoding="async"></div>
 {{/if}}{{/if}}  </div>
 </section>{{/if}}
+
+{{#if view.mid}}{{#each view.mid.sections}}<section class="sec art{{#if alt}} alt{{/if}}">
+  <div class="wrap{{#if photo}} svd-g{{/if}}">
+    <div class="svd-t">
+{{#if eyebrow}}      <span class="eb">{{eyebrow}}</span>
+{{/if}}      <h2>{{h2}}</h2>
+{{#each paras}}      <p>{{this}}</p>
+{{/each}}{{#if points}}      <ul class="checks">{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
+{{/if}}{{#if list}}      <ul class="names">{{#each list}}<li>{{this}}</li>{{/each}}</ul>
+{{/if}}{{#if pull}}      <blockquote class="pq">“{{pull.text}}”<b>{{pull.name}}</b></blockquote>
+{{/if}}{{#if cards}}      <div class="tiles">{{#each cards}}<div class="tile">{{#if icon}}<span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span>{{/if}}<h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
+{{/if}}    </div>
+{{#if photo}}    <div class="svd-p"><img src="{{photo.file}}" alt="{{photo.alt}}" width="{{photo.width}}" height="{{photo.height}}" loading="lazy" decoding="async"></div>
+{{/if}}  </div>
+{{#if photos}}  <div class="wrap"><div class="sgal">
+{{#each photos}}    <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
+{{/each}}  </div></div>
+{{/if}}</section>
+{{/each}}{{/if}}
+
+{{#if view.why}}{{#if why}}<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sh"><span class="eb">{{why.eyebrow}}</span><h2>{{why.h2a}} <span class="a">{{why.h2b}}</span></h2>{{#if why.intro}}<p>{{why.intro}}</p>{{/if}}</div>
+    <div class="tiles">{{#each why.items}}<div class="tile"><span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span><h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
+{{#if why.stats}}    <div class="nums">{{#each why.stats}}<div><b>{{n}}</b><span>{{label}}</span></div>{{/each}}</div>
+{{/if}}  </div>
+</section>{{/if}}{{/if}}
+
+{{#if view.about}}{{#if badges}}<section class="sec" id="badges">
+  <div class="wrap">
+    <div class="sh" style="text-align:center;margin:0 auto"><span class="eb">{{badges.eyebrow}}</span><h2>{{badges.h2a}} <span class="a">{{badges.h2b}}</span></h2>{{#if badges.intro}}<p>{{badges.intro}}</p>{{/if}}</div>
+    <div class="bdgs">{{#each badges.items}}<figure><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"><figcaption>{{caption}}</figcaption></figure>{{/each}}</div>
+  </div>
+</section>{{/if}}{{/if}}
 
 {{#if view.home}}{{else}}{{#if view.services}}<section class="sec" id="services">
   <div class="wrap">
@@ -698,7 +755,26 @@ footer .btn{margin-top:14px}
     </div>
 {{/if}}  </div>
 </section>
-{{/if}}{{/if}}{{/if}}
+{{/if}}{{/if}}
+
+{{#if view.article2}}{{#each view.article2.sections}}<section class="sec art{{#if alt}} alt{{/if}}">
+  <div class="wrap{{#if photo}} svd-g{{/if}}">
+    <div class="svd-t">
+{{#if eyebrow}}      <span class="eb">{{eyebrow}}</span>
+{{/if}}      <h2>{{h2}}</h2>
+{{#each paras}}      <p>{{this}}</p>
+{{/each}}{{#if points}}      <ul class="checks">{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
+{{/if}}{{#if list}}      <ul class="names">{{#each list}}<li>{{this}}</li>{{/each}}</ul>
+{{/if}}{{#if pull}}      <blockquote class="pq">“{{pull.text}}”<b>{{pull.name}}</b></blockquote>
+{{/if}}{{#if cards}}      <div class="tiles">{{#each cards}}<div class="tile">{{#if icon}}<span class="tic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span>{{/if}}<h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}</div>
+{{/if}}    </div>
+{{#if photo}}    <div class="svd-p"><img src="{{photo.file}}" alt="{{photo.alt}}" width="{{photo.width}}" height="{{photo.height}}" loading="lazy" decoding="async"></div>
+{{/if}}  </div>
+{{#if photos}}  <div class="wrap"><div class="sgal">
+{{#each photos}}    <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
+{{/each}}  </div></div>
+{{/if}}</section>
+{{/each}}{{/if}}{{/if}}
 {{#if view.areaSec}}<section class="sec" id="area">
   <div class="wrap area">
     <div>
