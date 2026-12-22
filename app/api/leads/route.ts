@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { leadAddresses, saveLead } from "@/lib/leads-store";
 import { getDemo, getSite, isExpired } from "@/lib/db";
+import { hasOwnDomain } from "@/lib/own-domains";
 import { prepareAttachments } from "@/lib/attachments-server";
 import type { Attachment } from "@/lib/attachments";
 
@@ -39,9 +40,12 @@ export async function POST(request: Request) {
 
   // A stored site that sends its leads (data.leadsTo): the request goes to the
   // owner inbox and to the business's own addresses. Name and phone are enough.
+  // A site on a domain of its own is real too: without an address of the business
+  // its requests still reach the owner inbox (22 December 2026: tgpaint.com's form
+  // said "this is a preview" to real customers).
   const site = typeof body.slug === "string" && body.slug ? await getSite(body.slug) : null;
   const alsoTo = site ? leadAddresses((site.data as { leadsTo?: unknown }).leadsTo) : [];
-  if (site && alsoTo.length) {
+  if (site && (alsoTo.length || hasOwnDomain(site.slug))) {
     if (!name || !phone) return NextResponse.json({ error: "Name and phone are required." }, { status: 400 });
     const { delivered } = await saveLead({
       name: name.slice(0, 120),

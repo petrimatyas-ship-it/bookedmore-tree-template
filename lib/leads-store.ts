@@ -93,7 +93,8 @@ async function notify(record: Lead): Promise<boolean> {
   const to = [...new Set([record.slug ? OWNER_EMAIL : process.env.LEADS_TO || OWNER_EMAIL, ...(record.alsoTo ?? [])])];
 
   const lines = [
-    record.slug ? `Demo:     ${record.slug}` : null,
+    // the business reads this one too: the slug means nothing to it
+    record.slug && !record.alsoTo?.length ? `Demo:     ${record.slug}` : null,
     record.businessName ? `Business: ${plainText(record.businessName)}` : null,
     `Source:   ${record.source}`,
     "",
@@ -118,7 +119,8 @@ async function notify(record: Lead): Promise<boolean> {
     return false;
   }
 
-  const tag = record.slug ? `[demo: ${record.slug}] ` : "";
+  const tag = record.slug && !record.alsoTo?.length ? `[demo: ${record.slug}] ` : "";
+  const forWhom = record.alsoTo?.length && record.businessName ? ` for ${plainText(record.businessName)}` : "";
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -127,7 +129,7 @@ async function notify(record: Lead): Promise<boolean> {
         from,
         to,
         reply_to: record.email?.includes("@") ? record.email : undefined,
-        subject: `${tag}New lead: ${record.name} - ${record.service || "tree work"}`,
+        subject: `${tag}New lead${forWhom}: ${record.name} - ${record.service || (record.alsoTo?.length ? "free estimate" : "tree work")}`,
         text,
         ...(record.attachments?.length
           ? {

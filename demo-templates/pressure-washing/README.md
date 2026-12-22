@@ -50,4 +50,6 @@ First site: East Cobb Softwash (`/east-cobb-softwash`).
 Also optional, on any stored site of this template:
 
 - `area.pages[{ slug, name, title?, lead?, photo, sections[] }]` (whole sites): a page per service area at `/<slug>/service-areas/<area>` (its sections, as `extraPages`, then the services, the quote form and contact), linked from the service areas page; for the searches people make in each place. Only facts that hold there: no "local experts in X" claims.
+- `email` (optional): the business's own address. Shown in the contact block and the footer, and both estimate forms then ask for the visitor's email (optional field).
+- `hours` may be left out (hours not confirmed): the hours card, the open-now badge and the footer's hours column go with it.
 - `leadsTo[]`: email addresses the site's quote requests and chat leads go to, as well as the demo site's owner inbox (`OWNER_EMAIL`), through Resend (`RESEND_API_KEY`, `LEADS_FROM` on Vercel). Never shown on the page. Without it the quote form only says that this is a preview.
