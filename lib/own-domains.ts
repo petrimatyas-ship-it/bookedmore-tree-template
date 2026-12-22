@@ -11,6 +11,9 @@ const map = own as Record<string, string>;
 /** The host a request came to, lowercased, without a port. */
 export const ownHost = (request: Request) => (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").toLowerCase().replace(/:\d+$/, "");
 
+/** Whether a stored site is shown on a domain of its own: a real site, so its quote form sends. */
+export const hasOwnDomain = (slug: string) => Object.values(map).includes(slug);
+
 export function ownDomainSlug(request: Request): string | null {
   return map[ownHost(request)] ?? null;
 }

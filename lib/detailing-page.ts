@@ -69,6 +69,8 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
   // structured data points at the real site, not the demo address it was built with.
   const ownUrl = viewed.ownDomain && typeof viewed.ownUrl === "string" ? viewed.ownUrl.replace(/\/$/, "") : "";
   if (ownUrl) {
+    // a link written in the data with the demo prefix (/<slug>/before-after) opens the page at its address here
+    if (typeof viewed.slug === "string" && viewed.slug) html = html.replaceAll(`href="/${viewed.slug}/`, 'href="/');
     const canonical = `<link rel="canonical" href="${ownUrl}${path ? `/${path.replace(/^\/+|\/+$/g, "")}` : ""}">`;
     html = html.replace('<meta name="robots" content="index, follow">', (m) => `${m}\n${canonical}`);
     html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, (block) =>

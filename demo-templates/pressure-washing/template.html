@@ -112,7 +112,8 @@ nav.main a,.top-ph{white-space:nowrap}
 .qbar .card{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 20px 40px -24px rgba(18,48,74,.45);padding:20px}
 .qbar h2{font-size:1.3rem;text-align:center;margin-bottom:14px}
 .qbar form{display:grid;gap:10px}
-@media(min-width:760px){.qbar form{grid-template-columns:1fr 1fr 1fr auto}}
+@media(min-width:760px){.qbar form{grid-template-columns:1fr 1fr 1fr auto}.qbar.qe form{grid-template-columns:1fr 1fr}.qbar.qe form .btn{grid-column:1/-1}}
+@media(min-width:1080px){.qbar.qe form{grid-template-columns:1fr 1fr 1fr 1fr auto}.qbar.qe form .btn{grid-column:auto}}
 input,select,textarea{width:100%;min-height:48px;border:1px solid #cdd7e1;border-radius:4px;padding:10px 12px;background:#fff;font-size:1rem}
 textarea{min-height:96px;resize:vertical}
 select{appearance:none;-webkit-appearance:none;padding-right:38px;background:#fff no-repeat right 12px center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b6fc2' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
@@ -353,6 +354,8 @@ details p{color:var(--soft);padding:0 0 18px}
 .qo i{width:44px;height:44px;border-radius:6px;display:grid;place-items:center;background:var(--red);color:#fff;flex:none}
 .qo b{display:block;font-family:var(--hf);font-size:1.12rem}
 .qo small{color:var(--muted)}
+.qo>span{min-width:0}
+.qo .em{font-size:clamp(.84rem,3.8vw,1rem);overflow-wrap:anywhere}
 .fcard{background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px;box-shadow:0 20px 40px -28px rgba(18,48,74,.5)}
 .fcard .row{display:grid;gap:12px}
 @media(min-width:560px){.fcard .row{grid-template-columns:1fr 1fr}}
@@ -368,7 +371,7 @@ details p{color:var(--soft);padding:0 0 18px}
 /* footer */
 footer{background:var(--navy);color:#c7d5e2;padding:40px 0 22px;font-size:.95rem}
 .fg{display:grid;gap:28px}
-@media(min-width:800px){.fg{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr}}
+@media(min-width:800px){.fg{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr}.fg.fg4{grid-template-columns:1.4fr 1fr 1fr 1.3fr}}
 footer .brand img{background:#fff;border-radius:6px;padding:4px;height:56px}
 footer .brand .wm{color:#fff}
 footer .brand .wm small{color:#9fb6ca}
@@ -511,6 +514,7 @@ footer .btn{margin-top:14px}
 <body class="{{#if logoWide}}lw{{/if}}"{{#if colors}} style="--blue:{{colors.blue}};--blue-d:{{colors.blueD}};--sky:{{colors.sky}};--red:{{colors.cta}};--red-d:{{colors.ctaD}}{{#if colors.navy}};--navy:{{colors.navy}};--navy-d:{{colors.navyD}}{{/if}}{{#if colors.heroAccent}};--hk:{{colors.heroAccent}};--hb:{{colors.heroAccent}}{{/if}}"{{/if}}>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
 <symbol id="i-text" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
 <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></symbol>
@@ -586,14 +590,15 @@ footer .btn{margin-top:14px}
   </div>
 </section>{{/if}}
 
-{{#if view.home}}<div class="qbar">
+{{#if view.home}}<div class="qbar{{#if email}} qe{{/if}}">
   <div class="wrap">
     <div class="card">
       <h2>{{quick.title}}</h2>
       <form onsubmit="quote(event,'ok1')">
         <label class="sr" for="q1n">Your name</label><input id="q1n" name="name" placeholder="Your name" autocomplete="name" required>
         <label class="sr" for="q1p">Phone</label><input id="q1p" name="phone" type="tel" placeholder="Phone" autocomplete="tel" required>
-        <label class="sr" for="q1s">Service</label><select id="q1s" name="service"><option value="">{{#if quote.ask}}{{quote.ask}}{{else}}What needs cleaning?{{/if}}</option>{{#each quote.services}}<option value="{{value}}">{{label}}</option>{{/each}}</select>
+{{#if email}}        <label class="sr" for="q1e">Email</label><input id="q1e" name="email" type="email" placeholder="Email (optional)" autocomplete="email">
+{{/if}}        <label class="sr" for="q1s">Service</label><select id="q1s" name="service"><option value="">{{#if quote.ask}}{{quote.ask}}{{else}}What needs cleaning?{{/if}}</option>{{#each quote.services}}<option value="{{value}}">{{label}}</option>{{/each}}</select>
         <button type="submit" class="btn btn-red">Get my estimate <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
       </form>
       <div class="ok" id="ok1" role="status"></div>
@@ -884,13 +889,13 @@ footer .btn{margin-top:14px}
       <p style="color:var(--soft);margin-top:12px">{{area.text}}</p>
 {{#if area.links}}      <div class="alinks">{{#each area.links}}<a href="{{href}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>{{name}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>{{/each}}</div>
 {{/if}}      <div class="cities">{{#each area.cities}}<span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>{{this}}</span>{{/each}}</div>
-      <div class="hrs-card">
+{{#if hours}}      <div class="hrs-card">
         <h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Hours<span class="openst" id="openst"></span></h3>
         <ul class="hrs">
 {{#each hours.rows}}          <li data-h="{{key}}"><b>{{label}}</b><span>{{text}}</span></li>
 {{/each}}        </ul>
       </div>
-    </div>
+{{/if}}    </div>
 {{#if area.map}}    <figure class="amap"><a class="amap-go" href="{{#if links.googleReviews}}{{links.googleReviews}}{{else}}https://www.google.com/maps/search/?api=1&amp;query={{area.mapQuery}}{{/if}}" target="_blank" rel="noopener" aria-label="Open {{name}} on Google Maps"></a>
       <img src="{{area.map.file}}" alt="{{area.map.alt}}" width="{{area.map.width}}" height="{{area.map.height}}" loading="lazy" decoding="async">
       <svg viewBox="0 0 {{area.map.width}} {{area.map.height}}" aria-hidden="true" focusable="false">
@@ -924,17 +929,19 @@ footer .btn{margin-top:14px}
       <span class="eb">{{quote.eyebrow}}</span>
       <h2>{{quote.h2a}} <span class="a">{{quote.h2b}}</span></h2>
       <p style="color:var(--soft);margin-top:12px">{{quote.intro}}</p>
-      <a class="qo" href="tel:{{phone.tel}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></i><span><b>Call {{phone.display}}</b><small>{{hours.summary}}</small></span></a>
+      <a class="qo" href="tel:{{phone.tel}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></i><span><b>Call {{phone.display}}</b><small>{{#if hours}}{{hours.summary}}{{else}}Free estimates{{/if}}</small></span></a>
 {{#if phone2}}      <a class="qo" href="tel:{{phone2.tel}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></i><span><b>Call {{phone2.display}}</b><small>Our second line</small></span></a>
 {{/if}}      <a class="qo" href="sms:{{phone.tel}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-text"/></svg></i><span><b>Text {{phone.display}}</b><small>{{#if quote.textHint}}{{quote.textHint}}{{else}}Send a photo of what needs cleaning{{/if}}</small></span></a>
-    </div>
+{{#if email}}      <a class="qo" href="mailto:{{email}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></i><span><b class="em">{{email}}</b><small>Email us any time</small></span></a>
+{{/if}}    </div>
     <div class="fcard" id="qcard">
       <form onsubmit="quote(event,'ok2')">
         <div class="row">
           <div><label for="q2n">Your name*</label><input id="q2n" name="name" autocomplete="name" placeholder="First and last name" required></div>
           <div><label for="q2p">Phone*</label><input id="q2p" name="phone" type="tel" autocomplete="tel" placeholder="{{phone.display}}" required></div>
         </div>
-        <label for="q2a">Address <small>(street and city)</small></label><input id="q2a" name="address" autocomplete="street-address" placeholder="Where is the property?">
+{{#if email}}        <label for="q2e">Email <small>(optional)</small></label><input id="q2e" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+{{/if}}        <label for="q2a">Address <small>(street and city)</small></label><input id="q2a" name="address" autocomplete="street-address" placeholder="Where is the property?">
         <fieldset style="border:0"><legend style="font-weight:600;font-size:.88rem;color:var(--navy);margin:12px 0 6px">{{#if quote.ask}}{{quote.ask}}{{else}}What needs cleaning?{{/if}}</legend>
           <div class="picks">{{#each quote.services}}<label><input type="checkbox" name="service" value="{{value}}" id="pk-{{value}}">{{label}}</label>{{/each}}</div>
         </fieldset>
@@ -950,16 +957,16 @@ footer .btn{margin-top:14px}
 
 <footer>
   <div class="wrap">
-    <div class="fg">
+    <div class="fg{{#if hours}}{{else}} fg4{{/if}}">
       <div>
         <a class="brand" href="{{#if view.page}}{{pages.home}}{{else}}#top{{/if}}"><img src="{{images.heroLogo.file}}" alt="" width="{{images.heroLogo.width}}" height="{{images.heroLogo.height}}" loading="lazy"><span class="wm">{{name}}<small>{{tagline}}</small></span></a>
         <p>{{footer.about}}</p>
       </div>
       <div><h4>Services</h4><ul>{{#each services.items}}<li><a {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>{{title}}</a></li>{{/each}}</ul></div>
       <div><h4>Company</h4><ul><li><a {{#if pages}}href="{{pages.about}}"{{else}}href="#" data-lock="About"{{/if}}>About us</a></li><li><a {{#if pages}}href="{{pages.gallery}}"{{else}}href="#" data-lock="Gallery"{{/if}}>Gallery</a></li><li><a {{#if pages}}href="{{pages.reviews}}"{{else}}href="#" data-lock="Reviews"{{/if}}>Reviews</a></li><li><a {{#if pages}}href="{{pages.areas}}"{{else}}href="#" data-lock="Service Areas"{{/if}}>Service areas</a></li><li><a {{#if pages}}href="{{pages.faq}}"{{else}}href="#" data-lock="FAQ"{{/if}}>FAQ</a></li>{{#if pages}}{{#each pages.more}}<li><a href="{{href}}">{{nav}}</a></li>{{/each}}<li><a href="{{pages.contact}}">Contact</a></li>{{/if}}</ul></div>
-      <div><h4>Contact</h4><ul><li><a href="tel:{{phone.tel}}">Call {{phone.display}}</a></li><li><a href="sms:{{phone.tel}}">Text {{phone.display}}</a></li><li><a href="{{view.q}}">Free estimate</a></li>{{#if links.googleReviews}}<li><a href="{{links.googleReviews}}" target="_blank" rel="noopener">Google reviews</a></li>{{/if}}</ul></div>
-      <div><h4>Hours</h4><ul><li>{{hours.footerHtml}}</li></ul></div>
-    </div>
+      <div><h4>Contact</h4><ul><li><a href="tel:{{phone.tel}}">Call {{phone.display}}</a></li><li><a href="sms:{{phone.tel}}">Text {{phone.display}}</a></li>{{#if email}}<li><a href="mailto:{{email}}" style="overflow-wrap:anywhere">{{email}}</a></li>{{/if}}<li><a href="{{view.q}}">Free estimate</a></li>{{#if links.googleReviews}}<li><a href="{{links.googleReviews}}" target="_blank" rel="noopener">Google reviews</a></li>{{/if}}</ul></div>
+{{#if hours}}      <div><h4>Hours</h4><ul><li>{{hours.footerHtml}}</li></ul></div>
+{{/if}}    </div>
     <div class="copy"><span>&copy; {{footer.year}} {{name}}. {{footer.copyNote}}</span><span>Website by <a href="https://morebookednow.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">MoreBookedNow</a></span></div>
   </div>
 </footer>
@@ -1024,7 +1031,7 @@ const SVC={{json quote.serviceNames}};
 /* the quote forms: on a site that sends its leads (data.leadsTo), a real request to /api/leads,
    with up to three photos shrunk in the browser first; on a preview, a note that nothing was sent */
 function dropped(){}
-const LIVE={{#if leadsTo}}true{{else}}false{{/if}};
+const LIVE={{#if leadsTo}}true{{else}}{{#if ownDomain}}true{{else}}false{{/if}}{{/if}};
 async function shrink(file){
   if(!/^image\//.test(file.type))return null;
   const url=URL.createObjectURL(file);
@@ -1126,7 +1133,7 @@ document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()
   document.querySelectorAll('.gi button').forEach(function(b){b.addEventListener('click',function(){var i=b.querySelector('img');im.src=i.currentSrc||i.src;im.alt=i.alt;cap.textContent=b.parentNode.querySelector('figcaption').textContent;box.hidden=false})});
   box.addEventListener('click',function(e){if(e.target!==im)box.hidden=true});document.addEventListener('keydown',function(e){if(e.key==='Escape')box.hidden=true})})();
 
-/* today's hours and open-now status, in the business's own time zone */
+{{#if hours}}/* today's hours and open-now status, in the business's own time zone */
 (function(){try{
   const SCHED={{json hours.schedule}},ROW={{json hours.dayRow}},DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const p=new Intl.DateTimeFormat('en-US',{timeZone:{{json timezone}},weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
@@ -1136,7 +1143,7 @@ document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()
   const span=SCHED[key],open=!!span&&now>=span[0]&&now<span[1];
   const st=document.getElementById('openst');if(st&&SCHED[key]!==undefined){st.textContent=open?'Open now':'Closed now';if(open)st.classList.add('on')}
 }catch(e){}})();
-</script>
+{{/if}}</script>
 <script>
 /* Visit tracking, same events as the other demos, recorded as engagement:<slug>.
    Only the shape of the visit: page, scroll depth, buttons. Nothing typed. */

@@ -965,7 +965,7 @@ function dropped(i){const n=document.getElementById('dropn');if(n)n.textContent=
 const SVC={{json quote.serviceNames}};
 /* the quote forms: on a site that sends its leads (data.leadsTo), a real request to /api/leads,
    with up to three photos shrunk in the browser first; on a preview, a note that nothing was sent */
-const LIVE={{#if leadsTo}}true{{else}}false{{/if}};
+const LIVE={{#if leadsTo}}true{{else}}{{#if ownDomain}}true{{else}}false{{/if}}{{/if}};
 async function shrink(file){
   if(!/^image\//.test(file.type))return null;
   const url=URL.createObjectURL(file);
