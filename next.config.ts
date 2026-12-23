@@ -26,6 +26,16 @@ const payLinks = Object.entries(JSON.parse(readFileSync(path.join(process.cwd(),
   ([slug, url]) => /^[a-z0-9][a-z0-9-]{1,80}$/.test(slug) && /^https:\/\/buy\.stripe\.com\//.test(url)
 );
 
+/**
+ * A domain a customer's site moved away from: host -> the host it lives on now
+ * (domain-redirects.json), sent there for good with the path kept, so links and
+ * Google's listing of the old name still land. The old host stays on this
+ * Vercel project and in DNS; only the map here changes.
+ */
+const domainRedirects = Object.entries(JSON.parse(readFileSync(path.join(process.cwd(), "domain-redirects.json"), "utf8")) as Record<string, string>).filter(
+  ([from, to]) => /^[a-z0-9.-]+$/.test(from) && /^[a-z0-9.-]+$/.test(to)
+);
+
 /** A hand-built page lives in public/<slug>/index.html; a stored one is the [slug] route. */
 const pageOf = (slug: string) =>
   existsSync(path.join(process.cwd(), "public", slug, "index.html")) ? `/${slug}/index.html` : `/${slug}`;
@@ -43,7 +53,15 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "**" }]
   },
   async redirects() {
-    return payLinks.map(([slug, url]) => ({ source: `/pay/${slug}`, destination: url, permanent: false }));
+    return [
+      ...domainRedirects.map(([from, to]) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: from.replace(/\./g, "\\.") }],
+        destination: `https://${to}/:path*`,
+        permanent: true
+      })),
+      ...payLinks.map(([slug, url]) => ({ source: `/pay/${slug}`, destination: url, permanent: false }))
+    ];
   },
   // Hand-built demo pages are plain HTML in public/<name>/index.html, so
   // demo.morebookednow.com/<name> serves them without the trailing file name.
