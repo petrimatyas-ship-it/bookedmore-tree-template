@@ -63,6 +63,14 @@ export function withView(data, path = "") {
     more: extras.map((x) => ({ href: `${base}/${x.slug}`, nav: x.nav ?? x.title }))
   };
   d.pages = pages;
+  const areaPages = areaPagesOf(d);
+  if (areaPages.length) {
+    // every page that lists the towns links each one to its page, the home page too;
+    // the towns without a page of their own stay plain labels after them
+    const linked = new Set(areaPages.map((a) => a.name));
+    const rest = (d.area.cities ?? []).filter((c) => !linked.has(c));
+    d.area = { ...d.area, links: areaPages.map((a) => ({ href: `${base}/service-areas/${a.slug}`, name: a.name })), cities: rest.length ? rest : null };
+  }
   if (!p) {
     d.view = home;
     return d;
@@ -77,11 +85,6 @@ export function withView(data, path = "") {
   });
   const [first, second, ...rest] = p.split("/");
   if (rest.length) return null;
-  const areaPages = areaPagesOf(d);
-  if (areaPages.length) {
-    // the service areas page links each area to its page
-    d.area = { ...d.area, links: areaPages.map((a) => ({ href: `${base}/service-areas/${a.slug}`, name: a.name })) };
-  }
   if (first === "service-areas" && second) {
     const a = areaPages.find((x) => x.slug === second);
     if (!a) return null;

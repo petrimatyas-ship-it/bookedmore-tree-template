@@ -854,8 +854,8 @@ footer .ci .ic{width:15px;height:15px}
           <figcaption>{{area.map.credit}}</figcaption>
         </figure>
 {{else}}        <div class="map"><iframe src="https://www.google.com/maps?q={{area.mapQuery}}&amp;z=11&amp;output=embed" title="Map of {{area.mapTitle}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-{{/if}}        <div class="cities">{{#each area.cities}}<span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>{{this}}</span>{{/each}}</div>
-        <div class="hrs-card">
+{{/if}}{{#if area.cities}}        <div class="cities">{{#each area.cities}}<span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>{{this}}</span>{{/each}}</div>
+{{/if}}        <div class="hrs-card">
           <h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Hours<span class="openst" id="openst"></span></h3>
           <ul class="hrs">
 {{#each hours.rows}}            <li data-h="{{key}}"><b>{{label}}</b><span>{{text}}</span></li>
