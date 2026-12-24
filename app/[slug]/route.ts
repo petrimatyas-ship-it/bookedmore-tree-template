@@ -23,5 +23,5 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   const own = ownDomainSlug(request) === slug;
   const html = renderVisit(isTemplate(site.template) ? site.template : "detailing", own ? ownSiteData(request, site.data) : site.data);
   if (html === null) return notFound();
-  return new Response(html, { headers: pageHeaders(own) });
+  return new Response(html, { headers: pageHeaders(own, slug) });
 }
