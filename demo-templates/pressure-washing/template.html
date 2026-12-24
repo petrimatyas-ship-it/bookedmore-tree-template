@@ -888,8 +888,8 @@ footer .btn{margin-top:14px}
       <h2>{{area.h2a}} <span class="a">{{area.h2b}}</span></h2>
       <p style="color:var(--soft);margin-top:12px">{{area.text}}</p>
 {{#if area.links}}      <div class="alinks">{{#each area.links}}<a href="{{href}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>{{name}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>{{/each}}</div>
-{{/if}}      <div class="cities">{{#each area.cities}}<span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>{{this}}</span>{{/each}}</div>
-{{#if hours}}      <div class="hrs-card">
+{{/if}}{{#if area.cities}}      <div class="cities">{{#each area.cities}}<span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>{{this}}</span>{{/each}}</div>
+{{/if}}{{#if hours}}      <div class="hrs-card">
         <h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Hours<span class="openst" id="openst"></span></h3>
         <ul class="hrs">
 {{#each hours.rows}}          <li data-h="{{key}}"><b>{{label}}</b><span>{{text}}</span></li>
