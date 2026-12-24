@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { leadAddresses, saveLead } from "@/lib/leads-store";
+import { leadSpam } from "@/lib/lead-spam";
 import { getDemo, getSite, isExpired } from "@/lib/db";
 import { hasOwnDomain } from "@/lib/own-domains";
 import { prepareAttachments } from "@/lib/attachments-server";
@@ -37,6 +38,8 @@ export async function POST(request: Request) {
 
   const { files, error: fileError } = prepareAttachments(body.attachments);
   if (fileError) return NextResponse.json({ error: fileError }, { status: 400 });
+  // A pitch through the form (trademark, SEO, a link) goes to the owner inbox marked, never to the business.
+  const spam = leadSpam({ name, notes: body.notes, service, address, email: body.email }) ?? undefined;
 
   // A stored site that sends its leads (data.leadsTo): the request goes to the
   // owner inbox and to the business's own addresses. Name and phone are enough.
@@ -58,7 +61,8 @@ export async function POST(request: Request) {
       slug: site.slug,
       businessName: plainName(site.data.name),
       attachments: files,
-      alsoTo
+      alsoTo: spam ? [] : alsoTo,
+      spam
     });
     return NextResponse.json({ ok: true, delivered });
   }
@@ -93,7 +97,8 @@ export async function POST(request: Request) {
     source: "quote-form",
     slug,
     businessName,
-    attachments: files
+    attachments: files,
+    spam
   });
 
   return NextResponse.json({ ok: true });

@@ -24,6 +24,8 @@ export type Lead = {
    * there as well as to the owner inbox. Set by the server, never by the visitor.
    */
   alsoTo?: string[];
+  /** Why it reads as a pitch, not a request (lib/lead-spam.ts): sent to the owner inbox only, marked. */
+  spam?: string;
   submittedAt: string;
 };
 
@@ -97,6 +99,7 @@ async function notify(record: Lead): Promise<boolean> {
     record.slug && !record.alsoTo?.length ? `Demo:     ${record.slug}` : null,
     record.businessName ? `Business: ${plainText(record.businessName)}` : null,
     `Source:   ${record.source}`,
+    record.spam ? `Spam:     ${record.spam}` : null,
     "",
     `Name:     ${record.name}`,
     `Phone:    ${record.phone}`,
@@ -119,7 +122,7 @@ async function notify(record: Lead): Promise<boolean> {
     return false;
   }
 
-  const tag = record.slug && !record.alsoTo?.length ? `[demo: ${record.slug}] ` : "";
+  const tag = `${record.spam ? "Spam? " : ""}${record.slug && !record.alsoTo?.length ? `[demo: ${record.slug}] ` : ""}`;
   const forWhom = record.alsoTo?.length && record.businessName ? ` for ${plainText(record.businessName)}` : "";
   try {
     const res = await fetch("https://api.resend.com/emails", {
