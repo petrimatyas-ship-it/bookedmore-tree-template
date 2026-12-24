@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { readdirSync } from "fs";
 import path from "path";
+import { freshPages } from "@/lib/own-domains";
 import { deleteSite, getEngagement, getSite, putSite, SLUG_RE, type StoredSite } from "@/lib/db";
 import { isTemplate, renderSite } from "@/lib/detailing-page";
 import { sitePaths } from "@/scripts/site-pages.mjs";
@@ -65,7 +66,8 @@ export async function POST(request: Request) {
   const before = await getSite(slug);
   const site: StoredSite = { slug, template, data, createdAt: before?.createdAt ?? now, updatedAt: now };
   await putSite(site);
-  return NextResponse.json({ url: new URL(`/${slug}`, request.url).toString() });
+  const fresh = await freshPages(slug);
+  return NextResponse.json({ url: new URL(`/${slug}`, request.url).toString(), fresh });
 }
 
 export async function GET(request: Request) {
@@ -118,5 +120,6 @@ export async function DELETE(request: Request) {
   const slug = new URL(request.url).searchParams.get("slug") ?? "";
   if (!SLUG_RE.test(slug)) return no("Invalid slug.", 400);
   await deleteSite(slug);
+  await freshPages(slug);
   return NextResponse.json({ ok: true });
 }

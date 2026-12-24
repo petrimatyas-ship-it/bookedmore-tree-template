@@ -38,5 +38,5 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const own = ownDomainSlug(_request) === slug;
   const html = renderSite(isTemplate(site.template) ? site.template : "detailing", own ? ownSiteData(_request, site.data) : site.data, rest.join("/"));
   if (html === null) return notFound();
-  return new Response(html, { headers: pageHeaders(own) });
+  return new Response(html, { headers: pageHeaders(own, slug) });
 }
