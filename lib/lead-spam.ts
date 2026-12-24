@@ -23,6 +23,17 @@ const PITCH: [string, RegExp][] = [
   ["unsubscribe", /\b(unsubscribe|opt[- ]out|reply stop)\b/i],
   ["business loan", /\bbusiness (loan|funding|financing)\b/i],
   ["check it out at", /\bcheck it out yourself at\b/i],
+  // 24 December 2026, the day after: "I am a professional customer review writer"
+  ["review writer", /\breviews? (writer|writing|service|package)s?\b/i],
+  ["sells reviews", /\b(my|our|positive|5[- ]star|five[- ]star) reviews\b/i],
+  ["apologies for the interruption", /\b(apologies|sorry) for (the|this) interruption\b/i],
+  ["our services", /\bour (premium |professional )?services\b/i],
+  ["stand out from the competition", /\bstand out from (the|your) competition\b/i],
+  ["impact on your business", /\bimpact on your business\b/i],
+  ["lifetime guarantee", /\blifetime guarantee\b/i],
+  ["years of experience", /\byears of experience\b/i],
+  ["major platforms", /\bmajor platforms\b/i],
+  ["grow your business", /\b(grow|boost|scale) your (business|brand|sales)\b/i],
 ];
 const LINK = /\bhttps?:\/\/|\bwww\.|\b[a-z0-9][a-z0-9-]*\.(com|net|org|io|co|ai|us|biz|info)\b/i;
 
