@@ -1,3 +1,4 @@
+import { withPageSeo } from "@/lib/page-seo";
 import { readFileSync } from "fs";
 import path from "path";
 import { render } from "@/scripts/render-template.mjs";
@@ -76,6 +77,7 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
     html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, (block) =>
       block.replace(/https:\/\/demo\.morebookednow\.com\/[a-z0-9-]+/g, ownUrl)
     );
+    html = withPageSeo(html, viewed, ownUrl, path.replace(/^\/+|\/+$/g, ""));
   }
   // A preview asks for a thumbs up or down (lib/thumbs-bar.ts); a site on its own domain does not.
   const slug = typeof viewed.slug === "string" ? viewed.slug : "";

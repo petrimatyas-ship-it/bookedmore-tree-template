@@ -15,6 +15,12 @@ export const ownHost = (request: Request) => (request.headers.get("x-forwarded-h
 /** Whether a stored site is shown on a domain of its own: a real site, so its quote form sends. */
 export const hasOwnDomain = (slug: string) => Object.values(map).includes(slug);
 
+/** The host a stored site is found at, its www one first. */
+export function ownHostOf(slug: string): string | null {
+  const hosts = Object.keys(map).filter((h) => map[h] === slug);
+  return hosts.find((h) => h.startsWith("www.")) ?? hosts[0] ?? null;
+}
+
 export function ownDomainSlug(request: Request): string | null {
   return map[ownHost(request)] ?? null;
 }
