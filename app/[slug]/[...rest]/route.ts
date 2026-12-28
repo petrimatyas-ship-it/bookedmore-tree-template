@@ -1,3 +1,4 @@
+import { INDEXNOW_KEY } from "@/lib/site-urls";
 import { getSite, takenCallSlots } from "@/lib/db";
 import { callSlots } from "@/lib/calls";
 import { isLocked, isTemplate, renderSite } from "@/lib/detailing-page";
@@ -22,6 +23,8 @@ const notFound = () =>
 
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string; rest: string[] }> }) {
   const { slug, rest } = await params;
+  // the file IndexNow reads to know a site sent its own list of pages (lib/site-urls.ts)
+  if (Array.isArray(rest) && rest.length === 1 && rest[0] === `${INDEXNOW_KEY}.txt`) return new Response(INDEXNOW_KEY, { headers: { "Content-Type": "text/plain" } });
   const site = await getSite(slug);
   if (!site || !Array.isArray(rest) || rest.length > 2) return notFound();
   if (rest.length === 1 && (rest[0] === "live" || rest[0] === "own")) {

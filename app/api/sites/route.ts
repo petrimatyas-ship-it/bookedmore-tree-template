@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { readdirSync } from "fs";
 import path from "path";
 import { freshPages } from "@/lib/own-domains";
+import { announce } from "@/lib/site-urls";
 import { deleteSite, getEngagement, getSite, putSite, SLUG_RE, type StoredSite } from "@/lib/db";
 import { isTemplate, renderSite } from "@/lib/detailing-page";
 import { sitePaths } from "@/scripts/site-pages.mjs";
@@ -67,7 +68,8 @@ export async function POST(request: Request) {
   const site: StoredSite = { slug, template, data, createdAt: before?.createdAt ?? now, updatedAt: now };
   await putSite(site);
   const fresh = await freshPages(slug);
-  return NextResponse.json({ url: new URL(`/${slug}`, request.url).toString(), fresh });
+  const announced = await announce(site);
+  return NextResponse.json({ url: new URL(`/${slug}`, request.url).toString(), fresh, announced });
 }
 
 export async function GET(request: Request) {
