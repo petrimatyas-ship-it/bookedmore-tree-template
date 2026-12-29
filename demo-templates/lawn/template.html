@@ -804,6 +804,14 @@ h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
 .rh-p::before{height:84px}.rh-p::after{height:62px;display:block}}
 @media(max-width:959px){.gable picture img{object-position:var(--hpm,50% 50%)}}
 
+/* their Google rating on the photo */
+.gb{position:absolute;z-index:3;left:14px;top:14px;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);text-decoration:none;border-radius:12px;padding:9px 13px 9px 11px;box-shadow:0 10px 26px -10px rgba(8,16,10,.55)}
+.gb .gl{width:28px;height:28px;flex:none}
+.gb b{display:flex;align-items:center;gap:7px;font:800 1.08rem/1.1 var(--sf)}
+.gb i{display:flex;gap:1px;color:#fbb714}.gb i .ic{width:15px;height:15px;fill:currentColor;stroke:none}
+.gb small{display:block;margin-top:3px;font-size:.8rem;line-height:1.2;color:var(--soft)}
+@media(min-width:960px){.gb{left:auto;right:max(28px,calc((100% - clamp(1200px,94vw,1600px))/2 + 20px));top:32px;padding:13px 18px 13px 15px;gap:13px;border-radius:14px}.gb .gl{width:38px;height:38px}.gb b{font-size:1.4rem}.gb i .ic{width:19px;height:19px}.gb small{font-size:.92rem}}
+
 /* the quote box asks how big the yard is */
 .qx .sz{margin:0 0 14px}.qx .sz .opts{margin-top:8px}
 .qx .sz>b{font-weight:600;font-size:.94rem}
@@ -980,7 +988,8 @@ h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
 {{/if}}    </div>
     <div class="rh-p">
       <div class="gable">{{#if images.heroMobile}}<picture><source media="(max-width:959px)" srcset="{{images.heroMobile.file}}"><img src="{{images.hero.file}}" alt="{{images.hero.alt}}" width="{{images.hero.width}}" height="{{images.hero.height}}" fetchpriority="high" decoding="async"></picture>{{else}}<img src="{{images.hero.file}}" alt="{{images.hero.alt}}" width="{{images.hero.width}}" height="{{images.hero.height}}" fetchpriority="high" decoding="async">{{/if}}</div>
-    </div>
+{{#if hero.badge}}      <a class="gb" href="{{hero.badge.href}}" target="_blank" rel="noopener" aria-label="{{hero.badge.score}} stars on Google, {{hero.badge.text}}"><svg class="gl" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span><b>{{hero.badge.score}}<i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></i></b><small>{{hero.badge.text}}</small></span></a>
+{{/if}}    </div>
   </div>
 </section>{{else}}<section class="rh in">
   <div class="wrap rh-g">
