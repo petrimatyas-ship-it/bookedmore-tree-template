@@ -547,6 +547,17 @@ nav.main{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:n
 nav.main a{text-transform:none;letter-spacing:0;font-size:.96rem;padding:8px 12px;border-radius:var(--r);color:var(--ink)}
 nav.main a:hover{background:var(--paper)}
 .burger{background:#fff;color:var(--ink);border-color:var(--line);border-radius:var(--r)}
+.lw .top .brand img{height:58px}
+.lw:not(.td) footer .brand img{background:#fff!important;padding:8px 12px;border-radius:var(--r)!important;height:72px}
+/* headerDark: a logo made for a dark background sits straight on the header, no box round it */
+.td header.top{background:var(--dk);border-bottom-color:rgba(255,255,255,.14)}
+.td .top .brand .wm{color:#fff}.td .top .brand .wm small{color:rgba(255,255,255,.72)}
+.td .top nav.main a,.td .top .call{color:#fff}
+.td .top nav.main a:hover{background:rgba(255,255,255,.1)}
+.td .top .call .ic{color:var(--hi)}
+.td .burger{background:none;border-color:transparent;color:#fff;margin-right:-9px}
+.td .burger .ic{width:30px;height:30px}
+@media(max-width:560px){.top .wrap{min-height:70px}.lw .top .brand img{height:54px}}
 #mnav{top:100%;left:0;right:0;border-radius:0;box-shadow:0 24px 40px -24px rgba(0,0,0,.4)}
 .top .call{display:none;font-weight:700;align-items:center;gap:8px;white-space:nowrap}
 .top .call .ic{color:var(--dk)}
@@ -555,7 +566,8 @@ nav.main a:hover{background:var(--paper)}
 /* hero */
 .rh{background:var(--dk);color:#fff;overflow:hidden;position:relative}
 .rh-g{display:grid;padding-bottom:104px}
-.rh-t{position:relative;z-index:2;padding-top:22px}
+.rh-t{position:relative;z-index:2;padding-top:14px}
+@media(max-width:959px){.rh .kick{margin-bottom:10px}.rh .lead{margin-top:14px}.rh .btns{margin-top:20px}}
 .rh h1{color:#fff;font-size:clamp(2.6rem,10.6vw,5.1rem);line-height:.98;text-wrap:balance}
 .rh .kick{display:block;font-weight:600;color:var(--hi);margin-bottom:14px;font-size:.98rem}
 .rh .lead{font-size:1.14rem;line-height:1.5;margin-top:18px;color:rgba(255,255,255,.86);max-width:44ch}
@@ -566,14 +578,15 @@ nav.main a:hover{background:var(--paper)}
 .trust .ic{color:var(--hi);width:21px;height:21px}
 /* phones: their roof first, edge to edge, and the text comes up under it with a roofline of its own */
 .rh-p{position:relative;order:-1;margin:0 calc(50% - 50vw)}
-.gable{aspect-ratio:1.62/1;background:color-mix(in srgb,var(--dk) 80%,#fff)}
+.gable{aspect-ratio:1.76/1;background:color-mix(in srgb,var(--dk) 80%,#fff)}
 .gable img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--hp,50% 50%)}
 .rh-p::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(38px,12vw,84px);background:var(--dk);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .ridge{position:absolute;z-index:1;left:0;bottom:-1px;width:100%;height:clamp(38px,12vw,84px);overflow:visible;pointer-events:none}
 .ridge path{fill:none;stroke:var(--hi);stroke-width:6;vector-effect:non-scaling-stroke}
 .ridge .hs{display:none}
-@media(min-width:600px){.trust{grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 28px}}
+@media(min-width:600px){.trust{display:flex;flex-wrap:wrap;gap:12px 28px}.trust li{white-space:nowrap}}
 /* laptops: the photo is the house, standing on the quote box */
+@media(min-width:960px){.rh h1{font-size:clamp(3.1rem,5.65vw,5.1rem)}}
 @media(min-width:960px){.rh-g{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:56px;align-items:end;padding-bottom:0}.rh-t{padding:64px 0 128px;align-self:center}
 .rh-p{order:0;margin:52px 14px 0 0}.rh-p::after{display:none}
 .gable{aspect-ratio:1.3/1;clip-path:polygon(50% 0,100% 27%,100% 100%,0 100%,0 27%)}
@@ -726,7 +739,7 @@ footer em{font-style:normal;color:rgba(255,255,255,.86)}
 </style>
 {{#if schema}}<script type="application/ld+json">{{json schema}}</script>
 {{/if}}</head>
-<body{{#if logoWide}} class="lw"{{/if}}{{#if colors}} style="--acc:{{colors.acc}};--acc-d:{{colors.accD}};--acc-l:{{colors.accL}};--cream:{{colors.cream}};--dk:{{colors.accD}}{{#if colors.hi}};--hi:{{colors.hi}}{{/if}}"{{/if}}>
+<body class="{{#if logoWide}}lw {{/if}}{{#if headerDark}}td{{/if}}"{{#if colors}} style="--acc:{{colors.acc}};--acc-d:{{colors.accD}};--acc-l:{{colors.accL}};--cream:{{colors.cream}};--dk:{{colors.accD}}{{#if colors.hi}};--hi:{{colors.hi}}{{/if}}"{{/if}}>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
 <symbol id="i-text" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>

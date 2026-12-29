@@ -18,6 +18,7 @@ It reads the **landscaping** data (`demo-templates/landscaping/README.md`), so
 a roofer on that template can switch: drop `style`, keep the rest, and add:
 
 - `colors.accD`: the dark colour (white text sits on it). `colors.hi`: the bright one, dark enough text on it to read (their logo's gold, orange, yellow)
+- the logo: never their picture with its own box of colour round it. Cut the artwork off its flat background (transparent), trim it, and set it wide: mark on the left, their own lettering on the right (`images.heroLogo` + `logoWide: true`, about 4:1, 240px high). `headerDark: true` when the artwork is light or gold and made for a dark background: the header turns the dark colour. Without lettering of their own, the trimmed mark alone and `name` + `tagline` beside it. Look on their own site for the full logo first. `icons` get the trimmed mark, filling the square
 - `alert { text, cta? }` (optional): the storm strip, one line at 360px (up to about 36 characters); only what they really offer (24/7 tarping, emergency repairs)
 - `images.hero`: a finished roof against the sky, landscape, the house in the middle and the whole roof in the upper half: the top corners are cut off by the gable on a laptop, the bottom middle by the roofline on a phone. `position` moves it. `images.heroMobile` is not used
 - `hero.cta` ("Get a free inspection"), used on every quote button; `hero.trust[{ icon, text }]` (up to three short facts: certified, rating, family-owned)
