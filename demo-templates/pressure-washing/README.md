@@ -54,3 +54,16 @@ Also optional, on any stored site of this template:
 - `email` (optional): the business's own address. Shown in the contact block and the footer, and both estimate forms then ask for the visitor's email (optional field).
 - `hours` may be left out (hours not confirmed): the hours card, the open-now badge and the footer's hours column go with it.
 - `leadsTo[]`: email addresses the site's quote requests and chat leads go to, as well as the demo site's owner inbox (`OWNER_EMAIL`), through Resend (`RESEND_API_KEY`, `LEADS_FROM` on Vercel). Never shown on the page. Without it the quote form only says that this is a preview.
+
+## The washable house (`scene`, optional)
+
+A drawn house on the home page, after the services, that needs washing. Tap a
+part, its number or its name: it comes closer, the water goes over it, the dirt
+comes off and a bubble says how it is done, with a link to that service's page
+(locked on a preview). "Wash it all" does the whole house.
+
+`scene { eyebrow?, h2a, h2b, intro?, alt, parts[{ part, title, text, service, page, link }] }`
+
+- `part`: `roof`, `gutters`, `house`, `entry`, `driveway` or `fence`. Give only the ones they really wash: the others are drawn clean and cannot be tapped
+- `text`: one or two plain sentences on how they do it, from their own services (soft wash on a roof, never high pressure)
+- `service`: the service page it opens; `page`: that service's title, named in the locked message
