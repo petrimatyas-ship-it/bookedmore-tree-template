@@ -42,6 +42,7 @@ export function resolveAssets(data) {
   for (const it of d.proof?.items ?? []) for (const k of ["before", "after"]) if (it?.pair?.[k]?.file) it.pair[k].file = full(base, it.pair[k].file);
   for (const g of d.gallery?.groups ?? []) for (const ph of g.photos ?? []) ph.file = full(base, ph.file);
   if (d.area?.map?.file) d.area.map.file = full(base, d.area.map.file);
+  for (const c of d.creds ?? []) if (c?.file) c.file = full(base, c.file);
   for (const b of d.badges?.items ?? []) if (b?.file) b.file = full(base, b.file);
   // a standard page's own sections (pageHeads[key].top / .sections / .after) carry photos like extra pages' sections
   const headSections = Object.values(d.pageHeads ?? {}).flatMap((h) => [...(h?.top ?? []), ...(h?.sections ?? []), ...(h?.after ?? [])]);
