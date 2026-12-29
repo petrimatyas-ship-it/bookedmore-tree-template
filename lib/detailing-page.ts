@@ -20,6 +20,8 @@ import { lookFields } from "@/lib/roof-looks";
  *                      data fields, so the same asset resolver serves both)
  *   landscaping        demo-templates/landscaping/template.html (photo-led and
  *                      upscale: gold on cream, serif headings; README beside it)
+ *   lawn               demo-templates/lawn/template.html (lawn care: a striped lawn with a
+ *                      grass edge, the lawn cut open, the year; reads landscaping data)
  *   roofing            demo-templates/roofing/template.html (roofers: their photo in the
  *                      shape of a house, a three-tap quote box; reads landscaping data)
  *   contractor         demo-templates/contractor/template.html (clean and
@@ -34,7 +36,7 @@ import { lookFields } from "@/lib/roof-looks";
  *                      pressure-washing data)
  */
 
-export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "roofing", "contractor", "cleaning", "painting", "window-cleaning"] as const;
+export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "lawn", "roofing", "contractor", "cleaning", "painting", "window-cleaning"] as const;
 export type TemplateName = (typeof TEMPLATES)[number];
 
 export const isTemplate = (v: unknown): v is TemplateName => typeof v === "string" && (TEMPLATES as readonly string[]).includes(v);
@@ -68,7 +70,7 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
   // a service's own page: the list under it is the other services, not this one again. Only the two
   // templates whose footer does not list the services too.
   const v = viewed as { view?: { others?: boolean; service?: { value?: string } }; services?: { items: { value?: string }[] } };
-  if ((name === "roofing" || name === "landscaping") && v.view?.others && v.services) {
+  if ((name === "roofing" || name === "landscaping" || name === "lawn") && v.view?.others && v.services) {
     const rest = v.services.items.filter((s) => s.value !== v.view?.service?.value);
     if (rest.length) v.services = { ...v.services, items: rest };
   }

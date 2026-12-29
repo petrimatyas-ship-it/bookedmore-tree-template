@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{#if view.page}}{{view.page.title}} | {{name}}{{else}}{{seo.title}}{{/if}}</title>
+<meta name="description" content="{{seo.description}}">
+<meta name="theme-color" content="#1c1b19">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="{{asset.icon}}">
+<link rel="apple-touch-icon" href="{{asset.icon}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* A lawn care company's page, made from the roofing page (demo-templates/roofing): a roofer's page underneath. The base is the landscaping page's machinery (same data, same pages); the look is the roofing layer at the end. */
+:root{--acc:#c4914f;--acc-d:#a87638;--acc-l:#f3e7d6;--cream:#f6f1e9;--ink:#1c1b19;--text:#2b2a27;--soft:#55524c;--muted:#7a766e;--line:#e6dccd;--bg:#fff;--sf:'Noto Serif',Georgia,'Times New Roman',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font:400 1.02rem/1.6 var(--bf),system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic.f{fill:currentColor;stroke:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.wrap{max-width:clamp(1200px,94vw,1600px);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--sf);font-weight:500;color:var(--ink);line-height:1.15;letter-spacing:-.005em}
+h2{font-size:clamp(1.85rem,5.2vw,2.75rem)}
+h1,h2{text-wrap:balance}
+h3{font-size:1.3rem}
+.tag{display:inline-block;font:italic 500 .74rem/1 var(--bf);letter-spacing:.08em;text-transform:uppercase;color:var(--acc-d);border:1px solid var(--acc);border-radius:999px;padding:6px 12px;margin-bottom:14px}
+.sh{max-width:760px}
+.sh p{color:var(--soft);margin-top:12px}
+.ctr{text-align:center;margin-left:auto;margin-right:auto}
+.sec{padding:44px 0}
+@media(min-width:900px){.sec{padding:60px 0}}
+.cream{background:var(--cream)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 24px;border-radius:999px;border:1.5px solid transparent;font-weight:600;font-size:.97rem;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.btn-acc{background:var(--acc);color:#fff}
+.btn-acc:hover{background:var(--acc-d)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:var(--acc-l)}
+.btn-ghost{border-color:rgba(255,255,255,.75);color:#fff;background:rgba(0,0,0,.15)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn .ic{width:18px;height:18px}
+.ph-link{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.ph-link .ic{color:var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btns.ctr{justify-content:center}
+
+/* preview ribbon and top bar */
+.demo-ribbon{background:var(--ink);color:#fff;text-align:center;font-size:.78rem;font-weight:600;padding:6px 12px;letter-spacing:.02em}
+.demo-ribbon .rs{display:none}
+@media(max-width:379px){.demo-ribbon .rl{display:none}.demo-ribbon .rs{display:inline}}
+.tbar{background:var(--acc);color:#fff;font-size:.86rem;font-weight:500}
+.tbar .wrap{display:flex;justify-content:flex-end;gap:22px;min-height:34px;align-items:center}
+.tbar span,.tbar a{display:inline-flex;align-items:center;gap:7px}
+.tbar .ic{width:15px;height:15px}
+.tbar span,.tbar a{white-space:nowrap}
+@media(max-width:560px){.tbar span{display:none}.tbar .wrap{justify-content:center}}
+
+/* header, laid over the hero photo */
+.hwrap{position:relative;isolation:isolate;color:#fff;background:#232a21}
+header.top{position:absolute;left:0;right:0;top:0;z-index:30}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:58px;width:auto;border-radius:50%;background:#fff}
+.brand .wm{font:500 1.18rem/1.1 var(--sf);color:#fff}
+.brand .wm small{display:block;font:500 .7rem/1.4 var(--bf);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-top:3px}
+nav.main{display:none;align-items:center;gap:4px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px}
+nav.main a{padding:8px 16px;border-radius:999px;font-size:.88rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+nav.main a:hover{background:rgba(255,255,255,.16)}
+.top-r{display:flex;align-items:center;gap:12px}
+.top .btn{min-height:44px;padding:10px 20px}
+.burger{display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(0,0,0,.2);cursor:pointer;color:#fff}
+.burger .ic{width:22px;height:22px}
+#mnav{display:none;position:absolute;left:12px;right:12px;top:78px;background:#fff;border-radius:16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);overflow:hidden}
+#mnav.open{display:block}
+#mnav a{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border-bottom:1px solid var(--line);font-weight:600;color:var(--ink)}
+#mnav a .ic{width:15px;height:15px;color:var(--muted)}
+@media(min-width:1060px){nav.main{display:flex}.burger,#mnav{display:none!important}}
+@media(max-width:560px){.top .btn{display:none}.brand img{height:48px}.brand .wm{font-size:1.02rem}}
+
+/* hero: their photo, a centred serif headline, a stat bar laid over its bottom edge */
+.hero{position:relative;min-height:600px;display:flex;align-items:center;text-align:center;padding:130px 0 120px}
+.hero.tall{min-height:min(88vh,860px);align-items:flex-end;padding:120px 0 44px}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:var(--hp,50% 50%)}
+.hero-bg picture{display:block;height:100%}
+@media(max-width:700px){.hero-bg img{object-position:var(--hpm,var(--hp,50% 50%))}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,22,18,.55),rgba(20,22,18,.45) 45%,rgba(20,22,18,.7))}
+.hero .wrap{width:100%}
+.hero .kick{display:block;font:italic 500 .92rem/1.3 var(--bf);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--acc) 30%,#fff);margin-bottom:14px}
+.hero h1{color:#fff;font-size:clamp(2.2rem,6.6vw,3.9rem);max-width:900px;margin:0 auto}
+.hero .lead{max-width:640px;margin:16px auto 0;color:#eee6da;font-size:1.06rem}
+.hero .btns{justify-content:center;margin-top:26px}
+.stats{position:relative;z-index:3;margin:-56px auto 0;max-width:980px;background:#fff;border-radius:999px;box-shadow:0 18px 40px -22px rgba(0,0,0,.45);border:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:16px 18px}
+.stats>div{text-align:center;padding:4px 10px}
+.stats>div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font:500 clamp(1.4rem,3vw,1.9rem)/1.1 var(--sf);color:var(--ink)}
+.stats b i{font-style:normal;color:var(--acc)}
+.stats small{display:block;font-size:.8rem;color:var(--soft);margin-top:3px;line-height:1.3}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr;border-radius:20px;margin:-48px 16px 0;gap:12px 0}.stats>div:nth-child(3){border-left:0}}
+/* only two numbers worth showing: the two, centred, in a narrower box */
+.stats.two{grid-template-columns:1fr 1fr;max-width:520px}
+@media(max-width:760px){.stats.two{margin:-48px auto 0;width:calc(100% - 32px)}}
+
+/* services: photo cards in a row that scrolls sideways */
+.svc-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.svcs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:16px;margin-top:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--acc) var(--line)}
+@media(min-width:1000px){.svcs{grid-auto-columns:calc((100% - 48px)/4)}}
+.svc{position:relative;scroll-snap-align:start;min-height:420px;border-radius:16px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:#3a4433;isolation:isolate}
+.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.svc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(10,12,8,.85) 100%)}
+.svc.noimg{background:var(--cream);color:var(--text);justify-content:flex-start}
+.svc.noimg::after{display:none}
+.svc.noimg i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;margin-bottom:auto}
+.svc.noimg i .ic{width:26px;height:26px}
+.svc h3{color:inherit;font-size:1.45rem}
+.svc.noimg h3{color:var(--ink);margin-top:24px}
+.svc p{font-size:.92rem;margin-top:6px;color:rgba(255,255,255,.9)}
+.svc.noimg p{color:var(--soft)}
+.svc .btns{margin-top:16px;gap:8px}
+.svc .btn{min-height:40px;padding:8px 16px;font-size:.88rem}
+.swipe{margin-top:6px;color:var(--muted);font-size:.85rem}
+/* services.rows: the painting page's rows that open one at a time; on wide screens the photo beside them swaps to the open row's */
+.svg2{display:grid;gap:28px;margin-top:30px;align-items:start}
+@media(min-width:900px){.svg2{grid-template-columns:1.05fr .95fr;gap:48px}.svg2.one{grid-template-columns:1fr;max-width:780px;margin-left:auto;margin-right:auto}}
+.svg2>*{min-width:0}
+.srow{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;transition:box-shadow .15s,border-color .15s}
+.srow[open]{box-shadow:0 18px 40px -30px rgba(0,0,0,.4);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.srow summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:16px 18px;font:inherit}
+.srow summary::after{content:none}
+.srow .si{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--cream);color:var(--acc);flex:none}
+.srow .si .ic{width:24px;height:24px}
+.srow .st{flex:1;min-width:0}
+.srow h3{font-size:1.2rem}
+.srow .tg{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+.srow .pl{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:grid;place-items:center;flex:none;transition:transform .2s}
+.srow .pl .ic{width:16px;height:16px}
+.srow[open] .pl{transform:rotate(45deg);border-color:var(--acc);color:var(--acc)}
+.srow .sb{padding:0 18px 20px}
+.srow .sb p{color:var(--soft)}
+.srow .sb ul{list-style:none;margin-top:12px;display:grid;gap:8px 18px;font-size:.95rem;color:var(--soft)}
+@media(min-width:600px){.srow .sb ul{grid-template-columns:1fr 1fr}}
+.srow .sb li{display:flex;gap:8px;align-items:flex-start}
+.srow .sb li .ic{color:var(--acc);width:17px;height:17px;margin-top:4px;flex:none}
+.srow .sb .btns{margin-top:18px}
+.srow .rph{margin:0 0 16px;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:var(--cream)}
+.srow .rph img{width:100%;height:100%;object-fit:cover}
+@media(min-width:900px){.svg2:not(.one) .srow .rph{display:none}}
+.spanel{display:none;position:sticky;top:96px;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--cream);margin:0}
+.spanel img{width:100%;height:100%;object-fit:cover;transition:opacity .2s}
+.spanel figcaption{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:12px;padding:10px 14px;font-weight:600;color:var(--ink);box-shadow:0 10px 30px -14px rgba(0,0,0,.5);font-size:.95rem}
+@media(min-width:900px){.svg2:not(.one) .spanel{display:block}}
+@media(min-width:1000px){.swipe{display:none}}
+
+/* process */
+.proc{background:var(--cream);border-radius:16px;padding:22px;margin-top:28px;display:grid;gap:22px}
+@media(min-width:760px){.proc{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.proc{grid-template-columns:repeat(4,1fr)}}
+.proc li{list-style:none;position:relative;counter-increment:p}
+.proc{counter-reset:p}
+.proc li::before{content:"0" counter(p);position:absolute;right:0;top:-4px;font:500 2.4rem/1 var(--sf);color:color-mix(in srgb,var(--acc) 38%,#fff)}
+.proc .go{display:block;color:inherit;text-decoration:none}
+.proc .go:hover .arr{background:var(--acc);color:#fff}
+.proc .go:hover h3{color:var(--acc)}
+.proc .arr{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);display:grid;place-items:center;margin-bottom:18px;transition:background .15s,color .15s}
+.proc h3{font-size:1.25rem}
+.proc p{font-size:.92rem;color:var(--soft);margin-top:8px}
+
+/* about */
+.ab-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.ab{display:grid;gap:26px;margin-top:26px}
+@media(min-width:900px){.ab{grid-template-columns:1fr 1fr;gap:40px}}
+.ab .big{border-radius:16px;overflow:hidden}
+.ab .big img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.ab .cap{margin-top:14px;color:var(--soft);font-size:.95rem}
+.ab p{color:var(--soft)}
+.ab p+p{margin-top:12px}
+.abst{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0}
+.abst div{padding:0 14px}
+.abst div:first-child{padding-left:0}
+.abst div+div{border-left:1px solid var(--line)}
+.abst b{display:block;font:500 clamp(1.6rem,4vw,2.3rem)/1.1 var(--sf);color:var(--ink)}
+.abst b i{font-style:normal;color:var(--acc)}
+.abst small{display:block;font-size:.84rem;color:var(--soft);margin-top:4px;line-height:1.35}
+.ab .small img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px}
+.ab .small h3{font-size:1.1rem;margin-top:12px}
+
+/* their work */
+.gal{display:grid;gap:12px;margin-top:26px;grid-template-columns:1fr 1fr}
+.gi{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#dfe3d6}
+/* how it works, home page: one of their photos under the steps (steps.photo, else their first extra work photo) */
+.proc-ph{margin:28px auto 0;max-width:920px;border-radius:14px;overflow:hidden;background:#dfe3d6}
+/* steps.tiktok: their TikTok profile (TikTok's own creator embed: name, counts, a row of their latest videos) in place of the photo;
+   the frame's content is 388px tall on a phone and 457px from 600px wide */
+.tt-wrap{position:relative;margin:28px auto 0;max-width:780px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+/* TikTok's profile embed has no links on its videos, so the whole card is one link to their TikTok (the app on a phone) */
+.tt-go{position:absolute;inset:0;z-index:1;cursor:pointer}
+.tt-wrap iframe{display:block;width:100%;height:392px;border:0}
+@media(min-width:600px){.tt-wrap iframe{height:462px}}
+.proc-ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:var(--pp,50% 50%)}
+@media(min-width:900px){.proc-ph img{aspect-ratio:21/8}}
+.gi:first-child{grid-column:span 2}
+@media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr)}.gi:first-child{grid-row:span 2}}
+.gi button{display:block;width:100%;height:100%;border:0;padding:0;background:none;cursor:zoom-in;aspect-ratio:4/3}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gi:hover img{transform:scale(1.03)}
+.gi figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(180deg,transparent,rgba(10,12,8,.8));color:#fff;font-weight:600;font-size:.9rem;pointer-events:none}
+.gal-note{margin-top:12px;color:var(--muted);font-size:.88rem}
+.lbx{position:fixed;inset:0;z-index:60;background:rgba(10,10,8,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:12px}
+.lbx[hidden]{display:none}
+.lbx img{max-width:100%;max-height:82vh;border-radius:8px;object-fit:contain}
+.lbx p{color:#fff;font-weight:600}
+.lbx-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer}
+
+/* reviews */
+.rvs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,1fr);gap:16px;margin-top:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--acc) var(--line)}
+@media(min-width:1000px){.rvs{grid-auto-columns:calc((100% - 48px)/4)}}
+.rv{scroll-snap-align:start;background:var(--cream);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.rv .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rv .g{width:30px;height:30px}
+.rv .st{display:flex;gap:2px;color:#f5b400}
+.rv .st .ic{width:15px;height:15px}
+.rv b{display:block;margin-top:12px;font-size:1.02rem;color:var(--ink)}
+.rv small{color:var(--muted);font-size:.8rem}
+.rv p{margin-top:10px;color:var(--soft);font-size:.93rem}
+.rvask{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;background:var(--acc-l);border-radius:14px;padding:18px 22px}
+.rvask .rs{display:flex;gap:3px;color:#f5b400}
+.rvask .rs .ic{width:22px;height:22px}
+.rvask>div{flex:1;min-width:220px}
+.rvask b{display:block;font:500 1.2rem/1.25 var(--sf);color:var(--ink)}
+.rvask p{color:var(--soft);font-size:.95rem;margin-top:2px}
+
+/* why us: four reasons round one photo */
+.why{display:grid;gap:16px;margin-top:28px;align-items:stretch}
+@media(min-width:900px){.why{grid-template-columns:1fr 1.15fr 1fr}}
+.why .col{display:grid;gap:16px}
+.why .rs{background:var(--cream);border-radius:14px;padding:20px}
+.why .rs i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;margin-bottom:14px}
+.why .rs i .ic{width:22px;height:22px}
+.why .rs h3{font-size:1.15rem}
+.why .rs p{font-size:.9rem;color:var(--soft);margin-top:6px}
+.why .mid{border-radius:16px;overflow:hidden;border:8px solid var(--acc);min-height:300px}
+.why .mid img{width:100%;height:100%;object-fit:cover}
+.why .mid.wq{position:relative;overflow:visible;border-radius:16px;display:block}
+.why .mid.wq img{border-radius:8px;display:block;height:auto;aspect-ratio:4/3}
+/* the card sits on the photo's lower edge, so the picture stays whole: pulled 34px up over it on phones, hanging off the corner on wide screens */
+.why .mid .q{position:relative;margin:-34px 12px 12px;background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 14px 30px -16px rgba(0,0,0,.55);font-size:.9rem;color:var(--soft);line-height:1.45}
+.why .mid .q .st{display:flex;gap:2px;color:#ffc531;margin-bottom:6px}
+.why .mid .q .st .ic{width:16px;height:16px}
+.why .mid .q b{display:block;margin-top:6px;color:var(--ink);font-size:.88rem}
+@media(min-width:900px){.why .mid.wq img{height:100%;aspect-ratio:auto}.why .mid .q{position:absolute;margin:0;left:-20px;bottom:-18px;max-width:300px}}
+@media(max-width:899px){.why .mid{order:-1;aspect-ratio:4/3;min-height:0}.why .mid.wq{aspect-ratio:auto}}
+/* no why.photo: the four reasons in two columns */
+@media(min-width:900px){.why.np{grid-template-columns:1fr 1fr;max-width:920px;margin-left:auto;margin-right:auto}.why.np .col{display:contents}}
+
+/* the call-to-action band */
+.band{position:relative;isolation:isolate;padding:60px 0;color:#fff;text-align:center}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(15,16,12,.35)}
+.band .box{max-width:840px;margin:0 auto;border:1px solid rgba(255,255,255,.6);background:rgba(15,16,12,.55);padding:32px 22px;border-radius:4px}
+.band h2{color:#fff}
+.band p{margin:12px auto 0;max-width:620px;color:#efe7da}
+.band .btns{justify-content:center;margin-top:20px}
+.band .ph-link{color:#fff}
+
+/* faq */
+.faq{max-width:820px;margin:26px auto 0}
+details{border-bottom:1px solid color-mix(in srgb,var(--acc) 45%,#fff)}
+summary{list-style:none;cursor:pointer;padding:18px 40px 18px 6px;position:relative;font:500 1.12rem/1.35 var(--sf);color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"\203A";position:absolute;right:6px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 1rem/1 var(--bf);transition:transform .2s}
+details[open] summary::after{transform:translateY(-50%) rotate(90deg)}
+details p{color:var(--soft);padding:0 6px 18px}
+
+/* contact: hours and map beside the gold form */
+.contact{display:grid;gap:20px;margin-top:28px;background:#fff;border-radius:18px;padding:14px;border:1px solid var(--line)}
+@media(min-width:900px){.contact{grid-template-columns:1fr 1fr}}
+.cinfo{display:flex;flex-direction:column;gap:14px}
+.map{border-radius:12px;overflow:hidden;border:1px solid var(--line);flex:1;min-height:260px;background:var(--cream)}
+.map iframe{width:100%;height:100%;min-height:260px;border:0;display:block}
+.hrs-card{border:1px solid var(--line);border-radius:12px;padding:16px}
+.hrs-card h3{display:flex;align-items:center;gap:8px;font-size:1.1rem}
+.hrs-card h3 .ic{color:var(--acc)}
+.openst{margin-left:auto;font:600 .76rem/1 var(--bf);padding:5px 8px;border-radius:999px;background:var(--cream);color:var(--muted)}
+.openst.on{background:#e7f4e8;color:#2f7a3d}
+.hrs{list-style:none;margin-top:8px}
+.hrs li{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;border-radius:8px;font-size:.94rem}
+.hrs li b{font-weight:600;color:var(--ink)}
+.hrs li.today{background:var(--acc-l)}
+.cities{display:flex;flex-wrap:wrap;gap:8px}
+.cities span{display:inline-flex;align-items:center;gap:6px;background:var(--cream);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.88rem;color:var(--ink)}
+.cities .ic{color:var(--acc);width:15px;height:15px}
+.fpanel{background:var(--acc);border-radius:14px;padding:22px;color:#fff}
+.fpanel h3{color:#fff;font:600 1.15rem/1.2 var(--bf);letter-spacing:.04em;text-transform:uppercase}
+.fpanel .row{display:grid;gap:10px}
+@media(min-width:560px){.fpanel .row{grid-template-columns:1fr 1fr}}
+.fpanel form{display:grid;gap:10px;margin-top:14px}
+input,select,textarea{width:100%;min-height:46px;border:1px solid color-mix(in srgb,var(--acc) 22%,#d9d6d0);border-radius:10px;padding:10px 12px;background:#fff;font-size:.97rem;color:var(--text)}
+textarea{min-height:110px;resize:vertical}
+select{appearance:none;-webkit-appearance:none;padding-right:38px;background:#fff no-repeat right 12px center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a766e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.12)}
+.fpanel .btn{width:100%;background:var(--ink);color:#fff}
+.fpanel .btn:hover{background:#000}
+.fpanel .fine{font-size:.84rem;color:#fff8ee;text-align:center}
+.ok{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;background:#fff;color:#1f5133;font-size:.95rem}
+.ok b{display:block;color:#173f27}
+
+/* footer */
+footer{background:var(--ink);color:#d8d2c7;font-size:.95rem}
+footer .wrap{padding-top:44px;padding-bottom:30px}
+.fg{display:grid;gap:28px}
+@media(min-width:860px){.fg{grid-template-columns:1.5fr 1fr 1fr 1.2fr}}
+footer .brand img{height:64px}
+footer em{display:block;margin:16px 0 18px;font-style:italic;color:#efe7da;max-width:320px}
+footer h4{color:#fff;font:500 1.15rem/1.2 var(--sf);margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .ci{display:flex;align-items:center;gap:10px}
+footer .ci i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;flex:none}
+footer .ci .ic{width:15px;height:15px}
+.copy{background:var(--acc);color:#fff;font-size:.86rem}
+.copy .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:12px;padding-bottom:12px}
+
+/* locked pages */
+.lock{position:fixed;inset:0;z-index:70;background:rgba(20,18,14,.6);display:none;align-items:center;justify-content:center;padding:16px}
+.lock.open{display:flex}
+.lock .box{position:relative;background:#fff;border-radius:18px;max-width:440px;width:100%;padding:30px 24px 24px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);max-height:calc(100vh - 32px);overflow-y:auto}
+.lock .k{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin:0 auto 16px;background:var(--acc-l);color:var(--acc-d)}
+.lock .k .ic{width:26px;height:26px}
+.lock h3{font-size:1.6rem}
+.lock p{color:var(--soft);margin:10px 0 18px}
+.lock ul{list-style:none;text-align:left;margin:0 auto 22px;display:grid;gap:10px;max-width:340px}
+.lock li{display:flex;gap:10px;align-items:flex-start}
+.lock li .ic{color:var(--acc);margin-top:4px;width:17px;height:17px}
+.lock .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--muted);display:grid;place-items:center}
+.lock .x:hover{background:var(--cream);color:var(--ink)}
+.lock .btn{width:100%}
+
+/* the chat bubble */
+.cw-b{position:fixed;right:16px;bottom:16px;z-index:46;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:var(--acc);box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
+.cw-b .ic{width:26px;height:26px}
+.cw-b .x{display:none}
+.cw-b.open .ic:not(.x){display:none}
+.cw-b.open .x{display:block}
+.cw{position:fixed;right:16px;bottom:86px;z-index:46;width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);padding:16px}
+.cw[hidden]{display:none}
+@media(max-width:520px){.cw{right:12px;left:12px;width:auto;bottom:84px;max-height:calc(100vh - 110px)}}
+.chat-h{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.chat-h>div{flex:1;min-width:0}
+.cw-x{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--bg2,#f3f3f3);color:inherit;cursor:pointer;display:grid;place-items:center}
+.cw-x .ic{width:20px;height:20px}
+.cw-x:hover{background:var(--line,#e5e5e5)}
+.chat-h img{width:40px;height:40px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.chat-h b{display:block;color:var(--ink);font-family:var(--sf);font-weight:500;font-size:1.05rem}
+.chat-h small{color:var(--muted);font-size:.82rem}
+.msgs{flex:1;min-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 8px}
+.msg{max-width:86%;padding:10px 14px;border-radius:14px;font-size:.95rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{background:var(--cream);color:var(--text)}
+.msg.me{background:var(--acc);color:#fff;align-self:flex-end}
+.msg.err a{color:var(--acc-d);font-weight:600;text-decoration:underline}
+.msg.note{align-self:center;max-width:100%;font-size:.84rem;background:#e7f4e8;color:#1f5133;text-align:center}
+.typing{display:inline-flex;gap:5px;align-items:center;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--acc);opacity:.4;animation:blink 1.1s infinite}
+.typing i:nth-child(3){animation-delay:.18s}
+.typing i:nth-child(4){animation-delay:.36s}
+@keyframes blink{50%{opacity:1}}
+.qr{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qr button{border:1px solid var(--line);background:#fff;color:var(--acc-d);border-radius:999px;padding:8px 12px;font-size:.86rem;font-weight:600;cursor:pointer;min-height:38px}
+.qr button:hover{border-color:var(--acc)}
+.chat-in{display:flex;gap:8px;margin-top:12px}
+.chat-in input{min-height:46px}
+.chat-in .btn{min-height:46px;padding:0 14px;background:var(--acc);color:#fff}
+.alock{margin-top:12px;padding:16px;border-radius:14px;background:var(--cream)}
+.alock b{display:block;font:500 1.15rem/1.15 var(--sf);color:var(--ink)}
+.alock p{color:var(--soft);font-size:.92rem;margin:6px 0 14px}
+.alock .btn{width:100%}
+
+/* the tree-service quote form after the hero (quote.top): a promise beside the form; on phones the form comes first */
+.qtop .qt{display:grid;gap:26px;align-items:center}
+@media(min-width:960px){.qtop .qt{grid-template-columns:.85fr 1.15fr;gap:44px}}
+@media(max-width:959px){.qtop .qp{order:-1}}
+.qtop .qt.solo{display:block;max-width:760px}
+.qt-l h2{margin-top:2px}
+.qt-l h2+.btn{margin-top:20px}
+.qt-l p{color:var(--soft);margin:12px 0 20px;max-width:460px}
+.qp{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -24px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column}
+.qp-pane{flex:1;display:flex;flex-direction:column;padding:18px;min-height:0}
+.qp h3{font:700 1.15rem/1.2 var(--bf);color:var(--ink)}
+.qp-sub{color:var(--muted);font-size:.9rem;margin:2px 0 12px}
+.qf{display:grid;gap:12px}
+.qf .row{display:grid;gap:12px}
+@media(min-width:560px){.qf .row{grid-template-columns:1fr 1fr}}
+.qf label{display:block;font-weight:600;font-size:.88rem;color:var(--ink)}
+.qf label input,.qf label select,.qf label textarea{margin-top:6px}
+.qf label i{font-style:normal;color:#c2410c}
+.qf .drop{display:grid;gap:2px;place-items:center;text-align:center;border:1.5px dashed color-mix(in srgb,var(--acc) 45%,#fff);border-radius:12px;padding:14px;cursor:pointer;background:var(--cream);font-weight:500}
+.qf .drop input{position:absolute;width:1px;height:1px;opacity:0}
+.qf .drop span{color:var(--muted);font-size:.84rem}
+.qf .btn{width:100%}
+.qp-fine{text-align:center;color:var(--muted);font-size:.84rem}
+.qp-fine a{color:var(--acc-d);font-weight:600;text-decoration:underline}
+.qp .ok{border:1px solid var(--line)}
+.callc{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.callc .cl{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:10px;padding:14px 16px;font-weight:700;font-size:1.05rem}
+.callc .cl .ic{color:var(--acc)}
+.callc p{color:#fff;font-size:.95rem}
+.callc .btn{background:var(--ink);color:#fff}
+
+/* a full site's other pages (scripts/site-pages.mjs) */
+.phero{min-height:380px;padding:120px 0 70px}
+.hwrap + .sec,.hwrap + .svd{padding-top:56px!important}
+.crumb{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:.86rem;color:#e8efe6;margin-bottom:12px}
+.crumb a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.crumb b{font-weight:600}
+.svcs.grid{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));overflow:visible}
+.svd-g{display:grid;gap:28px;align-items:start}
+@media(min-width:900px){.svd-g{grid-template-columns:1.05fr .95fr;gap:44px}}
+.svd-t p{color:var(--soft);margin-top:12px}
+.svd-t .btns{margin-top:22px}
+.svd-t .btns .btn{white-space:normal;text-align:center;max-width:100%}
+.svd-p img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.pts{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.pts li{display:flex;gap:10px;align-items:flex-start;font-weight:600;color:var(--ink)}
+.pts .ic{width:18px;height:18px;color:var(--acc);flex:none;margin-top:3px}
+.sgal{display:grid;gap:12px;margin-top:26px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.sgal{grid-template-columns:repeat(4,1fr)}}
+.sgal .gi:first-child{grid-column:auto;grid-row:auto}
+.gal.all{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.gal.all .gi:first-child{grid-column:auto;grid-row:auto}
+.rvs.all{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));overflow:visible}
+.ags{display:grid;gap:16px;margin-top:26px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.ag{background:var(--cream);border-radius:14px;padding:20px}
+.ag h3{font-size:1.25rem}
+.ag p{color:var(--soft);font-size:.92rem;margin-top:4px}
+.ag ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.ag li{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--ink)}
+.ag .ic{width:15px;height:15px;color:var(--acc)}
+
+.names{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.names li{background:var(--cream);border-left:3px solid var(--acc);padding:10px 14px;font-weight:600;color:var(--ink)}
+.alinks{display:grid;gap:10px;margin-top:22px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.alinks a{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#fff;border:1px solid var(--line);font-weight:700;color:var(--ink)}
+.alinks a .ic{width:16px;height:16px;color:var(--acc);flex:none}
+.alinks a .ic:last-child{margin-left:auto}
+.alinks a:hover{border-color:var(--acc)}
+/* logoWide: a wide logo that already says the name, shown alone in the header (the name kept for screen readers) */
+.lw .top .brand img{height:56px;border-radius:0!important;background:none!important;padding:0}
+.lw .top .brand .wm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:560px){.lw .top .brand img{height:48px}}
+.lw footer .brand img{height:60px;border-radius:0!important;background:none!important;padding:0}
+/* the real service area map (scripts/site-kit/area-map.mjs): rings out from the base, the towns pinned */
+.amap{position:relative;margin:0;border:1px solid var(--line);background:var(--cream);overflow:hidden}
+.amap img{display:block;width:100%;height:auto}
+.amap svg{position:absolute;inset:0;width:100%;height:100%}
+.amap text{font:800 30px/1 var(--sf),var(--bf);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round;letter-spacing:.01em}
+.amap .rings circle{fill:color-mix(in srgb,var(--acc) 7%,transparent);stroke:var(--acc);stroke-width:2.5;stroke-dasharray:10 9}
+.amap .rings text{font-size:24px;fill:var(--acc)}
+.amap .pin circle{fill:#fff;stroke:var(--acc);stroke-width:5}
+.amap .pin.hi circle{fill:var(--acc);r:13}
+.amap .pin.hi text{fill:var(--acc)}
+.amap .base circle{fill:var(--acc);stroke:#fff;stroke-width:4}
+.amap .base .dot{fill:#fff;stroke:none}
+.amap .base .pulse{fill:var(--acc);stroke:none;opacity:.35;transform-box:fill-box;transform-origin:center;animation:apulse 2.2s ease-out infinite}
+@keyframes apulse{from{transform:scale(1);opacity:.45}to{transform:scale(3.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.amap .base .pulse{animation:none}}
+.amap-go{position:absolute;inset:0;z-index:2}
+.amap-btn{position:absolute;left:10px;top:10px;z-index:1;display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:#fff;font:700 .8rem/1 var(--sf),var(--bf);letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+.amap-btn .ic{position:static;width:14px;height:14px}
+.amap:hover .amap-btn{background:var(--acc-d)}
+@media(max-width:700px){.amap text{font-size:46px;stroke-width:12px}.amap .rings text{font-size:36px}.amap .pin circle{r:12}.amap .base circle:not(.dot):not(.pulse){r:20}}
+.amap figcaption{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.85);font-size:.7rem;color:var(--muted);padding:2px 6px}
+/* quote.top.short: the quote after the hero is one button until tapped, then the full form */
+.qopen{width:100%;margin-top:4px}
+.qf[hidden],.qopen[hidden]{display:none}
+/* hero.short: on phones a shorter hero, so both buttons sit on the photo in the first screen */
+@media(max-width:560px){
+  .hero.short{min-height:0;padding:96px 0 86px}
+  .hero.short .kick{font-size:.74rem;margin-bottom:10px}
+  .hero.short .lead{font-size:.96rem;margin-top:12px}
+  .hero.short .btns{flex-wrap:nowrap;gap:8px;margin-top:20px}
+  .hero.short .btns .btn{flex:1 1 0;padding:12px 10px;min-width:0;white-space:normal;text-align:center}
+}
+/* style: "direct" — for trades that should read plain and blunt (a tree service): square corners everywhere,
+   heavy condensed capitals for headings, buttons, labels and menu (Barlow Condensed), and a firm body (Barlow) */
+/* the direct look: a touch of rounding on every corner (5px, the owner's choice of 8 December 2026) */
+/* full-width bars and sections stay square: only boxes, buttons, photos and fields get the rounding */
+/* 19 December 2026: the look read as dirty next to the painting page. What made it so: three dark bars stacked
+   at the top, capitals on everything, boxes in pale tints on white, a thick frame around the why photo.
+   Now: the page is one pale tint and every box is white with a thin line, only h1 and h2 shout, the phone bar is white. */
+
+/* the offer for the owner (lib/offer.ts): "How it works" in the preview banner, "by MoreBookedNow" to who we are */
+.demo-ribbon{display:flex;align-items:center;justify-content:center;gap:6px 14px;flex-wrap:wrap}
+.demo-ribbon a.by{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.demo-ribbon .mk{display:inline-flex;align-items:center;background:#16a34a;color:#fff;font:800 .8rem/1 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;padding:7px 13px;border-radius:999px;text-decoration:none;white-space:nowrap;animation:mkp 2.4s ease-out 1s 3}
+.demo-ribbon .mk:hover{background:#12803a}
+@keyframes mkp{0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@media(prefers-reduced-motion:reduce){.demo-ribbon .mk{animation:none}}
+@media(max-width:600px){.demo-ribbon{justify-content:space-between;flex-wrap:nowrap;text-align:left;padding:6px 10px}.demo-ribbon .rl{display:none}.demo-ribbon .rs{display:inline}}
+/* phones: a smaller chat bubble, tucked into the corner, so it covers less of the cards */
+@media(max-width:600px){.cw-b{width:46px;height:46px;right:10px;bottom:10px}.cw-b .ic{width:21px;height:21px}.cw{right:8px;bottom:64px}}
+
+/* ribbon: button only */
+.demo-ribbon{justify-content:center!important}
+
+/* ---- roofing: the business's dark colour, one bright one, a slab headline, their photo inside the shape of a house ---- */
+:root{--dk:#1d2a33;--hi:#e0a33e;--paper:#f3f5f2;--sf:'Zilla Slab',Rockwell,Georgia,serif;--bf:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--r:8px;--ink:#17201b;--text:#2a332d;--soft:#4d5851;--muted:#6d776f;--line:#d9dfd8}
+body{font-family:var(--bf);background:#fff}
+h1,h2,h3{font-weight:700;letter-spacing:-.012em;line-height:1.08}
+h2{font-size:clamp(1.9rem,5.4vw,3rem)}
+h3{line-height:1.2}
+.tag{display:none}
+.sec{padding:52px 0}
+@media(min-width:900px){.sec{padding:76px 0}}
+.sh p{font-size:1.06rem;max-width:62ch}
+.sh.ctr{text-align:left!important;margin-left:0;margin-right:0}
+.btn{border-radius:var(--r);font-weight:700}
+.btn-acc{background:var(--hi);color:var(--dk)}
+.btn-acc:hover{background:color-mix(in srgb,var(--hi) 86%,#000)}
+.btn-line{border-color:var(--dk);color:var(--dk)}
+.btn-line:hover{background:var(--dk)}
+.btns .btn{flex:0 1 auto}@media(max-width:520px){.claim .btns .btn,.srow .btns .btn,.ab .btns .btn{flex:1 1 auto}}
+.btns.ctr{justify-content:flex-start;margin-left:0}
+.ph-link .ic{color:var(--dk)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+
+/* storm strip */
+.alert{background:var(--hi);color:var(--dk);font-size:.86rem;font-weight:600}
+.alert .wrap{display:flex;align-items:center;justify-content:center;gap:6px 18px;min-height:36px}
+.alert a{font-weight:800;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.alert{font-size:.8rem}.alert .wrap{justify-content:space-between;padding:0 16px}}
+
+/* header */
+header.top{position:sticky;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{min-height:76px}
+.brand img{height:52px;border-radius:var(--r);background:none}
+.brand .wm{color:var(--ink);font-weight:700;font-size:1.28rem}
+.brand .wm small{color:var(--muted);letter-spacing:0;text-transform:none;font:500 .82rem/1.3 var(--bf);margin-top:1px}
+nav.main{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;gap:2px}
+nav.main a{text-transform:none;letter-spacing:0;font-size:.96rem;padding:8px 12px;border-radius:var(--r);color:var(--ink)}
+nav.main a:hover{background:var(--paper)}
+.burger{background:#fff;color:var(--ink);border-color:var(--line);border-radius:var(--r)}
+.lw .top .brand img{height:58px}
+/* a mark on its own: any shape, not a square; on the dark footer it keeps the white it was made for */
+body:not(.lw) .brand img{width:auto;height:auto;max-height:52px;max-width:96px}
+@media(max-width:560px){body:not(.lw) .brand img{max-width:66px}.top .brand{gap:10px}.top .brand .wm{font-size:1.12rem}.top .brand .wm small{font-size:.8rem}}
+body:not(.lw):not(.td) footer .brand img{background:#fff;padding:7px 9px}
+.lw:not(.td) footer .brand img{background:#fff!important;padding:8px 12px;border-radius:var(--r)!important;height:72px}
+/* headerDark: a logo made for a dark background sits straight on the header, no box round it */
+.td header.top{background:var(--dk);border-bottom-color:rgba(255,255,255,.14)}
+.td .top .brand .wm{color:#fff}.td .top .brand .wm small{color:rgba(255,255,255,.72)}
+.td .top nav.main a,.td .top .call{color:#fff}
+.td .top nav.main a:hover{background:rgba(255,255,255,.1)}
+.td .top .call .ic{color:var(--hi)}
+.td .burger{background:none;border-color:transparent;color:#fff;margin-right:-9px}
+.td .burger .ic{width:30px;height:30px}
+@media(max-width:560px){.alert .wrap{min-height:32px}.rh h1{font-size:10vw}.lk-slope .rh h1{font-size:12.8vw}.top .wrap{min-height:58px}.lw .top .brand img{height:50px}.top .burger{width:44px;height:44px}}
+#mnav{top:100%;left:0;right:0;border-radius:0;box-shadow:0 24px 40px -24px rgba(0,0,0,.4)}
+.top .call{display:none;font-weight:700;align-items:center;gap:8px;white-space:nowrap}
+.top .call .ic{color:var(--dk)}
+@media(min-width:1260px){.top .call{display:inline-flex}}
+/* a name set in type needs the room the number takes */
+@media(min-width:961px){.top .brand .wm,.top .brand .wm small{white-space:nowrap}}@media(max-width:1439px){body:not(.lw) .top .call{display:none}}
+
+/* hero */
+.rh{background:var(--dk);color:#fff;overflow:hidden;position:relative}
+.rh-g{display:grid;padding-bottom:104px}
+.rh-t{position:relative;z-index:2;padding-top:12px}
+@media(max-width:959px){.rh-t{padding-top:3px}.rh .kick{margin-bottom:6px}.rh .lead{margin-top:9px;font-size:1.09rem;line-height:1.42}.rh .btns{margin-top:13px}.rh .btns .btn{min-height:48px;padding-top:0;padding-bottom:0}
+/* the chat button waits until the hero's own buttons are off the screen, so it never sits on "Call us" */
+.cw-b{transition:opacity .2s,transform .2s,visibility .2s}.hb .cw-b{opacity:0;visibility:hidden;transform:scale(.8)}}
+.rh h1{color:#fff;line-height:.98;text-wrap:balance}@media(min-width:561px){.rh h1{font-size:clamp(2.6rem,10.6vw,5.1rem)}}
+.rh .kick{display:block;font-weight:600;color:var(--hi);margin-bottom:14px;font-size:.98rem}
+.rh .lead{font-size:1.14rem;line-height:1.5;margin-top:18px;color:rgba(255,255,255,.86);max-width:44ch}
+.rh .btns{margin-top:26px}
+.rh .btn-ghost{background:none;border-color:rgba(255,255,255,.45)}
+.trust{list-style:none;display:grid;gap:12px;margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
+.trust li{display:flex;gap:11px;align-items:center;font-weight:600;font-size:.98rem}
+.trust .ic{color:var(--hi);width:21px;height:21px}
+/* phones: their roof first, edge to edge, and the text comes up under it with a roofline of its own */
+.rh-p{position:relative;order:-1;margin:0 calc(50% - 50vw)}
+.gable{aspect-ratio:1.42/1;background:color-mix(in srgb,var(--dk) 80%,#fff)}
+.gable img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--hp,50% 50%)}
+@media(max-width:959px){.gable picture img{object-position:var(--hpm,50% 50%)}}
+.rh-p::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(38px,12vw,84px);background:var(--dk);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.ridge{position:absolute;z-index:1;left:0;bottom:-1px;width:100%;height:clamp(38px,12vw,84px);overflow:visible;pointer-events:none}
+.ridge path{fill:none;stroke:var(--hi);stroke-width:6;vector-effect:non-scaling-stroke}
+.ridge .hs,.ridge .sl{display:none}
+@media(max-width:959px){.rh .btns{flex-wrap:nowrap;gap:10px}.rh .btns .btn{padding-left:10px;padding-right:10px;white-space:nowrap}.rh .btns .btn-acc{flex:1.7 1 0}.rh .btns .btn-ghost{flex:1 1 0}.rh .btn .num{display:none}}
+@media(min-width:960px){.rh .btn .cl{display:none}}
+@media(min-width:600px){.trust{display:flex;flex-wrap:wrap;gap:12px 28px}.trust li{white-space:nowrap}}
+/* laptops: the photo is the house, standing on the quote box */
+@media(min-width:960px){.rh h1{font-size:clamp(3.1rem,5.65vw,5.1rem)}}
+@media(min-width:960px){.rh-g{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:56px;align-items:end;padding-bottom:0}.rh-t{padding:64px 0 128px;align-self:center}
+.rh-p{order:0;margin:52px 14px 0 0}.rh-p::after{display:none}
+.gable{aspect-ratio:1.3/1;clip-path:polygon(50% 0,100% 27%,100% 100%,0 100%,0 27%)}
+.ridge{left:-14px;top:-20px;bottom:auto;width:calc(100% + 28px);height:calc(27% + 26px)}
+.ridge path{stroke-width:10}.ridge .pn{display:none}.ridge .hs{display:inline}}
+.rh.in .rh-g{padding-bottom:44px}
+@media(min-width:960px){.rh.in .rh-g{padding-bottom:0}.rh.in .rh-t{padding:48px 0 56px}.rh.in .gable{aspect-ratio:1.75/1}}
+.crumb{color:rgba(255,255,255,.75);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px;font-size:.92rem;justify-content:flex-start}
+.crumb a{text-decoration:underline;text-underline-offset:3px}
+.crumb b{color:#fff}
+.rh.in h1{font-size:clamp(2.2rem,8vw,3.9rem)}
+
+/* the quote box: one tap, a ZIP, then who to call */
+.qx{position:relative;z-index:3;padding:0}
+.qx .card{background:#fff;border-radius:12px;box-shadow:0 30px 60px -34px rgba(10,30,15,.6),0 0 0 1px var(--line);padding:22px 18px;margin-top:-72px}
+.qx.pg .card{margin-top:44px}
+.qx h2{font-size:clamp(1.45rem,4.6vw,2rem)}
+.qx .hd{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:16px}
+.qx .n{color:var(--muted);font-weight:600;font-size:.92rem;white-space:nowrap}
+.qx fieldset{border:0;min-width:0}
+.qx.js fieldset:not(.on){display:none}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts label{display:flex;align-items:center;min-height:58px;padding:10px 14px;border:1.5px solid var(--line);border-radius:var(--r);font-weight:600;line-height:1.25;cursor:pointer;transition:border-color .15s,background .15s}
+.opts label:hover{border-color:var(--dk)}
+.opts input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.opts label:has(input:checked){background:var(--dk);border-color:var(--dk);color:#fff}
+.opts label:has(input:focus-visible){outline:3px solid var(--hi);outline-offset:2px}
+.qx .f{display:grid;gap:12px}
+.qx .f label:not(.drop){font-weight:600;font-size:.94rem;display:grid;gap:6px}
+.qx .f small{font-weight:400;color:var(--muted)}
+input,select,textarea{border-radius:var(--r);border-color:#c5cdc5;min-height:52px}
+.qx .nav{display:flex;gap:10px;margin-top:16px}
+.qx .nav .btn{min-height:52px}
+.qx .nav .nx{flex:1}
+.qx .back{background:none;border:0;font-weight:600;color:var(--soft);padding:0 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.qx .drop{display:flex;align-items:center;gap:12px;border:1.5px dashed #b4beb4;border-radius:var(--r);padding:12px 14px;cursor:pointer;font-size:.94rem}
+.qx .drop input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.qx .drop .ic{width:24px;height:24px;color:var(--dk)}
+.qx .drop span{color:var(--muted);display:block;font-size:.87rem}
+.qx .fine{margin-top:12px;color:var(--muted);font-size:.9rem}
+.qx .fine a{color:var(--ink);font-weight:700}
+@media(max-width:759px){.opts label:last-child:nth-child(odd){grid-column:span 2}}
+@media(min-width:760px){.opts label:last-child:nth-child(4n+3){grid-column:span 2}.opts label:last-child:nth-child(4n+1){grid-column:span 4}.qx .card{padding:30px 34px}.opts{grid-template-columns:repeat(4,1fr)}.qx .f.c3{grid-template-columns:1fr 1fr 1fr}.qx .nav .nx{flex:none;min-width:220px}}
+
+/* licenses and certificates, each with where to check it */
+.creds{padding:34px 0 0}
+.creds ul{list-style:none;display:grid;border:1.5px solid var(--dk);border-radius:var(--r);overflow:hidden}
+.creds li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:18px;background:var(--paper)}
+.creds li + li{border-top:1.5px solid var(--dk)}
+.creds .m{width:44px;height:44px;display:grid;place-items:center;background:var(--dk);color:var(--hi);border-radius:var(--r)}
+.creds .m .ic{width:24px;height:24px}
+.creds li img{width:44px;height:44px;object-fit:contain}
+.creds b{display:block;font:700 1.2rem/1.2 var(--sf);color:var(--ink)}
+.creds span{color:var(--soft);font-size:.95rem}
+.creds a{color:var(--ink);font-weight:600;font-size:.95rem;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(min-width:860px){.creds{padding-top:48px}.creds ul{grid-auto-flow:column;grid-auto-columns:1fr}.creds li{padding:22px}.creds li + li{border-top:0;border-left:1.5px solid var(--dk)}}
+
+/* rows, photos, reviews in this look */
+.srow,.spanel,.spanel figcaption,.srow .rph,.gi,.rv,.rvask,.contact,.fpanel,.hrs-card,.map,.svd-p,.svd-p img,.ab .big,.ab .small img{border-radius:var(--r)}
+.srow{border-color:var(--line);margin-bottom:10px}
+.srow[open]{border-color:var(--dk);box-shadow:none}
+.srow h3{font-size:1.28rem}
+.srow .si{background:var(--paper);color:var(--dk);border-radius:var(--r)}
+.srow .pl{border:0;background:var(--paper)}
+.srow[open] .pl{background:var(--hi);color:var(--dk)}
+.srow .sb li .ic,.pts .ic{color:var(--dk)}
+.svc-top .btn-acc{background:none;border-color:var(--dk);color:var(--dk)}
+.svc-top .btn-acc:hover{background:var(--dk);color:#fff}
+.rv{background:#fff;border:1px solid var(--line)}
+.rvask{background:var(--paper)}
+.gal{gap:10px}
+
+/* the claim */
+.claim{background:var(--dk);color:#fff;position:relative;padding:58px 0 60px}
+.claim::after{content:"";position:absolute;z-index:1;left:0;right:0;top:calc(100% - 1px);height:20px;background:var(--dk);-webkit-mask:var(--shg) repeat-x 50% 0/216px 20px;mask:var(--shg) repeat-x 50% 0/216px 20px}
+.claim + .sec{padding-top:72px}@media(min-width:900px){.claim + .sec{padding-top:100px}}
+.cl-g{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;align-items:center}
+.claim h2{color:#fff}
+.claim .p{color:rgba(255,255,255,.84);margin-top:16px;font-size:1.08rem;max-width:54ch}
+.claim ul{list-style:none;margin-top:24px;display:grid}
+.claim li{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:14px 0;border-top:1px solid rgba(255,255,255,.17)}
+.claim li .ic{color:var(--hi);width:22px;height:22px;margin-top:2px}
+.claim li b{display:block;font-size:1.06rem}
+.claim li span{color:rgba(255,255,255,.78);font-size:.96rem}
+.claim .btns{margin-top:22px}
+.claim .fin{margin-top:16px;color:rgba(255,255,255,.84)}
+.claim figure{margin:0}
+.claim figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.claim figcaption{margin-top:10px;color:rgba(255,255,255,.72);font-size:.92rem}
+@media(min-width:960px){.claim{padding:92px 0 96px}.cl-g{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px}}
+:root{--shg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='216' height='20'%3E%3Cpath d='M0 0h216v4H0zM0 4h34v10H0zM36 4h34v16H36zM72 4h34v8H72zM108 4h34v15h-34zM144 4h34v9h-34zM180 4h34v13h-34z'/%3E%3C/svg%3E")}
+
+/* the four steps, drawn */
+.steps4{list-style:none;display:grid;gap:14px;margin-top:32px}
+.steps4 li{border:1.5px solid var(--dk);border-radius:var(--r);background:var(--paper);display:grid;grid-template-columns:118px 1fr;overflow:hidden}
+.steps4 .art{background:#fff;border-right:1.5px solid var(--dk);display:grid;place-items:center;padding:8px}
+.steps4 svg.a{width:100%;height:auto;max-width:210px;fill:none;stroke:var(--dk);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+[id^=art-] .h{stroke:var(--hi)}[id^=art-] .hf{fill:var(--hi);stroke:none}[id^=art-] .w{fill:var(--aw,#fff)}
+.steps4 .t{padding:16px 16px 18px}
+.steps4 h3{font-size:1.24rem}
+.steps4{counter-reset:st}.steps4 li{counter-increment:st}.steps4 h3::before{content:counter(st) ". ";color:var(--muted)}
+.steps4 p{color:var(--soft);margin-top:6px;font-size:.98rem}
+@media(min-width:700px){.steps4{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.steps4{grid-template-columns:repeat(4,1fr);gap:18px}.steps4 li{grid-template-columns:1fr;grid-template-rows:auto 1fr}.steps4 .art{border-right:0;border-bottom:1.5px solid var(--dk);padding:20px}.steps4 .t{padding:20px 20px 24px}}
+
+/* why: their photo, then the reasons as a list */
+.why2{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+.why2 img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.why2 ul{list-style:none;margin-top:22px}
+.why2 li{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.why2 li .ic{width:26px;height:26px;color:var(--dk)}
+.why2 li h3{font-size:1.18rem}
+.why2 li p{color:var(--soft);margin-top:3px}
+@media(min-width:960px){.why2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}}
+
+.ab h2{max-width:18ch}
+.abst b,.abst b i{color:var(--dk);font-weight:700}
+.band{text-align:left;padding:84px 0}
+.band::after{background:linear-gradient(90deg,color-mix(in srgb,var(--dk) 94%,transparent),color-mix(in srgb,var(--dk) 40%,transparent))}
+.band .box{border:0;background:none;margin:0;padding:0;max-width:640px}
+.band p{margin-left:0}
+.band .btns{justify-content:flex-start}
+.band .ph-link .ic{color:var(--hi)}
+.faq{margin-left:0;max-width:900px}
+details:not(.srow){border-bottom-color:var(--line)}
+summary::after{background:var(--paper);color:var(--dk);border-radius:6px}
+summary{font-weight:700}
+.contact{box-shadow:none}
+.fpanel{background:var(--dk)}
+.fpanel h3{text-transform:none;letter-spacing:0;font:700 1.5rem/1.2 var(--sf)}
+.fpanel .btn{background:var(--hi);color:var(--dk)}
+.fpanel .btn:hover{background:color-mix(in srgb,var(--hi) 86%,#000)}
+.cities span,.cities .ic{color:var(--ink)}
+.cw-b{background:var(--dk);border:2px solid #fff}
+.msg.me{background:var(--dk)}
+footer{background:var(--dk);color:rgba(255,255,255,.78)}
+footer .brand .wm{color:#fff}
+footer .brand .wm small{color:rgba(255,255,255,.7)}
+footer .ci i{background:rgba(255,255,255,.12);border-radius:6px}
+footer h4{font-weight:700}
+footer em{font-style:normal;color:rgba(255,255,255,.86)}
+.copy{background:rgba(0,0,0,.28);color:rgba(255,255,255,.8)}
+.copy b{color:#fff}
+.creds + .sec{padding-top:52px!important}@media(min-width:900px){.creds + .sec{padding-top:76px!important}}
+
+.qx.pg + .sec{padding-top:52px!important}
+@media(min-width:900px){.qx.pg + .sec{padding-top:76px!important}}
+.amap-btn{border-radius:6px;background:var(--dk);font:700 .86rem/1 var(--bf);letter-spacing:0;text-transform:none}
+
+/* what a roof is built with: cut open, every part can be tapped: it comes closer and a bubble says what it is */
+.mat{background:var(--paper);--s0:color-mix(in srgb,var(--dk) 88%,#000);--s1:var(--dk);--s2:color-mix(in srgb,var(--dk) 84%,#fff);--s3:color-mix(in srgb,var(--dk) 72%,#8b8b8b);--s4:color-mix(in srgb,var(--dk) 62%,#b9b2aa);--wd:#dcb988;--wd2:#b98e58;--wd3:#a67c48;--ul:color-mix(in srgb,var(--hi) 26%,#eef0ef);--ul2:color-mix(in srgb,var(--hi) 62%,#7d8482);--ul3:color-mix(in srgb,var(--hi) 34%,#8f9693);--wl:color-mix(in srgb,var(--dk) 11%,#f4f1ec);--sd:color-mix(in srgb,var(--hi) 42%,#eef0f0);--sd2:color-mix(in srgb,var(--hi) 40%,#8d9594);--bt:color-mix(in srgb,var(--dk) 58%,#cfc8c0);--bt1:color-mix(in srgb,var(--dk) 48%,#e2dcd4);--gl:color-mix(in srgb,var(--hi) 58%,#7fa6b8);--cb:color-mix(in srgb,var(--dk) 7%,#f7f4ef)}
+.mat-g{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+.cutb{position:relative;overflow:hidden;margin:0 -12px;border-radius:var(--r);transition:height .38s cubic-bezier(.3,.7,.2,1);scroll-margin-top:96px}
+.cut{display:block;width:100%;height:auto;transform-origin:0 0;transition:transform .38s cubic-bezier(.3,.7,.2,1)}
+.mat.js .ly:not([data-l="0"]),.mat.js .dot{cursor:pointer}
+.ly{transition:opacity .25s}
+.cutb.on .ly:not(.me){opacity:.28}
+.cutb.on .dot:not(.me){opacity:.75}
+.pop{position:absolute;z-index:2;width:min(340px,calc(100% - 24px));background:#fff;color:var(--text);border-radius:var(--r);padding:15px 46px 15px 17px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55),0 0 0 1px var(--line);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .22s .12s,transform .22s .12s,visibility 0s .34s}
+.cutb.on .pop{opacity:1;visibility:visible;transform:none;transition:opacity .22s .16s,transform .22s .16s}
+.pop::before{content:"";position:absolute;left:calc(var(--ax,50%) - 9px);top:-8px;width:18px;height:18px;background:#fff;transform:rotate(45deg);box-shadow:-1px -1px 0 0 var(--line)}
+.pop b{display:block;font:700 1.35rem/1.1 var(--sf);color:var(--ink)}
+.pop p{margin-top:6px;font-size:1rem;line-height:1.45;color:var(--soft)}
+.pop a{display:inline-flex;margin-top:10px;font-weight:700;color:var(--dk);text-decoration:underline;text-underline-offset:3px;min-height:28px;align-items:center}
+.pop button{position:absolute;right:5px;top:5px;width:40px;height:40px;border:0;background:none;color:var(--soft);display:grid;place-items:center;cursor:pointer}
+.pop button .ic{width:20px;height:20px}
+.lay{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lay button{width:100%;height:100%;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:11px 12px;min-height:58px;color:var(--ink);cursor:pointer;font:inherit}
+.lay button:hover,.lay .me button{border-color:var(--dk)}
+.lay i{width:30px;height:30px;border-radius:50%;background:var(--hi);color:var(--dk);display:grid;place-items:center;font:800 .95rem/1 var(--bf)}
+.lay b{font:700 1.1rem/1.15 var(--sf)}
+.mat.js .lay div{display:none}.lay div{padding:8px 4px}
+@media(min-width:960px){.mat-g{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:48px}.lay{grid-template-columns:1fr;gap:12px}.lay button{grid-template-columns:36px 1fr;gap:16px;padding:14px 18px;min-height:68px}.lay i{width:36px;height:36px;font-size:1.1rem}.lay b{font-size:1.4rem}}
+@media(prefers-reduced-motion:reduce){.cutb,.cut,.pop,.ly{transition:none!important}}
+.lk-slope .lay b{font-size:1.4rem}.lk-slope .pop b{font-size:1.7rem}
+.lk-slope .hm>.mat,.lk-frame .hm>.mat{order:4}
+
+/* ==== lawn care: what makes this page a lawn page. The roofing page's machinery is above (same data family, same quote box) ==== */
+:root{--sf:'Archivo','Arial Black',sans-serif;--bf:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;--dk:#14201a;--hi:#7ac143;--r:10px;--paper:color-mix(in srgb,var(--hi) 9%,#fafbf8);--g1:color-mix(in srgb,var(--hi) 72%,#2f7d1d);--g2:color-mix(in srgb,var(--hi) 84%,#b9e08c);--g3:color-mix(in srgb,var(--hi) 48%,#1f6a18)}
+h1,h2,h3,.wm,.creds b,.pop b,.lay b,.abst b,.fpanel h3{font-stretch:116%;letter-spacing:-.022em}
+h1,h2{font-weight:800}
+h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
+.btn{font-weight:700}
+.alert{background:var(--hi)}
+
+/* hero: their striped lawn, edge to edge, and the page grows out of it as grass */
+.rh h1{line-height:1;letter-spacing:-.035em}
+@media(max-width:560px){.rh h1{font-size:9.4vw}}
+@media(min-width:561px){.rh h1{font-size:clamp(2.6rem,5.2vw,4.9rem)}}
+.gable,.rh.in .gable{clip-path:none}
+.gable{aspect-ratio:1.44/1}
+.rh.in .gable img{object-position:50% 36%}
+.ridge{display:none}
+.rh-p::before,.rh-p::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(46px,13vw,84px);clip-path:none;pointer-events:none}
+.rh-p::before{z-index:1;background:var(--g1);-webkit-mask:var(--gr1) repeat-x 40% 100%/auto 100%;mask:var(--gr1) repeat-x 40% 100%/auto 100%}
+.rh-p::after{z-index:2;height:clamp(34px,9.6vw,62px);background:var(--dk);-webkit-mask:var(--gr2) repeat-x 60% 100%/auto 100%;mask:var(--gr2) repeat-x 60% 100%/auto 100%}
+.rh-t{padding-top:5px}
+@media(min-width:960px){
+.rh-g,.rh.in .rh-g{grid-template-columns:minmax(0,1fr);padding-bottom:0;min-height:min(47vw,700px)}.rh.in .rh-g{min-height:min(27vw,420px)}
+.rh-t{max-width:min(54%,760px);padding:70px 0 214px;align-self:center}.rh.in .rh-t{padding:56px 0 130px}
+.rh-p{position:absolute;inset:0 0 104px;margin:0;order:-1}.rh.in .rh-p{inset:0 0 14px}
+.gable,.rh.in .gable{aspect-ratio:auto;height:100%}
+.gable::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--dk) 94%,transparent) 0,color-mix(in srgb,var(--dk) 84%,transparent) 34%,color-mix(in srgb,var(--dk) 34%,transparent) 58%,transparent 78%)}
+.rh-p::before{height:84px}.rh-p::after{height:62px;display:block}}
+@media(max-width:959px){.gable picture img{object-position:var(--hpm,50% 50%)}}
+
+/* the quote box asks how big the yard is */
+.qx .sz{margin:0 0 14px}.qx .sz .opts{margin-top:8px}
+.qx .sz>b{font-weight:600;font-size:.94rem}
+.qx .sz label{min-height:52px;display:block;padding:9px 13px}.qx .sz label small{display:block;font-weight:400;font-size:.86rem;opacity:.75}
+.qx .card{border-radius:14px}
+.creds ul,.creds li + li{border-color:var(--line)}
+.creds .m{border-radius:50%}
+.srow .si,.srow .pl{border-radius:50%}
+
+/* the year: when each job is due */
+.yr{background:var(--dk);color:#fff;padding:58px 0 96px;position:relative}
+.yr h2{color:#fff}.yr .sh p{color:rgba(255,255,255,.78)}
+.yr::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:#fff;-webkit-mask:var(--gr2) repeat-x 30% 100%/auto 100%;mask:var(--gr2) repeat-x 30% 100%/auto 100%}
+.cal{margin-top:26px;position:relative;--lb:0px}
+.cal .mo{display:grid;grid-template-columns:repeat(12,1fr);margin-left:var(--lb);list-style:none;text-align:center;align-items:end;font-weight:600;font-size:.8rem;line-height:1.2;color:rgba(255,255,255,.62)}
+.cal .mo li{margin:0;min-height:0;padding:7px 0;border-radius:7px 7px 0 0}.cal .mo .full{display:none}
+.cal .mo .now{background:rgba(255,255,255,.16);color:#fff}
+.cal .rw{list-style:none;position:relative}
+.cal .rw>li{border-top:1px solid rgba(255,255,255,.16)}
+.cal .rw button{width:100%;background:none;border:0;color:#fff;font:inherit;text-align:left;cursor:pointer;padding:12px 0 14px;display:grid;gap:9px;position:relative}
+.cal .rw b{font:800 1.12rem/1.2 var(--sf);font-stretch:112%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cal .rw b::after{content:"+";font:600 1.3rem/1 var(--bf);color:var(--hi)}
+.cal .rw .open b::after{content:"–"}
+.cal .tr{display:grid;grid-template-columns:repeat(12,1fr);height:22px;border-radius:6px;background:rgba(255,255,255,.09)}
+.cal .tr i{grid-row:1;border-radius:6px;background:repeating-linear-gradient(115deg,var(--g2) 0 14px,var(--g1) 14px 28px)}
+.cal .rw .tx{display:none;padding:0 0 16px;color:rgba(255,255,255,.84);max-width:60ch}
+.cal .rw .open .tx{display:block}
+.cal .tx a{display:inline-flex;margin-top:8px;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--hi)}
+.cal .nl{position:absolute;top:32px;bottom:0;width:2px;background:var(--hi);opacity:.8;pointer-events:none;z-index:1;display:none}
+@media(min-width:900px){.yr{padding:88px 0 132px}.cal{--lb:250px;margin-top:38px}.cal .mo{font-size:.94rem}.cal .mo .full{display:inline}.cal .mo .ab{display:none}.cal .rw button{grid-template-columns:var(--lb) 1fr;gap:0;align-items:center;padding:20px 0}.cal .rw b{font-size:1.32rem;justify-content:flex-start;padding-right:24px}.cal .rw b::after{order:-1;width:18px}.cal .tr{height:32px}.cal .rw .tx{padding:0 0 22px calc(var(--lb))}}
+
+/* what is under the lawn */
+.mat .cutb{border-radius:0}
+.lay i{color:var(--dk)}
+.steps4 li{border-color:var(--line);background:#fff}.steps4 .art{border-color:var(--line)!important;background:var(--paper)}
+.steps4 svg.a{--aw:var(--paper)}[id^=art-] .h{stroke:var(--g1)}
+.rv{background:var(--paper);border:0}
+.band::after{background:linear-gradient(90deg,color-mix(in srgb,var(--dk) 92%,transparent),color-mix(in srgb,var(--dk) 30%,transparent))}
+
+/* home order: their lawns come early, the year and the soil after the services */
+.hm{display:flex;flex-direction:column}
+.hm>*{order:9}.hm>.rh{order:0}.hm>.qx{order:1}.hm>.creds{order:2}.hm>#services{order:3}.hm>.yr{order:4}.hm>#work{order:5}.hm>.mat{order:6}.hm>#how{order:7}.hm>#reviews{order:8}
+.hm>.yr~.sec{padding-top:52px}
+@media(min-width:900px){.hm>.sec{padding-top:80px!important;padding-bottom:80px}}
+@media(max-width:899px){.hm>.sec{padding-top:52px!important}}
+:root{--gr1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='84' viewBox='0 0 720 84'%3E%3Cpath d='M0 76H720V84H0zM-4.6 82Q-5.3 56.6 -6.1 35.9Q-0.1 58.9 1.5 82zM715.4 82Q714.7 56.6 713.9 35.9Q719.9 58.9 721.5 82zM4.8 82Q2.5 67.8 -1.3 56.2Q8.4 69.1 11.7 82zM724.8 82Q722.5 67.8 718.7 56.2Q728.4 69.1 731.7 82zM10.7 82Q15.6 65.4 24.9 51.8Q20.4 66.9 16.4 82zM730.7 82Q735.6 65.4 744.9 51.8Q740.4 66.9 736.4 82zM22.3 82Q24.5 59.0 28.9 40.1Q28.3 61.1 26.8 82zM742.3 82Q744.5 59.0 748.9 40.1Q748.3 61.1 746.8 82zM27.5 82Q28.9 42.7 32.1 10.6Q34.5 46.3 34.1 82zM35.5 82Q38.2 67.8 43.6 56.3Q43.3 69.1 41.6 82zM41.0 82Q44.3 68.1 50.9 56.6Q49.1 69.3 46.6 82zM50.2 82Q55.4 42.2 65.6 9.6Q61.5 45.8 57.4 82zM55.7 82Q55.9 46.0 56.6 16.5Q62.0 49.2 63.0 82zM67.4 82Q65.6 67.5 62.5 55.7Q69.6 68.8 72.2 82zM75.3 82Q77.4 60.2 81.6 42.5Q81.7 62.2 80.3 82zM79.5 82Q79.0 61.7 78.4 45.2Q84.1 63.6 85.6 82zM86.9 82Q91.6 40.9 100.8 7.3Q97.7 44.6 94.1 82zM97.4 82Q101.8 36.3 110.5 -1.1Q105.7 40.4 101.9 82zM104.2 82Q113.7 37.7 131.9 1.5Q118.8 41.7 110.2 82zM110.8 82Q114.3 65.8 121.2 52.6Q119.4 67.3 116.8 82zM115.0 82Q118.5 67.8 125.6 56.3Q124.9 69.1 122.4 82zM122.8 82Q121.9 46.0 120.6 16.5Q125.7 49.3 127.3 82zM131.7 82Q138.5 47.5 151.6 19.2Q142.1 50.6 135.8 82zM140.6 82Q142.9 68.0 147.4 56.5Q147.2 69.2 145.8 82zM148.5 82Q149.8 36.9 152.6 -0.1Q156.2 41.0 156.0 82zM154.3 82Q155.6 67.7 158.3 56.0Q159.1 69.0 158.4 82zM160.9 82Q162.7 61.1 166.4 44.0Q166.6 63.0 165.5 82zM166.1 82Q163.6 42.7 159.7 10.6Q169.9 46.3 173.4 82zM179.5 82Q180.0 62.0 181.3 45.6Q184.9 63.8 185.3 82zM185.3 82Q187.0 54.7 190.6 32.4Q192.2 57.2 191.4 82zM194.4 82Q194.6 57.9 195.4 38.3Q200.1 60.1 200.9 82zM198.0 82Q203.1 63.9 212.9 49.2Q208.0 65.6 203.8 82zM207.3 82Q207.6 68.1 208.7 56.8Q212.7 69.4 213.3 82zM212.5 82Q214.9 54.0 219.7 31.0Q218.5 56.5 216.7 82zM223.1 82Q225.9 59.3 231.4 40.7Q230.3 61.4 228.4 82zM231.6 82Q224.6 48.8 211.9 21.7Q228.2 51.9 235.8 82zM238.3 82Q233.8 37.8 225.9 1.6Q238.5 41.8 243.9 82zM245.5 82Q245.1 63.5 244.6 48.3Q249.4 65.2 250.6 82zM251.6 82Q249.7 54.7 246.7 32.4Q254.2 57.2 256.9 82zM260.8 82Q262.3 68.1 265.5 56.7Q267.9 69.3 267.4 82zM266.4 82Q269.6 65.6 275.7 52.2Q273.7 67.1 271.3 82zM273.4 82Q276.2 60.3 281.6 42.5Q279.9 62.3 277.8 82zM281.2 82Q285.0 63.1 292.6 47.7Q289.7 64.8 286.7 82zM291.5 82Q291.2 66.6 291.1 53.9Q296.6 68.0 297.8 82zM300.1 82Q297.8 59.8 293.9 41.6Q301.6 61.8 304.5 82zM304.2 82Q307.6 66.2 314.4 53.3Q313.5 67.6 311.1 82zM310.0 82Q313.5 64.5 320.5 50.1Q318.8 66.1 316.2 82zM321.8 82Q319.1 62.8 314.5 47.2Q323.4 64.6 326.8 82zM329.0 82Q328.6 64.6 328.1 50.4Q333.2 66.2 334.5 82zM334.7 82Q339.7 61.1 349.2 43.9Q343.6 63.0 339.3 82zM338.3 82Q347.3 38.9 364.7 3.6Q353.7 42.8 345.8 82zM349.7 82Q359.4 38.5 377.8 2.9Q363.5 42.4 354.5 82zM358.6 82Q362.4 44.3 370.0 13.4Q367.4 47.7 364.4 82zM364.1 82Q362.2 62.9 359.1 47.4Q365.8 64.7 368.4 82zM373.5 82Q376.7 64.3 383.1 49.8Q380.3 65.9 377.6 82zM381.4 82Q388.8 50.8 403.2 25.2Q394.9 53.6 388.5 82zM389.1 82Q383.8 55.4 374.5 33.7Q389.4 57.9 395.7 82zM392.6 82Q394.9 64.0 399.6 49.2Q399.9 65.6 398.4 82zM401.9 82Q405.0 39.1 411.1 4.0Q409.4 43.0 407.1 82zM407.6 82Q408.2 43.0 409.8 11.1Q414.0 46.6 414.4 82zM415.7 82Q417.0 66.1 419.9 53.1Q422.8 67.5 422.5 82zM422.1 82Q430.4 46.4 446.3 17.3Q436.2 49.6 428.9 82zM433.4 82Q435.3 68.1 439.4 56.8Q441.3 69.4 440.5 82zM436.9 82Q435.8 64.6 434.2 50.4Q440.8 66.2 442.7 82zM447.5 82Q451.2 59.1 458.3 40.3Q454.6 61.2 451.5 82zM452.7 82Q450.7 67.2 447.1 55.0Q454.3 68.5 456.9 82zM465.0 82Q458.1 43.4 445.8 11.8Q463.0 46.9 470.7 82zM468.3 82Q467.9 63.6 467.6 48.6Q473.2 65.3 474.5 82zM477.9 82Q475.8 62.4 472.2 46.4Q480.2 64.2 483.1 82zM482.6 82Q486.1 56.2 492.9 35.2Q490.6 58.6 487.9 82zM489.4 82Q489.4 66.4 489.7 53.7Q494.6 67.8 495.5 82zM501.1 82Q505.0 61.9 512.6 45.4Q510.2 63.7 507.3 82zM506.4 82Q507.3 62.1 509.5 45.8Q512.8 63.9 512.8 82zM514.6 82Q514.7 50.8 515.3 25.2Q518.9 53.6 519.5 82zM522.5 82Q516.8 50.7 506.7 25.1Q521.5 53.6 528.0 82zM529.4 82Q538.6 42.1 556.1 9.5Q543.1 45.8 534.7 82zM539.6 82Q536.3 46.4 530.7 17.3Q541.1 49.7 545.2 82zM541.7 82Q545.6 45.4 553.5 15.4Q551.7 48.7 548.8 82zM553.8 82Q558.1 51.9 566.5 27.2Q563.1 54.6 559.7 82zM557.9 82Q552.1 55.0 541.7 33.0Q555.9 57.5 562.4 82zM569.5 82Q567.4 68.0 563.7 56.5Q571.1 69.3 573.8 82zM576.3 82Q573.8 66.4 569.5 53.6Q579.7 67.8 583.3 82zM579.3 82Q583.5 43.9 591.9 12.7Q589.4 47.4 586.2 82zM593.2 82Q597.6 55.4 606.2 33.6Q601.1 57.8 597.3 82zM599.4 82Q602.6 57.8 608.8 38.0Q606.3 60.0 603.8 82zM606.4 82Q598.1 39.3 583.1 4.4Q602.5 43.2 611.6 82zM613.1 82Q609.1 44.7 602.1 14.1Q613.0 48.1 617.7 82zM618.3 82Q622.6 53.9 630.8 31.0Q627.1 56.5 623.7 82zM626.5 82Q625.8 61.4 624.9 44.6Q630.4 63.3 631.9 82zM632.3 82Q638.5 58.2 650.6 38.7Q643.2 60.3 637.7 82zM643.2 82Q645.6 66.7 650.5 54.2Q651.2 68.1 649.8 82zM650.4 82Q651.2 57.6 653.0 37.6Q656.5 59.8 656.7 82zM659.1 82Q657.1 66.9 653.9 54.5Q662.7 68.2 665.7 82zM666.7 82Q667.0 57.6 668.1 37.6Q672.6 59.8 673.3 82zM670.1 82Q668.5 64.7 665.9 50.6Q673.6 66.3 676.1 82zM677.7 82Q680.4 65.4 685.8 51.9Q686.6 66.9 685.1 82zM685.3 82Q685.0 50.3 685.0 24.3Q690.9 53.2 692.3 82zM696.0 82Q694.2 64.7 691.3 50.6Q697.7 66.3 700.0 82zM-24.0 82Q-25.8 64.7 -28.7 50.6Q-22.3 66.3 -20.0 82zM702.2 82Q699.8 61.8 695.7 45.3Q704.3 63.7 707.5 82zM-17.8 82Q-20.2 61.8 -24.3 45.3Q-15.7 63.7 -12.5 82zM707.7 82Q702.8 47.2 694.3 18.7Q709.2 50.4 715.2 82zM-12.3 82Q-17.2 47.2 -25.7 18.7Q-10.8 50.4 -4.8 82z'/%3E%3C/svg%3E");--gr2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='84' viewBox='0 0 720 84'%3E%3Cpath d='M0 76H720V84H0zM-3.8 82Q-7.0 57.6 -12.5 37.6Q-1.0 59.8 3.3 82zM716.2 82Q713.0 57.6 707.5 37.6Q719.0 59.8 723.3 82zM3.3 82Q9.3 54.3 20.7 31.6Q12.9 56.8 7.6 82zM723.3 82Q729.3 54.3 740.7 31.6Q732.9 56.8 727.6 82zM15.7 82Q9.6 50.8 -1.4 25.3Q14.1 53.7 21.1 82zM735.7 82Q729.6 50.8 718.6 25.3Q734.1 53.7 741.1 82zM26.2 82Q29.7 55.6 36.7 34.1Q33.6 58.0 30.7 82zM746.2 82Q749.7 55.6 756.7 34.1Q753.6 58.0 750.7 82zM30.5 82Q31.6 62.0 34.3 45.6Q37.8 63.8 37.7 82zM42.3 82Q41.3 45.3 39.7 15.2Q46.9 48.6 49.0 82zM47.9 82Q50.8 59.3 56.6 40.7Q56.3 61.4 54.4 82zM60.1 82Q58.5 62.2 56.0 45.9Q62.6 64.0 64.8 82zM66.9 82Q62.4 43.9 54.6 12.7Q68.4 47.4 74.0 82zM80.9 82Q80.6 62.4 80.5 46.4Q85.4 64.2 86.6 82zM84.4 82Q90.1 56.3 101.0 35.4Q93.8 58.7 88.8 82zM96.1 82Q98.0 61.9 101.9 45.4Q104.0 63.7 103.3 82zM102.9 82Q99.9 62.6 94.7 46.7Q104.9 64.4 108.8 82zM109.9 82Q111.0 62.2 113.4 46.0Q117.1 64.0 117.1 82zM123.3 82Q125.6 57.0 130.2 36.5Q129.3 59.3 127.6 82zM131.9 82Q134.1 61.2 138.7 44.3Q140.3 63.1 139.3 82zM138.5 82Q140.7 52.7 145.1 28.8Q144.6 55.4 143.1 82zM149.1 82Q160.9 36.0 183.0 -1.6Q164.6 40.2 153.5 82zM160.4 82Q155.7 38.0 147.5 2.0Q160.9 42.0 166.5 82zM164.7 82Q167.6 57.7 173.5 37.9Q172.8 59.9 170.7 82zM178.5 82Q178.1 62.2 177.8 46.0Q184.0 64.0 185.5 82zM185.9 82Q185.8 55.7 186.0 34.1Q192.1 58.1 193.3 82zM196.0 82Q199.5 62.6 206.6 46.7Q203.9 64.3 201.1 82zM204.0 82Q204.1 60.7 204.9 43.2Q208.5 62.6 209.1 82zM209.7 82Q204.6 50.4 195.7 24.5Q210.3 53.3 216.4 82zM218.7 82Q225.1 45.0 237.3 14.7Q230.0 48.4 224.5 82zM232.8 82Q236.1 60.1 242.7 42.2Q240.8 62.1 238.3 82zM238.4 82Q237.1 37.4 235.0 0.9Q241.6 41.5 243.7 82zM252.3 82Q255.0 57.7 260.2 37.8Q258.9 59.9 256.9 82zM259.8 82Q256.1 59.9 249.7 41.8Q262.4 61.9 267.2 82zM264.6 82Q275.8 38.2 297.1 2.3Q281.0 42.2 270.7 82zM272.8 82Q270.8 62.4 267.6 46.3Q275.4 64.2 278.2 82zM286.6 82Q284.1 37.3 279.8 0.7Q287.9 41.4 291.0 82zM294.5 82Q291.3 61.7 285.8 45.1Q296.4 63.5 300.4 82zM304.2 82Q304.7 62.3 306.1 46.2Q310.2 64.1 310.6 82zM314.6 82Q319.9 57.4 330.1 37.2Q323.8 59.6 319.2 82zM322.7 82Q330.3 45.3 344.8 15.4Q335.2 48.7 328.4 82zM327.8 82Q328.8 62.4 330.9 46.4Q332.7 64.2 332.4 82zM340.5 82Q343.9 62.2 350.6 46.0Q348.0 64.0 345.3 82zM344.5 82Q345.0 61.2 346.2 44.2Q350.0 63.1 350.5 82zM355.5 82Q356.5 61.2 358.7 44.3Q362.7 63.1 362.9 82zM365.5 82Q356.7 38.4 340.9 2.8Q363.1 42.4 373.0 82zM377.9 82Q379.1 53.1 381.7 29.4Q384.1 55.7 383.7 82zM387.0 82Q389.2 62.3 393.8 46.2Q394.3 64.1 392.9 82zM392.4 82Q396.8 47.1 405.2 18.5Q400.5 50.3 396.7 82zM403.3 82Q404.1 55.6 406.1 34.0Q409.4 58.0 409.6 82zM407.2 82Q406.4 51.3 405.4 26.1Q412.4 54.1 414.3 82zM418.0 82Q423.2 43.3 433.3 11.7Q428.4 46.9 424.2 82zM431.6 82Q433.5 62.5 437.3 46.5Q438.7 64.3 437.8 82zM440.0 82Q435.4 56.8 427.3 36.2Q439.4 59.1 444.6 82zM448.2 82Q444.6 61.1 438.2 44.0Q449.0 63.0 453.4 82zM455.4 82Q449.9 53.3 440.0 29.9Q455.6 55.9 462.1 82zM463.1 82Q455.4 44.9 441.6 14.6Q461.7 48.3 470.5 82zM474.2 82Q485.8 36.9 508.0 -0.1Q491.7 41.0 481.1 82zM479.8 82Q477.7 58.1 474.3 38.6Q483.4 60.3 486.5 82zM490.6 82Q487.2 60.5 481.2 43.0Q491.0 62.5 495.0 82zM503.9 82Q502.1 36.9 499.2 -0.0Q507.7 41.0 510.5 82zM509.7 82Q508.8 53.7 507.7 30.6Q514.1 56.3 515.9 82zM517.8 82Q518.6 59.9 520.6 41.9Q522.6 62.0 522.4 82zM528.4 82Q518.9 38.3 501.7 2.6Q522.6 42.3 532.7 82zM538.7 82Q537.4 62.4 535.4 46.3Q543.3 64.2 545.7 82zM547.3 82Q543.4 60.5 536.7 43.0Q547.7 62.5 552.2 82zM553.2 82Q562.9 44.2 581.4 13.4Q568.6 47.7 559.9 82zM566.3 82Q575.2 38.9 592.3 3.6Q581.4 42.8 573.5 82zM576.9 82Q575.9 62.1 574.4 45.8Q580.0 63.9 581.8 82zM582.3 82Q581.3 54.6 580.0 32.1Q587.2 57.1 589.2 82zM590.5 82Q589.0 60.7 586.7 43.3Q593.8 62.7 596.1 82zM601.5 82Q601.3 52.3 601.3 28.1Q605.3 55.0 606.1 82zM608.3 82Q605.5 58.6 600.7 39.5Q610.5 60.8 614.2 82zM616.5 82Q619.8 47.6 626.3 19.4Q623.6 50.7 621.0 82zM627.8 82Q628.2 58.4 629.2 39.0Q633.4 60.5 634.0 82zM638.5 82Q643.9 40.9 654.2 7.2Q647.9 44.6 643.3 82zM645.3 82Q640.7 58.4 632.6 39.1Q645.8 60.6 651.3 82zM653.3 82Q650.9 41.6 646.9 8.5Q656.8 45.3 660.2 82zM663.6 82Q666.4 62.1 672.1 45.8Q670.7 63.9 668.6 82zM671.6 82Q668.1 62.3 661.9 46.2Q674.2 64.1 678.9 82zM678.5 82Q675.9 61.5 671.2 44.8Q679.5 63.4 682.9 82zM692.6 82Q696.8 36.0 704.8 -1.6Q701.3 40.2 698.0 82zM-27.4 82Q-23.2 36.0 -15.2 -1.6Q-18.7 40.2 -22.0 82zM701.6 82Q697.6 54.2 690.8 31.4Q703.1 56.7 708.0 82zM-18.4 82Q-22.4 54.2 -29.2 31.4Q-16.9 56.7 -12.0 82zM707.3 82Q706.2 59.7 704.5 41.5Q710.7 61.7 712.7 82zM-12.7 82Q-13.8 59.7 -15.5 41.5Q-9.3 61.7 -7.3 82z'/%3E%3C/svg%3E")}
+</style>
+{{#if schema}}<script type="application/ld+json">{{json schema}}</script>
+{{/if}}</head>
+<body class="{{#if logoWide}}lw {{/if}}{{#if headerDark}}td{{/if}}"{{#if colors}} style="--acc:{{colors.acc}};--acc-d:{{colors.accD}};--acc-l:{{colors.accL}};--cream:{{colors.cream}};--dk:{{colors.accD}}{{#if colors.hi}};--hi:{{colors.hi}}{{/if}}"{{/if}}>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.53L12 17.5l-5.87 3.07 1.12-6.53L2.5 9.41l6.56-.95z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-google" viewBox="0 0 24 24"><path d="M21.6 12.23c0-.68-.06-1.33-.17-1.96H12v3.7h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.24c1.9-1.75 2.98-4.32 2.98-7.26z"/><path d="M12 22c2.7 0 4.96-.9 6.62-2.42l-3.24-2.5c-.9.6-2.04.95-3.38.95-2.6 0-4.8-1.76-5.59-4.12H3.07v2.6A10 10 0 0 0 12 22z"/><path d="M6.41 13.91A6 6 0 0 1 6.1 12c0-.66.11-1.31.31-1.91v-2.6H3.07A10 10 0 0 0 2 12c0 1.61.39 3.14 1.07 4.51z"/><path d="M12 5.98c1.47 0 2.79.5 3.83 1.5l2.87-2.88A9.6 9.6 0 0 0 12 2 10 10 0 0 0 3.07 7.49l3.34 2.6C7.2 7.74 9.4 5.98 12 5.98z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 22v-6M8 16h8l-4-6 3 0-3-5-3 5h3z"/><path d="M6 16h12l-4-6"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10M12 20v-8M12 12c0-4 3-6 7-6 0 4-3 6-7 6ZM12 12c0-3-2-5-6-5 0 3 2 5 6 5Z"/></symbol>
+<symbol id="i-fence" viewBox="0 0 24 24"><path d="M5 21V6l2-3 2 3v15M15 21V6l2-3 2 3v15M3 10h18M3 16h18"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-window" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+<symbol id="i-roof" viewBox="0 0 24 24"><path d="M2 13 12 5l10 8"/><path d="M5 11v9h14v-9"/><path d="M7.5 13.5l3-2.4M11 16l5-4"/></symbol>
+<symbol id="i-gutter" viewBox="0 0 24 24"><path d="M3 6h18v3.5A2.5 2.5 0 0 1 18.5 12h-13A2.5 2.5 0 0 1 3 9.5z"/><path d="M17 12v8"/><path d="M14.5 20h5"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="art-yard" viewBox="0 0 200 140"><path d="M44 28h118v88H44z"/><path class="w" d="M84 44h40v32H84z"/><path d="M84 44l20 16 20-16M84 76l20-16 20 16M104 60v0"/><path d="M98 76v40M110 76v40"/><circle cx="62" cy="50" r="9"/><circle cx="145" cy="98" r="11"/><path d="M62 50v0M56 98h16M56 106h22M132 44h20M136 52h14"/><path class="h" d="M44 14h118M44 9v10M162 9v10M24 28v88M19 28h10M19 116h10" stroke-width="4"/></symbol>
+<symbol id="art-mow" viewBox="0 0 200 140"><path d="M8 122h184"/><path class="h" d="M14 122l4-12 3 12M27 122l5-15 3 15M41 122l3-11 4 11M160 122v0" stroke-width="3"/><path class="w" d="M66 92h86l10 16H56z"/><circle class="w" cx="78" cy="106" r="16"/><circle cx="78" cy="106" r="5"/><circle class="w" cx="148" cy="112" r="10"/><path class="w" d="M92 92V74h40l12 18z"/><path d="M96 74V52h14l4 22M110 52h12"/><path d="M128 74 118 48M118 48h-14"/><path class="h" d="M56 108H40" stroke-width="5"/><path d="M34 100c-8-2-14-8-16-15M36 94c-6-4-8-10-8-16" stroke-width="2"/></symbol>
+<symbol id="art-lawn" viewBox="0 0 200 140"><path d="M66 62V38l28-20 28 20v24z"/><path class="h" d="M58 43 94 16l36 27" stroke-width="5"/><path class="w" d="M86 62V46h16v16z"/><path d="M12 124 60 62h80l48 62z"/><path class="h" d="M44 124 74 62M76 124 88 62M108 124 102 62M140 124 117 62M170 124 131 62" stroke-width="4"/><path d="M150 62V48M150 48a11 11 0 1 1 .1 0"/><circle class="h" cx="36" cy="28" r="9"/><path class="h" d="M36 11V6M19 28h-5M53 28h5M24 16l-4-4M48 16l4-4" stroke-width="2.4"/></symbol>
+<symbol id="art-call" viewBox="0 0 200 140"><path d="M14 126h172"/><path d="M34 126V74l44-32 44 32v52"/><path d="M24 80 78 40l54 40" class="h" stroke-width="5"/><path d="M66 126V98h24v28M48 84h16v14H48zM98 84h16v14H98z"/><rect class="w" x="136" y="30" width="42" height="74" rx="7"/><path d="M150 38h14M148 92h18"/><path class="h" d="M146 58h22M146 68h16M146 78h20"/><path d="M128 22a34 34 0 0 1 22-10M120 14a44 44 0 0 1 14-8" stroke-width="2"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></symbol>
+</svg>
+{{#if ownDomain}}{{else}}<div class="demo-ribbon"><a class="mk" href="/{{slug}}/live" data-track="make-live">How it works &rarr;</a></div>{{/if}}
+{{#if alert}}<div class="alert"><div class="wrap"><span>{{alert.text}}</span><a href="tel:{{phone.tel}}">{{#if alert.cta}}{{alert.cta}}{{else}}{{phone.display}}{{/if}}</a></div></div>
+{{/if}}<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{#if view.page}}{{pages.home}}{{else}}#top{{/if}}" aria-label="{{name}}{{#if view.page}}, home{{else}}, back to top{{/if}}"><img src="{{images.heroLogo.file}}" alt="{{images.heroLogo.alt}}" width="{{images.heroLogo.width}}" height="{{images.heroLogo.height}}"><span class="wm">{{name}}<small>{{tagline}}</small></span></a>
+    <nav class="main" aria-label="Main">
+      <a {{#if pages}}href="{{pages.about}}"{{else}}href="#" data-lock="About"{{/if}}>About us</a><a {{#if pages}}href="{{pages.services}}"{{else}}href="#" data-lock="Services"{{/if}}>Services</a><a {{#if pages}}href="{{pages.gallery}}"{{else}}href="#" data-lock="Our Work"{{/if}}>Our works</a>{{#if pages}}<a href="{{pages.areas}}">Service areas</a>{{#each pages.extra}}<a href="{{href}}">{{nav}}</a>{{/each}}{{/if}}<a {{#if pages}}href="{{pages.faq}}"{{else}}href="#" data-lock="FAQ"{{/if}}>FAQ</a><a {{#if pages}}href="{{pages.contact}}"{{else}}href="#" data-lock="Contact"{{/if}}>Contact us</a>
+    </nav>
+    <div class="top-r">
+      <a class="call" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a>
+      <a class="btn btn-acc" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Free estimate{{/if}}</a>
+      <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav" onclick="toggleNav()"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <nav id="mnav" aria-label="Menu">
+    <a {{#if pages}}href="{{pages.about}}"{{else}}href="#" data-lock="About"{{/if}}>About us{{#if pages}}{{else}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>{{/if}}</a><a {{#if pages}}href="{{pages.services}}"{{else}}href="#" data-lock="Services"{{/if}}>Services{{#if pages}}{{else}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>{{/if}}</a><a {{#if pages}}href="{{pages.gallery}}"{{else}}href="#" data-lock="Our Work"{{/if}}>Our works{{#if pages}}{{else}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>{{/if}}</a>{{#if pages}}<a href="{{pages.areas}}">Service areas</a>{{#each pages.more}}<a href="{{href}}">{{nav}}</a>{{/each}}{{/if}}<a {{#if pages}}href="{{pages.faq}}"{{else}}href="#" data-lock="FAQ"{{/if}}>FAQ{{#if pages}}{{else}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>{{/if}}</a><a {{#if pages}}href="{{pages.contact}}"{{else}}href="#" data-lock="Contact"{{/if}}>Contact us{{#if pages}}{{else}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>{{/if}}</a><a href="tel:{{phone.tel}}">Call {{phone.display}}</a>
+  </nav>
+</header>
+
+<main id="top"{{#if view.home}} class="hm"{{/if}}>
+{{#if view.home}}<section class="rh"{{#if images.hero.position}} style="--hp:{{images.hero.position}}{{#if images.heroMobile}}{{#if images.heroMobile.position}};--hpm:{{images.heroMobile.position}}{{/if}}{{/if}}"{{/if}}>
+  <div class="wrap rh-g">
+    <div class="rh-t">
+      <span class="kick">{{hero.kicker}}</span>
+      <h1>{{hero.h1}}</h1>
+      <p class="lead">{{hero.lead}}</p>
+      <div class="btns"><a class="btn btn-acc" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Get a free estimate{{/if}}</a><a class="btn btn-ghost" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span class="num">{{phone.display}}</span><span class="cl">Call us</span></a></div>
+{{#if hero.trust}}      <ul class="trust">{{#each hero.trust}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg>{{text}}</li>{{/each}}</ul>
+{{/if}}    </div>
+    <div class="rh-p">
+      <div class="gable">{{#if images.heroMobile}}<picture><source media="(max-width:959px)" srcset="{{images.heroMobile.file}}"><img src="{{images.hero.file}}" alt="{{images.hero.alt}}" width="{{images.hero.width}}" height="{{images.hero.height}}" fetchpriority="high" decoding="async"></picture>{{else}}<img src="{{images.hero.file}}" alt="{{images.hero.alt}}" width="{{images.hero.width}}" height="{{images.hero.height}}" fetchpriority="high" decoding="async">{{/if}}</div>
+    </div>
+  </div>
+</section>{{else}}<section class="rh in">
+  <div class="wrap rh-g">
+    <div class="rh-t">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="{{pages.home}}">Home</a>{{#if view.parent}}<span>/</span><a href="{{view.parent.href}}">{{view.parent.title}}</a>{{/if}}<span>/</span><b>{{view.page.crumb}}</b></nav>
+      <h1>{{view.page.title}}</h1>
+      {{#if view.page.lead}}<p class="lead">{{view.page.lead}}</p>{{/if}}
+      <div class="btns"><a class="btn btn-acc" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Get a free estimate{{/if}}</a><a class="btn btn-ghost" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span class="num">{{phone.display}}</span><span class="cl">Call us</span></a></div>
+    </div>
+    <div class="rh-p">
+      <div class="gable"><img src="{{view.page.photo.file}}" alt="{{view.page.photo.alt}}" width="{{view.page.photo.width}}" height="{{view.page.photo.height}}" fetchpriority="high" decoding="async"></div>
+    </div>
+  </div>
+</section>{{/if}}
+{{#if view.service}}<section class="sec svd" id="service">
+  <div class="wrap svd-g">
+    <div class="svd-t">
+      <span class="tag">Our services</span>
+      <h2>{{view.service.h2}}</h2>
+{{#each view.service.paras}}      <p>{{this}}</p>
+{{/each}}{{#if view.service.points}}      <ul class="pts">{{#each view.service.points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
+{{/if}}      <div class="btns"><a class="btn btn-acc" href="#quote" onclick="pick('{{view.service.value}}')">{{#if hero.cta}}{{hero.cta}}{{else}}Free estimate{{/if}}</a><a class="btn btn-line" href="tel:{{phone.tel}}">Call {{phone.display}}</a></div>
+    </div>
+{{#if view.service.photo}}    <div class="svd-p"><img src="{{view.service.photo.file}}" alt="{{view.service.photo.alt}}" width="{{view.service.photo.width}}" height="{{view.service.photo.height}}" decoding="async"></div>
+{{/if}}  </div>
+{{#if view.service.photos}}  <div class="wrap"><div class="sgal">
+{{#each view.service.photos}}    <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
+{{/each}}  </div></div>
+{{/if}}</section>
+{{/if}}
+{{#if view.article}}{{#each view.article.sections}}<section class="sec art">
+  <div class="wrap{{#if photo}} svd-g{{/if}}">
+    <div class="svd-t">
+{{#if eyebrow}}      <span class="tag">{{eyebrow}}</span>
+{{/if}}      <h2>{{h2}}</h2>
+{{#each paras}}      <p>{{this}}</p>
+{{/each}}{{#if points}}      <ul class="pts">{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
+{{/if}}{{#if list}}      <ul class="names">{{#each list}}<li>{{this}}</li>{{/each}}</ul>
+{{/if}}    </div>
+{{#if photo}}    <div class="svd-p"><img src="{{photo.file}}" alt="{{photo.alt}}" width="{{photo.width}}" height="{{photo.height}}" loading="lazy" decoding="async"></div>
+{{/if}}  </div>
+{{#if photos}}  <div class="wrap"><div class="sgal">
+{{#each photos}}    <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
+{{/each}}  </div></div>
+{{/if}}</section>
+{{/each}}{{/if}}
+{{#if view.qtop}}<section class="qx{{#if view.home}}{{else}} pg{{/if}}" id="quote">
+  <div class="wrap"><div class="card">
+    <form onsubmit="quote(event,'ok1')" id="qx" novalidate>
+      <fieldset class="on">
+        <div class="hd"><h2>{{#if quote.ask}}{{quote.ask}}{{else}}What does your yard need?{{/if}}</h2><span class="n">Step 1 of 3</span></div>
+        <div class="opts">{{#each quote.services}}<label><input type="radio" name="service" value="{{value}}" id="pk-{{value}}">{{label}}</label>{{/each}}<label><input type="radio" name="service" value="unsure">Not sure yet</label></div>
+      </fieldset>
+      <fieldset>
+        <div class="hd"><h2>How big is the yard?</h2><span class="n">Step 2 of 3</span></div>
+        <div class="sz"><div class="opts">{{#each quote.sizes}}<label><input type="radio" name="size" value="{{title}}">{{title}}<small>{{text}}</small></label>{{/each}}</div></div>
+        <div class="f"><label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="{{#if quote.zip}}{{quote.zip}}{{else}}12345{{/if}}" required></label></div>
+        <div class="nav"><button type="button" class="btn btn-acc nx" data-go="2">Next</button><button type="button" class="back" data-go="0">Back</button></div>
+      </fieldset>
+      <fieldset>
+        <div class="hd"><h2>Who do we call?</h2><span class="n">Step 3 of 3</span></div>
+        <div class="f c3"><label>Your name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label><span>Email <small>(optional)</small></span><input name="email" type="email" autocomplete="email"></label></div>
+        <div class="f" style="margin-top:12px"><label class="drop"><input type="file" accept="image/*" multiple onchange="dropped(this)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cam"/></svg><div><b>{{#if quote.top.photos}}{{quote.top.photos}}{{else}}Photos of the yard{{/if}}</b><span id="dropn">Optional, but it helps</span></div></label></div>
+        <div class="nav"><button type="submit" class="btn btn-acc nx">{{#if hero.cta}}{{hero.cta}}{{else}}Get my free estimate{{/if}}</button><button type="button" class="back" data-go="1">Back</button></div>
+      </fieldset>
+    </form>
+    <div class="ok" id="ok1" role="status"></div>
+    <p class="fine">Rather talk? Call or text <a href="tel:{{phone.tel}}">{{phone.display}}</a></p>
+  </div></div>
+</section>
+{{/if}}
+{{#if creds}}{{#if view.creds}}<section class="creds" aria-label="Licenses and certificates"><div class="wrap"><ul>
+{{#each creds}}  <li>{{#if file}}<img src="{{file}}" alt="" width="88" height="88" loading="lazy" decoding="async">{{else}}<i class="m"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>{{/if}}<div><b>{{title}}</b><span>{{text}}</span>{{#if href}} <a href="{{href}}" target="_blank" rel="noopener">{{#if link}}{{link}}{{else}}Check it{{/if}}</a>{{/if}}</div></li>
+{{/each}}</ul></div></section>
+{{/if}}{{/if}}{{#if view.services}}<section class="sec" id="services">
+  <div class="wrap">
+    <div class="svc-top">
+      <div class="sh"><span class="tag">{{services.eyebrow}}</span><h2>{{#if view.others}}Our other services{{else}}{{services.h2}}{{/if}}</h2>{{#if view.others}}{{else}}<p>{{services.intro}}</p>{{/if}}</div>
+      {{#if view.grid}}{{else}}<a class="btn btn-acc" {{#if pages}}href="{{pages.services}}"{{else}}href="#" data-lock="Services"{{/if}}>Explore our services</a>{{/if}}
+    </div>
+{{#if services.rows}}    <div class="svg2{{#if services.panel}}{{else}}{{#if images.about}}{{else}} one{{/if}}{{/if}}" id="svg2">
+      <div class="srows">
+{{#each services.items}}        <details class="srow"{{#if @first}} open{{/if}}{{#if photo}} data-photo="{{photo}}" data-cap="{{title}}"{{/if}}>
+          <summary><span class="si"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span><span class="st"><h3>{{title}}</h3>{{#if tag}}<span class="tg">{{tag}}</span>{{/if}}</span><span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="sb">
+{{#if photo}}            <figure class="rph"><img src="{{photo}}" alt="{{photoAlt}}" width="800" height="500" loading="lazy" decoding="async"></figure>
+{{/if}}            <p>{{text}}</p>
+{{#if points}}            <ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
+{{/if}}            <div class="btns"><a class="btn btn-acc" href="{{view.q}}" onclick="pick('{{value}}')">{{#if hero.cta}}{{hero.cta}}{{else}}Free estimate{{/if}}</a><a class="btn btn-line" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div>
+          </div>
+        </details>
+{{/each}}      </div>
+      <figure class="spanel" id="spanel"><img src="{{#if services.panel}}{{services.panel.file}}{{else}}{{images.about.file}}{{/if}}" alt="{{#if services.panel}}{{services.panel.alt}}{{else}}{{images.about.alt}}{{/if}}" width="800" height="600" loading="lazy" decoding="async"><figcaption id="spcap">{{#if services.panel}}{{services.panel.caption}}{{else}}Our work{{/if}}</figcaption></figure>
+    </div>
+{{else}}    <div class="svcs{{#if view.grid}} grid{{/if}}" tabindex="0" role="region" aria-label="Our services, scroll sideways for more">
+{{#each services.items}}      <article class="svc{{#if photo}}{{else}} noimg{{/if}}">
+{{#if photo}}        <img src="{{photo}}" alt="{{photoAlt}}" width="1200" height="900" loading="lazy" decoding="async">
+{{else}}        <i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>
+{{/if}}        <h3>{{title}}</h3>
+        <p>{{text}}</p>
+        <div class="btns"><a class="btn btn-acc" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a><a class="btn btn-white" href="{{view.q}}" onclick="pick('{{value}}')">{{#if hero.cta}}{{hero.cta}}{{else}}Free estimate{{/if}}</a></div>
+      </article>
+{{/each}}    </div>
+    {{#if view.grid}}{{else}}<p class="swipe" aria-hidden="true">Swipe for more services →</p>{{/if}}
+{{/if}}
+  </div>
+</section>{{/if}}
+
+{{#if view.how}}{{#if year}}<section class="yr" id="year">
+  <div class="wrap">
+    <div class="sh"><h2>{{year.h2}}</h2><p>{{year.intro}}</p></div>
+    <div class="cal" id="cal">
+      <ol class="mo" aria-hidden="true"><li><span class="ab">J</span><span class="full">Jan</span></li><li><span class="ab">F</span><span class="full">Feb</span></li><li><span class="ab">M</span><span class="full">Mar</span></li><li><span class="ab">A</span><span class="full">Apr</span></li><li><span class="ab">M</span><span class="full">May</span></li><li><span class="ab">J</span><span class="full">Jun</span></li><li><span class="ab">J</span><span class="full">Jul</span></li><li><span class="ab">A</span><span class="full">Aug</span></li><li><span class="ab">S</span><span class="full">Sep</span></li><li><span class="ab">O</span><span class="full">Oct</span></li><li><span class="ab">N</span><span class="full">Nov</span></li><li><span class="ab">D</span><span class="full">Dec</span></li></ol>
+      <ul class="rw">{{#each year.rows}}<li><button type="button" aria-expanded="false" aria-label="{{title}}: {{when}}"><b><span>{{title}}</span></b><span class="tr">{{#each spans}}<i style="grid-column:{{cols}}"></i>{{/each}}</span></button><div class="tx"><p>{{text}}</p><a {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{page}}" data-svc="1"{{/if}}>{{link}}</a></div></li>{{/each}}</ul>
+    </div>
+  </div>
+</section>{{/if}}{{/if}}
+<!-- home: their photos -->
+{{#if view.home}}{{#if view.work}}{{#if gallery}}<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sh ctr" style="text-align:center"><span class="tag">{{gallery.eyebrow}}</span><h2>{{gallery.h2}}</h2><p>{{gallery.intro}}</p></div>
+    <div class="gal{{#if view.all}} all{{/if}}">
+{{#each gallery.photos}}      <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
+{{/each}}{{#if view.all}}{{#each gallery.more}}      <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
+{{/each}}{{/if}}    </div>
+{{#if gallery.note}}    <p class="gal-note">{{gallery.note}}</p>
+{{/if}}  </div>
+</section>
+{{/if}}{{/if}}
+{{/if}}
+{{#if view.how}}{{#if materials}}<section class="sec mat" id="materials">
+  <div class="wrap">
+    <div class="sh"><h2>{{materials.h2}}</h2>{{#if materials.intro}}<p>{{materials.intro}}</p>{{/if}}</div>
+    <div class="mat-g">
+      <div class="cutb" id="cutb"><svg class="cut" viewBox="22 44 780 372" role="img" aria-label="{{materials.alt}}"><g class="ly" data-l="4"><path d="M40 278H690V408H40z" style="fill:#94724f"/><path d="M690 300L786 192V300L690 408z" style="fill:#7c5e40"/><ellipse cx="658" cy="346" rx="15" ry="7" style="fill:#c2ab90"/><ellipse cx="165" cy="394" rx="14" ry="7" style="fill:#a58b6d"/><ellipse cx="482" cy="379" rx="9" ry="9" style="fill:#b39a7d"/><ellipse cx="444" cy="376" rx="14" ry="7" style="fill:#a58b6d"/><ellipse cx="302" cy="327" rx="7" ry="7" style="fill:#b39a7d"/><ellipse cx="463" cy="392" rx="11" ry="8" style="fill:#c2ab90"/><ellipse cx="375" cy="384" rx="13" ry="6" style="fill:#c2ab90"/><ellipse cx="622" cy="342" rx="8" ry="7" style="fill:#a58b6d"/><ellipse cx="276" cy="392" rx="11" ry="6" style="fill:#b39a7d"/><ellipse cx="150" cy="383" rx="10" ry="6" style="fill:#b39a7d"/><ellipse cx="310" cy="322" rx="13" ry="7" style="fill:#c2ab90"/><ellipse cx="101" cy="336" rx="13" ry="7" style="fill:#b39a7d"/><ellipse cx="619" cy="349" rx="13" ry="5" style="fill:#a58b6d"/><ellipse cx="85" cy="372" rx="14" ry="5" style="fill:#a58b6d"/><ellipse cx="224" cy="389" rx="10" ry="5" style="fill:#c2ab90"/><ellipse cx="607" cy="361" rx="15" ry="5" style="fill:#c2ab90"/><ellipse cx="411" cy="374" rx="13" ry="8" style="fill:#c2ab90"/><path d="M96 381l21 -2 15 -1M408 346l18 1 17 -5M271 336l16 -4 18 -1M412 347l11 3 20 -1M185 354l20 1 10 -5M173 348l11 1 9 1M138 319l21 -0 17 -1M408 312l22 4 19 1M399 329l15 -3 17 -1M189 349l17 3 13 -1M96 319l13 4 15 1M310 378l10 2 17 1M418 317l21 3 16 -1M271 308l13 1 12 6M108 341l20 -1 12 -4M251 381l24 4 13 4M427 344l23 -1 18 0M64 314l21 2 10 -1M277 343l16 -2 9 -2M339 314l12 3 19 3M396 377l22 -2 20 0M263 353l19 0 16 3M392 358l12 -2 19 -6M203 313l19 3 19 5" style="stroke:#6f5338;stroke-width:2;fill:none"/><ellipse cx="604" cy="332" rx="2.9" ry="1.2" style="fill:#7f6143"/><ellipse cx="327" cy="366" rx="2.3" ry="2.0" style="fill:#7f6143"/><ellipse cx="112" cy="314" rx="2.8" ry="1.7" style="fill:#7f6143"/><ellipse cx="438" cy="371" rx="1.8" ry="2.1" style="fill:#7f6143"/><ellipse cx="528" cy="352" rx="2.2" ry="2.0" style="fill:#7f6143"/><ellipse cx="478" cy="393" rx="2.1" ry="1.6" style="fill:#7f6143"/><ellipse cx="285" cy="321" rx="1.5" ry="1.5" style="fill:#7f6143"/><ellipse cx="297" cy="321" rx="2.5" ry="1.5" style="fill:#7f6143"/><ellipse cx="465" cy="369" rx="1.8" ry="1.9" style="fill:#7f6143"/><ellipse cx="653" cy="348" rx="1.8" ry="2.0" style="fill:#7f6143"/><ellipse cx="335" cy="369" rx="2.0" ry="1.8" style="fill:#7f6143"/><ellipse cx="361" cy="367" rx="2.2" ry="1.5" style="fill:#7f6143"/><ellipse cx="423" cy="331" rx="1.7" ry="1.3" style="fill:#7f6143"/><ellipse cx="651" cy="340" rx="2.8" ry="2.1" style="fill:#7f6143"/><ellipse cx="287" cy="342" rx="2.4" ry="1.8" style="fill:#7f6143"/><ellipse cx="157" cy="363" rx="2.1" ry="1.4" style="fill:#7f6143"/><ellipse cx="591" cy="377" rx="2.0" ry="2.0" style="fill:#7f6143"/><ellipse cx="419" cy="351" rx="2.3" ry="1.1" style="fill:#7f6143"/><ellipse cx="526" cy="316" rx="2.6" ry="1.6" style="fill:#7f6143"/><ellipse cx="264" cy="396" rx="2.6" ry="1.7" style="fill:#7f6143"/><ellipse cx="149" cy="347" rx="3.0" ry="1.6" style="fill:#7f6143"/><ellipse cx="288" cy="387" rx="2.1" ry="1.7" style="fill:#7f6143"/><ellipse cx="411" cy="326" rx="2.3" ry="1.9" style="fill:#7f6143"/><ellipse cx="197" cy="346" rx="2.8" ry="1.8" style="fill:#7f6143"/><ellipse cx="50" cy="337" rx="2.7" ry="1.3" style="fill:#7f6143"/><ellipse cx="558" cy="358" rx="1.7" ry="1.7" style="fill:#7f6143"/><ellipse cx="118" cy="362" rx="1.7" ry="1.4" style="fill:#7f6143"/><ellipse cx="307" cy="400" rx="1.7" ry="1.7" style="fill:#7f6143"/><ellipse cx="193" cy="316" rx="2.4" ry="2.1" style="fill:#7f6143"/><ellipse cx="657" cy="308" rx="2.3" ry="1.3" style="fill:#7f6143"/><ellipse cx="417" cy="360" rx="2.7" ry="2.1" style="fill:#7f6143"/><ellipse cx="255" cy="308" rx="2.9" ry="1.6" style="fill:#7f6143"/><ellipse cx="134" cy="377" rx="2.0" ry="1.2" style="fill:#7f6143"/><ellipse cx="250" cy="311" rx="1.9" ry="1.6" style="fill:#7f6143"/><ellipse cx="209" cy="377" rx="2.8" ry="1.3" style="fill:#7f6143"/><ellipse cx="668" cy="324" rx="1.9" ry="1.1" style="fill:#7f6143"/><ellipse cx="332" cy="352" rx="2.9" ry="1.5" style="fill:#7f6143"/><ellipse cx="327" cy="379" rx="2.2" ry="1.4" style="fill:#7f6143"/><ellipse cx="671" cy="325" rx="2.1" ry="1.3" style="fill:#7f6143"/><ellipse cx="666" cy="328" rx="1.6" ry="1.2" style="fill:#7f6143"/><ellipse cx="273" cy="346" rx="1.5" ry="1.7" style="fill:#7f6143"/><ellipse cx="418" cy="337" rx="1.9" ry="1.9" style="fill:#7f6143"/><ellipse cx="590" cy="326" rx="2.0" ry="1.3" style="fill:#7f6143"/><ellipse cx="254" cy="362" rx="2.3" ry="1.1" style="fill:#7f6143"/><ellipse cx="452" cy="358" rx="1.6" ry="1.6" style="fill:#7f6143"/><ellipse cx="222" cy="399" rx="1.9" ry="1.4" style="fill:#7f6143"/><ellipse cx="328" cy="370" rx="1.8" ry="1.2" style="fill:#7f6143"/><ellipse cx="63" cy="392" rx="1.9" ry="2.1" style="fill:#7f6143"/><ellipse cx="165" cy="349" rx="2.6" ry="1.7" style="fill:#7f6143"/><ellipse cx="332" cy="367" rx="1.5" ry="1.7" style="fill:#7f6143"/><ellipse cx="523" cy="307" rx="2.8" ry="1.7" style="fill:#7f6143"/><ellipse cx="276" cy="389" rx="2.7" ry="1.7" style="fill:#7f6143"/><ellipse cx="59" cy="369" rx="2.8" ry="1.6" style="fill:#7f6143"/><ellipse cx="545" cy="385" rx="2.0" ry="2.1" style="fill:#7f6143"/><ellipse cx="264" cy="378" rx="2.1" ry="1.1" style="fill:#7f6143"/><ellipse cx="480" cy="338" rx="2.5" ry="1.2" style="fill:#7f6143"/><ellipse cx="192" cy="345" rx="2.5" ry="1.5" style="fill:#7f6143"/><ellipse cx="388" cy="314" rx="2.0" ry="1.4" style="fill:#7f6143"/><ellipse cx="111" cy="373" rx="2.5" ry="1.7" style="fill:#7f6143"/><ellipse cx="181" cy="368" rx="2.9" ry="1.9" style="fill:#7f6143"/></g><g class="ly" data-l="3"><path d="M40 200H690V300q-40 9 -90 2t-120 4 -140 -4 -150 5 -150 -7z" style="fill:#4b3424"/><path d="M690 200L786 92V192L690 300z" style="fill:#3c291c"/><ellipse cx="439" cy="207" rx="1.6" ry="1.4" style="fill:#6a4b33"/><ellipse cx="69" cy="226" rx="2.4" ry="2.0" style="fill:#6a4b33"/><ellipse cx="312" cy="271" rx="2.8" ry="1.4" style="fill:#6a4b33"/><ellipse cx="250" cy="270" rx="1.9" ry="1.2" style="fill:#6a4b33"/><ellipse cx="432" cy="234" rx="2.4" ry="1.1" style="fill:#6a4b33"/><ellipse cx="202" cy="255" rx="1.6" ry="1.3" style="fill:#6a4b33"/><ellipse cx="92" cy="234" rx="2.4" ry="1.1" style="fill:#6a4b33"/><ellipse cx="655" cy="223" rx="1.8" ry="1.4" style="fill:#6a4b33"/><ellipse cx="349" cy="236" rx="2.7" ry="2.0" style="fill:#6a4b33"/><ellipse cx="540" cy="251" rx="2.8" ry="1.7" style="fill:#6a4b33"/><ellipse cx="193" cy="215" rx="2.0" ry="1.1" style="fill:#6a4b33"/><ellipse cx="210" cy="224" rx="1.7" ry="1.9" style="fill:#6a4b33"/><ellipse cx="405" cy="274" rx="1.7" ry="1.3" style="fill:#6a4b33"/><ellipse cx="400" cy="242" rx="2.7" ry="1.6" style="fill:#6a4b33"/><ellipse cx="260" cy="249" rx="2.3" ry="1.1" style="fill:#6a4b33"/><ellipse cx="285" cy="220" rx="1.5" ry="1.4" style="fill:#6a4b33"/><ellipse cx="661" cy="269" rx="1.7" ry="2.0" style="fill:#6a4b33"/><ellipse cx="295" cy="272" rx="1.8" ry="1.2" style="fill:#6a4b33"/><ellipse cx="101" cy="259" rx="1.9" ry="2.0" style="fill:#6a4b33"/><ellipse cx="118" cy="258" rx="2.6" ry="1.5" style="fill:#6a4b33"/><ellipse cx="641" cy="273" rx="2.7" ry="2.0" style="fill:#6a4b33"/><ellipse cx="667" cy="226" rx="2.3" ry="2.1" style="fill:#6a4b33"/><ellipse cx="438" cy="234" rx="1.7" ry="2.1" style="fill:#6a4b33"/><ellipse cx="101" cy="237" rx="2.8" ry="2.0" style="fill:#6a4b33"/><ellipse cx="591" cy="241" rx="2.5" ry="2.1" style="fill:#6a4b33"/><ellipse cx="520" cy="231" rx="2.0" ry="1.8" style="fill:#6a4b33"/><ellipse cx="428" cy="266" rx="1.6" ry="1.8" style="fill:#6a4b33"/><ellipse cx="351" cy="283" rx="2.7" ry="1.3" style="fill:#6a4b33"/><ellipse cx="665" cy="241" rx="2.5" ry="1.7" style="fill:#6a4b33"/><ellipse cx="367" cy="206" rx="2.3" ry="1.9" style="fill:#6a4b33"/><ellipse cx="59" cy="225" rx="2.5" ry="1.4" style="fill:#6a4b33"/><ellipse cx="79" cy="207" rx="2.4" ry="1.5" style="fill:#6a4b33"/><ellipse cx="587" cy="289" rx="2.4" ry="1.9" style="fill:#6a4b33"/><ellipse cx="605" cy="286" rx="2.2" ry="1.7" style="fill:#6a4b33"/><ellipse cx="613" cy="283" rx="1.9" ry="1.2" style="fill:#6a4b33"/><ellipse cx="379" cy="206" rx="2.5" ry="1.9" style="fill:#6a4b33"/><ellipse cx="105" cy="238" rx="1.5" ry="1.2" style="fill:#6a4b33"/><ellipse cx="205" cy="233" rx="2.9" ry="2.0" style="fill:#6a4b33"/><ellipse cx="474" cy="265" rx="1.7" ry="1.5" style="fill:#6a4b33"/><ellipse cx="625" cy="212" rx="2.5" ry="1.6" style="fill:#6a4b33"/><ellipse cx="619" cy="288" rx="2.2" ry="1.5" style="fill:#6a4b33"/><ellipse cx="179" cy="285" rx="2.5" ry="1.6" style="fill:#6a4b33"/><ellipse cx="348" cy="278" rx="1.6" ry="1.7" style="fill:#6a4b33"/><ellipse cx="350" cy="246" rx="2.6" ry="1.2" style="fill:#6a4b33"/><ellipse cx="377" cy="238" rx="2.4" ry="1.8" style="fill:#6a4b33"/><ellipse cx="205" cy="220" rx="2.2" ry="1.7" style="fill:#6a4b33"/><ellipse cx="618" cy="229" rx="2.2" ry="1.9" style="fill:#6a4b33"/><ellipse cx="213" cy="289" rx="2.0" ry="1.5" style="fill:#6a4b33"/><ellipse cx="630" cy="248" rx="2.8" ry="1.3" style="fill:#6a4b33"/><ellipse cx="195" cy="287" rx="1.6" ry="1.1" style="fill:#6a4b33"/><ellipse cx="90" cy="244" rx="2.9" ry="1.8" style="fill:#6a4b33"/><ellipse cx="141" cy="266" rx="2.2" ry="1.3" style="fill:#6a4b33"/><ellipse cx="487" cy="268" rx="2.8" ry="1.4" style="fill:#6a4b33"/><ellipse cx="138" cy="240" rx="2.8" ry="1.5" style="fill:#6a4b33"/><ellipse cx="152" cy="285" rx="2.6" ry="1.7" style="fill:#6a4b33"/><ellipse cx="351" cy="221" rx="2.6" ry="1.8" style="fill:#6a4b33"/><ellipse cx="297" cy="210" rx="2.7" ry="2.0" style="fill:#6a4b33"/><ellipse cx="586" cy="288" rx="2.2" ry="1.4" style="fill:#6a4b33"/><ellipse cx="159" cy="238" rx="2.8" ry="2.1" style="fill:#6a4b33"/><ellipse cx="627" cy="209" rx="2.0" ry="2.0" style="fill:#6a4b33"/><ellipse cx="282" cy="272" rx="2.1" ry="1.9" style="fill:#6a4b33"/><ellipse cx="587" cy="244" rx="2.5" ry="1.7" style="fill:#6a4b33"/><ellipse cx="71" cy="211" rx="1.7" ry="2.0" style="fill:#6a4b33"/><ellipse cx="129" cy="240" rx="2.3" ry="1.1" style="fill:#6a4b33"/><ellipse cx="323" cy="269" rx="2.1" ry="1.7" style="fill:#6a4b33"/><ellipse cx="101" cy="248" rx="2.2" ry="1.2" style="fill:#6a4b33"/><ellipse cx="103" cy="217" rx="2.1" ry="1.3" style="fill:#6a4b33"/><ellipse cx="579" cy="263" rx="2.1" ry="1.8" style="fill:#6a4b33"/><ellipse cx="64" cy="227" rx="2.5" ry="1.2" style="fill:#6a4b33"/><ellipse cx="205" cy="215" rx="2.9" ry="1.1" style="fill:#6a4b33"/><ellipse cx="514" cy="258" rx="2.2" ry="1.6" style="fill:#6a4b33"/><ellipse cx="414" cy="257" rx="2.2" ry="1.6" style="fill:#6a4b33"/><ellipse cx="489" cy="238" rx="2.0" ry="1.8" style="fill:#6a4b33"/><ellipse cx="73" cy="244" rx="2.9" ry="1.8" style="fill:#6a4b33"/><ellipse cx="483" cy="270" rx="1.6" ry="2.1" style="fill:#6a4b33"/><ellipse cx="453" cy="227" rx="2.0" ry="1.8" style="fill:#6a4b33"/><ellipse cx="203" cy="263" rx="2.1" ry="2.1" style="fill:#6a4b33"/><ellipse cx="528" cy="232" rx="2.9" ry="1.7" style="fill:#6a4b33"/><ellipse cx="482" cy="240" rx="2.6" ry="1.5" style="fill:#6a4b33"/><ellipse cx="327" cy="215" rx="2.0" ry="1.2" style="fill:#6a4b33"/><ellipse cx="407" cy="274" rx="2.8" ry="1.8" style="fill:#6a4b33"/><ellipse cx="265" cy="286" rx="2.3" ry="1.9" style="fill:#6a4b33"/><ellipse cx="641" cy="243" rx="1.6" ry="1.7" style="fill:#6a4b33"/><ellipse cx="444" cy="268" rx="2.6" ry="1.3" style="fill:#6a4b33"/><ellipse cx="418" cy="268" rx="1.5" ry="2.0" style="fill:#6a4b33"/><ellipse cx="576" cy="265" rx="1.5" ry="1.1" style="fill:#6a4b33"/><ellipse cx="373" cy="220" rx="1.6" ry="1.2" style="fill:#6a4b33"/><ellipse cx="409" cy="245" rx="2.1" ry="1.3" style="fill:#6a4b33"/><ellipse cx="677" cy="220" rx="1.9" ry="1.8" style="fill:#6a4b33"/><ellipse cx="263" cy="283" rx="2.2" ry="1.7" style="fill:#6a4b33"/><path d="M463 180V292q7 8 14 0V180z" style="fill:#2a1d14"/><path d="M463 180V292" style="stroke:#0005;stroke-width:3;fill:none"/><path d="M477 180V292" style="stroke:#8d6a48;stroke-width:2;fill:none"/><path d="M521 180V292q7 8 14 0V180z" style="fill:#2a1d14"/><path d="M521 180V292" style="stroke:#0005;stroke-width:3;fill:none"/><path d="M535 180V292" style="stroke:#8d6a48;stroke-width:2;fill:none"/><path d="M579 180V292q7 8 14 0V180z" style="fill:#2a1d14"/><path d="M579 180V292" style="stroke:#0005;stroke-width:3;fill:none"/><path d="M593 180V292" style="stroke:#8d6a48;stroke-width:2;fill:none"/><path d="M637 180V292q7 8 14 0V180z" style="fill:#2a1d14"/><path d="M637 180V292" style="stroke:#0005;stroke-width:3;fill:none"/><path d="M651 180V292" style="stroke:#8d6a48;stroke-width:2;fill:none"/><path d="M54 197C53 211 46 220 49 238M51 218l-4 7M54 197C54 217 50 228 51 253M54 233l-5 11M54 197C55 213 60 222 61 243M56 223l4 8M71 197C70 209 68 216 66 232M67 221l-5 11M71 197C71 215 73 226 71 249M71 231l-5 9M71 197C72 210 74 217 75 234M74 223l-8 9M88 197C86 208 77 215 81 229M85 215l5 8M88 197C88 212 91 221 85 241M88 224l-8 11M88 197C90 210 98 217 97 234M91 215l6 13M105 197C104 208 100 214 98 229M102 214l4 11M105 197C105 215 102 226 104 249M105 233l-6 11M105 197C107 210 112 218 111 234M109 217l-7 9M122 197C121 209 112 216 117 232M119 215l6 9M122 197C122 214 120 224 124 247M122 224l8 11M122 197C123 212 130 220 130 239M125 220l4 9M139 197C137 210 128 218 129 235M134 223l5 13M139 197C139 218 141 231 139 258M139 232l7 10M139 197C140 213 144 223 148 244M142 220l-6 9M156 197C155 211 146 218 153 236M153 221l7 11M156 197C156 213 152 222 159 243M156 224l-5 7M156 197C158 209 164 217 162 232M160 220l-6 12M173 197C172 209 170 217 168 232M171 214l-5 11M173 197C173 213 175 222 171 242M173 221l5 11M173 197C174 210 181 217 181 234M175 214l-6 12M190 197C188 210 185 218 182 235M186 220l-7 7M190 197C190 216 192 227 193 251M190 224l8 8M190 197C191 209 194 215 198 230M193 212l-5 13M207 197C206 210 200 217 200 233M205 217l-5 9M207 197C207 216 205 227 209 251M207 230l7 8M207 197C208 213 217 222 211 242M210 222l-5 9M224 197C223 211 214 220 217 238M221 222l-8 10M224 197C224 214 224 224 224 247M224 220l6 11M224 197C225 210 230 218 229 235M227 218l5 10M241 197C240 210 236 218 236 235M238 218l5 13M241 197C241 215 244 225 239 248M241 223l-6 10M241 197C242 209 246 216 250 232M244 214l-7 9M258 197C257 211 253 220 251 238M255 221l4 8M258 197C258 216 259 227 260 251M258 230l5 11M258 197C259 211 265 220 264 238M261 221l6 9M275 197C274 213 266 223 272 244M273 219l8 10M275 197C275 217 274 228 273 253M275 232l7 9M275 197C276 212 283 221 285 240M278 218l4 8M292 197C290 210 281 218 283 234M288 216l-8 8M292 197C292 213 289 222 295 242M292 224l8 11M292 197C293 208 295 215 298 229M294 213l-5 9M309 197C308 208 306 214 302 227M306 218l5 7M309 197C309 213 309 222 308 243M309 225l7 9M309 197C311 207 317 213 318 225M313 215l5 8M326 197C325 210 318 217 318 233M322 222l-6 8M326 197C326 216 327 226 326 250M326 224l-6 10M326 197C327 210 337 217 331 233M330 220l6 10M343 197C341 210 335 218 337 234M339 221l-6 12M343 197C343 219 342 231 345 258M343 231l-8 10M343 197C344 213 354 222 348 243M346 218l-6 11M360 197C358 207 353 212 349 224M356 213l-6 12M360 197C360 211 363 219 360 237M360 224l-7 9M360 197C361 206 369 210 367 221M362 210l-5 9M377 197C376 207 369 213 374 226M375 211l5 10M377 197C377 214 381 223 375 245M377 228l5 13M377 197C378 211 387 219 383 237M380 216l-4 12M394 197C392 209 387 216 389 231M391 216l5 10M394 197C394 214 392 223 397 245M394 229l-5 12M394 197C395 209 404 216 398 232M396 214l-6 9M411 197C409 210 399 217 403 234M407 216l-6 8M411 197C411 218 407 229 409 256M411 237l-6 11M411 197C412 211 416 219 419 238M414 221l5 10M428 197C427 209 419 216 419 231M424 220l5 9M428 197C428 212 425 221 430 241M428 222l-6 8M428 197C429 210 431 217 436 234M431 217l4 10M445 197C443 210 436 217 436 233M441 215l4 7M445 197C445 212 443 221 443 241M445 226l-5 12M445 197C446 210 451 217 451 233M447 214l-7 9M456 197C454 227 445 244 447 282M450 253l6 11M456 197C456 238 459 261 453 313M456 269l-7 11M456 197C458 222 467 236 466 267M461 234l6 9M484 197C482 223 474 237 476 271M481 234l-6 11M484 197C484 228 486 246 484 287M484 240l6 10M484 197C486 216 489 227 489 252M489 235l7 12M499 197C496 215 490 225 485 248M494 221l-7 11M499 197C499 227 501 244 498 282M499 247l5 9M499 197C501 216 509 227 508 252M505 232l-6 7M513 197C511 221 501 235 503 266M509 235l-6 8M513 197C513 229 517 248 513 289M513 256l-6 9M513 197C515 224 519 239 524 273M516 232l-6 8M542 197C540 220 530 234 530 264M538 232l6 9M542 197C542 234 544 256 543 303M542 269l-5 8M542 197C545 221 558 235 555 266M548 237l7 9M557 197C554 229 547 247 547 288M550 256l8 10M557 197C557 237 553 260 556 311M557 276l-7 8M557 197C560 227 568 245 570 284M563 248l7 10M571 197C568 219 557 232 557 261M564 240l-5 12M571 197C571 229 572 247 570 289M571 254l6 7M571 197C573 219 577 231 579 260M575 230l8 10M600 197C598 226 589 242 588 279M594 253l7 11M600 197C600 240 597 265 597 321M600 281l-7 9M600 197C602 231 609 250 609 294M605 252l-4 12M615 197C612 219 606 232 603 261M609 233l-7 11M615 197C615 227 619 244 615 282M615 243l-4 9M615 197C617 222 623 236 625 268M620 236l-8 9M629 197C627 222 617 236 618 267M625 229l5 8M629 197C629 231 626 250 629 294M629 250l4 11M629 197C632 220 642 232 643 261M636 238l8 8M658 197C655 220 645 232 646 261M653 227l5 10M658 197C658 231 658 251 660 295M658 262l-8 11M658 197C661 224 670 239 670 274M663 234l7 12M673 197C671 222 663 236 663 268M669 240l-5 11M673 197C673 232 677 252 673 297M673 267l-5 13M673 197C675 218 682 231 684 258M677 228l5 12" style="stroke:#e9dcc2;stroke-width:1.5;fill:none;stroke-linecap:round;opacity:.9"/></g><g class="ly" data-l="2"><path d="M40 178H690V200H40z" style="fill:#b78f55"/><path d="M690 178L786 70V92L690 200z" style="fill:#99743f"/><path d="M289 191l17 -2.4M152 187l14 0.7M582 192l12 2.6M521 182l17 2.7M117 196l16 0.1M587 191l9 -2.2M471 192l18 1.8M600 189l12 -0.7M423 183l19 1.3M105 184l13 -0.2M246 185l11 -1.3M540 189l11 0.3M595 185l18 -3.0M373 196l17 -1.0M181 186l16 -1.6M564 190l10 -1.0M59 191l8 -2.7M307 184l9 -2.9M69 184l14 2.5M513 185l13 -0.4M542 183l17 -1.3M142 182l17 0.9M297 193l19 -1.8M670 191l17 -2.5M106 188l17 -1.3M41 191l12 -1.2M490 189l10 -0.5M456 194l15 -0.9M609 191l13 -0.2M592 190l13 -2.3M45 187l17 -1.0M647 190l9 1.2M213 189l9 2.7M276 193l16 1.9M307 193l18 -2.9M205 190l17 -0.5M58 192l20 -0.3M225 190l19 1.2M209 197l16 -2.5M656 196l9 -1.5M73 195l12 1.2M254 188l13 2.7M202 186l8 0.1M184 197l20 2.1M50 186l8 -2.6M415 186l11 0.6M131 193l18 2.0M449 196l10 0.8M464 188l9 2.5M573 193l9 2.2M471 192l11 1.8M516 192l9 2.7M209 192l15 -0.2M487 185l13 -1.7M45 185l15 3.0M623 194l14 -0.2M358 186l11 1.9M535 183l14 -2.6M200 185l16 -1.7M268 189l20 -2.7M97 190l10 -0.3M343 192l10 2.5M509 193l13 1.4M403 197l19 0.6M591 197l13 -1.8M566 184l9 2.5M264 188l16 -0.7M374 193l17 -1.2M403 184l15 1.9M622 192l10 -1.4M277 188l8 -2.4M139 189l13 -0.7M426 190l19 -0.7M255 189l17 1.5M69 189l12 -2.1M42 193l12 1.1M591 183l10 1.2M382 185l10 2.6M557 187l14 -0.3M394 182l13 1.4M639 187l13 1.7M369 188l9 2.1M230 189l15 2.1M250 186l19 -2.3M359 192l18 -0.6M607 185l11 2.4M410 196l13 1.3M237 187l12 1.1M128 189l20 -1.1M598 193l17 -2.0M185 193l17 2.0M154 184l19 -0.6M326 184l12 -0.5M191 183l11 1.2M332 195l17 -2.4M536 191l8 0.2M247 194l17 2.7M460 182l9 1.2M548 187l17 0.2M503 190l14 -0.4M362 192l18 2.4M477 184l15 1.9M374 188l15 1.8M335 187l18 -0.9M42 188l12 -1.5M583 194l10 2.3M530 184l18 -0.2M363 183l20 -1.1M227 185l10 -0.3M351 184l9 1.3M646 185l20 2.3M182 186l9 -2.9M561 194l12 0.5M264 183l10 -1.0M559 188l17 0.2M606 185l12 2.5M617 188l8 -1.8M437 195l20 2.6M179 189l13 1.9M108 184l16 1.3M578 191l9 1.1M354 185l13 0.6M392 193l17 1.9M613 185l17 2.1M500 183l8 0.5M639 189l19 -2.9M539 195l14 -2.3M395 190l17 -2.1M159 194l13 2.8M56 189l15 0.8M564 186l19 -2.6M444 188l17 0.1M217 193l11 -0.7M571 191l17 -0.2M440 191l16 -0.4M104 194l11 -2.9M352 186l20 -1.4M175 183l15 -1.6M334 195l15 -2.2M239 189l12 -2.9M326 188l18 0.3M452 190l11 -0.4M578 192l16 0.2M69 196l16 -0.5M474 191l18 0.2M57 189l16 -2.3M596 190l13 0.1M648 193l14 -1.6M621 188l17 1.9M211 187l9 1.5M512 190l13 2.9M278 191l13 -2.8M222 189l8 0.8M642 196l15 -1.5M176 183l17 0.9M74 186l9 -1.1M634 186l9 1.3M424 184l19 2.3M644 189l14 -0.9M124 186l8 -1.1M588 195l19 1.7M135 191l16 -0.9M387 184l12 -0.1M86 183l10 0.2M85 187l12 -1.3M380 191l16 2.6M126 184l10 2.7M126 190l20 -0.8M371 189l19 2.0M287 191l12 -0.6M281 194l18 -2.2M446 195l10 -2.1M176 192l17 -1.1M313 194l13 2.6M175 185l10 0.4M583 194l18 2.2M547 184l16 -0.7M142 191l14 -1.5M411 183l17 2.6M477 187l19 0.2M549 188l9 2.3M215 193l12 -2.0M588 192l18 2.7M650 193l16 -0.6M519 195l12 -0.6M428 191l12 0.2M669 196l15 -2.3M539 188l10 -0.5M120 195l16 2.7M674 195l11 2.1M558 184l8 -1.4M209 194l18 2.1M633 187l19 1.0M590 187l13 0.5M407 189l10 -1.7M75 183l12 -1.5M544 196l12 2.6M381 194l10 -0.4M64 183l12 2.0M470 185l14 -2.3M324 193l16 1.5M561 191l10 2.6M287 184l10 -2.5M313 195l19 1.1M455 191l10 0.4M493 191l8 -0.1M599 191l12 -1.7M547 195l15 1.5M299 190l12 -1.3M635 188l13 -2.9M582 192l19 -2.4M78 189l18 0.7M524 190l19 -1.8M152 189l15 -2.1M142 193l20 2.0M621 188l12 1.1M134 194l12 2.5M216 194l18 1.4M252 195l15 -2.8M618 183l10 2.4M314 196l18 -1.8M602 185l10 1.9M188 195l8 -2.5M262 185l9 -2.2M370 196l18 0.3M400 187l9 -1.3M631 186l17 2.9M217 182l15 -1.6M375 191l9 2.1M141 196l14 1.2" style="stroke:#e3c78f;stroke-width:1.8"/><path d="M463 178h14v24h-14zM521 178h14v24h-14zM579 178h14v24h-14zM637 178h14v24h-14z" style="fill:#2a1d14"/></g><g class="ly" data-l="1"><path d="M134.5 72Q135.5 67.6 137.6 64.0Q138.1 68.0 137.5 72zM143.8 72Q144.5 68.9 146.2 66.4Q147.1 69.2 146.8 72zM153.1 72Q153.7 66.6 155.0 62.2Q156.2 67.1 156.1 72zM162.4 72Q163.2 67.3 165.1 63.5Q165.8 67.7 165.4 72zM171.6 72Q171.8 66.8 172.4 62.6Q174.4 67.3 174.6 72zM180.9 72Q181.9 68.0 183.8 64.7Q184.4 68.4 183.9 72zM190.2 72Q190.6 68.8 191.5 66.2Q193.1 69.1 193.2 72zM199.5 72Q199.8 66.6 200.6 62.2Q202.4 67.1 202.5 72zM208.8 72Q209.1 68.1 210.0 64.8Q211.7 68.4 211.8 72zM218.1 72Q218.9 67.9 220.6 64.6Q221.4 68.3 221.1 72zM227.4 72Q227.8 68.9 228.7 66.5Q230.3 69.2 230.4 72zM236.6 72Q237.7 68.1 240.0 64.9Q240.3 68.4 239.6 72zM245.9 72Q246.1 66.9 246.6 62.7Q248.6 67.4 248.9 72zM255.2 72Q256.4 68.4 258.7 65.4Q258.9 68.7 258.2 72zM264.5 72Q265.2 69.2 266.8 66.9Q267.8 69.5 267.5 72zM273.8 72Q273.9 69.2 274.5 66.9Q276.5 69.5 276.8 72zM283.1 72Q283.8 67.5 285.3 63.8Q286.3 67.9 286.1 72zM292.4 72Q292.4 67.5 292.8 63.8Q295.0 67.9 295.4 72zM301.6 72Q302.6 68.1 304.6 65.0Q305.1 68.5 304.6 72zM310.9 72Q311.4 68.5 312.6 65.6Q314.0 68.8 313.9 72zM320.2 72Q321.2 67.7 323.1 64.2Q323.7 68.1 323.2 72zM329.5 72Q330.4 67.0 332.2 63.0Q332.9 67.5 332.5 72zM338.8 72Q339.6 68.3 341.2 65.3Q342.1 68.7 341.8 72zM348.1 72Q347.9 66.8 347.9 62.5Q350.5 67.3 351.1 72zM357.4 72Q357.8 67.3 358.7 63.4Q360.3 67.7 360.4 72zM366.6 72Q367.3 68.2 368.7 65.1Q369.8 68.5 369.6 72zM375.9 72Q376.9 67.0 379.0 63.0Q379.5 67.5 378.9 72zM385.2 72Q386.3 67.1 388.4 63.0Q388.8 67.5 388.2 72zM394.5 72Q395.0 66.9 396.0 62.7Q397.5 67.3 397.5 72zM403.8 72Q404.8 67.3 406.9 63.5Q407.4 67.8 406.8 72zM413.1 72Q412.9 67.6 412.9 64.1Q415.5 68.0 416.1 72zM422.4 72Q423.1 68.2 424.6 65.0Q425.6 68.5 425.4 72zM431.6 72Q431.5 69.2 431.6 66.9Q434.1 69.4 434.6 72zM440.9 72Q441.6 66.9 443.2 62.8Q444.2 67.4 443.9 72zM450.2 72Q451.1 69.2 452.8 66.9Q453.6 69.5 453.2 72zM459.5 72Q459.8 67.6 460.5 63.9Q462.3 68.0 462.5 72zM468.8 72Q468.7 67.5 468.7 63.8Q471.2 67.9 471.8 72zM478.1 72Q478.8 68.9 480.3 66.3Q481.3 69.2 481.1 72zM487.4 72Q488.0 67.4 489.3 63.6Q490.5 67.8 490.4 72zM496.6 72Q496.7 68.0 496.9 64.8Q499.2 68.4 499.6 72zM505.9 72Q507.0 68.9 509.2 66.4Q509.5 69.2 508.9 72zM515.2 72Q515.5 68.5 516.4 65.5Q518.1 68.8 518.2 72zM524.5 72Q524.3 67.8 524.0 64.4Q526.8 68.2 527.5 72zM533.8 72Q533.8 68.4 534.1 65.4Q536.4 68.7 536.8 72zM543.1 72Q544.1 69.0 546.3 66.5Q546.7 69.2 546.1 72zM552.4 72Q552.5 68.8 553.0 66.1Q555.1 69.1 555.4 72zM561.6 72Q562.5 68.5 564.3 65.7Q565.0 68.8 564.6 72zM570.9 72Q571.6 66.9 573.0 62.7Q574.1 67.3 573.9 72zM580.2 72Q580.8 67.5 582.1 63.8Q583.4 67.9 583.2 72zM589.5 72Q590.2 69.2 591.7 66.9Q592.7 69.4 592.5 72zM598.8 72Q599.8 66.6 601.8 62.2Q602.3 67.1 601.8 72zM608.1 72Q608.0 66.7 608.1 62.4Q610.5 67.2 611.1 72zM617.4 72Q618.5 67.3 620.8 63.4Q621.0 67.7 620.4 72zM626.6 72Q626.8 68.6 627.3 65.8Q629.3 68.9 629.6 72zM635.9 72Q636.0 66.6 636.4 62.1Q638.6 67.1 638.9 72zM645.2 72Q645.9 68.8 647.4 66.2Q648.5 69.1 648.2 72zM654.5 72Q655.1 68.4 656.5 65.4Q657.7 68.7 657.5 72zM663.8 72Q663.9 68.6 664.2 65.7Q666.4 68.9 666.8 72zM673.1 72Q673.4 67.6 674.3 64.1Q676.0 68.0 676.1 72zM682.4 72Q682.9 67.4 684.1 63.7Q685.4 67.8 685.4 72zM691.6 72Q691.7 68.6 692.0 65.8Q694.2 68.9 694.6 72zM700.9 72Q700.8 69.0 700.7 66.6Q703.3 69.3 703.9 72zM710.2 72Q710.4 67.3 711.0 63.4Q713.0 67.7 713.2 72zM719.5 72Q719.3 69.2 719.1 67.0Q721.8 69.5 722.5 72zM728.8 72Q729.4 66.9 730.8 62.7Q732.0 67.4 731.8 72zM738.1 72Q738.9 68.7 740.7 65.9Q741.5 69.0 741.1 72zM747.4 72Q747.2 66.8 747.1 62.5Q749.7 67.3 750.4 72zM756.6 72Q757.3 68.7 758.8 66.1Q759.9 69.0 759.6 72zM765.9 72Q766.1 67.1 766.5 63.1Q768.6 67.6 768.9 72zM775.2 72Q775.4 67.9 776.1 64.6Q778.0 68.3 778.2 72zM784.5 72Q785.4 68.2 787.3 65.1Q788.0 68.5 787.5 72z" style="fill:var(--g3)"/><path d="M40 178 112 178 208 70 136 70z" style="fill:var(--g2)"/><path d="M112 178 184 178 280 70 208 70z" style="fill:var(--g1)"/><path d="M184 178 257 178 353 70 280 70z" style="fill:var(--g2)"/><path d="M257 178 329 178 425 70 353 70z" style="fill:var(--g1)"/><path d="M329 178 401 178 497 70 425 70z" style="fill:var(--g2)"/><path d="M401 178 473 178 569 70 497 70z" style="fill:var(--g1)"/><path d="M473 178 546 178 642 70 569 70z" style="fill:var(--g2)"/><path d="M546 178 618 178 714 70 642 70z" style="fill:var(--g1)"/><path d="M618 178 690 178 786 70 714 70z" style="fill:var(--g2)"/><path d="M213 104l-0.1 -5.3M257 92l0.0 -5.5M391 153l-0.5 -4.1M427 171l-1.1 -8.0M195 173l1.0 -9.0M668 111l-0.7 -3.5M375 165l-0.5 -8.5M219 90l1.7 -3.3M388 118l-0.1 -4.7M165 174l-1.1 -8.4M567 155l1.6 -8.2M604 96l0.9 -4.9M165 127l-1.2 -6.7M725 82l-0.5 -4.0M370 136l-0.5 -7.6M66 168l2.0 -7.6M410 125l1.0 -5.6M243 112l0.5 -5.3M174 160l1.7 -5.7M323 113l-1.6 -4.4M161 90l-0.5 -5.3M549 105l1.8 -6.2M400 71l0.4 -5.1M661 125l-1.0 -5.0M625 160l1.2 -4.6M589 126l-1.8 -6.7M236 147l-1.3 -5.7M118 141l1.9 -7.5M571 126l1.8 -4.6M452 99l-1.2 -3.2M661 92l0.4 -5.7M373 115l-0.8 -6.4M414 148l-2.0 -7.2M577 75l0.4 -2.8M540 86l-1.0 -4.6M396 74l-1.5 -5.1M111 168l-0.2 -4.5M215 84l-1.5 -4.7M421 143l-1.1 -5.9M166 158l0.8 -5.8M402 173l1.5 -7.7M619 93l-0.1 -3.0M155 95l0.8 -3.6M271 103l-1.8 -4.2M322 145l-0.8 -7.6M420 119l-1.6 -6.8M480 123l1.9 -6.2M309 102l0.2 -4.9M160 90l-0.6 -5.9M342 71l-1.7 -2.9M166 90l-0.2 -5.2M446 176l-0.2 -7.5M414 136l-1.1 -5.4M113 131l0.8 -4.7M641 100l-1.1 -4.6M337 125l1.9 -5.9M142 126l0.9 -5.4M694 94l1.0 -4.9M557 85l0.7 -4.9M287 79l0.5 -3.8M669 74l-2.0 -5.3M273 144l-1.4 -5.5M407 169l1.8 -5.8M567 128l1.8 -4.1M517 156l0.6 -5.6M508 150l-0.7 -8.0M286 87l0.7 -3.4M227 113l-0.5 -4.3M696 128l0.5 -5.3M239 159l-0.9 -5.9M255 74l1.2 -2.8M715 102l0.0 -3.3M124 112l-1.0 -5.8M97 119l-0.8 -3.8M421 81l-1.5 -3.9M634 89l-1.8 -4.5M201 134l-1.1 -5.9M643 87l1.5 -5.6M107 115l1.6 -3.7M598 96l-1.8 -3.7M628 112l-0.1 -5.5M593 141l-0.6 -5.0M294 110l-1.7 -6.3M133 123l-1.2 -6.0M221 172l-0.0 -4.6M545 107l-1.6 -3.8M697 120l0.8 -5.0M563 121l1.3 -3.8M183 174l0.1 -6.1M465 159l-0.0 -7.3M227 86l1.6 -5.2M503 155l1.6 -7.4M474 80l-0.4 -5.5M742 77l-2.0 -4.9M328 112l1.0 -5.4M476 161l0.1 -8.3M633 156l0.2 -8.4M615 98l-0.6 -5.9M133 134l0.2 -4.5M605 139l-1.9 -4.4M371 115l0.7 -3.5M187 166l0.1 -8.5M671 122l-1.0 -4.0M377 109l1.0 -5.9M487 151l-0.5 -5.9M384 149l-0.2 -6.3M142 89l1.2 -4.7M589 99l-0.5 -6.3M296 178l0.3 -7.6M510 70l-1.1 -3.1M595 90l-1.8 -4.4M360 89l-0.2 -4.4M353 110l0.8 -5.3M675 97l-1.0 -4.3M624 92l-1.2 -5.8M676 82l-0.8 -3.0M466 162l-0.9 -7.9M512 146l-1.2 -4.9M432 101l0.7 -3.9M320 108l-1.2 -4.5M137 172l-0.3 -7.6M205 83l-1.9 -4.7M568 114l0.0 -4.9M701 138l0.5 -6.3M311 141l0.5 -6.9M386 123l1.2 -4.4M115 109l-1.1 -4.8M477 115l-0.0 -3.7M224 92l-0.7 -4.0M185 173l-1.4 -5.3M527 86l-1.6 -3.5M398 166l1.0 -6.1M239 102l-1.7 -4.9M255 113l-1.2 -3.7M493 90l0.7 -4.5M75 145l1.7 -5.3M348 93l-0.0 -3.1M693 95l-1.3 -4.8M650 169l1.1 -8.7M559 121l-0.6 -4.1M535 107l1.2 -4.6M102 147l-0.7 -4.4M628 97l-0.8 -3.6M176 107l-1.1 -4.7M366 85l0.8 -4.1M493 127l-0.5 -5.7M216 125l-0.7 -4.7M249 79l-1.2 -4.0M81 155l-0.7 -7.8M496 153l-0.2 -6.8M569 121l-0.9 -4.9M506 88l-0.1 -5.0M339 82l-1.4 -5.2M556 95l1.9 -5.1M635 151l-0.7 -8.2M381 73l-0.4 -3.1M473 149l1.2 -5.1M510 98l1.5 -5.6M700 89l-0.0 -5.8M545 123l0.6 -7.0M384 106l-1.5 -4.2M304 163l-1.6 -4.3M409 96l0.5 -3.2M161 123l-0.2 -4.6M542 133l0.9 -5.3M149 140l1.3 -6.6M701 150l-0.7 -6.6M577 87l-0.6 -3.3M682 140l1.3 -6.4M296 93l-0.6 -3.0M182 141l-1.9 -4.7M579 159l0.2 -6.7M673 87l-1.3 -4.7M544 167l-0.8 -8.5M225 155l1.2 -5.8M667 97l-1.0 -5.4M278 145l1.5 -5.7M695 169l1.7 -8.7M406 103l-1.3 -5.7M535 72l1.6 -5.0M164 101l1.6 -4.7M201 119l1.2 -3.9M513 175l-1.4 -5.9M514 110l1.8 -3.5M710 130l-0.5 -5.9M472 135l1.0 -5.5M190 146l-1.1 -7.1M172 80l-0.4 -3.2M269 150l0.1 -5.5M167 120l-1.7 -3.7M194 152l-0.8 -5.5M647 107l1.1 -4.8M516 144l1.0 -6.4M460 97l1.7 -5.1M276 105l0.1 -6.4M637 168l-0.9 -7.6M568 132l-1.0 -5.8M290 85l0.5 -4.7M143 146l-1.2 -7.9M456 103l0.2 -4.8M746 94l-0.3 -3.8M378 104l-1.0 -5.4M531 131l-0.8 -3.8M304 157l2.0 -7.0M706 110l-0.0 -6.2M507 81l-0.6 -3.0M316 141l-1.8 -5.6M573 75l-1.3 -3.3M334 92l1.1 -3.7M209 114l0.7 -5.9M187 75l-0.1 -5.0M656 113l-0.4 -4.0M618 128l-1.3 -3.8M217 115l-0.2 -5.6M395 74l0.7 -3.6M222 122l-1.5 -4.2M270 166l0.6 -6.0M473 92l-1.7 -4.4M551 135l1.9 -6.6M405 151l-0.0 -5.6M257 167l0.6 -6.1M644 96l1.2 -5.8M369 108l1.2 -3.5M526 149l-0.9 -6.0M598 132l1.7 -6.7M582 137l1.8 -5.2M646 158l1.2 -5.7M559 147l1.8 -5.8M125 148l1.6 -6.7M701 127l1.9 -6.6M276 153l1.1 -5.2M183 119l-1.2 -6.8M500 121l0.1 -7.0M446 80l-1.4 -4.9M601 135l1.9 -7.5M401 133l-0.9 -4.6M190 160l-1.8 -7.4M487 113l0.3 -5.9M670 148l0.3 -4.4M310 71l0.8 -5.0M605 152l-0.5 -6.1M300 138l0.6 -5.7M108 120l1.9 -4.0M455 114l0.8 -4.5M589 80l-0.9 -4.4M453 173l-0.8 -7.8M520 164l-1.3 -6.9M89 150l-0.4 -7.5M456 93l-1.0 -6.0M566 94l-0.6 -5.4M424 93l-0.1 -3.8M534 86l0.7 -3.6M196 161l0.6 -6.3M547 76l0.1 -3.1M377 150l-1.4 -7.8M213 174l0.6 -7.4M274 78l-1.2 -4.5M734 86l1.5 -3.8M158 140l1.8 -5.5M271 136l1.3 -4.6M241 86l0.2 -3.9M635 149l0.5 -6.2M455 134l-0.7 -6.2M142 177l0.3 -7.4M575 161l-0.2 -7.2M461 88l-0.3 -4.5M474 162l0.1 -8.1M114 126l1.9 -7.1M343 149l-0.9 -7.9M75 151l0.7 -6.0M116 142l-0.6 -6.8M222 101l0.8 -4.6M433 90l1.9 -4.5M638 100l0.4 -4.7M292 170l1.2 -8.4M621 85l2.0 -4.5M442 72l-0.5 -2.9M490 90l1.2 -4.5M348 105l0.4 -5.8M117 107l-0.8 -3.3M188 96l0.9 -3.6M107 156l1.7 -7.1M145 112l0.5 -4.7M92 176l1.6 -4.9M418 112l0.7 -3.8M645 157l1.4 -7.5M739 117l-0.6 -5.7M577 144l0.5 -6.5M759 93l-1.3 -3.3M310 135l-1.0 -6.5M447 129l0.6 -4.8M416 72l1.6 -3.0M498 128l0.6 -4.0M596 140l0.1 -6.7M181 85l-0.1 -3.8M619 83l-0.5 -5.3M605 161l-0.3 -6.7M672 100l1.2 -5.2M309 130l-0.6 -4.1M240 99l1.7 -3.5M473 130l-0.2 -4.1M420 162l-0.6 -8.5M350 147l-0.9 -5.5M602 170l0.4 -6.1M383 143l-1.7 -5.9M282 131l-0.3 -6.6M373 107l0.2 -4.2M226 111l0.6 -5.2M685 92l-1.1 -6.0M703 130l-0.2 -5.1M730 75l-0.8 -4.9M137 156l0.8 -7.0M83 178l-0.6 -9.2M112 128l1.3 -4.0M443 112l-1.5 -6.5M255 93l-0.2 -4.9M331 111l1.8 -6.5M730 72l-1.9 -3.0M603 151l-0.1 -6.2M715 130l-1.2 -4.2M706 90l1.9 -3.4M351 99l1.4 -4.9M361 175l1.4 -7.1M386 89l-0.6 -4.3M295 153l1.8 -6.2M498 95l-0.5 -3.6M454 137l1.5 -3.9M187 107l-0.8 -6.5M247 142l1.9 -6.1M158 152l-0.9 -7.8M543 100l-1.9 -3.2M622 79l-0.1 -4.7M156 121l-0.7 -3.9M112 122l-0.9 -5.2M190 171l-1.5 -4.6M682 174l-0.2 -7.8M451 145l1.2 -7.9M344 131l-1.4 -7.2M668 111l0.1 -5.3M433 168l-0.6 -5.5M192 169l-0.3 -7.6M559 136l-1.0 -7.4M414 132l-1.5 -6.7M438 129l-1.1 -6.0M487 72l1.9 -2.9M711 130l-0.0 -4.0M666 178l1.1 -8.1M173 113l-1.6 -3.9M407 146l0.1 -6.6M277 79l1.2 -2.8M310 81l-0.2 -4.5M263 85l1.8 -5.4M512 78l0.7 -5.2M318 113l1.3 -4.6M483 84l1.0 -5.4M204 142l-0.7 -4.3M171 146l-1.5 -7.2M725 78l-1.0 -4.9M273 129l1.7 -6.0M61 169l-1.9 -8.1M639 158l-0.1 -8.4M513 89l-0.3 -5.4M415 93l-0.8 -3.8M691 83l-0.6 -5.2M273 167l-1.8 -8.0M161 175l2.0 -6.6M110 151l0.8 -5.2M288 159l1.6 -7.2M153 171l1.7 -6.3M92 163l1.0 -7.1M338 173l-1.6 -7.0M93 172l-1.6 -8.7M428 89l-0.4 -3.6M610 117l0.1 -4.1M765 90l-1.9 -5.8M126 124l1.8 -3.6M283 119l-0.3 -6.6M552 161l0.9 -6.2M362 158l-0.6 -7.9M663 144l-1.5 -7.3M570 75l-0.3 -4.4M770 74l-1.1 -4.9M157 112l-1.8 -3.8M492 76l1.3 -3.4M755 76l-1.5 -2.9M754 74l-1.3 -3.1M512 168l-1.4 -4.9M452 138l-1.4 -7.1M699 93l0.4 -4.2M492 165l-0.2 -8.4M456 86l-0.9 -3.0M131 98l0.9 -3.8M602 70l-0.3 -3.1M595 130l0.7 -4.4M599 130l-1.5 -5.1M385 87l1.8 -4.0M318 127l1.6 -6.5M630 132l-1.5 -5.5M469 90l-0.7 -3.5M126 129l2.0 -5.5M564 79l-0.2 -3.3M504 170l0.5 -7.0M77 156l-1.4 -7.5M495 132l1.5 -5.2M382 83l0.2 -5.2M138 142l-0.9 -7.7M443 156l0.8 -7.3M675 114l1.2 -3.8M505 76l-0.7 -4.1M382 117l0.5 -5.9M652 120l1.4 -4.3M518 161l1.4 -6.3M427 165l0.9 -8.1M235 103l0.3 -6.0M708 120l0.6 -3.6M668 79l1.8 -4.9M608 127l-1.3 -3.9M161 78l1.6 -5.0M589 129l-1.9 -5.8M183 135l-0.7 -4.0M393 161l-1.7 -5.0M418 88l0.8 -4.2M583 91l0.0 -5.4M86 160l-0.7 -5.4M477 124l-1.3 -4.6M616 70l-1.4 -4.4M569 92l0.5 -4.6M646 126l-1.3 -6.2M638 116l0.5 -4.1M619 130l0.8 -4.9M779 74l-0.1 -3.5M299 163l-0.8 -6.7M430 88l2.0 -4.6M190 158l0.8 -4.5M247 154l2.0 -6.8M621 75l0.1 -5.2M256 95l-1.7 -3.7M354 98l-0.4 -5.1M138 159l-0.0 -6.8M464 98l1.5 -4.9M688 122l0.0 -4.8M219 159l-0.2 -7.3M92 136l-1.8 -5.0M114 112l1.4 -6.1M450 154l-0.9 -6.8M222 142l-1.6 -4.5M689 169l0.8 -8.7M533 166l-1.2 -7.4M414 129l-1.6 -7.0M101 115l0.6 -5.2M132 138l0.4 -6.6M246 177l1.6 -4.8M225 170l-1.2 -5.8M398 173l0.6 -6.9M446 114l-0.4 -4.2M554 147l-1.2 -7.4M437 81l-0.9 -4.7M305 148l-0.5 -7.1M651 103l0.1 -5.9M289 104l-1.8 -4.6M350 158l-0.9 -4.5M725 106l0.3 -4.7M346 117l1.4 -4.4M599 130l-0.5 -5.8M621 88l-1.6 -5.6M651 154l-0.3 -4.6M472 166l1.9 -7.2M626 89l-0.7 -3.4M236 138l2.0 -7.3M266 117l1.9 -5.6M344 165l-1.4 -4.8M358 168l-1.2 -7.5M137 100l1.0 -4.6M452 137l1.4 -4.1M507 150l0.5 -4.4M716 98l2.0 -6.0M140 158l-1.6 -6.2M433 90l1.3 -3.7M284 90l-1.5 -3.2M126 115l0.8 -3.5M398 80l1.3 -3.9M565 138l0.4 -6.9M466 132l0.1 -4.3M419 131l-1.3 -7.4M686 118l0.3 -3.8M210 124l1.1 -5.3M638 170l1.7 -8.4M146 169l-1.9 -6.5M170 123l0.4 -4.3M239 106l-1.7 -5.3M574 78l-1.8 -5.5M518 144l-0.2 -5.6M132 110l1.4 -3.8M166 111l-1.9 -5.2M162 124l-1.4 -5.0M128 153l-1.5 -7.5M543 166l1.1 -7.9M651 136l-0.3 -7.5M530 89l-1.8 -3.4M513 153l-0.0 -5.1M178 149l-1.6 -4.9M651 87l-0.2 -5.0M692 119l-1.9 -5.5M292 155l1.9 -6.9M479 144l-1.7 -7.3M568 173l1.0 -8.9M727 126l-0.4 -6.0M580 120l1.2 -5.1M678 148l2.0 -5.1M295 138l-0.8 -6.0M363 148l1.2 -5.8M626 78l-0.9 -5.3M613 103l-0.0 -5.2M692 117l-1.6 -6.7M286 164l-0.2 -7.5M281 142l-0.8 -5.8M420 111l-1.1 -3.4M445 106l0.9 -5.2M409 79l0.0 -4.9M488 91l-0.9 -3.8M413 123l0.0 -3.8M720 85l0.8 -4.4M288 170l0.2 -8.1M496 112l-0.8 -6.7M481 99l1.6 -5.3M143 92l-0.7 -3.1M346 91l0.2 -5.7M465 106l-0.5 -3.4M338 173l-0.9 -5.9M142 158l0.6 -5.8M624 144l0.9 -7.1M126 156l-1.4 -7.9M503 115l1.1 -6.2M584 163l1.6 -7.5M565 75l-0.1 -2.9M698 145l-0.8 -5.4M325 131l-1.0 -5.6M454 78l-1.0 -3.7M704 101l1.7 -5.7M708 145l1.0 -4.0M507 136l1.2 -7.3M470 112l-1.3 -4.8M301 99l0.1 -4.7M555 77l-1.6 -3.1M561 155l0.0 -6.5M537 109l0.4 -4.6M728 87l0.9 -4.3M317 78l0.3 -2.8M626 79l0.0 -4.3M507 96l0.5 -4.2M213 169l-1.3 -4.8M316 164l0.7 -7.7M307 159l1.5 -6.0M650 103l1.3 -4.5M403 141l0.7 -7.4M83 171l1.1 -6.6M376 121l0.4 -4.0M340 139l0.4 -4.7M630 120l0.2 -5.7M568 103l1.9 -3.2M365 173l1.0 -7.8M336 113l1.0 -3.5M555 91l1.7 -4.4M310 177l-0.7 -5.0M208 153l0.6 -4.5M707 78l-0.0 -3.7M439 113l-0.3 -5.9M83 144l0.7 -4.0M724 116l0.3 -5.8M688 160l-0.7 -6.7M359 155l-0.7 -7.4M296 86l-1.3 -2.9M707 106l-1.5 -3.9M557 88l1.8 -5.9M537 169l-0.3 -7.9M388 175l0.1 -4.6M486 149l-1.7 -8.0M698 77l1.3 -3.0M481 131l0.2 -5.4M715 96l-0.2 -4.5M207 119l0.5 -6.5M472 129l1.4 -7.3M440 107l-1.0 -5.9M476 147l-0.8 -7.1M732 103l0.3 -4.9M445 149l-0.2 -4.2M276 127l-1.2 -4.4M713 137l-1.4 -6.7M163 103l1.2 -4.6M101 124l-1.1 -5.8M524 157l-1.4 -4.7M109 134l-1.3 -6.8M257 142l1.5 -4.8M594 165l1.6 -7.2M87 135l-0.7 -3.9M164 129l0.9 -4.4M296 169l-0.2 -6.9M592 98l-0.5 -3.9M601 73l0.4 -4.1M299 131l-0.0 -4.9M257 143l-1.7 -4.1M637 141l-1.0 -7.7M362 81l0.7 -4.1M581 136l-2.0 -4.6M656 116l1.9 -6.2M663 114l0.3 -3.8M364 167l-0.6 -4.5M366 83l1.7 -5.7M331 86l-0.5 -4.0M420 174l-1.8 -7.6M494 97l0.6 -3.3M404 140l-0.7 -7.0M204 133l1.3 -5.2M212 135l-0.1 -6.8M274 162l0.1 -5.8M642 70l-0.0 -4.0M578 128l0.8 -4.6M602 154l-1.8 -7.7M200 137l-0.1 -7.3M288 152l0.2 -6.0" style="stroke:var(--g3);stroke-width:1.6;opacity:.55;fill:none"/><g transform="translate(503 150) rotate(-10)"><path d="M-11 -5H11a5 5 0 0 1 0 10H-11a5 5 0 0 1 0-10z" style="fill:#6b4a30"/><path d="M-13 -5h5v10h-5z" style="fill:var(--g1)"/></g><g transform="translate(558 128) rotate(16)"><path d="M-11 -5H11a5 5 0 0 1 0 10H-11a5 5 0 0 1 0-10z" style="fill:#6b4a30"/><path d="M-13 -5h5v10h-5z" style="fill:var(--g1)"/></g><g transform="translate(605 152) rotate(25)"><path d="M-11 -5H11a5 5 0 0 1 0 10H-11a5 5 0 0 1 0-10z" style="fill:#6b4a30"/><path d="M-13 -5h5v10h-5z" style="fill:var(--g1)"/></g><g transform="translate(665 120) rotate(27)"><path d="M-11 -5H11a5 5 0 0 1 0 10H-11a5 5 0 0 1 0-10z" style="fill:#6b4a30"/><path d="M-13 -5h5v10h-5z" style="fill:var(--g1)"/></g><g transform="translate(531 104) rotate(-10)"><path d="M-11 -5H11a5 5 0 0 1 0 10H-11a5 5 0 0 1 0-10z" style="fill:#6b4a30"/><path d="M-13 -5h5v10h-5z" style="fill:var(--g1)"/></g><g transform="translate(627 98) rotate(-26)"><path d="M-11 -5H11a5 5 0 0 1 0 10H-11a5 5 0 0 1 0-10z" style="fill:#6b4a30"/><path d="M-13 -5h5v10h-5z" style="fill:var(--g1)"/></g><g transform="translate(695 140) rotate(-9)"><path d="M-11 -5H11a5 5 0 0 1 0 10H-11a5 5 0 0 1 0-10z" style="fill:#6b4a30"/><path d="M-13 -5h5v10h-5z" style="fill:var(--g1)"/></g><path d="M687.8 181.0Q687.1 169.9 686.3 160.8Q691.0 170.9 692.2 181.0zM692.1 176.0909090909091Q692.0 167.8 692.2 160.9Q695.8 168.5 696.6 176.0909090909091zM696.5 171.1818181818182Q695.8 161.6 694.9 153.8Q699.6 162.5 701.0 171.1818181818182zM700.8 166.27272727272728Q702.5 155.5 706.0 146.7Q706.4 156.5 705.3 166.27272727272728zM705.2 161.36363636363637Q707.4 152.4 711.7 145.1Q711.2 153.2 709.7 161.36363636363637zM709.6 156.45454545454547Q710.0 147.6 711.2 140.3Q713.9 148.4 714.1 156.45454545454547zM713.9 151.54545454545456Q714.5 144.8 715.8 139.3Q718.3 145.4 718.4 151.54545454545456zM718.3 146.63636363636363Q719.8 138.7 723.0 132.3Q723.7 139.5 722.8 146.63636363636363zM722.7 141.72727272727272Q722.3 131.6 721.9 123.4Q726.1 132.6 727.2 141.72727272727272zM727.0 136.8181818181818Q728.0 128.4 730.0 121.6Q731.8 129.2 731.5 136.8181818181818zM731.4 131.9090909090909Q732.1 124.3 733.7 118.1Q735.9 125.0 735.9 131.9090909090909zM735.8 127.0Q736.3 116.9 737.6 108.6Q740.1 117.8 740.2 127.0zM740.1 122.0909090909091Q741.2 114.7 743.4 108.7Q745.0 115.4 744.6 122.0909090909091zM744.5 117.18181818181819Q745.7 107.8 748.3 100.1Q749.5 108.6 749.0 117.18181818181819zM748.8 112.27272727272728Q749.3 102.7 750.4 94.9Q753.1 103.6 753.3 112.27272727272728zM753.2 107.36363636363637Q755.1 98.9 758.9 91.9Q758.9 99.6 757.7 107.36363636363637zM757.6 102.45454545454545Q760.0 93.6 764.8 86.4Q763.8 94.4 762.1 102.45454545454545zM761.9 97.54545454545455Q762.1 90.5 762.6 84.7Q765.9 91.1 766.4 97.54545454545455zM766.3 92.63636363636363Q767.6 85.7 770.4 80.1Q771.4 86.4 770.8 92.63636363636363zM770.7 87.72727272727272Q772.2 82.7 775.3 78.6Q776.0 83.1 775.2 87.72727272727272zM775.0 82.81818181818183Q775.1 75.5 775.6 69.6Q779.0 76.2 779.5 82.81818181818183zM779.4 77.9090909090909Q780.9 72.4 783.9 67.9Q784.7 72.9 783.9 77.9090909090909zM783.8 73.0Q785.9 68.7 790.2 65.2Q789.7 69.1 788.2 73.0z" style="fill:var(--g3)"/><path d="M37.1 181Q40.3 167.7 46.8 156.9Q45.7 168.9 43.3 181zM42.3 181Q45.7 173.0 52.3 166.4Q49.9 173.7 47.2 181zM45.8 181Q46.9 173.0 49.5 166.5Q51.7 173.8 51.4 181zM51.2 181Q51.2 168.4 51.6 158.1Q55.2 169.6 55.9 181zM53.7 181Q52.5 169.6 50.5 160.3Q57.0 170.7 59.0 181zM57.7 181Q60.1 167.7 64.9 156.9Q64.8 168.9 63.3 181zM63.3 181Q62.9 172.5 62.6 165.6Q67.4 173.3 68.6 181zM68.4 181Q70.1 171.4 73.7 163.5Q75.2 172.3 74.4 181zM72.1 181Q71.4 168.0 70.5 157.5Q74.9 169.2 76.2 181zM76.8 181Q79.9 172.9 86.0 166.4Q84.5 173.7 82.2 181zM81.5 181Q81.4 166.5 81.6 154.7Q86.5 167.8 87.6 181zM85.2 181Q83.5 171.0 80.6 162.8Q87.1 171.9 89.4 181zM88.4 181Q88.5 171.4 88.9 163.5Q92.6 172.3 93.3 181zM93.8 181Q94.4 165.9 95.8 153.6Q98.6 167.3 98.7 181zM98.6 181Q102.1 169.4 109.0 159.8Q107.0 170.4 104.4 181zM103.0 181Q106.3 170.9 112.8 162.5Q111.5 171.8 109.1 181zM105.7 181Q107.5 172.0 111.3 164.7Q112.5 172.8 111.6 181zM110.3 181Q113.8 164.7 120.6 151.3Q118.2 166.1 115.5 181zM115.8 181Q118.2 167.0 123.0 155.5Q121.9 168.2 120.2 181zM119.7 181Q121.3 171.4 124.7 163.5Q125.6 172.2 124.7 181zM124.5 181Q126.9 166.6 131.8 154.8Q132.3 167.9 130.8 181zM127.5 181Q128.1 171.8 129.6 164.2Q133.4 172.6 133.8 181zM133.5 181Q134.9 167.4 137.9 156.2Q140.0 168.6 139.5 181zM136.1 181Q134.7 169.0 132.7 159.2Q139.5 170.1 141.7 181zM141.4 181Q139.3 166.3 135.9 154.2Q143.2 167.6 145.9 181zM145.3 181Q146.1 169.5 148.0 160.0Q150.1 170.5 150.0 181zM148.9 181Q151.7 169.5 157.4 160.1Q157.1 170.5 155.2 181zM155.0 181Q157.5 169.4 162.5 159.9Q162.0 170.5 160.4 181zM158.4 181Q158.8 170.2 159.9 161.3Q162.5 171.1 162.7 181zM162.7 181Q164.3 167.4 167.6 156.2Q168.5 168.6 167.6 181zM167.7 181Q168.0 168.1 168.9 157.6Q172.3 169.3 172.7 181zM171.0 181Q170.5 167.6 169.9 156.7Q174.6 168.8 175.8 181zM177.6 181Q178.9 169.6 181.7 160.3Q182.5 170.7 181.8 181zM180.0 181Q180.8 169.9 182.8 160.8Q185.5 170.9 185.5 181zM185.3 181Q188.2 170.7 193.9 162.2Q193.3 171.6 191.4 181zM188.8 181Q189.7 173.2 191.5 166.8Q193.4 173.9 193.2 181zM194.7 181Q195.8 169.2 198.4 159.5Q199.7 170.3 199.3 181zM198.4 181Q197.5 165.2 196.2 152.2Q202.1 166.6 203.8 181zM202.5 181Q201.0 168.9 198.4 159.0Q204.8 170.0 207.1 181zM206.9 181Q208.2 170.8 211.0 162.5Q213.4 171.7 213.1 181zM208.8 181Q208.0 165.4 207.0 152.5Q213.5 166.8 215.3 181zM215.1 181Q214.0 172.9 212.4 166.3Q219.3 173.7 221.3 181zM219.6 181Q222.5 166.7 228.4 155.0Q227.2 168.0 225.0 181zM222.7 181Q221.3 164.7 219.3 151.4Q226.1 166.2 228.3 181zM227.3 181Q227.3 171.4 227.6 163.6Q231.0 172.3 231.6 181zM231.0 181Q233.0 170.7 237.2 162.3Q238.2 171.6 237.1 181zM236.7 181Q236.2 172.2 235.8 165.1Q239.8 173.0 240.9 181zM239.3 181Q239.3 172.1 239.8 164.8Q244.8 172.9 245.8 181zM246.7 181Q244.8 172.8 241.7 166.1Q248.5 173.6 251.1 181zM249.4 181Q249.5 165.6 250.3 153.0Q254.7 167.0 255.5 181zM254.8 181Q254.4 169.9 254.0 160.8Q258.9 170.9 260.1 181zM258.1 181Q257.1 167.7 255.7 156.7Q261.4 168.9 263.0 181zM262.4 181Q265.5 173.0 271.6 166.4Q269.7 173.7 267.4 181zM267.2 181Q268.2 170.9 270.3 162.7Q272.6 171.9 272.4 181zM270.7 181Q269.2 168.5 266.8 158.3Q273.2 169.7 275.4 181zM274.7 181Q273.1 170.3 270.4 161.6Q278.0 171.3 280.5 181zM279.6 181Q278.5 168.2 276.9 157.7Q283.7 169.4 285.7 181zM285.6 181Q287.2 170.3 290.5 161.6Q290.9 171.3 289.9 181zM289.6 181Q291.4 164.6 295.1 151.1Q295.3 166.1 294.2 181zM293.9 181Q292.7 168.6 290.8 158.5Q297.6 169.7 299.7 181zM297.2 181Q295.8 169.8 293.3 160.7Q299.5 170.8 301.7 181zM301.4 181Q302.3 167.7 304.3 156.7Q306.7 168.9 306.6 181zM305.8 181Q305.7 166.7 306.0 155.0Q310.7 168.0 311.6 181zM309.5 181Q309.8 172.1 310.7 164.8Q314.0 172.9 314.4 181zM315.6 181Q317.6 172.4 321.7 165.4Q321.5 173.2 320.1 181zM319.9 181Q321.0 171.0 323.4 162.8Q325.6 171.9 325.3 181zM323.3 181Q326.4 168.9 332.4 159.1Q329.9 170.0 327.4 181zM326.6 181Q327.0 165.3 328.2 152.5Q332.3 166.7 332.8 181zM330.6 181Q329.1 170.8 326.7 162.4Q334.5 171.7 337.0 181zM335.9 181Q339.4 171.0 346.1 162.8Q343.5 171.9 340.8 181zM340.4 181Q338.4 165.2 335.3 152.3Q343.2 166.7 346.0 181zM345.1 181Q344.2 170.4 343.0 161.7Q348.0 171.3 349.5 181zM348.6 181Q349.1 165.5 350.4 152.8Q353.7 166.9 354.0 181zM353.4 181Q351.4 167.8 348.2 157.0Q355.6 169.0 358.2 181zM356.9 181Q358.9 166.2 362.9 154.1Q363.7 167.5 362.7 181zM362.8 181Q364.1 167.9 366.9 157.1Q367.6 169.1 366.9 181zM367.6 181Q369.4 167.9 373.3 157.1Q373.9 169.1 372.9 181zM372.3 181Q373.7 169.7 376.6 160.4Q377.3 170.7 376.5 181zM376.3 181Q377.4 165.0 379.6 152.0Q380.8 166.5 380.4 181zM380.5 181Q382.2 172.9 385.7 166.3Q387.1 173.6 386.2 181zM384.7 181Q387.1 168.5 392.1 158.3Q392.0 169.7 390.4 181zM387.4 181Q386.4 173.2 384.9 166.8Q391.3 173.9 393.1 181zM391.2 181Q394.3 172.3 400.5 165.2Q399.6 173.1 397.5 181zM397.2 181Q395.8 166.9 393.5 155.3Q399.8 168.2 402.0 181zM402.2 181Q404.1 170.9 407.9 162.6Q407.6 171.8 406.4 181zM404.8 181Q404.3 167.5 403.6 156.5Q408.1 168.7 409.3 181zM409.5 181Q408.0 166.8 405.6 155.1Q412.8 168.1 415.1 181zM413.3 181Q413.9 168.5 415.5 158.4Q419.4 169.7 419.7 181zM419.2 181Q418.7 166.1 418.1 153.9Q423.7 167.4 425.1 181zM422.5 181Q423.1 166.3 424.6 154.3Q427.0 167.7 427.0 181zM426.6 181Q426.0 167.9 425.3 157.3Q431.4 169.1 433.0 181zM430.9 181Q432.0 166.5 434.2 154.6Q435.8 167.8 435.5 181zM435.3 181Q437.9 165.7 443.1 153.2Q442.6 167.1 440.9 181zM439.8 181Q438.9 171.5 437.6 163.8Q443.7 172.4 445.5 181zM443.1 181Q441.8 164.6 439.7 151.2Q447.0 166.1 449.3 181zM449.4 181Q450.5 172.6 453.0 165.7Q454.1 173.4 453.5 181zM453.6 181Q454.0 164.9 455.0 151.6Q459.3 166.3 459.9 181zM456.5 181Q455.2 167.5 453.1 156.4Q459.6 168.7 461.7 181zM460.8 181Q460.8 171.9 461.1 164.4Q466.2 172.7 467.2 181zM467.3 181Q469.8 168.3 474.6 157.9Q474.7 169.4 473.1 181zM469.5 181Q468.1 165.9 466.1 153.5Q473.5 167.2 475.8 181zM474.4 181Q476.8 171.0 481.7 162.8Q481.5 171.9 479.9 181zM479.7 181Q481.5 169.1 485.3 159.3Q487.0 170.2 486.2 181zM484.1 181Q485.5 169.4 488.3 159.9Q490.2 170.4 489.7 181zM489.0 181Q488.5 168.8 487.9 158.8Q492.6 169.9 493.9 181zM491.9 181Q495.5 170.9 502.4 162.7Q500.0 171.8 497.3 181zM498.1 181Q499.2 171.0 501.7 162.8Q503.5 171.9 503.1 181zM501.0 181Q503.7 172.7 509.1 165.9Q507.6 173.4 505.5 181zM505.1 181Q504.5 172.9 503.8 166.2Q509.2 173.6 510.6 181zM511.3 181Q510.9 166.9 510.4 155.3Q514.4 168.2 515.4 181zM512.6 181Q515.4 170.7 520.9 162.3Q520.5 171.6 518.6 181zM519.3 181Q520.5 169.2 523.2 159.5Q525.1 170.3 524.7 181zM522.5 181Q525.6 164.9 531.7 151.7Q529.4 166.4 526.9 181zM526.3 181Q524.6 166.4 521.7 154.5Q529.0 167.8 531.5 181zM532.6 181Q536.1 168.3 542.7 157.9Q539.7 169.5 536.9 181zM537.2 181Q539.9 167.8 545.3 156.9Q543.5 169.0 541.4 181zM538.5 181Q541.0 164.9 546.1 151.7Q546.1 166.4 544.4 181zM545.6 181Q546.0 167.6 547.0 156.6Q550.2 168.8 550.5 181zM548.2 181Q549.9 168.8 553.3 158.8Q554.7 169.9 553.9 181zM553.6 181Q556.5 166.6 562.1 154.8Q559.9 167.9 557.7 181zM556.4 181Q557.3 170.6 559.2 162.1Q562.2 171.5 562.3 181zM561.1 181Q561.8 172.5 563.5 165.5Q566.7 173.3 566.9 181zM565.5 181Q568.9 169.7 575.7 160.5Q573.5 170.8 570.9 181zM571.2 181Q570.6 170.5 569.9 161.8Q574.3 171.4 575.5 181zM573.6 181Q573.8 171.6 574.6 163.9Q578.8 172.5 579.4 181zM578.3 181Q581.4 171.9 587.5 164.4Q586.3 172.7 584.1 181zM584.0 181Q582.6 171.0 580.4 162.9Q586.9 171.9 589.1 181zM587.2 181Q588.9 172.2 592.6 165.0Q593.4 173.0 592.4 181zM591.7 181Q594.2 166.6 599.2 154.9Q599.4 167.9 597.8 181zM596.1 181Q598.0 167.7 601.9 156.8Q602.7 168.9 601.6 181zM601.5 181Q603.9 165.9 608.7 153.6Q608.2 167.3 606.6 181zM605.0 181Q607.7 165.9 613.2 153.5Q612.1 167.2 610.1 181zM609.0 181Q612.3 165.0 618.9 151.8Q615.8 166.4 613.1 181zM614.6 181Q614.0 172.4 613.3 165.4Q618.1 173.2 619.4 181zM618.3 181Q619.1 171.3 620.8 163.3Q622.8 172.2 622.7 181zM623.5 181Q621.6 170.3 618.4 161.5Q625.1 171.3 627.7 181zM625.2 181Q624.6 164.7 623.8 151.4Q629.5 166.2 630.9 181zM631.5 181Q629.8 173.2 627.1 166.8Q635.2 173.9 637.9 181zM634.2 181Q633.6 172.7 632.7 165.9Q638.6 173.4 640.2 181zM639.3 181Q641.9 170.0 647.1 161.0Q646.6 171.0 644.8 181zM644.8 181Q646.4 172.1 649.8 164.9Q650.0 172.9 649.0 181zM648.7 181Q647.9 168.9 646.8 159.0Q651.6 170.0 653.0 181zM654.0 181Q654.3 164.8 655.2 151.6Q658.4 166.3 658.8 181zM658.3 181Q660.2 166.3 664.0 154.3Q664.3 167.7 663.1 181zM660.3 181Q660.6 172.1 661.5 164.9Q665.9 172.9 666.6 181zM666.9 181Q670.0 165.6 676.2 153.0Q674.5 167.0 672.2 181zM670.3 181Q668.2 168.9 664.6 159.0Q671.9 170.0 674.6 181zM674.3 181Q675.0 172.1 676.6 164.8Q679.2 172.9 679.3 181zM678.0 181Q678.7 166.6 680.6 154.9Q683.8 167.9 683.9 181zM683.1 181Q683.7 164.6 685.0 151.2Q688.1 166.1 688.4 181z" style="fill:var(--g1)"/></g><g class="dot" data-l="1"><circle cx="250" cy="122" r="21" style="fill:var(--hi);stroke:#fff;stroke-width:4"/><text x="250" y="130" text-anchor="middle" style="font:800 23px var(--bf);fill:var(--dk)">1</text></g><g class="dot" data-l="2"><circle cx="120" cy="190" r="21" style="fill:var(--hi);stroke:#fff;stroke-width:4"/><text x="120" y="198" text-anchor="middle" style="font:800 23px var(--bf);fill:var(--dk)">2</text></g><g class="dot" data-l="3"><circle cx="330" cy="256" r="21" style="fill:var(--hi);stroke:#fff;stroke-width:4"/><text x="330" y="264" text-anchor="middle" style="font:800 23px var(--bf);fill:var(--dk)">3</text></g><g class="dot" data-l="4"><circle cx="200" cy="352" r="21" style="fill:var(--hi);stroke:#fff;stroke-width:4"/><text x="200" y="360" text-anchor="middle" style="font:800 23px var(--bf);fill:var(--dk)">4</text></g></svg>
+        <div class="pop" id="pop" aria-live="polite"><div></div><button type="button" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+      </div>
+      <ul class="lay">{{#each materials.layers}}<li data-l="{{n}}"><button type="button" aria-expanded="false" aria-controls="pop"><i>{{n}}</i><b>{{title}}</b></button><div><p>{{text}}</p><a {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{page}}" data-svc="1"{{/if}}>{{link}}</a></div></li>{{/each}}</ul>
+    </div>
+  </div>
+</section>{{/if}}{{/if}}
+{{#if view.how}}<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sh"><h2>{{steps.h2}}</h2><p>{{steps.intro}}</p></div>
+    <ol class="steps4">
+{{#each steps.items}}      <li>{{#if art}}<div class="art"><svg class="a" viewBox="0 0 200 140" aria-hidden="true" focusable="false"><use href="#art-{{art}}"/></svg></div>{{/if}}<div class="t"><h3>{{title}}</h3><p>{{text}}</p></div></li>
+{{/each}}    </ol>
+  </div>
+</section>{{/if}}
+
+{{#if view.about}}<section class="sec" id="about" style="padding-top:0">
+  <div class="wrap">
+    <div class="ab-top">
+      <div><span class="tag">About us</span><h2>{{about.h2}}</h2></div>
+      <div class="btns">{{#if view.page}}{{else}}<a class="btn btn-acc" {{#if pages}}href="{{pages.about}}"{{else}}href="#" data-lock="About"{{/if}}>Learn more</a>{{/if}}<a class="btn btn-line" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Free estimate{{/if}}</a></div>
+    </div>
+    <div class="ab">
+      <div><div class="big"><img src="{{images.about.file}}" alt="{{images.about.alt}}" width="{{images.about.width}}" height="{{images.about.height}}" loading="lazy" decoding="async"></div><p class="cap">{{about.caption}}</p></div>
+      <div>
+{{#each about.paras}}        <p>{{this}}</p>
+{{/each}}        <div class="abst">
+{{#each about.stats}}          <div><b>{{big}}{{#if acc}}<i>{{acc}}</i>{{/if}}</b><small>{{label}}</small></div>
+{{/each}}        </div>
+        <div class="small"><img src="{{images.about2.file}}" alt="{{images.about2.alt}}" width="{{images.about2.width}}" height="{{images.about2.height}}" loading="lazy" decoding="async"><h3>{{about.areaLine}}</h3></div>
+      </div>
+    </div>
+  </div>
+</section>{{/if}}
+
+{{#if view.home}}{{else}}{{#if view.work}}{{#if gallery}}<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sh ctr" style="text-align:center"><span class="tag">{{gallery.eyebrow}}</span><h2>{{gallery.h2}}</h2><p>{{gallery.intro}}</p></div>
+    <div class="gal{{#if view.all}} all{{/if}}">
+{{#each gallery.photos}}      <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
+{{/each}}{{#if view.all}}{{#each gallery.more}}      <figure class="gi"><button type="button" aria-label="See this photo big: {{caption}}"><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></button><figcaption>{{caption}}</figcaption></figure>
+{{/each}}{{/if}}    </div>
+{{#if gallery.note}}    <p class="gal-note">{{gallery.note}}</p>
+{{/if}}  </div>
+</section>
+{{/if}}{{/if}}
+{{/if}}
+{{#if view.reviews}}{{#if reviews.items}}<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sh ctr" style="text-align:center"><span class="tag">Testimonials</span><h2>{{reviews.h2}}</h2><p>{{reviews.intro}}</p></div>
+    <div class="rvs{{#if view.all}} all{{/if}}" tabindex="0" role="region" aria-label="Customer reviews, scroll sideways for more">
+{{#each reviews.items}}      <figure class="rv"><div class="hd"><svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span class="st" aria-label="5 stars"><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic f" aria-hidden="true"><use href="#i-star"/></svg></span></div><b>{{name}}</b><small>Google · {{date}}</small><p>{{text}}</p></figure>
+{{/each}}    </div>
+{{#if links.googleWriteReview}}    <div class="rvask">
+      <span class="rs" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span>
+      <div><b>{{#if reviews.ask}}{{reviews.ask}}{{else}}Happy with your lawn?{{/if}}</b><p>It takes a minute: open our Google listing, tap Write a review, pick the stars and write a line.</p></div>
+      <a class="btn btn-acc" href="{{links.googleWriteReview}}" target="_blank" rel="noopener">Review us on Google</a>
+    </div>
+{{/if}}  </div>
+</section>
+{{/if}}{{/if}}
+{{#if view.why}}<section class="sec" id="why" style="padding-top:0">
+  <div class="wrap why2">
+{{#if why.photo}}    <img src="{{why.photo.file}}" alt="{{why.photo.alt}}" width="{{why.photo.width}}" height="{{why.photo.height}}" loading="lazy" decoding="async">
+{{/if}}    <div><h2>{{why.h2}}</h2>
+      <ul>{{#each why.left}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg><div><h3>{{title}}</h3><p>{{text}}</p></div></li>{{/each}}{{#each why.right}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg><div><h3>{{title}}</h3><p>{{text}}</p></div></li>{{/each}}</ul></div>
+  </div>
+</section>{{/if}}
+
+{{#if view.band}}<section class="band">
+  <img src="{{band.photo.file}}" alt="" width="{{band.photo.width}}" height="{{band.photo.height}}" loading="lazy" decoding="async">
+  <div class="wrap"><div class="box">
+    <h2>{{band.h2}}</h2>
+    <p>{{band.text}}</p>
+    <div class="btns"><a class="btn btn-acc" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Get my free estimate{{/if}}</a><a class="ph-link" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a></div>
+  </div></div>
+</section>{{/if}}
+
+{{#if view.areas}}<section class="sec" id="areas">
+  <div class="wrap">
+    <div class="sh ctr" style="text-align:center"><span class="tag">Service areas</span><h2>{{#if area.h2}}{{area.h2}}{{else}}Where we work{{/if}}</h2>{{#if area.text}}<p>{{area.text}}</p>{{/if}}</div>
+{{#if area.groups}}    <div class="ags">
+{{#each area.groups}}      <div class="ag"><h3>{{name}}</h3>{{#if text}}<p>{{text}}</p>{{/if}}<ul>{{#each towns}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>{{this}}</li>{{/each}}</ul></div>
+{{/each}}    </div>
+{{/if}}{{#if area.links}}    <div class="alinks">{{#each area.links}}<a href="{{href}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>{{name}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>{{/each}}</div>
+{{/if}}{{#if area.groups}}{{else}}{{#if area.links}}{{else}}    <div class="cities" style="justify-content:center">{{#each area.cities}}<span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>{{this}}</span>{{/each}}</div>
+{{/if}}{{/if}}  </div>
+</section>
+{{/if}}
+{{#if view.faq}}<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sh ctr" style="text-align:center"><span class="tag">FAQ</span><h2>Frequently asked questions</h2><p>{{faq.intro}}</p></div>
+    <div class="faq">
+{{#each faq.items}}      <details><summary>{{q}}</summary><p>{{a}}</p></details>
+{{/each}}    </div>
+  </div>
+</section>{{/if}}
+
+{{#if view.contact}}<section class="sec" id="{{#if quote.top}}contact{{else}}quote{{/if}}">
+  <div class="wrap">
+{{#if view.areas}}{{else}}    <div class="sh ctr" style="text-align:center"><span class="tag">Contact us</span><h2>{{quote.h2}}</h2><p>{{quote.intro}}</p></div>
+{{/if}}    <div class="contact">
+      <div class="cinfo">
+{{#if area.map}}        <figure class="amap"><a class="amap-go" href="{{links.googleReviews}}" target="_blank" rel="noopener" aria-label="Open {{name}} on Google Maps"></a>
+          <img src="{{area.map.file}}" alt="{{area.map.alt}}" width="{{area.map.width}}" height="{{area.map.height}}" loading="lazy" decoding="async">
+          <svg viewBox="0 0 {{area.map.width}} {{area.map.height}}" aria-hidden="true" focusable="false">
+            <g class="rings">{{#each area.map.rings}}<circle cx="{{area.map.base.x}}" cy="{{area.map.base.y}}" r="{{r}}"/><text x="{{area.map.base.x}}" y="{{ly}}" text-anchor="middle">{{label}}</text>{{/each}}</g>
+{{#each area.map.pins}}            <g class="pin{{#if hi}} hi{{/if}}"><circle cx="{{x}}" cy="{{y}}" r="9"/><text x="{{x}}" y="{{y}}" dx="{{tx}}" dy="9" text-anchor="{{anchor}}">{{label}}</text></g>
+{{/each}}            <g class="base"><circle class="pulse" cx="{{area.map.base.x}}" cy="{{area.map.base.y}}" r="16"/><circle cx="{{area.map.base.x}}" cy="{{area.map.base.y}}" r="15"/><circle class="dot" cx="{{area.map.base.x}}" cy="{{area.map.base.y}}" r="5"/><text x="{{area.map.base.x}}" y="{{area.map.base.y}}" dx="{{area.map.base.tx}}" dy="-20" text-anchor="{{area.map.base.anchor}}">{{area.map.base.label}}</text></g>
+          </svg>
+          <span class="amap-btn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Open in Google Maps</span>
+          <figcaption>{{area.map.credit}}</figcaption>
+        </figure>
+{{else}}        <div class="map"><iframe src="https://www.google.com/maps?q={{area.mapQuery}}&amp;z=11&amp;output=embed" title="Map of {{area.mapTitle}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+{{/if}}{{#if area.cities}}        <div class="cities">{{#each area.cities}}<span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>{{this}}</span>{{/each}}</div>
+{{/if}}        <div class="hrs-card">
+          <h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Hours<span class="openst" id="openst"></span></h3>
+          <ul class="hrs">
+{{#each hours.rows}}            <li data-h="{{key}}"><b>{{label}}</b><span>{{text}}</span></li>
+{{/each}}          </ul>
+        </div>
+      </div>
+{{#if quote.top}}      <div class="fpanel callc">
+        <h3>Prefer to talk?</h3>
+        <a class="cl" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Call {{phone.display}}</a>
+{{#if phone2}}        <a class="cl" href="tel:{{phone2.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Call {{phone2.display}}</a>
+{{/if}}        <a class="cl" href="sms:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-text"/></svg>Text {{phone.display}}</a>
+        <p>{{#if view.qtop}}Or fill in the short form at the top of this page.{{else}}Or fill in the short form.{{/if}}</p>
+        <a class="btn" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Get my free estimate{{/if}}</a>
+      </div>
+{{else}}      <div class="fpanel" id="qcard">
+        <h3>Get started!</h3>
+        <form onsubmit="quote(event,'ok2')">
+          <input name="name" aria-label="Name" autocomplete="name" placeholder="Name" required>
+          <div class="row"><input name="phone" type="tel" aria-label="Phone" autocomplete="tel" placeholder="Phone" required><input name="email" type="email" aria-label="Email" autocomplete="email" placeholder="Email"></div>
+          <div class="row"><input name="address" aria-label="Property address" autocomplete="street-address" placeholder="Property address"><input name="zip" aria-label="Zip code" autocomplete="postal-code" placeholder="Zip code" inputmode="numeric"></div>
+          <select name="service" id="q1s" aria-label="Service"><option value="">What do you need?</option>{{#each quote.services}}<option value="{{value}}">{{label}}</option>{{/each}}</select>
+          <textarea name="notes" aria-label="Tell us about your project" placeholder="{{#if quote.placeholder}}{{quote.placeholder}}{{else}}Tell us about your yard: what needs doing, how big, how often{{/if}}"></textarea>
+          <button type="submit" class="btn">Get my free estimate</button>
+          <p class="fine">Free estimates · Or call {{phone.display}}</p>
+        </form>
+        <div class="ok" id="ok2" role="status"></div>
+      </div>
+{{/if}}    </div>
+  </div>
+</section>{{/if}}
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="brand" href="{{#if view.page}}{{pages.home}}{{else}}#top{{/if}}"><img src="{{images.heroLogo.file}}" alt="" width="{{images.heroLogo.width}}" height="{{images.heroLogo.height}}" loading="lazy"><span class="wm">{{name}}<small>{{tagline}}</small></span></a>
+        <em>{{footer.motto}}</em>
+        <a class="btn btn-acc" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Get my free estimate{{/if}}</a>
+      </div>
+      <div><h4>Our location</h4><p>{{area.short}}</p><p style="margin-top:6px"><a href="{{links.googleReviews}}" target="_blank" rel="noopener" style="text-decoration:underline">View on Maps</a></p></div>
+      <div><h4>Menu</h4><ul><li><a {{#if pages}}href="{{pages.about}}"{{else}}href="#" data-lock="About"{{/if}}>About us</a></li><li><a {{#if pages}}href="{{pages.services}}"{{else}}href="#" data-lock="Services"{{/if}}>Services</a></li><li><a {{#if pages}}href="{{pages.gallery}}"{{else}}href="#" data-lock="Our Work"{{/if}}>Our works</a></li>{{#if pages}}<li><a href="{{pages.reviews}}">Reviews</a></li><li><a href="{{pages.areas}}">Service areas</a></li>{{#each pages.more}}<li><a href="{{href}}">{{nav}}</a></li>{{/each}}{{/if}}<li><a {{#if pages}}href="{{pages.faq}}"{{else}}href="#" data-lock="FAQ"{{/if}}>FAQ</a></li><li><a {{#if pages}}href="{{pages.contact}}"{{else}}href="#" data-lock="Contact"{{/if}}>Contact</a></li></ul></div>
+      <div><h4>Contact us</h4><ul><li><a class="ci" href="tel:{{phone.tel}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></i>{{phone.display}}</a></li>{{#if phone2}}<li><a class="ci" href="tel:{{phone2.tel}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></i>{{phone2.display}}</a></li>{{/if}}<li><a class="ci" href="sms:{{phone.tel}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-text"/></svg></i>Text us</a></li><li class="ci"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg></i><span>{{hours.footerHtml}}</span></li></ul></div>
+    </div>
+  </div>
+  <div class="copy"><div class="wrap"><span>&copy; {{footer.year}} {{name}}. All rights reserved.{{#if license}} <b>{{license}}</b>{{/if}}</span><span>Website by <a href="https://morebookednow.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">MoreBookedNow</a></span></div></div>
+</footer>
+<div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lock-t" onclick="if(event.target===this)unlock()">
+  <div class="box">
+    <button type="button" class="x" onclick="unlock()" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+    <div class="k"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></div>
+    <h3 id="lock-t">Services page</h3>
+    <p>This page is part of the full {{name}} website. It unlocks when your site goes live.</p>
+    <ul id="lock-l"></ul>
+    <a class="btn btn-acc" id="lock-go" href="/{{slug}}/live" data-track="make-live">See what's included <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+  </div>
+</div>
+<div class="lbx" id="lbx" hidden><button type="button" class="lbx-x" aria-label="Close photo">&times;</button><img alt=""><p></p></div>
+<button type="button" class="cw-b" id="cwb" aria-label="Chat with {{name}}" aria-expanded="false" aria-controls="cw" onclick="cw()"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><svg class="ic x" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+<div class="cw" id="cw" role="dialog" aria-label="Chat with {{name}}" hidden>
+  <div class="chat-h"><img src="{{asset.icon96}}" alt="" width="40" height="40"><div><b>{{name}} assistant</b><small>Usually replies in seconds</small></div><button type="button" class="cw-x" onclick="cw(false)" aria-label="Close chat"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+  <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
+  <div class="qr" id="qr">
+{{#each chat.suggestions}}    <button type="button" data-q="{{q}}">{{label}}</button>
+{{/each}}  </div>
+  <form class="chat-in" id="chatform" onsubmit="send(event)">
+    <label class="sr" for="chatin">Your message</label>
+    <input id="chatin" placeholder="Ask a question…" autocomplete="off" maxlength="600">
+    <button type="submit" class="btn btn-acc" id="chatbtn" aria-label="Send message"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></button>
+  </form>
+</div>
+
+<script>
+function toggleNav(){const m=document.getElementById('mnav');const o=m.classList.toggle('open');document.getElementById('burger').setAttribute('aria-expanded',o?'true':'false')}
+function closeNav(){document.getElementById('mnav').classList.remove('open');document.getElementById('burger').setAttribute('aria-expanded','false')}
+/* the full site's other pages: locked in the preview, each says what it holds */
+const LOCK={
+  'Services':['A page for every service you offer','What each job includes, with your own before and after photos','Built to rank on Google for “landscaping near me”'],
+  'Our Work':['All your before and after photos in one place','Sorted by job: lawns, beds, cleanups, hardscapes','New photos added as you finish jobs'],
+  'About':['Your story, your crew, your equipment','How a job runs, from estimate to final walkthrough','Why customers pick you over the other crews'],
+  'FAQ':['Every question customers ask, answered','How often to mow, when to mulch, what it costs','Fewer calls asking the same things'],
+  'Contact':['A contact page with your map, hours and form','Requests sent straight to your phone','Built to rank for “landscaper near me” in every town you serve']
+};
+const SVC_LOCK=s=>['Exactly what our '+s.toLowerCase()+' service includes','Your own before and after photos of it','Built to rank on Google for “'+s.toLowerCase()+'” in every town you serve'];
+const LOCK_CHECK='<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>';
+let lockFrom=null;
+document.querySelectorAll('[data-lock]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();closeNav();lockFrom=a;const k=a.dataset.lock;
+  document.getElementById('lock-t').textContent=k+' page';
+  const items=a.dataset.svc?SVC_LOCK(k):(LOCK[k]||LOCK.Services);
+  const ul=document.getElementById('lock-l');ul.textContent='';items.forEach(t=>{const li=document.createElement('li');li.innerHTML=LOCK_CHECK;li.appendChild(document.createTextNode(t));ul.appendChild(li)});
+  document.getElementById('lock').classList.add('open');document.querySelector('#lock .x').focus()}));
+function unlock(){document.getElementById('lock').classList.remove('open');if(lockFrom&&lockFrom.offsetParent)lockFrom.focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('lock').classList.contains('open'))unlock()});
+/* on phones, outside links open in the same tab (in-app browsers often ignore new tabs) */
+if(matchMedia('(pointer: coarse)').matches)document.querySelectorAll('a[target="_blank"]').forEach(a=>a.removeAttribute('target'));
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* the assistant lives in the chat bubble */
+function cw(on){const w=document.getElementById('cw'),b=document.getElementById('cwb');if(on===undefined)on=w.hidden;w.hidden=!on;b.classList.toggle('open',on);b.setAttribute('aria-expanded',on?'true':'false');if(on){const i=document.getElementById('chatin');if(i&&i.offsetParent)i.focus({preventScroll:true})}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!document.getElementById('cw').hidden)cw(false);closeNav()}});
+/* "Get a free estimate" on a service ticks that service in the form */
+function qopen(focus){const f=document.getElementById('qform');if(!f)return;f.hidden=false;const b=document.getElementById('qopen');if(b)b.hidden=true;if(focus){const n=f.querySelector('input');if(n)setTimeout(()=>n.focus(),60)}}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#quote"]');if(a)qopen(false)});
+function pick(v){qopen(false);const c=document.getElementById('pk-'+v);if(c){c.checked=true;if(c.type==='radio')step(1)}const s=document.getElementById('q1s');if(s)s.value=v}
+{const hb=document.querySelector('.rh .btns');if(hb&&'IntersectionObserver'in window)new IntersectionObserver(e=>document.body.classList.toggle('hb',e[0].isIntersecting)).observe(hb)}
+/* the year: a tap on a job says why then; this month is marked */
+{const c=document.getElementById('cal');if(c){const n=new Date().getMonth(),m=c.querySelectorAll('.mo li')[n];m.classList.add('now');
+  c.querySelectorAll('.rw button').forEach(b=>b.addEventListener('click',()=>{const o=!b.parentNode.classList.contains('open');c.querySelectorAll('.rw li').forEach(l=>{l.classList.remove('open');l.firstElementChild.setAttribute('aria-expanded',false)});b.parentNode.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}))}}
+/* the lawn cut open: a tap on a part, its number or its name brings it closer and opens its bubble */
+{const m=document.getElementById('materials'),box=document.getElementById('cutb');if(m&&box){m.classList.add('js');const svg=box.querySelector('.cut'),pop=document.getElementById('pop'),all=[...m.querySelectorAll('[data-l]')];let cur='';
+  const show=n=>{cur=n;all.forEach(e=>{const on=e.dataset.l===n;e.classList.toggle('me',on);if(e.tagName==='LI')e.firstElementChild.setAttribute('aria-expanded',on)});
+    if(!n){box.classList.remove('on');svg.style.transform='';box.style.height=svg.clientHeight+'px';return}
+    const li=m.querySelector('li[data-l="'+n+'"]'),c=svg.querySelector('.dot[data-l="'+n+'"] circle'),k=svg.clientWidth/svg.viewBox.baseVal.width,W=box.clientWidth,z=W<600?2.1:1.6;
+    pop.firstElementChild.innerHTML='<b>'+li.querySelector('b').innerHTML+'</b>'+li.lastElementChild.innerHTML;
+    const x=(c.cx.baseVal.value-svg.viewBox.baseVal.x)*k*z,y=(c.cy.baseVal.value-svg.viewBox.baseVal.y)*k*z,r=21*k*z,ty=Math.min(14,(W<600?92:130)-y),tx=Math.max(W-svg.clientWidth*z,Math.min(0,W/2-x)),px=x+tx,py=y+ty+r+15,pw=pop.offsetWidth,l=Math.max(12,Math.min(W-pw-12,px-pw/2));
+    if(!box.style.height)box.style.height=svg.clientHeight+'px';
+    pop.style.left=l+'px';pop.style.top=py+'px';pop.style.setProperty('--ax',Math.max(20,Math.min(pw-20,px-l))+'px');
+    svg.style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')';box.offsetHeight;const H=Math.max(svg.clientHeight,py+pop.offsetHeight+16),t=box.getBoundingClientRect().top,low=t+H+14-innerHeight,by=t<96?t-96:low>0?Math.min(low,t-96):0;box.style.height=H+'px';box.classList.add('on');if(by)scrollBy({top:by,behavior:'smooth'})};
+  m.addEventListener('click',e=>{const a=e.target.closest('a');if(a){if(a.dataset.lock&&a.closest('.pop')){e.preventDefault();m.querySelector('li[data-l="'+cur+'"] a').click()}return}if(e.target.closest('.pop button'))return show('');if(e.target.closest('.pop'))return;const t=e.target.closest('[data-l]');if(t&&t.dataset.l!=='0')show(t.dataset.l===cur?'':t.dataset.l)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)show('')});
+  let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;show('');box.style.height=''}})}}
+/* the quote box: a service, a ZIP, then name and phone */
+const QX=document.getElementById('qx');
+function step(n,focus){if(!QX)return;const f=QX.querySelectorAll('fieldset');f.forEach((x,i)=>x.classList.toggle('on',i===n));if(focus){const i=f[n].querySelector('input:not([type=radio])');if(i)i.focus({preventScroll:true})}}
+if(QX){QX.closest('.qx').classList.add('js');
+  QX.addEventListener('click',e=>{const l=e.target.closest('.opts input');if(l&&e.detail!==0)setTimeout(()=>step(1,true),160);const b=e.target.closest('[data-go]');if(b){const to=+b.dataset.go,at=[...QX.querySelectorAll('fieldset')].findIndex(x=>x.classList.contains('on'));if(to>at){for(const i of QX.querySelectorAll('fieldset')[at].querySelectorAll('input'))if(!i.reportValidity())return}step(to,true)}});
+  QX.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const at=[...QX.querySelectorAll('fieldset')].findIndex(x=>x.classList.contains('on'));if(at<2){e.preventDefault();if(at===0)step(1,true);else QX.querySelector('[data-go="2"]').click()}})}
+/* the photos picked for the quote after the hero */
+function dropped(i){const n=document.getElementById('dropn');if(n)n.textContent=i.files.length?i.files.length+' photo'+(i.files.length>1?'s':'')+' added':'Optional, but it helps'}
+
+const SVC={{json quote.serviceNames}};
+/* the quote forms: on a site that sends its leads (data.leadsTo), a real request to /api/leads,
+   with up to three photos shrunk in the browser first; on a preview, a note that nothing was sent */
+const LIVE={{#if leadsTo}}true{{else}}{{#if ownDomain}}true{{else}}false{{/if}}{{/if}};
+async function shrink(file){
+  if(!/^image\//.test(file.type))return null;
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+    const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+    const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const d=c.toDataURL('image/jpeg',.8);
+    return {name:((file.name||'photo').replace(/\.[^.]+$/,'')||'photo')+'.jpg',type:'image/jpeg',data:d.slice(d.indexOf(',')+1)};
+  }catch(_){return null}finally{URL.revokeObjectURL(url)}
+}
+function said(ok,title,text){ok.textContent='';const b=document.createElement('b');b.textContent=title;ok.appendChild(b);if(text)ok.appendChild(document.createTextNode(text));ok.style.display='block';try{ok.scrollIntoView({block:'nearest',behavior:reduceMotion?'auto':'smooth'})}catch(_){}}
+async function quote(e,id){
+  e.preventDefault();
+  const f=e.target,ok=document.getElementById(id);
+  if(f.id==='qx'){const s=f.querySelectorAll('fieldset');for(let k=1;k<s.length;k++)for(const i of s[k].querySelectorAll('input'))if(!i.checkValidity()){step(k);i.reportValidity();return}}
+  const v=k=>((f.elements[k]&&f.elements[k].value)||'').trim();
+  const name=v('name').split(/\s+/)[0];
+  const size=(f.querySelector('[name="size"]:checked')||{}).value||'';
+  const picked=[].slice.call(f.querySelectorAll('[name="service"]')).filter(x=>x.tagName==='SELECT'?x.value:x.checked).map(x=>SVC[x.value]).filter(Boolean);
+  if(!LIVE){
+    said(ok,'This is how your customers\' requests will reach you, straight to your phone.',' On your live site, this request'+(picked.length?' for '+picked.join(', ').toLowerCase():'')+' arrives as soon as they send it, with their name, number and address filled in. (This is a preview, so nothing was sent.)');
+    return;
+  }
+  const btn=f.querySelector('[type="submit"]');if(btn)btn.disabled=true;
+  const input=f.querySelector('input[type="file"]');
+  const attachments=[];let total=0;
+  for(const file of [].slice.call((input&&input.files)||[]).slice(0,3)){const a=await shrink(file);if(a&&total+a.data.length*.75<2.9e6){attachments.push(a);total+=a.data.length*.75}}
+  try{
+    const r=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:{{json slug}},name:v('name'),phone:v('phone'),email:v('email'),address:[v('address'),v('zip')].filter(Boolean).join(' '),service:picked.join(', '),notes:[size&&'Yard size: '+size,v('notes')].filter(Boolean).join('\n'),attachments})});
+    if(!r.ok)throw new Error(String(r.status));
+    said(ok,'Thanks'+(name?', '+name:'')+'! Your request is in.',' We will get back to you soon with your free estimate. Need us sooner? Call '+PHONE+'.');
+    f.reset();if(input)dropped(input);
+  }catch(_){
+    said(ok,'Sorry, that did not go through.',' Please call or text us at '+PHONE+'.');
+  }
+  if(btn)btn.disabled=false;
+}
+
+/* site assistant: real replies from /api/chat */
+const PHONE={{json phone.display}};
+const GREETING=(s=>{const t=document.createElement('textarea');t.innerHTML=s;return t.value})({{json chat.greeting}});
+const chatLog=[{role:'assistant',content:GREETING}];
+let busy=false,leadShown=false,replies=0;
+const REPLY_LIMIT=3;
+const msgsEl=document.getElementById('msgs');
+function scrollMsgs(){msgsEl.scrollTop=msgsEl.scrollHeight}
+function add(t,c){const m=document.createElement('div');m.className='msg '+c;m.textContent=t;msgsEl.appendChild(m);scrollMsgs();return m}
+function addError(t){
+  const m=document.createElement('div');m.className='msg bot err';
+  m.appendChild(document.createTextNode((t||'Something went wrong.')+' You can call or text us at '));
+  const a=document.createElement('a');a.href='tel:{{phone.tel}}';a.textContent=PHONE;m.appendChild(a);
+  m.appendChild(document.createTextNode('.'));
+  msgsEl.appendChild(m);scrollMsgs();
+}
+function typing(){const m=document.createElement('div');m.className='msg bot typing';m.innerHTML='<span class="sr">The assistant is typing</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>';msgsEl.appendChild(m);scrollMsgs();return m}
+add(GREETING,'bot');
+async function send(e){
+  if(e)e.preventDefault();
+  const i=document.getElementById('chatin');const v=(i.value||'').trim();
+  if(!v||busy)return;
+  const btn=document.getElementById('chatbtn');
+  busy=true;btn.disabled=true;
+  i.value='';add(v,'me');chatLog.push({role:'user',content:v});
+  const qr=document.getElementById('qr');if(qr)qr.style.display='none';
+  const t=typing();
+  try{
+    let res=null,data=null;
+    const ctl=typeof AbortController!=='undefined'?new AbortController():null;
+    const timer=ctl?setTimeout(()=>ctl.abort(),30000):null;
+    try{res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:{{json slug}},messages:chatLog.slice(-20)}),signal:ctl?ctl.signal:undefined})}
+    finally{if(timer)clearTimeout(timer)}
+    try{data=await res.json()}catch(_){data=null}
+    t.remove();
+    const reply=data&&typeof data.reply==='string'?data.reply.trim():'';
+    if(res.ok&&data&&(reply||data.leadCaptured)){
+      const shown=reply||'Thanks, got it.';
+      chatLog.push({role:'assistant',content:shown});
+      add(shown,'bot');replies++;
+      if(data.leadCaptured&&!leadShown){leadShown=true;add("Got your details. We'll be in touch shortly.",'note')}
+    }else addError(data&&typeof data.error==='string'&&data.error?data.error:"The assistant isn't available right now.");
+  }catch(err){try{t.remove()}catch(_){}addError("Couldn't reach the assistant.")}
+  finally{busy=false;btn.disabled=false;if(replies>=REPLY_LIMIT)spent()}
+}
+/* the demo assistant stops after a few replies and shows what the real one does */
+function spent(){
+  if(document.getElementById('alock'))return;
+  const f=document.getElementById('chatform'),qr=document.getElementById('qr');
+  if(f)f.style.display='none';if(qr)qr.style.display='none';
+  const box=document.createElement('div');box.className='alock';box.id='alock';
+  const b=document.createElement('b');b.textContent='That is your assistant working.';
+  const p=document.createElement('p');p.textContent='On your real site it never stops: every question answered, every night, and the details of anyone ready to book sent straight to your phone.';
+  const a=document.createElement('a');a.className='btn btn-acc';a.href='/'+{{json slug}}+'/live';a.setAttribute('data-track','make-live');a.textContent='Get it running on my site';
+  box.append(b,p,a);f.parentNode.appendChild(box);
+}
+document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById('chatin');i.value=b.dataset.q;const f=i.form;if(f.requestSubmit)f.requestSubmit();else send()}));
+
+/* their photos: tap one to see it big */
+(function(){var box=document.getElementById('lbx');if(!box)return;var im=box.querySelector('img'),cap=box.querySelector('p');
+  document.querySelectorAll('.gi button').forEach(function(b){b.addEventListener('click',function(){var i=b.querySelector('img');im.src=i.currentSrc||i.src;im.alt=i.alt;cap.textContent=b.parentNode.querySelector('figcaption').textContent;box.hidden=false})});
+  box.addEventListener('click',function(e){if(e.target!==im)box.hidden=true});document.addEventListener('keydown',function(e){if(e.key==='Escape')box.hidden=true})})();
+
+/* today's hours and open-now status, in the business's own time zone */
+(function(){try{
+  const SCHED={{json hours.schedule}},ROW={{json hours.dayRow}},DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const p=new Intl.DateTimeFormat('en-US',{timeZone:{{json timezone}},weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+  const g=k=>(p.find(x=>x.type===k)||{}).value;
+  const di=DAYS.indexOf(g('weekday')),now=(+g('hour')%24)+(+g('minute'))/60,key=ROW[di];
+  const row=document.querySelector('[data-h="'+key+'"]');if(row)row.classList.add('today');
+  const span=SCHED[key],open=!!span&&now>=span[0]&&now<span[1];
+  const st=document.getElementById('openst');if(st&&SCHED[key]!==undefined){st.textContent=open?'Open now':'Closed now';if(open)st.classList.add('on')}
+}catch(e){}})();
+</script>
+<script>
+/* Visit tracking, same events as the other demos, recorded as engagement:<slug>.
+   Only the shape of the visit: page, scroll depth, buttons. Nothing typed. */
+(function(){
+  var slug={{json slug}},page=location.pathname,visit=(window.__mbnVisit=window.__mbnVisit||Math.random().toString(36).slice(2,12)),sent={};
+  function send(ev,val){var k=ev+':'+(val==null?'':val);if(sent[k])return;sent[k]=1;
+    var body=JSON.stringify({slug:slug,event:ev,page:page,value:val,visit:visit});
+    try{if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/demo/track',new Blob([body],{type:'application/json'}))))
+      fetch('/api/demo/track',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true})}catch(e){}}
+  send('view');
+  function onScroll(){var d=document.documentElement,h=d.scrollHeight-innerHeight;if(h<=0)return;
+    var p=Math.round(scrollY/h*100);[25,50,75,100].forEach(function(m){if(p>=m)send('scroll',m)})}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;
+    var href=a.getAttribute('href')||'';
+    var tr=a.getAttribute('data-track');if(tr){send('cta:'+tr);if(tr==='make-live')a.setAttribute('href','/'+slug+'/live?v='+visit);return}
+    if(href.indexOf('tel:')===0)send('cta:call');
+    else if(href.indexOf('sms:')===0)send('cta:text');
+    else if(a.hasAttribute('data-lock'))send('cta:locked-page');
+    else if(href==='#quote')send('cta:estimate')},true);
+  document.addEventListener('submit',function(e){if(e.target.classList.contains('chat-in'))send('assistant');else send('cta:quote-form')},true);
+  var opened=Date.now();
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')send('dwell',Math.round((Date.now()-opened)/1000))});
+})();
+</script>
+<script>/* review mode: ?review=<key> (see public/review.js) */(function(){try{var k=new URLSearchParams(location.search).get("review");if(k)localStorage.setItem("mbn-review",k);if(k||localStorage.getItem("mbn-review")){var s=document.createElement("script");s.src="/review.js";s.defer=true;document.head.appendChild(s)}}catch(e){}})()</script>
+<script>
+/* services.rows: one row open at a time; on wide screens the photo beside the rows follows the open one */
+(function(){var rows=document.querySelectorAll('.srow'),pan=document.getElementById('spanel'),img=pan&&pan.querySelector('img'),cap=document.getElementById('spcap');if(!rows.length)return;
+  var base=img?{src:img.getAttribute('src'),alt:img.alt,cap:cap.textContent}:null;
+  var ready={};rows.forEach(function(r){var p=r.getAttribute('data-photo');if(p){var i=new Image();i.onload=function(){ready[p]=true};i.src=p}});
+  var want=null;
+  function swap(p,alt){if(img.getAttribute('src')===p)return;img.style.opacity='0';var go=function(){if(want!==p)return;img.src=p;img.alt=alt||'';requestAnimationFrame(function(){img.style.opacity='1'})};want=p;if(ready[p])go();else{var i=new Image();i.onload=function(){ready[p]=true;go()};i.onerror=go;i.src=p}}
+  function show(r){if(!img)return;var p=r&&r.getAttribute('data-photo');if(p){swap(p,'');cap.textContent=r.getAttribute('data-cap')||''}else if(base){swap(base.src,base.alt);cap.textContent=base.cap}}
+  rows.forEach(function(r){r.addEventListener('toggle',function(){if(r.open){rows.forEach(function(o){if(o!==r)o.open=false});show(r)}})});
+  var first=[].filter.call(rows,function(r){return r.open})[0];if(first)show(first)})();
+</script>
+</body>
+</html>
