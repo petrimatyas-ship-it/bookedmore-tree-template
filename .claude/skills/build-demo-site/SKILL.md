@@ -227,6 +227,13 @@ without a template change, say so in the warnings.
 - **Customers' review photos count as theirs**: Google reviews often carry
   the best before/after shots of their jobs (the `r` photos). Use them like
   listing photos.
+- **Don't repeat a photo on the home page.** The owner notices. List the
+  photos that are really different (two crops of one are the same photo) and
+  give each one spot, the best first; look for more before you repeat
+  one (every page of their Google photos, Facebook posts, stills of
+  their YouTube videos, their yard sign or truck). Where they still run
+  short, leave out a photo the template can do without, then a drawn
+  picture for a general spot (never in the gallery, never as a job of theirs).
 - **"Proud of our work"** gallery: their best job photos, best first.
   Fill the grid exactly: detailing 13, 9, 5 or 3; pressure-washing,
   painting and window-cleaning 9, 5 or 3; landscaping 9 or 5. Fewer good photos than the smallest size: leave
