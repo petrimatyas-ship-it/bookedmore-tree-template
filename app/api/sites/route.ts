@@ -7,7 +7,7 @@ import { deleteSite, getEngagement, getSite, nextCount, putSite, SLUG_RE, type S
 import { isTemplate, renderSite } from "@/lib/detailing-page";
 import { sitePaths } from "@/scripts/site-pages.mjs";
 import { siteMakerKeyOk } from "@/lib/site-maker-key";
-import { ROOF_LOOKS, roofLook } from "@/lib/roof-looks";
+import { ROOF_LOOKS, ROOF_TURN, roofLook } from "@/lib/roof-looks";
 
 /**
  * Sites the Replymint site maker builds (loopfinity, lib/site-maker.ts).
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
   const before = await getSite(slug);
   // A roofer keeps the look they were saved with; a new one gets the next in turn (lib/roof-looks.ts).
   if (template === "roofing" && !ROOF_LOOKS.some((l) => l === data.look)) {
-    data.look = before?.template === "roofing" ? roofLook(before.data.look) : ROOF_LOOKS[((await nextCount("roof-look")) - 1) % ROOF_LOOKS.length];
+    data.look = before?.template === "roofing" ? roofLook(before.data.look) : ROOF_TURN[((await nextCount("roof-look")) - 1) % ROOF_TURN.length];
   }
   // Every page rendered once before storing, so a site with a gap is refused, not shown broken.
   for (const path of sitePaths(data)) {
