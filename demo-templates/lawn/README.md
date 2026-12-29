@@ -1,0 +1,25 @@
+# Lawn care template
+
+For companies whose main work is the lawn: weekly mowing, fertilizing, weed
+control, aeration, overseeding. A landscaper who mostly builds (patios, walls,
+planting) stays on `landscaping`.
+
+Dark green-black and their logo's bright colour, wide Archivo headings. Top to
+bottom: a slim strip; a dark header; their striped lawn edge to edge with real
+grass growing over its lower edge (on a laptop the text lies on the photo, on a
+phone it comes under it); the quote box in three taps, which asks how big the
+yard is; three facts; services as rows that open; the year, month by month;
+their photos; the lawn cut open; four steps; reviews; about; why them; a photo
+band; FAQ; map and hours.
+
+It is made from the **roofing** template and reads the **landscaping** data with
+roofing's extra fields (`demo-templates/roofing/README.md`: `colors.hi`, `alert`,
+`hero.cta`, `hero.trust`, `creds`, `quote.ask`, `quote.zip`, `services.rows`,
+the logo rules, `headerDark`, `steps.items[].art`). It has no `look`, no `claim`.
+Its own:
+
+- `images.hero`: a wide lawn with stripes, 1600px or more, the good part on the right: the text covers the left. `images.heroMobile`: stripes running towards the viewer are best; the grass covers its bottom edge
+- `quote.sizes[{ title, text }]`: four yard sizes (Small "A town lot" to Acreage); the answer goes into the request
+- `year { h2, intro, rows[{ title, spans[{ cols }], when, text, service, page, link }] }` (optional): when each job is due, as bars over twelve months. `cols` is a grid column, first month / the month after the last ("4 / 11" is April to October); two spans for a spring and a fall. `when` says it in words. Only the jobs they do, and the months right for their region: cool-season grass (the north) is aerated and fed in early fall and spring, warm-season grass (Bermuda, zoysia, St. Augustine, the south) in late spring and summer. The month of the visit is marked by itself
+- `materials` as on roofing, but the drawing is a lawn cut open: 1 grass, 2 thatch, 3 roots, 4 soil. Each layer links to the service that helps it, only services they offer
+- `steps.items[].art`: `call`, `yard` (measuring it), `mow`, `lawn` (done)
