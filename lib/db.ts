@@ -254,6 +254,15 @@ export async function putSite(site: StoredSite): Promise<void> {
   await fs.writeFile(path.join(FILE_DIR, `site-${site.slug}.json`), body, "utf8");
 }
 
+/** The next number of a named counter, from 1 (used to hand out the roofing looks in turn). */
+export async function nextCount(name: string): Promise<number> {
+  if (usingKv) return Number(await kv(["INCR", `count:${name}`]));
+  const file = path.join(FILE_DIR, `count-${name}.txt`);
+  const n = Number(await fs.readFile(file, "utf8").catch(() => "0")) + 1;
+  await fs.mkdir(FILE_DIR, { recursive: true });
+  await fs.writeFile(file, String(n), "utf8");
+  return n;
+}
 export async function deleteSite(slug: string): Promise<void> {
   if (usingKv) {
     await kv(["DEL", `site:${slug}`]);

@@ -3,10 +3,11 @@ import { readdirSync } from "fs";
 import path from "path";
 import { freshPages } from "@/lib/own-domains";
 import { announce } from "@/lib/site-urls";
-import { deleteSite, getEngagement, getSite, putSite, SLUG_RE, type StoredSite } from "@/lib/db";
+import { deleteSite, getEngagement, getSite, nextCount, putSite, SLUG_RE, type StoredSite } from "@/lib/db";
 import { isTemplate, renderSite } from "@/lib/detailing-page";
 import { sitePaths } from "@/scripts/site-pages.mjs";
 import { siteMakerKeyOk } from "@/lib/site-maker-key";
+import { ROOF_LOOKS, roofLook } from "@/lib/roof-looks";
 
 /**
  * Sites the Replymint site maker builds (loopfinity, lib/site-maker.ts).
@@ -55,6 +56,11 @@ export async function POST(request: Request) {
   const data = body.data as Record<string, unknown> | undefined;
   if (!data || typeof data !== "object" || data.slug !== slug) return no("Invalid data: its slug must match.", 400);
   if (JSON.stringify(data).length > 400_000) return no("Invalid data: too large.", 413);
+  const before = await getSite(slug);
+  // A roofer keeps the look they were saved with; a new one gets the next in turn (lib/roof-looks.ts).
+  if (template === "roofing" && !ROOF_LOOKS.some((l) => l === data.look)) {
+    data.look = before?.template === "roofing" ? roofLook(before.data.look) : ROOF_LOOKS[((await nextCount("roof-look")) - 1) % ROOF_LOOKS.length];
+  }
   // Every page rendered once before storing, so a site with a gap is refused, not shown broken.
   for (const path of sitePaths(data)) {
     try {
@@ -64,12 +70,11 @@ export async function POST(request: Request) {
     }
   }
   const now = new Date().toISOString();
-  const before = await getSite(slug);
   const site: StoredSite = { slug, template, data, createdAt: before?.createdAt ?? now, updatedAt: now };
   await putSite(site);
   const fresh = await freshPages(slug);
   const announced = await announce(site);
-  return NextResponse.json({ url: new URL(`/${slug}`, request.url).toString(), fresh, announced });
+  return NextResponse.json({ url: new URL(`/${slug}`, request.url).toString(), fresh, announced, ...(template === "roofing" ? { look: data.look } : {}) });
 }
 
 export async function GET(request: Request) {
