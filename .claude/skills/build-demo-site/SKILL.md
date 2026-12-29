@@ -307,7 +307,8 @@ without a template change, say so in the warnings.
     true of them: the rating, the review count, years in business, "Weekly"
     mowing, crews, towns served, "Insured" when they say so. The big word
     reads on its own: never a state's letters ("OK", "TX") as the big text;
-    a license is "Licensed" with "Oklahoma roofer #80006953" under it.
+    a license is "Licensed" with its number under it, in the state's own
+    word (Oklahoma registers roofers, so "Registered", not "Licensed").
     Only two strong ones (rating and review count, nothing else that
     reads as a real number)? Give two: the box shows two. Never a town
     name, a season or a filler word to make up four.

@@ -47,7 +47,7 @@ export function withView(data, path = "") {
   }
   // qshort: the quote after the hero is one button until tapped (quote.top.short); the contact page always shows the form
   const qshort = Boolean(d.quote?.top?.short);
-  const home = { home: true, qtop: Boolean(d.quote?.top), qshort, services: true, how: true, about: true, work: true, reviews: true, why: true, band: true, areaSec: true, faq: true, contact: true, q: "#quote" };
+  const home = { home: true, creds: true, qtop: Boolean(d.quote?.top), qshort, services: true, how: true, about: true, work: true, reviews: true, why: true, band: true, areaSec: true, faq: true, contact: true, q: "#quote" };
   if (!data.pages) {
     if (p) return null;
     delete d.pages;
@@ -121,7 +121,7 @@ export function withView(data, path = "") {
   if (!known) return null;
   const page = head(first, known[0], known[1](d));
   const views = {
-    about: { about: true, why: true, reviews: true, band: true },
+    about: { creds: true, about: true, why: true, reviews: true, band: true },
     services: { services: true, grid: true, how: true, band: true, faq: true },
     gallery: { work: true, all: true, band: true },
     reviews: { reviews: true, all: true, band: true },
