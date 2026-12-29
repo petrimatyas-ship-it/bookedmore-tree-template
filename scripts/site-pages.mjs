@@ -47,7 +47,7 @@ export function withView(data, path = "") {
   }
   // qshort: the quote after the hero is one button until tapped (quote.top.short); the contact page always shows the form
   const qshort = Boolean(d.quote?.top?.short);
-  const home = { home: true, creds: true, qtop: Boolean(d.quote?.top), qshort, services: true, how: true, about: true, work: true, reviews: true, why: true, band: true, areaSec: true, faq: true, contact: true, q: "#quote" };
+  const home = { home: true, creds: true, qtop: Boolean(d.quote?.top), qshort, services: true, how: true, about: true, work: true, reviews: true, why: true, band: !d.season, areaSec: true, faq: true, contact: true, q: "#quote" };
   if (!data.pages) {
     if (p) return null;
     delete d.pages;
