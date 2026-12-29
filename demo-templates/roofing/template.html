@@ -561,7 +561,7 @@ body:not(.lw):not(.td) footer .brand img{background:#fff;padding:7px 9px}
 .td .top .call .ic{color:var(--hi)}
 .td .burger{background:none;border-color:transparent;color:#fff;margin-right:-9px}
 .td .burger .ic{width:30px;height:30px}
-@media(max-width:560px){.top .wrap{min-height:62px}.lw .top .brand img{height:50px}.top .burger{width:44px;height:44px}}
+@media(max-width:560px){.alert .wrap{min-height:32px}.rh h1{font-size:10vw}.lk-slope .rh h1{font-size:12.8vw}.top .wrap{min-height:58px}.lw .top .brand img{height:50px}.top .burger{width:44px;height:44px}}
 #mnav{top:100%;left:0;right:0;border-radius:0;box-shadow:0 24px 40px -24px rgba(0,0,0,.4)}
 .top .call{display:none;font-weight:700;align-items:center;gap:8px;white-space:nowrap}
 .top .call .ic{color:var(--dk)}
@@ -573,10 +573,10 @@ body:not(.lw):not(.td) footer .brand img{background:#fff;padding:7px 9px}
 .rh{background:var(--dk);color:#fff;overflow:hidden;position:relative}
 .rh-g{display:grid;padding-bottom:104px}
 .rh-t{position:relative;z-index:2;padding-top:12px}
-@media(max-width:959px){.rh .kick{margin-bottom:7px}.rh .lead{margin-top:9px;font-size:1.09rem;line-height:1.42}.rh .btns{margin-top:15px}.rh .btns .btn{min-height:48px;padding-top:0;padding-bottom:0}
+@media(max-width:959px){.rh-t{padding-top:3px}.rh .kick{margin-bottom:6px}.rh .lead{margin-top:9px;font-size:1.09rem;line-height:1.42}.rh .btns{margin-top:13px}.rh .btns .btn{min-height:48px;padding-top:0;padding-bottom:0}
 /* the chat button waits until the hero's own buttons are off the screen, so it never sits on "Call us" */
 .cw-b{transition:opacity .2s,transform .2s,visibility .2s}.hb .cw-b{opacity:0;visibility:hidden;transform:scale(.8)}}
-.rh h1{color:#fff;font-size:clamp(2.6rem,10.6vw,5.1rem);line-height:.98;text-wrap:balance}
+.rh h1{color:#fff;line-height:.98;text-wrap:balance}@media(min-width:561px){.rh h1{font-size:clamp(2.6rem,10.6vw,5.1rem)}}
 .rh .kick{display:block;font-weight:600;color:var(--hi);margin-bottom:14px;font-size:.98rem}
 .rh .lead{font-size:1.14rem;line-height:1.5;margin-top:18px;color:rgba(255,255,255,.86);max-width:44ch}
 .rh .btns{margin-top:26px}
@@ -586,7 +586,7 @@ body:not(.lw):not(.td) footer .brand img{background:#fff;padding:7px 9px}
 .trust .ic{color:var(--hi);width:21px;height:21px}
 /* phones: their roof first, edge to edge, and the text comes up under it with a roofline of its own */
 .rh-p{position:relative;order:-1;margin:0 calc(50% - 50vw)}
-.gable{aspect-ratio:1.62/1;background:color-mix(in srgb,var(--dk) 80%,#fff)}
+.gable{aspect-ratio:1.42/1;background:color-mix(in srgb,var(--dk) 80%,#fff)}
 .gable img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--hp,50% 50%)}
 .rh-p::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(38px,12vw,84px);background:var(--dk);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .ridge{position:absolute;z-index:1;left:0;bottom:-1px;width:100%;height:clamp(38px,12vw,84px);overflow:visible;pointer-events:none}
@@ -748,7 +748,7 @@ footer em{font-style:normal;color:rgba(255,255,255,.86)}
 
 /* ==== the looks: the same page and data, a different face (data `look`, lib/roof-looks.ts) ====
    peak   the page as above: the photo is a house, slab headings, 8px corners
-   slope  one long roof pitch: tall condensed headings, hard corners, slanted dark panels, rows without boxes
+   slope  two gables over the hero: tall condensed headings, hard corners, slanted dark panels, rows without boxes
    frame  a light page: the photo in a round frame on a block of colour, soft grotesque headings, pill buttons */
 
 /* ---- slope ---- */
@@ -761,19 +761,17 @@ footer em{font-style:normal;color:rgba(255,255,255,.86)}
 .lk-slope .alert{background:color-mix(in srgb,var(--dk) 82%,#000);color:#fff}
 .lk-slope .alert a{color:var(--hi)}
 .lk-slope .top .brand .wm{font-size:1.6rem}@media(max-width:560px){.lk-slope .top .brand .wm{font-size:1.36rem}}
-.lk-slope .rh h1{font-size:clamp(3.2rem,13.6vw,6.6rem);line-height:.9}
+.lk-slope .rh h1{line-height:.9}@media(min-width:561px){.lk-slope .rh h1{font-size:clamp(3.2rem,13.6vw,6.6rem)}}
 .lk-slope .rh.in h1{font-size:clamp(2.7rem,11vw,5rem)}
 .lk-slope .rh .kick{color:#fff;padding-left:13px;border-left:5px solid var(--hi);line-height:1.15}
 .lk-slope .ridge .pn,.lk-slope .ridge .hs{display:none}.lk-slope .ridge .sl{display:inline}
-.lk-slope .rh-p::after{height:15vw;clip-path:polygon(0 100%,100% 0,100% 100%)}
-.lk-slope .ridge{height:15vw}
-.lk-slope .gable{aspect-ratio:1.66/1}
+/* the hero keeps a roof, another one: a high gable and a lower one beside it */
+.lk-slope .rh-p::after{height:14vw;clip-path:polygon(0 100%,36% 0,62% 68%,79% 26%,100% 100%)}
+.lk-slope .ridge{height:14vw}
+@media(max-width:959px){.lk-slope .gable{aspect-ratio:1.46/1}}
 @media(min-width:960px){.lk-slope .rh h1{font-size:clamp(3.8rem,6.4vw,7rem)}
-.lk-slope .rh .wrap{min-height:min(41vw,660px)}.lk-slope .rh.in .wrap{min-height:min(26vw,420px)}
-.lk-slope .rh-g{grid-template-columns:minmax(0,46%);align-items:center}
-.lk-slope .rh-p{position:absolute;top:0;right:0;bottom:0;width:54vw;margin:0}
-.lk-slope .gable,.lk-slope .rh.in .gable{aspect-ratio:auto;height:100%;clip-path:polygon(26% 0,100% 0,100% 100%,0 100%)}
-.lk-slope .ridge{left:0;top:0;bottom:0;width:26%;height:100%}.lk-slope .ridge path{stroke-width:12}}
+.lk-slope .gable{clip-path:polygon(0 27%,36% 0,62% 18.4%,79% 7%,100% 27%,100% 100%,0 100%)}
+.lk-slope .ridge{height:calc(27% + 26px)}}
 .lk-slope .qx .card{border-radius:2px;border-top:6px solid var(--hi)}
 .lk-slope .qx h2{font-size:clamp(1.8rem,5.6vw,2.5rem)}
 .lk-slope .opts label{background:var(--paper);border-color:transparent}
@@ -948,7 +946,7 @@ footer em{font-style:normal;color:rgba(255,255,255,.86)}
 {{/if}}    </div>
     <div class="rh-p">
       <div class="gable"><img src="{{images.hero.file}}" alt="{{images.hero.alt}}" width="{{images.hero.width}}" height="{{images.hero.height}}" fetchpriority="high" decoding="async"></div>
-      <svg class="ridge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pn" d="M0 100 50 0l50 100"/><path class="hs" d="M0 100 50 4l50 96"/><path class="sl" d="M0 100 100 0"/></svg>
+      <svg class="ridge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pn" d="M0 100 50 0l50 100"/><path class="hs" d="M0 100 50 4l50 96"/><path class="sl" d="M0 100 36 4 62 68 79 28l21 72"/></svg>
     </div>
   </div>
 </section>{{else}}<section class="rh in">
@@ -961,7 +959,7 @@ footer em{font-style:normal;color:rgba(255,255,255,.86)}
     </div>
     <div class="rh-p">
       <div class="gable"><img src="{{view.page.photo.file}}" alt="{{view.page.photo.alt}}" width="{{view.page.photo.width}}" height="{{view.page.photo.height}}" fetchpriority="high" decoding="async"></div>
-      <svg class="ridge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pn" d="M0 100 50 0l50 100"/><path class="hs" d="M0 100 50 4l50 96"/><path class="sl" d="M0 100 100 0"/></svg>
+      <svg class="ridge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pn" d="M0 100 50 0l50 100"/><path class="hs" d="M0 100 50 4l50 96"/><path class="sl" d="M0 100 36 4 62 68 79 28l21 72"/></svg>
     </div>
   </div>
 </section>{{/if}}

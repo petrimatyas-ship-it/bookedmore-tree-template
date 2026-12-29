@@ -21,11 +21,11 @@ site. `look` in the data picks one; leave it out and a new site gets the next
 in turn when it is saved (`lib/roof-looks.ts`), and keeps it from then on.
 
 - `peak`: as described above. Zilla Slab, 8px corners, the photo as a house
-- `slope`: one long roof pitch across the hero, tall condensed capitals (Barlow Condensed), hard corners, a slanted dark claim panel, rows without boxes. The claim comes before the services
-- `frame`: a light hero, the photo in a round frame on a block of the bright colour, Bricolage Grotesque, pill buttons, the claim in a round panel. Their photos come before the services
+- `slope`: a roof with two gables over the hero, tall condensed capitals (Barlow Condensed), hard corners, a slanted dark claim panel, rows without boxes. The claim comes before the services
+- `frame` (not handed out in turn, only by name): a light hero, the photo in a round frame on a block of the bright colour, Bricolage Grotesque, pill buttons, the claim in a round panel. Their photos come before the services
 
 Never give two roofers in the same town the same look. A new look is one more
-name in `ROOF_LOOKS`, one more block of CSS at the end of the template and its
+name in `ROOF_LOOKS` and `ROOF_TURN`, one more block of CSS at the end of the template and its
 font link: no new data, no new markup.
 
 ## Data
