@@ -1,0 +1,29 @@
+# Roofing template
+
+A roofer's page in their own two colours: a dark one for the hero, the claim
+section and the footer, and one bright one for the roofline and the buttons.
+Slab headings (Zilla Slab), plain text (Public Sans), left aligned.
+
+Top to bottom: a slim storm strip; a white header that stays; the headline
+beside their photo cut to the shape of a house with a drawn roofline; the
+quote box in three taps (what the roof needs, the ZIP, who to call); services
+as rows that open; "Hail or wind damage? We handle the claim"; their photos;
+four steps with line drawings; about; Google reviews; why them, as a list
+beside a photo; a photo band; FAQ; map, towns and hours; a footer with the
+license number in the bottom bar.
+
+It reads the **landscaping** data (`demo-templates/landscaping/README.md`), so
+a roofer on that template can switch: drop `style`, keep the rest, and add:
+
+- `colors.accD`: the dark colour (white text sits on it). `colors.hi`: the bright one, dark enough text on it to read (their logo's gold, orange, yellow)
+- `alert { text, cta? }` (optional): the storm strip, one line at 360px (up to about 36 characters); only what they really offer (24/7 tarping, emergency repairs)
+- `images.hero`: a finished roof against the sky, landscape, the house in the middle: the top corners are cut off by the gable. `position` moves it. `images.heroMobile` is not used
+- `hero.cta` ("Get a free inspection"), used on every quote button; `hero.trust[{ icon, text }]` (up to three short facts: rating, family-owned, licensed)
+- `quote.ask` (the box's question), `quote.zip` (an example ZIP), `quote.top.photos` (what photos to add)
+- `services.rows: true`
+- `claim { h2, text, items[{ title, text }], cta, pick?, finance?, photo? { file, alt, width, height, caption? } }` (optional): only for roofers who say they help with insurance claims; `pick` is the service it chooses in the quote box; `finance` one line, only when they offer financing
+- `steps.items[].art`: `call`, `inspect`, `claim` or `roof`, the drawing on that step
+- `license` (optional): "Oklahoma roofing license #80006953", in the footer's bottom bar
+
+`stats` is not shown (the three facts under the headline do that job). No
+coupons, no blog, no trades they don't do.
