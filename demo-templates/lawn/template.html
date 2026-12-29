@@ -853,16 +853,37 @@ h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
 .steps4.pics .t{align-self:center}
 @media(min-width:1080px){.steps4.pics li{grid-template-columns:1fr}.steps4.pics .sp{aspect-ratio:4/3}.steps4.pics .sp::after{font-size:4.4rem;left:18px;bottom:12px}.steps4.pics .t{align-self:start}}
 
-/* services as big photo cards to swipe (services.rows left out) */
-.svc{border-radius:16px;min-height:430px;padding:20px 18px}
-.svc h3{font-size:1.5rem}
-.svc p{font-size:1rem;line-height:1.45}
-.svc .btns{flex-wrap:nowrap}.svc .btns .btn{flex:1 1 auto;padding:8px 12px;font-size:.92rem;white-space:nowrap}
-.svc .btn-white{background:rgba(255,255,255,.94);color:var(--dk)}
-.svcs{scrollbar-width:none}.svcs::-webkit-scrollbar{display:none}
-@media(max-width:699px){.svcs:not(.grid){grid-auto-columns:82%;margin-right:-20px;padding-right:20px;scroll-padding-right:20px}}
-@media(min-width:700px) and (max-width:1199px){.svcs:not(.grid){grid-auto-columns:300px}.svcs.grid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}}
-@media(min-width:1200px){.svcs{grid-auto-columns:minmax(270px,1fr);gap:18px}.svc{min-height:470px}}
+/* services: the pressure-washing page's cards. Photo on top with the icon on its edge, points, two links;
+   on phones one card at a time with a dot per card, stacked on the services page */
+.cds{display:grid;gap:16px;margin-top:28px}
+@media(min-width:640px){.cds{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cds{grid-template-columns:repeat(3,1fr)}.cds:has(.cd:nth-child(4)):not(:has(.cd:nth-child(5))){grid-template-columns:repeat(4,1fr)}}
+.cd{background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:var(--r);padding:0 20px 20px;display:flex;flex-direction:column;overflow:hidden;min-width:0;transition:transform .2s,box-shadow .2s}
+.cd figure{position:relative;margin:0 -20px 38px;aspect-ratio:16/10;background:var(--paper)}
+.cd figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cd figure i{position:absolute;left:18px;bottom:-24px;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--dk);display:grid;place-items:center;box-shadow:0 4px 14px rgba(20,32,26,.2)}
+.cd figure i .ic{width:24px;height:24px}
+.cd figure.no{display:grid;place-items:center;color:var(--dk);margin-bottom:22px}.cd figure.no .ic{width:60px;height:60px}
+.cd h3{font-size:1.25rem;color:var(--ink)}
+.cd p{color:var(--soft);margin-top:8px;font-size:.97rem}
+.cd ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:.93rem;color:var(--soft)}
+.cd li{display:flex;gap:8px;align-items:flex-start}
+.cd li .ic{color:var(--dk);width:17px;height:17px;margin-top:3px;flex:none}
+.cd .lk{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}
+.cd .lk a{min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.cd .more{font-weight:700;color:var(--dk);text-decoration:none}.cd .more .ic{width:17px;height:17px}
+.cd .learn{font-weight:600;font-size:.92rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+@media(hover:hover){.cd:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,32,26,.12)}}
+.cdn{display:none}
+@media(max-width:639px){
+.cds:not(.grid){grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:2px 20px 12px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
+.cds::-webkit-scrollbar{display:none}
+.cds:not(.grid) .cd{scroll-snap-align:start;scroll-snap-stop:always}
+.cdn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;font-size:.9rem;font-weight:600;color:var(--muted)}
+.cdn .dots{display:flex;gap:6px}
+.cdn .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
+.cdn .dots i.on{background:var(--acc);transform:scale(1.3)}
+}
 
 /* home order: their lawns come early, the year and the soil after the services */
 .hm{display:flex;flex-direction:column}
@@ -1042,17 +1063,18 @@ h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
 {{/each}}      </div>
       <figure class="spanel" id="spanel"><img src="{{#if services.panel}}{{services.panel.file}}{{else}}{{images.about.file}}{{/if}}" alt="{{#if services.panel}}{{services.panel.alt}}{{else}}{{images.about.alt}}{{/if}}" width="800" height="600" loading="lazy" decoding="async"><figcaption id="spcap">{{#if services.panel}}{{services.panel.caption}}{{else}}Our work{{/if}}</figcaption></figure>
     </div>
-{{else}}    <div class="svcs{{#if view.grid}} grid{{/if}}" tabindex="0" role="region" aria-label="Our services, scroll sideways for more">
-{{#each services.items}}      <article class="svc{{#if photo}}{{else}} noimg{{/if}}">
-{{#if photo}}        <img src="{{photo}}" alt="{{photoAlt}}" width="1200" height="900" loading="lazy" decoding="async">
-{{else}}        <i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>
+{{else}}    <div class="cds{{#if view.grid}} grid{{/if}}">
+{{#each services.items}}      <article class="cd">
+{{#if photo}}        <figure><img src="{{photo}}" alt="{{photoAlt}}" width="800" height="500" loading="lazy" decoding="async"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i></figure>
+{{else}}        <figure class="no"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></figure>
 {{/if}}        <h3>{{title}}</h3>
         <p>{{text}}</p>
-        <div class="btns"><a class="btn btn-acc" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a><a class="btn btn-white" href="{{view.q}}" onclick="pick('{{value}}')">Free estimate</a></div>
+{{#if points}}        <ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
+{{/if}}        <div class="lk"><a class="more" href="{{view.q}}" onclick="pick('{{value}}')">Get a free estimate <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a><a class="learn" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div>
       </article>
 {{/each}}    </div>
-    {{#if view.grid}}{{else}}<p class="swipe" aria-hidden="true">Swipe for more services →</p>{{/if}}
-{{/if}}
+{{#if view.grid}}{{else}}    <p class="cdn" aria-hidden="true"><span class="dots"></span><span class="cnt"></span></p>
+{{/if}}{{/if}}
   </div>
 </section>{{/if}}
 
@@ -1472,6 +1494,11 @@ document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()
 </script>
 <script>/* review mode: ?review=<key> (see public/review.js) */(function(){try{var k=new URLSearchParams(location.search).get("review");if(k)localStorage.setItem("mbn-review",k);if(k||localStorage.getItem("mbn-review")){var s=document.createElement("script");s.src="/review.js";s.defer=true;document.head.appendChild(s)}}catch(e){}})()</script>
 <script>
+/* the phone card row: a dot per card, the current one lit */
+(function(){document.querySelectorAll('.cds:not(.grid)').forEach(function(row){var hint=row.nextElementSibling;if(!hint||!hint.classList.contains('cdn'))return;var dots=hint.querySelector('.dots'),cnt=hint.querySelector('.cnt'),cards=[].slice.call(row.children);if(cards.length<2)return;
+  dots.innerHTML=cards.map(function(){return '<i></i>'}).join('');var is=dots.querySelectorAll('i');
+  function upd(){var x=row.scrollLeft+row.clientWidth*0.3,k=0;if(row.scrollLeft+row.clientWidth>=row.scrollWidth-4)k=cards.length-1;else cards.forEach(function(c,i){if(c.offsetLeft-row.offsetLeft<=x)k=i});is.forEach(function(d,i){d.classList.toggle('on',i===k)});cnt.textContent=(k+1)+' of '+cards.length+(k<cards.length-1?' \u00b7 swipe \u2192':'')}
+  row.addEventListener('scroll',upd,{passive:true});upd()})})();
 /* services.rows: one row open at a time; on wide screens the photo beside the rows follows the open one */
 (function(){var rows=document.querySelectorAll('.srow'),pan=document.getElementById('spanel'),img=pan&&pan.querySelector('img'),cap=document.getElementById('spcap');if(!rows.length)return;
   var base=img?{src:img.getAttribute('src'),alt:img.alt,cap:cap.textContent}:null;
