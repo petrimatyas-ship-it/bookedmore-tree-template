@@ -861,7 +861,8 @@ h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
 .svc .btn-white{background:rgba(255,255,255,.94);color:var(--dk)}
 .svcs{scrollbar-width:none}.svcs::-webkit-scrollbar{display:none}
 @media(max-width:699px){.svcs:not(.grid){grid-auto-columns:82%;margin-right:-20px;padding-right:20px;scroll-padding-right:20px}}
-@media(min-width:1000px){.svcs{grid-auto-columns:minmax(270px,1fr);gap:18px}.svc{min-height:470px}}
+@media(min-width:700px) and (max-width:1199px){.svcs:not(.grid){grid-auto-columns:300px}.svcs.grid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}}
+@media(min-width:1200px){.svcs{grid-auto-columns:minmax(270px,1fr);gap:18px}.svc{min-height:470px}}
 
 /* home order: their lawns come early, the year and the soil after the services */
 .hm{display:flex;flex-direction:column}
