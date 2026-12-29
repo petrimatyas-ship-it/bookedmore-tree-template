@@ -526,7 +526,7 @@ h3{line-height:1.2}
 .btn-acc:hover{background:color-mix(in srgb,var(--hi) 86%,#000)}
 .btn-line{border-color:var(--dk);color:var(--dk)}
 .btn-line:hover{background:var(--dk)}
-.btns .btn{flex:0 1 auto}@media(max-width:520px){.rh .btns .btn,.claim .btns .btn,.srow .btns .btn,.ab .btns .btn{flex:1 1 auto}}
+.btns .btn{flex:0 1 auto}@media(max-width:520px){.claim .btns .btn,.srow .btns .btn,.ab .btns .btn{flex:1 1 auto}}
 .btns.ctr{justify-content:flex-start;margin-left:0}
 .ph-link .ic{color:var(--dk)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
@@ -561,7 +561,7 @@ body:not(.lw):not(.td) footer .brand img{background:#fff;padding:7px 9px}
 .td .top .call .ic{color:var(--hi)}
 .td .burger{background:none;border-color:transparent;color:#fff;margin-right:-9px}
 .td .burger .ic{width:30px;height:30px}
-@media(max-width:560px){.top .wrap{min-height:70px}.lw .top .brand img{height:54px}}
+@media(max-width:560px){.top .wrap{min-height:62px}.lw .top .brand img{height:50px}.top .burger{width:44px;height:44px}}
 #mnav{top:100%;left:0;right:0;border-radius:0;box-shadow:0 24px 40px -24px rgba(0,0,0,.4)}
 .top .call{display:none;font-weight:700;align-items:center;gap:8px;white-space:nowrap}
 .top .call .ic{color:var(--dk)}
@@ -570,8 +570,10 @@ body:not(.lw):not(.td) footer .brand img{background:#fff;padding:7px 9px}
 /* hero */
 .rh{background:var(--dk);color:#fff;overflow:hidden;position:relative}
 .rh-g{display:grid;padding-bottom:104px}
-.rh-t{position:relative;z-index:2;padding-top:14px}
-@media(max-width:959px){.rh .kick{margin-bottom:10px}.rh .lead{margin-top:14px}.rh .btns{margin-top:20px}}
+.rh-t{position:relative;z-index:2;padding-top:12px}
+@media(max-width:959px){.rh .kick{margin-bottom:7px}.rh .lead{margin-top:9px;font-size:1.09rem;line-height:1.42}.rh .btns{margin-top:15px}.rh .btns .btn{min-height:48px;padding-top:0;padding-bottom:0}
+/* the chat button waits until the hero's own buttons are off the screen, so it never sits on "Call us" */
+.cw-b{transition:opacity .2s,transform .2s,visibility .2s}.hb .cw-b{opacity:0;visibility:hidden;transform:scale(.8)}}
 .rh h1{color:#fff;font-size:clamp(2.6rem,10.6vw,5.1rem);line-height:.98;text-wrap:balance}
 .rh .kick{display:block;font-weight:600;color:var(--hi);margin-bottom:14px;font-size:.98rem}
 .rh .lead{font-size:1.14rem;line-height:1.5;margin-top:18px;color:rgba(255,255,255,.86);max-width:44ch}
@@ -580,22 +582,22 @@ body:not(.lw):not(.td) footer .brand img{background:#fff;padding:7px 9px}
 .trust{list-style:none;display:grid;gap:12px;margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
 .trust li{display:flex;gap:11px;align-items:center;font-weight:600;font-size:.98rem}
 .trust .ic{color:var(--hi);width:21px;height:21px}
-/* phones: their roof first, edge to edge, and the text comes up under it with a roofline of its own */
-.rh-p{position:relative;order:-1;margin:0 calc(50% - 50vw)}
-.gable{aspect-ratio:1.76/1;background:color-mix(in srgb,var(--dk) 80%,#fff)}
+/* phones: their roof first, edge to edge under a drawn roofline; only the sky in the top corners is trimmed */
+.rh-p{position:relative;order:-1;margin:9px calc(50% - 50vw) 0}
+.gable{aspect-ratio:1.66/1;clip-path:polygon(50% 0,100% 17%,100% 100%,0 100%,0 17%);background:color-mix(in srgb,var(--dk) 80%,#fff)}
 .gable img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--hp,50% 50%)}
-.rh-p::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(38px,12vw,84px);background:var(--dk);clip-path:polygon(50% 0,100% 100%,0 100%)}
-.ridge{position:absolute;z-index:1;left:0;bottom:-1px;width:100%;height:clamp(38px,12vw,84px);overflow:visible;pointer-events:none}
-.ridge path{fill:none;stroke:var(--hi);stroke-width:6;vector-effect:non-scaling-stroke}
-.ridge .hs{display:none}
+.ridge{position:absolute;z-index:1;left:0;top:-3px;width:100%;height:calc(17% + 3px);overflow:visible;pointer-events:none}
+.ridge path{fill:none;stroke:var(--hi);stroke-width:7;vector-effect:non-scaling-stroke}
+@media(max-width:959px){.rh .btns{flex-wrap:nowrap;gap:10px}.rh .btns .btn{padding-left:10px;padding-right:10px;white-space:nowrap}.rh .btns .btn-acc{flex:1.7 1 0}.rh .btns .btn-ghost{flex:1 1 0}.rh .btn .num{display:none}}
+@media(min-width:960px){.rh .btn .cl{display:none}}
 @media(min-width:600px){.trust{display:flex;flex-wrap:wrap;gap:12px 28px}.trust li{white-space:nowrap}}
 /* laptops: the photo is the house, standing on the quote box */
 @media(min-width:960px){.rh h1{font-size:clamp(3.1rem,5.65vw,5.1rem)}}
 @media(min-width:960px){.rh-g{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:56px;align-items:end;padding-bottom:0}.rh-t{padding:64px 0 128px;align-self:center}
-.rh-p{order:0;margin:52px 14px 0 0}.rh-p::after{display:none}
+.rh-p{order:0;margin:52px 14px 0 0}
 .gable{aspect-ratio:1.3/1;clip-path:polygon(50% 0,100% 27%,100% 100%,0 100%,0 27%)}
 .ridge{left:-14px;top:-20px;bottom:auto;width:calc(100% + 28px);height:calc(27% + 26px)}
-.ridge path{stroke-width:10}.ridge .pn{display:none}.ridge .hs{display:inline}}
+.ridge path{stroke-width:10}}
 .rh.in .rh-g{padding-bottom:44px}
 @media(min-width:960px){.rh.in .rh-g{padding-bottom:0}.rh.in .rh-t{padding:48px 0 56px}.rh.in .gable{aspect-ratio:1.75/1}}
 .crumb{color:rgba(255,255,255,.75);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px;font-size:.92rem;justify-content:flex-start}
@@ -812,12 +814,12 @@ footer em{font-style:normal;color:rgba(255,255,255,.86)}
       <span class="kick">{{hero.kicker}}</span>
       <h1>{{hero.h1}}</h1>
       <p class="lead">{{hero.lead}}</p>
-      <div class="btns"><a class="btn btn-acc" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Get a free estimate{{/if}}</a><a class="btn btn-ghost" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a></div>
+      <div class="btns"><a class="btn btn-acc" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Get a free estimate{{/if}}</a><a class="btn btn-ghost" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span class="num">{{phone.display}}</span><span class="cl">Call us</span></a></div>
 {{#if hero.trust}}      <ul class="trust">{{#each hero.trust}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg>{{text}}</li>{{/each}}</ul>
 {{/if}}    </div>
     <div class="rh-p">
       <div class="gable"><img src="{{images.hero.file}}" alt="{{images.hero.alt}}" width="{{images.hero.width}}" height="{{images.hero.height}}" fetchpriority="high" decoding="async"></div>
-      <svg class="ridge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pn" d="M0 100 50 0l50 100"/><path class="hs" d="M0 100 50 4l50 96"/></svg>
+      <svg class="ridge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 100 50 4l50 96"/></svg>
     </div>
   </div>
 </section>{{else}}<section class="rh in">
@@ -826,11 +828,11 @@ footer em{font-style:normal;color:rgba(255,255,255,.86)}
       <nav class="crumb" aria-label="Breadcrumb"><a href="{{pages.home}}">Home</a>{{#if view.parent}}<span>/</span><a href="{{view.parent.href}}">{{view.parent.title}}</a>{{/if}}<span>/</span><b>{{view.page.crumb}}</b></nav>
       <h1>{{view.page.title}}</h1>
       {{#if view.page.lead}}<p class="lead">{{view.page.lead}}</p>{{/if}}
-      <div class="btns"><a class="btn btn-acc" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Get a free estimate{{/if}}</a><a class="btn btn-ghost" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a></div>
+      <div class="btns"><a class="btn btn-acc" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Get a free estimate{{/if}}</a><a class="btn btn-ghost" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span class="num">{{phone.display}}</span><span class="cl">Call us</span></a></div>
     </div>
     <div class="rh-p">
       <div class="gable"><img src="{{view.page.photo.file}}" alt="{{view.page.photo.alt}}" width="{{view.page.photo.width}}" height="{{view.page.photo.height}}" fetchpriority="high" decoding="async"></div>
-      <svg class="ridge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pn" d="M0 100 50 0l50 100"/><path class="hs" d="M0 100 50 4l50 96"/></svg>
+      <svg class="ridge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 100 50 4l50 96"/></svg>
     </div>
   </div>
 </section>{{/if}}
@@ -1165,6 +1167,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!document.getEle
 function qopen(focus){const f=document.getElementById('qform');if(!f)return;f.hidden=false;const b=document.getElementById('qopen');if(b)b.hidden=true;if(focus){const n=f.querySelector('input');if(n)setTimeout(()=>n.focus(),60)}}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#quote"]');if(a)qopen(false)});
 function pick(v){qopen(false);const c=document.getElementById('pk-'+v);if(c){c.checked=true;if(c.type==='radio')step(1)}const s=document.getElementById('q1s');if(s)s.value=v}
+{const hb=document.querySelector('.rh .btns');if(hb&&'IntersectionObserver'in window)new IntersectionObserver(e=>document.body.classList.toggle('hb',e[0].isIntersecting)).observe(hb)}
 /* the quote box: a service, a ZIP, then name and phone */
 const QX=document.getElementById('qx');
 function step(n,focus){if(!QX)return;const f=QX.querySelectorAll('fieldset');f.forEach((x,i)=>x.classList.toggle('on',i===n));if(focus){const i=f[n].querySelector('input:not([type=radio])');if(i)i.focus({preventScroll:true})}}
