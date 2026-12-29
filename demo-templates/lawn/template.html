@@ -778,12 +778,11 @@ h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
 .rh-p::before{height:84px}.rh-p::after{height:62px;display:block}}
 @media(max-width:959px){.gable picture img{object-position:var(--hpm,50% 50%)}}
 
-/* their Google rating, straight on the photo: stars and a line, no box. The photo is a little darker behind it so it reads on a bright sky */
-.gb{position:absolute;z-index:3;left:20px;top:14px;display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font:700 .95rem/1.2 var(--bf);white-space:nowrap;text-shadow:0 1px 3px rgba(8,16,10,.55)}
-.gb i{display:flex;gap:2px;color:#ffc531}.gb i .ic{width:18px;height:18px;fill:currentColor;stroke:none;filter:drop-shadow(0 1px 2px rgba(8,16,10,.45))}
-.rh-p:has(.gb) .gable{position:relative}
-@media(max-width:959px){.rh-p:has(.gb) .gable::after{content:"";position:absolute;inset:0 0 auto;height:44%;background:linear-gradient(rgba(12,24,16,.54),rgba(12,24,16,.28) 45%,transparent)}}
-@media(min-width:960px){.gb{left:max(20px,calc((100% - clamp(1200px,94vw,1600px))/2 + 20px));top:30px;font-size:1.05rem;gap:12px}.gb i .ic{width:22px;height:22px}}
+/* their Google rating: small, under the buttons. The photo stays clean */
+.gb{display:inline-flex;align-items:center;gap:9px;margin-top:18px;color:rgba(255,255,255,.88);text-decoration:none;font:500 .92rem/1.2 var(--bf)}
+.gb i{display:flex;gap:1px;color:#ffc531}.gb i .ic{width:15px;height:15px;fill:currentColor;stroke:none}
+.gb + .trust{margin-top:18px}
+@media(hover:hover){.gb:hover span{text-decoration:underline;text-underline-offset:3px}}
 
 /* the quote box asks how big the yard is */
 .qx .sz{margin:0 0 14px}.qx .sz .opts{margin-top:8px}
@@ -987,12 +986,12 @@ h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
       <h1>{{hero.h1}}</h1>
       <p class="lead">{{hero.lead}}</p>
       <div class="btns"><a class="btn btn-acc" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Get a free estimate{{/if}}</a><a class="btn btn-ghost" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span class="num">{{phone.display}}</span><span class="cl">Call us</span></a></div>
-{{#if hero.trust}}      <ul class="trust">{{#each hero.trust}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg>{{text}}</li>{{/each}}</ul>
+{{#if hero.badge}}      <a class="gb" href="{{hero.badge.href}}" target="_blank" rel="noopener" aria-label="{{hero.badge.score}} stars on Google, {{hero.badge.text}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></i><span>{{hero.badge.score}} {{hero.badge.text}}</span></a>
+{{/if}}{{#if hero.trust}}      <ul class="trust">{{#each hero.trust}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg>{{text}}</li>{{/each}}</ul>
 {{/if}}    </div>
     <div class="rh-p">
       <div class="gable">{{#if images.heroMobile}}<picture><source media="(max-width:959px)" srcset="{{images.heroMobile.file}}"><img src="{{images.hero.file}}" alt="{{images.hero.alt}}" width="{{images.hero.width}}" height="{{images.hero.height}}" fetchpriority="high" decoding="async"></picture>{{else}}<img src="{{images.hero.file}}" alt="{{images.hero.alt}}" width="{{images.hero.width}}" height="{{images.hero.height}}" fetchpriority="high" decoding="async">{{/if}}</div>
-{{#if hero.badge}}      <a class="gb" href="{{hero.badge.href}}" target="_blank" rel="noopener" aria-label="{{hero.badge.score}} stars on Google, {{hero.badge.text}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></i><span>{{hero.badge.score}} {{hero.badge.text}}</span></a>
-{{/if}}    </div>
+    </div>
   </div>
 </section>{{else}}<section class="rh in">
   <div class="wrap rh-g">
