@@ -14,6 +14,22 @@ four steps with line drawings; about; Google reviews; why them, as a list
 beside a photo; a photo band; FAQ; map, towns and hours; a footer with the
 license number in the bottom bar.
 
+## The looks
+
+The same page and data with three faces, so roofers do not all get the same
+site. `look` in the data picks one; leave it out and a new site gets the next
+in turn when it is saved (`lib/roof-looks.ts`), and keeps it from then on.
+
+- `peak`: as described above. Zilla Slab, 8px corners, the photo as a house
+- `slope`: one long roof pitch across the hero, tall condensed capitals (Barlow Condensed), hard corners, a slanted dark claim panel, rows without boxes. The claim comes before the services
+- `frame`: a light hero, the photo in a round frame on a block of the bright colour, Bricolage Grotesque, pill buttons, the claim in a round panel. Their photos come before the services
+
+Never give two roofers in the same town the same look. A new look is one more
+name in `ROOF_LOOKS`, one more block of CSS at the end of the template and its
+font link: no new data, no new markup.
+
+## Data
+
 It reads the **landscaping** data (`demo-templates/landscaping/README.md`), so
 a roofer on that template can switch: drop `style`, keep the rest, and add:
 

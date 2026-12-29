@@ -5,6 +5,7 @@ import { render } from "@/scripts/render-template.mjs";
 import { resolveAssets } from "@/scripts/detailing-assets.mjs";
 import { thumbsBar } from "./thumbs-bar";
 import { withView } from "@/scripts/site-pages.mjs";
+import { lookFields } from "@/lib/roof-looks";
 
 /**
  * The demo templates rendered at request time, for sites the Replymint site
@@ -71,6 +72,7 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
     const rest = v.services.items.filter((s) => s.value !== v.view?.service?.value);
     if (rest.length) v.services = { ...v.services, items: rest };
   }
+  if (name === "roofing") Object.assign(viewed, lookFields(data.look));
   let html = render(templateHtml(name), viewed) as string;
   // The templates keep a preview out of Google; on its own domain the page is the customer's real
   // site and may be indexed (19 December 2026: tgpaint.com went live still carrying "noindex").

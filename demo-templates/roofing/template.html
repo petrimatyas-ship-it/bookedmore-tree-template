@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="{{asset.icon}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{{#if lk.slope}}<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">{{else}}{{#if lk.frame}}<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">{{else}}<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">{{/if}}{{/if}}
 <style>
 /* A roofer's page. The base is the landscaping page's machinery (same data, same pages); the look is the roofing layer at the end. */
 :root{--acc:#c4914f;--acc-d:#a87638;--acc-l:#f3e7d6;--cream:#f6f1e9;--ink:#1c1b19;--text:#2b2a27;--soft:#55524c;--muted:#7a766e;--line:#e6dccd;--bg:#fff;--sf:'Noto Serif',Georgia,'Times New Roman',serif}
@@ -566,6 +566,8 @@ body:not(.lw):not(.td) footer .brand img{background:#fff;padding:7px 9px}
 .top .call{display:none;font-weight:700;align-items:center;gap:8px;white-space:nowrap}
 .top .call .ic{color:var(--dk)}
 @media(min-width:1260px){.top .call{display:inline-flex}}
+/* a name set in type needs the room the number takes */
+@media(min-width:961px){.top .brand .wm,.top .brand .wm small{white-space:nowrap}}@media(max-width:1439px){body:not(.lw) .top .call{display:none}}
 
 /* hero */
 .rh{background:var(--dk);color:#fff;overflow:hidden;position:relative}
@@ -589,7 +591,7 @@ body:not(.lw):not(.td) footer .brand img{background:#fff;padding:7px 9px}
 .rh-p::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(38px,12vw,84px);background:var(--dk);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .ridge{position:absolute;z-index:1;left:0;bottom:-1px;width:100%;height:clamp(38px,12vw,84px);overflow:visible;pointer-events:none}
 .ridge path{fill:none;stroke:var(--hi);stroke-width:6;vector-effect:non-scaling-stroke}
-.ridge .hs{display:none}
+.ridge .hs,.ridge .sl{display:none}
 @media(max-width:959px){.rh .btns{flex-wrap:nowrap;gap:10px}.rh .btns .btn{padding-left:10px;padding-right:10px;white-space:nowrap}.rh .btns .btn-acc{flex:1.7 1 0}.rh .btns .btn-ghost{flex:1 1 0}.rh .btn .num{display:none}}
 @media(min-width:960px){.rh .btn .cl{display:none}}
 @media(min-width:600px){.trust{display:flex;flex-wrap:wrap;gap:12px 28px}.trust li{white-space:nowrap}}
@@ -692,7 +694,7 @@ input,select,textarea{border-radius:var(--r);border-color:#c5cdc5;min-height:52p
 .steps4 li{border:1.5px solid var(--dk);border-radius:var(--r);background:var(--paper);display:grid;grid-template-columns:118px 1fr;overflow:hidden}
 .steps4 .art{background:#fff;border-right:1.5px solid var(--dk);display:grid;place-items:center;padding:8px}
 .steps4 svg.a{width:100%;height:auto;max-width:210px;fill:none;stroke:var(--dk);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-[id^=art-] .h{stroke:var(--hi)}[id^=art-] .hf{fill:var(--hi);stroke:none}[id^=art-] .w{fill:#fff}
+[id^=art-] .h{stroke:var(--hi)}[id^=art-] .hf{fill:var(--hi);stroke:none}[id^=art-] .w{fill:var(--aw,#fff)}
 .steps4 .t{padding:16px 16px 18px}
 .steps4 h3{font-size:1.24rem}
 .steps4{counter-reset:st}.steps4 li{counter-increment:st}.steps4 h3::before{content:counter(st) ". ";color:var(--muted)}
@@ -744,10 +746,135 @@ footer em{font-style:normal;color:rgba(255,255,255,.86)}
 @media(min-width:900px){.qx.pg + .sec{padding-top:76px!important}}
 .amap-btn{border-radius:6px;background:var(--dk);font:700 .86rem/1 var(--bf);letter-spacing:0;text-transform:none}
 
+/* ==== the looks: the same page and data, a different face (data `look`, lib/roof-looks.ts) ====
+   peak   the page as above: the photo is a house, slab headings, 8px corners
+   slope  one long roof pitch: tall condensed headings, hard corners, slanted dark panels, rows without boxes
+   frame  a light page: the photo in a round frame on a block of colour, soft grotesque headings, pill buttons */
+
+/* ---- slope ---- */
+.lk-slope{--sf:'Barlow Condensed','Arial Narrow',sans-serif;--bf:'Barlow',system-ui,sans-serif;--r:2px;--paper:color-mix(in srgb,var(--dk) 5%,#fff)}
+.lk-slope h1,.lk-slope h2,.lk-slope h3,.lk-slope .creds b{letter-spacing:0;line-height:1}
+.lk-slope h1{text-transform:uppercase}
+.lk-slope h2{font-size:clamp(2.3rem,7vw,3.7rem);text-transform:uppercase}
+.lk-slope .sh h2::before,.lk-slope .claim h2::before,.lk-slope .ab h2::before,.lk-slope .why2 h2::before{content:"";display:block;width:64px;height:7px;background:var(--hi);margin-bottom:16px;transform:skewX(-32deg);transform-origin:0 100%}
+.lk-slope .btn{font-weight:700;letter-spacing:.01em}
+.lk-slope .alert{background:color-mix(in srgb,var(--dk) 82%,#000);color:#fff}
+.lk-slope .alert a{color:var(--hi)}
+.lk-slope .top .brand .wm{font-size:1.6rem}@media(max-width:560px){.lk-slope .top .brand .wm{font-size:1.36rem}}
+.lk-slope .rh h1{font-size:clamp(3.2rem,13.6vw,6.6rem);line-height:.9}
+.lk-slope .rh.in h1{font-size:clamp(2.7rem,11vw,5rem)}
+.lk-slope .rh .kick{color:#fff;padding-left:13px;border-left:5px solid var(--hi);line-height:1.15}
+.lk-slope .ridge .pn,.lk-slope .ridge .hs{display:none}.lk-slope .ridge .sl{display:inline}
+.lk-slope .rh-p::after{height:15vw;clip-path:polygon(0 100%,100% 0,100% 100%)}
+.lk-slope .ridge{height:15vw}
+.lk-slope .gable{aspect-ratio:1.66/1}
+@media(min-width:960px){.lk-slope .rh h1{font-size:clamp(3.8rem,6.4vw,7rem)}
+.lk-slope .rh .wrap{min-height:min(41vw,660px)}.lk-slope .rh.in .wrap{min-height:min(26vw,420px)}
+.lk-slope .rh-g{grid-template-columns:minmax(0,46%);align-items:center}
+.lk-slope .rh-p{position:absolute;top:0;right:0;bottom:0;width:54vw;margin:0}
+.lk-slope .gable,.lk-slope .rh.in .gable{aspect-ratio:auto;height:100%;clip-path:polygon(26% 0,100% 0,100% 100%,0 100%)}
+.lk-slope .ridge{left:0;top:0;bottom:0;width:26%;height:100%}.lk-slope .ridge path{stroke-width:12}}
+.lk-slope .qx .card{border-radius:2px;border-top:6px solid var(--hi)}
+.lk-slope .qx h2{font-size:clamp(1.8rem,5.6vw,2.5rem)}
+.lk-slope .opts label{background:var(--paper);border-color:transparent}
+.lk-slope .opts label:has(input:checked){background:var(--dk);border-color:var(--dk)}
+.lk-slope .creds ul{border:0;gap:22px;overflow:visible}
+.lk-slope .creds li{background:none;padding:14px 0 0;border:0!important;border-top:3px solid var(--dk)!important}
+.lk-slope .creds .m{background:none;color:var(--dk)}.lk-slope .creds .m .ic{width:34px;height:34px}
+.lk-slope .creds b{font-size:1.5rem}
+.lk-slope .srow{border:0;border-bottom:1.5px solid var(--line);margin:0;background:none}
+.lk-slope .srow summary{padding:18px 0}
+.lk-slope .srow h3{font-size:1.6rem}
+.lk-slope .srow .si{background:none;width:34px}
+.lk-slope .srow .sb{padding-left:0;padding-right:0}
+.lk-slope .srow[open]{border-color:var(--dk)}
+.lk-slope .claim{--cut:clamp(26px,5vw,90px);clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%);padding:calc(56px + var(--cut)) 0;margin-top:20px}
+.lk-slope .claim::after{display:none}
+.lk-slope .claim + .sec{padding-top:52px}
+.lk-slope .steps4{gap:26px}
+.lk-slope .steps4 li{border:0;background:none;grid-template-columns:112px 1fr;overflow:visible}
+.lk-slope .steps4 .art{background:var(--dk);border:0}
+.lk-slope .steps4 svg.a{stroke:#fff;--aw:var(--dk)}
+.lk-slope .steps4 .t{padding:2px 0 0 18px}
+.lk-slope .steps4 h3{font-size:1.6rem}.lk-slope .steps4 h3::before{content:counter(st);color:var(--dk);background:var(--hi);display:inline-block;min-width:28px;text-align:center;padding:2px 4px 3px;margin-right:10px;font-size:1.3rem;line-height:1.15}
+@media(min-width:1080px){.lk-slope .steps4 li{grid-template-columns:1fr}.lk-slope .steps4 .t{padding:18px 0 0}}
+.lk-slope .why2 li h3,.lk-slope .rvask b{font-size:1.45rem}
+.lk-slope .rv{background:var(--paper);border:0;border-top:4px solid var(--dk)}
+.lk-slope .abst b{font-size:clamp(2.1rem,5vw,3rem)}
+.lk-slope .band h2{color:#fff}
+.lk-slope summary{font-size:1.06rem}
+.lk-slope .fpanel h3,.lk-slope footer h4{font-family:var(--sf);font-size:1.6rem}
+.lk-slope footer h4{font-size:1.3rem}
+.lk-slope .hm{display:flex;flex-direction:column}
+.lk-slope .hm>*{order:9}.lk-slope .hm>.rh{order:0}.lk-slope .hm>.qx{order:1}.lk-slope .hm>.creds{order:2}.lk-slope .hm>.claim{order:3}.lk-slope .hm>#services{order:4}.lk-slope .hm>#reviews{order:5}.lk-slope .hm>#work{order:6}.lk-slope .hm>#how{order:7}.lk-slope .hm>#why{order:7}.lk-slope .hm>#about{order:8}
+.lk-slope .hm>#services{padding-top:52px!important}
+
+/* ---- frame ---- */
+.lk-frame{--sf:'Bricolage Grotesque','Segoe UI',sans-serif;--bf:'Instrument Sans',system-ui,sans-serif;--r:14px;--paper:color-mix(in srgb,var(--dk) 5%,#fff)}
+.lk-frame h1,.lk-frame h2,.lk-frame h3{letter-spacing:-.03em}
+.lk-frame h2{font-size:clamp(1.85rem,5.6vw,3.1rem);line-height:1.06}
+.lk-frame .btn{border-radius:999px;font-weight:600}
+.lk-frame .btn-acc{background:var(--dk);color:#fff}.lk-frame .btn-acc:hover{background:color-mix(in srgb,var(--dk) 84%,#fff)}
+.lk-frame .claim .btn-acc,.lk-frame .band .btn-acc,.lk-frame footer .btn-acc,.lk-frame .td .top .btn-acc,.lk-frame.td .top .btn-acc{background:var(--hi);color:var(--dk)}
+.lk-frame .svc-top .btn-acc{background:none;color:var(--dk)}.lk-frame .svc-top .btn-acc:hover{background:var(--dk);color:#fff}
+@media(max-width:560px){.lk-frame .top .brand .wm{font-size:1.04rem;letter-spacing:-.03em}}
+.lk-frame .rh{background:var(--paper);color:var(--text)}
+.lk-frame .rh h1{color:var(--ink);font-size:clamp(2.5rem,10.4vw,4.9rem);line-height:1}
+.lk-frame .rh.in h1{font-size:clamp(2.1rem,8vw,3.7rem)}
+.lk-frame .rh .kick{color:var(--dk);font-weight:600}
+.lk-frame .rh .lead{color:var(--soft)}
+.lk-frame .rh .btn-ghost{border-color:var(--dk);color:var(--dk);background:none}.lk-frame .rh .btn-ghost:hover{background:var(--dk);color:#fff}
+.lk-frame .trust{border:0;padding-top:0;margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.lk-frame .trust li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-size:.9rem;gap:7px;color:var(--ink)}
+.lk-frame .trust .ic{color:var(--dk);width:18px;height:18px}
+.lk-frame .crumb{color:var(--soft)}.lk-frame .crumb a,.lk-frame .crumb b{color:var(--ink)}
+.lk-frame .ridge,.lk-frame .rh-p::after{display:none}
+.lk-frame .rh-p{margin:16px 0 4px;padding:0 0 10px 10px;position:relative}
+.lk-frame .rh-p::before{content:"";position:absolute;left:0;bottom:0;width:72%;height:70%;background:var(--hi);border-radius:22px}
+.lk-frame .gable{position:relative;aspect-ratio:1.63/1;clip-path:none;border-radius:20px;overflow:hidden}
+@media(min-width:960px){.lk-frame .rh h1{font-size:clamp(3rem,5.3vw,5rem)}.lk-frame .rh-g{align-items:center;gap:64px;padding-bottom:0}
+.lk-frame .rh-t{padding:56px 0 148px}.lk-frame .rh-p{margin:44px 0 128px;padding:0 0 22px 22px}.lk-frame .rh-p::before{border-radius:34px}.lk-frame .gable{border-radius:30px;aspect-ratio:1.36/1}
+.lk-frame .rh.in .rh-t{padding:44px 0}.lk-frame .rh.in .rh-p{margin:36px 0 44px}.lk-frame .rh.in .gable{aspect-ratio:1.9/1}}
+.lk-frame .qx .card{border-radius:22px;box-shadow:0 24px 60px -40px rgba(0,0,0,.5),0 0 0 1px var(--line)}
+.lk-frame .opts label{border-radius:16px;padding:8px 14px}@media(min-width:760px){.lk-frame .opts label{border-radius:999px;min-height:50px;padding:8px 18px}}
+.lk-frame .creds ul{border:0;gap:12px;overflow:visible}
+.lk-frame .creds li{border:0!important;border-radius:18px}
+.lk-frame .creds .m{border-radius:50%}
+.lk-frame .srow{border-radius:18px;background:var(--paper);border-color:transparent}
+.lk-frame .srow[open]{background:#fff;border-color:var(--dk)}
+.lk-frame .srow .si{background:#fff;border-radius:50%}.lk-frame .srow[open] .si{background:var(--paper)}
+.lk-frame .srow .pl{background:#fff}
+.lk-frame .spanel,.lk-frame .why2 img,.lk-frame .ab .big,.lk-frame .ab .small img,.lk-frame .svd-p img{border-radius:24px}
+.lk-frame .gi{border-radius:18px}
+.lk-frame .claim{background:none;padding:18px 0}
+.lk-frame .claim::after{display:none}
+.lk-frame .claim .cl-g{background:var(--dk);border-radius:26px;width:calc(100% - 24px);padding:38px 22px 24px}
+.lk-frame .claim + .sec{padding-top:52px}
+.lk-frame .claim figure img{border-radius:18px}
+@media(min-width:960px){.lk-frame .claim .cl-g{border-radius:40px;padding:64px;width:calc(94vw)}}
+.lk-frame .steps4 li{border:0;background:none;grid-template-columns:104px 1fr;gap:16px;align-items:center;overflow:visible}
+.lk-frame .steps4 .art{border:0;background:var(--paper);border-radius:20px;aspect-ratio:1}
+.lk-frame .steps4 svg.a{--aw:var(--paper)}
+.lk-frame .steps4 .t{padding:0}
+.lk-frame .steps4 h3::before{color:var(--dk);content:counter(st) " \2014  "}
+@media(min-width:1080px){.lk-frame .steps4 li{grid-template-columns:1fr;align-items:start}.lk-frame .steps4 .art{border:0;aspect-ratio:1.5;padding:24px}}
+.lk-frame .rv{border-radius:20px;background:var(--paper);border:0}
+.lk-frame .rvask{border-radius:20px}
+.lk-frame .why2 li{border:0;padding:10px 0;grid-template-columns:44px 1fr}
+.lk-frame .why2 li .ic{background:var(--paper);border-radius:50%;width:44px;height:44px;padding:10px}
+@media(min-width:960px){.lk-frame .why2>:first-child:is(img){order:2}}
+.lk-frame .band{margin:0 12px;border-radius:26px;overflow:hidden}
+.lk-frame .fpanel{border-radius:22px}
+.lk-frame .hm{display:flex;flex-direction:column}
+.lk-frame .hm>*{order:9}.lk-frame .hm>.rh{order:0}.lk-frame .hm>.qx{order:1}.lk-frame .hm>.creds{order:2}.lk-frame .hm>#work{order:3}.lk-frame .hm>#services{order:4}.lk-frame .hm>.claim{order:5}.lk-frame .hm>#why{order:6}.lk-frame .hm>#reviews{order:7}.lk-frame .hm>#how{order:7}.lk-frame .hm>#about{order:8}
+.lk-frame .hm>#services{padding-top:20px!important}.lk-frame .hm>#work{padding-top:52px}
+.lk-slope .hm>#why,.lk-slope .hm>#about,.lk-frame .hm>#why,.lk-frame .hm>#about{padding-top:20px!important}
+.lk-frame .hm>#why{padding-top:52px!important}
+.lk-frame .hm>.band{order:9}
 </style>
 {{#if schema}}<script type="application/ld+json">{{json schema}}</script>
 {{/if}}</head>
-<body class="{{#if logoWide}}lw {{/if}}{{#if headerDark}}td{{/if}}"{{#if colors}} style="--acc:{{colors.acc}};--acc-d:{{colors.accD}};--acc-l:{{colors.accL}};--cream:{{colors.cream}};--dk:{{colors.accD}}{{#if colors.hi}};--hi:{{colors.hi}}{{/if}}"{{/if}}>
+<body class="{{#if lk}}lk-{{look}} {{/if}}{{#if logoWide}}lw {{/if}}{{#if headerDark}}td{{/if}}"{{#if colors}} style="--acc:{{colors.acc}};--acc-d:{{colors.accD}};--acc-l:{{colors.accL}};--cream:{{colors.cream}};--dk:{{colors.accD}}{{#if colors.hi}};--hi:{{colors.hi}}{{/if}}"{{/if}}>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
 <symbol id="i-text" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
@@ -809,7 +936,7 @@ footer em{font-style:normal;color:rgba(255,255,255,.86)}
   </nav>
 </header>
 
-<main id="top">
+<main id="top"{{#if view.home}} class="hm"{{/if}}>
 {{#if view.home}}<section class="rh"{{#if images.hero.position}} style="--hp:{{images.hero.position}}"{{/if}}>
   <div class="wrap rh-g">
     <div class="rh-t">
@@ -821,7 +948,7 @@ footer em{font-style:normal;color:rgba(255,255,255,.86)}
 {{/if}}    </div>
     <div class="rh-p">
       <div class="gable"><img src="{{images.hero.file}}" alt="{{images.hero.alt}}" width="{{images.hero.width}}" height="{{images.hero.height}}" fetchpriority="high" decoding="async"></div>
-      <svg class="ridge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pn" d="M0 100 50 0l50 100"/><path class="hs" d="M0 100 50 4l50 96"/></svg>
+      <svg class="ridge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pn" d="M0 100 50 0l50 100"/><path class="hs" d="M0 100 50 4l50 96"/><path class="sl" d="M0 100 100 0"/></svg>
     </div>
   </div>
 </section>{{else}}<section class="rh in">
@@ -834,7 +961,7 @@ footer em{font-style:normal;color:rgba(255,255,255,.86)}
     </div>
     <div class="rh-p">
       <div class="gable"><img src="{{view.page.photo.file}}" alt="{{view.page.photo.alt}}" width="{{view.page.photo.width}}" height="{{view.page.photo.height}}" fetchpriority="high" decoding="async"></div>
-      <svg class="ridge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pn" d="M0 100 50 0l50 100"/><path class="hs" d="M0 100 50 4l50 96"/></svg>
+      <svg class="ridge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pn" d="M0 100 50 0l50 100"/><path class="hs" d="M0 100 50 4l50 96"/><path class="sl" d="M0 100 100 0"/></svg>
     </div>
   </div>
 </section>{{/if}}

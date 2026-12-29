@@ -135,7 +135,7 @@ By what they actually do (Google category first, then their site):
 | window cleaning, window washing, glass cleaning | `window-cleaning` | reads the same data as `pressure-washing`; the pressure-washing page in the look of the big window cleaning brands (sky blue, navy, pills); see `demo-templates/window-cleaning/README.md` |
 | landscaping, lawn care, hardscaping, landscape design | `landscaping` | as the template comes (gold, serif) |
 | tree service, tree removal, arborist, stump grinding | `landscaping` | tree-service setup below |
-| roofing contractor, roof repair, storm and hail restoration, exterior contractor | `landscaping` | `style: "direct"` like a tree service, but in their logo's colour (not green); a whole site with service and area pages; `logoWide: true` for a wide logo |
+| roofing contractor, roof repair, storm and hail restoration, exterior contractor | `roofing` | reads landscaping data plus its own fields: read `demo-templates/roofing/README.md` first. Their logo's two colours; licenses and certificates looked up and shown; the insurance section only when they say they do it; a whole site with service and area pages. Leave `look` out (the save hands out the next one) unless another roofer in the same town has it |
 | painters, painting contractors, interior/exterior/cabinet painting, drywall and paint | `painting` | reads the same data as `pressure-washing`; `colors.cta` is their one brand colour (the block in the headline, the buttons); set `items[].photo` on every service that has one (the panel beside the rows swaps to it); see `demo-templates/painting/README.md` |
 | **any other trade**: window tint and film, fencing, decks, concrete, handyman, plumbing, HVAC, electricians, flooring, junk removal, movers, pest control, pool service, cleaners of anything | `pressure-washing` | the general contractor layout, in their colours (below) |
 
@@ -191,6 +191,8 @@ node scripts/site-kit/example.mjs <slug> $W/example.json
 | `coreas-landscaping-services` | landscaping | |
 | `tree-top-techs` | landscaping | the tree-service setup, phone hero |
 | `domingo-tree-service` | landscaping | the tree-service setup as a whole site (`pages: true`), their logo's greens |
+| `7-oaks-roofing-new` | roofing | a roofer with a light-on-dark logo (`headerDark`, `logoWide`), certificates, the claim section |
+| `sublime-construction-new` | roofing | a roofer who also remodels, a logo that is only a mark |
 | `hawk-roofing-restorations` | landscaping | a roofer: direct style, navy, whole site with area pages |
 
 Their pictures are at `https://demo.morebookednow.com/<slug>/<file>` if
