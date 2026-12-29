@@ -22,7 +22,7 @@ export function resolveAssets(data) {
   for (const s of d.services?.items ?? []) if (s.photo) s.photo = full(base, s.photo);
   // the painting page's photo panel beside the service rows
   if (d.services?.panel?.file) d.services.panel.file = full(base, d.services.panel.file);
-  for (const k of ["why", "band"]) if (d[k]?.photo?.file) d[k].photo.file = full(base, d[k].photo.file);
+  for (const k of ["why", "band", "claim"]) if (d[k]?.photo?.file) d[k].photo.file = full(base, d[k].photo.file);
   for (const p of d.results?.photos ?? []) {
     p.before = full(base, p.before);
     p.after = full(base, p.after);

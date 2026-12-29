@@ -19,6 +19,8 @@ import { withView } from "@/scripts/site-pages.mjs";
  *                      data fields, so the same asset resolver serves both)
  *   landscaping        demo-templates/landscaping/template.html (photo-led and
  *                      upscale: gold on cream, serif headings; README beside it)
+ *   roofing            demo-templates/roofing/template.html (roofers: their photo in the
+ *                      shape of a house, a three-tap quote box; reads landscaping data)
  *   contractor         demo-templates/contractor/template.html (clean and
  *                      direct, Bert Roofing style, colours from the data)
  *   cleaning           demo-templates/cleaning/template.html (exterior cleaning:
@@ -31,7 +33,7 @@ import { withView } from "@/scripts/site-pages.mjs";
  *                      pressure-washing data)
  */
 
-export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "contractor", "cleaning", "painting", "window-cleaning"] as const;
+export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "roofing", "contractor", "cleaning", "painting", "window-cleaning"] as const;
 export type TemplateName = (typeof TEMPLATES)[number];
 
 export const isTemplate = (v: unknown): v is TemplateName => typeof v === "string" && (TEMPLATES as readonly string[]).includes(v);
@@ -62,6 +64,13 @@ const fastAssets = (data: Record<string, unknown>) => {
 export function renderSite(name: TemplateName, data: Record<string, unknown>, path = ""): string | null {
   const viewed = withView(resolveAssets(fastAssets(data)), path);
   if (!viewed) return null;
+  // a service's own page: the list under it is the other services, not this one again. Only the two
+  // templates whose footer does not list the services too.
+  const v = viewed as { view?: { others?: boolean; service?: { value?: string } }; services?: { items: { value?: string }[] } };
+  if ((name === "roofing" || name === "landscaping") && v.view?.others && v.services) {
+    const rest = v.services.items.filter((s) => s.value !== v.view?.service?.value);
+    if (rest.length) v.services = { ...v.services, items: rest };
+  }
   let html = render(templateHtml(name), viewed) as string;
   // The templates keep a preview out of Google; on its own domain the page is the customer's real
   // site and may be indexed (19 December 2026: tgpaint.com went live still carrying "noindex").
