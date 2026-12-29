@@ -55,7 +55,11 @@ Also optional, on any stored site of this template:
 - `hours` may be left out (hours not confirmed): the hours card, the open-now badge and the footer's hours column go with it.
 - `leadsTo[]`: email addresses the site's quote requests and chat leads go to, as well as the demo site's owner inbox (`OWNER_EMAIL`), through Resend (`RESEND_API_KEY`, `LEADS_FROM` on Vercel). Never shown on the page. Without it the quote form only says that this is a preview.
 
-## Their before and after photos, washed by a tap (`wash`, optional)
+## Their before and after photos, washed by a tap (`wash`)
+
+**Not on new sites by default: add it only when the owner asks for it on a site**
+(29 December 2026). It needs very clear, matching pairs, which few businesses
+have. The normal before/after block is `proof`.
 
 One big photo on the home page, after the services, half dirty and half clean.
 A tap washes it, a drag compares, the small pictures below change the surface,
