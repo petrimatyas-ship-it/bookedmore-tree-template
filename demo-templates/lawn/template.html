@@ -813,27 +813,20 @@ h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
 .creds .m{border-radius:50%}
 .srow .si,.srow .pl{border-radius:50%}
 
-/* the year: when each job is due */
-.yr{background:var(--dk);color:#fff;padding:58px 0 96px;position:relative}
-.yr h2{color:#fff}.yr .sh p{color:rgba(255,255,255,.78)}
+/* the season: what to ask for now. Before the grass grows it sells the spring, while it grows it sells the mowing */
+.yr{background:var(--dk);color:#fff;position:relative;overflow:hidden}
+.yr .t{padding:52px 0 28px;position:relative;z-index:1}
+.yr h2{color:#fff}.yr p{color:rgba(255,255,255,.84);margin-top:12px;font-size:1.06rem;max-width:44ch}
+.yr [hidden]{display:none}
+.yr .btns{margin-top:22px;display:flex;flex-wrap:nowrap;gap:10px}
+.yr .btns .btn{flex:1 1 0;padding-left:10px;padding-right:10px;white-space:nowrap}.yr .btns .btn-acc{flex-grow:1.7}
+.yr .btn-ghost{background:none;border-color:rgba(255,255,255,.45)}
+.yr figure{margin:0;position:relative;aspect-ratio:1/1}
+.yr figure img{width:100%;height:100%;object-fit:cover;display:block}
+.yr figure::before{content:"";position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(var(--dk),transparent)}
 .yr::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:#fff;-webkit-mask:var(--gr2) repeat-x 30% 100%/auto 100%;mask:var(--gr2) repeat-x 30% 100%/auto 100%}
-.cal{margin-top:26px;position:relative;--lb:0px}
-.cal .mo{display:grid;grid-template-columns:repeat(12,1fr);margin-left:var(--lb);list-style:none;text-align:center;align-items:end;font-weight:600;font-size:.8rem;line-height:1.2;color:rgba(255,255,255,.62)}
-.cal .mo li{margin:0;min-height:0;padding:7px 0;border-radius:7px 7px 0 0}.cal .mo .full{display:none}
-.cal .mo .now{background:rgba(255,255,255,.16);color:#fff}
-.cal .rw{list-style:none;position:relative}
-.cal .rw>li{border-top:1px solid rgba(255,255,255,.16)}
-.cal .rw button{width:100%;background:none;border:0;color:#fff;font:inherit;text-align:left;cursor:pointer;padding:12px 0 14px;display:grid;gap:9px;position:relative}
-.cal .rw b{font:800 1.12rem/1.2 var(--sf);font-stretch:112%;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.cal .rw b::after{content:"+";font:600 1.3rem/1 var(--bf);color:var(--hi)}
-.cal .rw .open b::after{content:"–"}
-.cal .tr{display:grid;grid-template-columns:repeat(12,1fr);height:22px;border-radius:6px;background:rgba(255,255,255,.09)}
-.cal .tr i{grid-row:1;border-radius:6px;background:repeating-linear-gradient(115deg,var(--g2) 0 14px,var(--g1) 14px 28px)}
-.cal .rw .tx{display:none;padding:0 0 16px;color:rgba(255,255,255,.84);max-width:60ch}
-.cal .rw .open .tx{display:block}
-.cal .tx a{display:inline-flex;margin-top:8px;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--hi)}
-.cal .nl{position:absolute;top:32px;bottom:0;width:2px;background:var(--hi);opacity:.8;pointer-events:none;z-index:1;display:none}
-@media(min-width:900px){.yr{padding:88px 0 132px}.cal{--lb:250px;margin-top:38px}.cal .mo{font-size:.94rem}.cal .mo .full{display:inline}.cal .mo .ab{display:none}.cal .rw button{grid-template-columns:var(--lb) 1fr;gap:0;align-items:center;padding:20px 0}.cal .rw b{font-size:1.32rem;justify-content:flex-start;padding-right:24px}.cal .rw b::after{order:-1;width:18px}.cal .tr{height:32px}.cal .rw .tx{padding:0 0 22px calc(var(--lb))}}
+@media(min-width:760px){.yr .t{padding:96px 0 128px;width:44%}.yr .btns .btn{flex:0 0 auto;padding-left:24px;padding-right:24px}
+.yr figure{position:absolute;top:0;right:0;bottom:0;width:50%;aspect-ratio:auto}.yr figure::before{inset:0 auto 0 0;width:30%;height:auto;background:linear-gradient(90deg,var(--dk),transparent)}}
 
 /* what is under the lawn */
 .mat .cutb{border-radius:0}
@@ -885,7 +878,7 @@ h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
 .cdn .dots i.on{background:var(--acc);transform:scale(1.3)}
 }
 
-/* home order: their lawns come early, the year and the soil after the services */
+/* home order: their lawns come early, the season and the soil after the services */
 .hm{display:flex;flex-direction:column}
 .hm>*{order:9}.hm>.rh{order:0}.hm>.qx{order:1}.hm>.creds{order:2}.hm>#services{order:3}.hm>.yr{order:4}.hm>#work{order:5}.hm>.mat{order:6}.hm>#how{order:7}.hm>#reviews{order:8}
 .hm>.yr~.sec{padding-top:52px}
@@ -1078,15 +1071,15 @@ h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
   </div>
 </section>{{/if}}
 
-{{#if view.how}}{{#if year}}<section class="yr" id="year">
-  <div class="wrap">
-    <div class="sh"><h2>{{year.h2}}</h2><p>{{year.intro}}</p></div>
-    <div class="cal" id="cal">
-      <ol class="mo" aria-hidden="true"><li><span class="ab">J</span><span class="full">Jan</span></li><li><span class="ab">F</span><span class="full">Feb</span></li><li><span class="ab">M</span><span class="full">Mar</span></li><li><span class="ab">A</span><span class="full">Apr</span></li><li><span class="ab">M</span><span class="full">May</span></li><li><span class="ab">J</span><span class="full">Jun</span></li><li><span class="ab">J</span><span class="full">Jul</span></li><li><span class="ab">A</span><span class="full">Aug</span></li><li><span class="ab">S</span><span class="full">Sep</span></li><li><span class="ab">O</span><span class="full">Oct</span></li><li><span class="ab">N</span><span class="full">Nov</span></li><li><span class="ab">D</span><span class="full">Dec</span></li></ol>
-      <ul class="rw">{{#each year.rows}}<li><button type="button" aria-expanded="false" aria-label="{{title}}: {{when}}"><b><span>{{title}}</span></b><span class="tr">{{#each spans}}<i style="grid-column:{{cols}}"></i>{{/each}}</span></button><div class="tx"><p>{{text}}</p><a {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{page}}" data-svc="1"{{/if}}>{{link}}</a></div></li>{{/each}}</ul>
-    </div>
-  </div>
-</section>{{/if}}{{/if}}
+{{#if view.home}}{{#if season}}<section class="yr" id="season" data-from="{{season.from}}" data-to="{{season.to}}">
+  <div class="wrap"><div class="t">
+    <div class="off"><h2>{{season.off.h2}}</h2><p>{{season.off.text}}</p></div>
+    <div class="on" hidden><h2>{{season.on.h2}}</h2><p>{{season.on.text}}</p></div>
+    <div class="btns"><a class="btn btn-acc" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Get a free estimate{{/if}}</a><a class="btn btn-ghost" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Call us</a></div>
+  </div></div>
+  <figure><img src="{{season.photo.file}}" alt="{{season.photo.alt}}" width="1200" height="900" loading="lazy" decoding="async"{{#if season.photo.position}} style="object-position:{{season.photo.position}}"{{/if}}></figure>
+</section>
+<script>{const s=document.getElementById('season'),m=new Date().getMonth()+1,on=m>=+s.dataset.from&&m<=+s.dataset.to;s.querySelector('.on').hidden=!on;s.querySelector('.off').hidden=on}</script>{{/if}}{{/if}}
 <!-- home: their photos -->
 {{#if view.home}}{{#if view.work}}{{#if gallery}}<section class="sec" id="work">
   <div class="wrap">
@@ -1324,9 +1317,6 @@ function qopen(focus){const f=document.getElementById('qform');if(!f)return;f.hi
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#quote"]');if(a)qopen(false)});
 function pick(v){qopen(false);const c=document.getElementById('pk-'+v);if(c){c.checked=true;if(c.type==='radio')step(1)}const s=document.getElementById('q1s');if(s)s.value=v}
 {const hb=document.querySelector('.rh .btns');if(hb&&'IntersectionObserver'in window)new IntersectionObserver(e=>document.body.classList.toggle('hb',e[0].isIntersecting)).observe(hb)}
-/* the year: a tap on a job says why then; this month is marked */
-{const c=document.getElementById('cal');if(c){const n=new Date().getMonth(),m=c.querySelectorAll('.mo li')[n];m.classList.add('now');
-  c.querySelectorAll('.rw button').forEach(b=>b.addEventListener('click',()=>{const o=!b.parentNode.classList.contains('open');c.querySelectorAll('.rw li').forEach(l=>{l.classList.remove('open');l.firstElementChild.setAttribute('aria-expanded',false)});b.parentNode.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}))}}
 /* the lawn cut open: a tap on a part, its number or its name brings it closer and opens its bubble */
 {const m=document.getElementById('materials'),box=document.getElementById('cutb');if(m&&box){m.classList.add('js');const svg=box.querySelector('.cut'),pop=document.getElementById('pop'),all=[...m.querySelectorAll('[data-l]')];let cur='';
   const show=n=>{cur=n;all.forEach(e=>{const on=e.dataset.l===n;e.classList.toggle('me',on);if(e.tagName==='LI')e.firstElementChild.setAttribute('aria-expanded',on)});
