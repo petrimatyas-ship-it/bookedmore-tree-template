@@ -25,7 +25,7 @@ a roofer on that template can switch: drop `style`, keep the rest, and add:
 - `quote.ask` (the box's question), `quote.zip` (an example ZIP), `quote.top.photos` (what photos to add)
 - `services.rows: true`
 - `claim { h2, text, items[{ title, text }], cta, pick?, finance?, photo? { file, alt, width, height, caption? } }` (optional): only for roofers who say they help with insurance claims; `pick` is the service it chooses in the quote box; `finance` one line, only when they offer financing
-- `steps.items[].art`: `call`, `inspect`, `claim` or `roof`, the drawing on that step
+- `steps.items[].art`: `call`, `inspect`, `claim`, `plan` (scheduling) or `roof`, the drawing on that step
 - `creds[{ icon or file, title, text, href?, link? }]` (up to three or four): their licenses and certificates, under the quote box and on the about page. Look for them on every roofer: the maker's own contractor list (GAF, Owens Corning, CertainTeed), the state's license or registration number, BBB accreditation, insurance. Only what a source confirms, linked to that source when there is a page. Use the state's own word (Oklahoma and Texas do not license roofers; Oklahoma registers them). `file` is their own badge picture, never a logo taken from elsewhere. The strongest one also goes in `hero.trust`
 - `license` (optional): "Oklahoma roofing registration #80006953", in the footer's bottom bar
 
