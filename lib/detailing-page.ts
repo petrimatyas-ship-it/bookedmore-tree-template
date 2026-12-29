@@ -77,6 +77,9 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
     html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, (block) =>
       block.replace(/https:\/\/demo\.morebookednow\.com\/[a-z0-9-]+/g, ownUrl)
     );
+    // the "unlocks when your site goes live" box is for previews: on the real site nothing opens it, so its
+    // words go too (an empty box stays for the page's script)
+    html = html.replace(/<div class="lock" id="lock"[\s\S]*?<\/div>\s*<\/div>\s*(?=\n)/, '<div id="lock" hidden></div>');
     html = withPageSeo(html, viewed, ownUrl, path.replace(/^\/+|\/+$/g, ""));
   }
   // A preview asks for a thumbs up or down (lib/thumbs-bar.ts); a site on its own domain does not.
