@@ -55,15 +55,15 @@ Also optional, on any stored site of this template:
 - `hours` may be left out (hours not confirmed): the hours card, the open-now badge and the footer's hours column go with it.
 - `leadsTo[]`: email addresses the site's quote requests and chat leads go to, as well as the demo site's owner inbox (`OWNER_EMAIL`), through Resend (`RESEND_API_KEY`, `LEADS_FROM` on Vercel). Never shown on the page. Without it the quote form only says that this is a preview.
 
-## The washable house (`scene`, optional)
+## Their before and after photos, washed by a tap (`wash`, optional)
 
-A drawn house on the home page, after the services, that needs washing. Tap a
-part, its number or its name: it comes closer, the water goes over it, the dirt
-comes off and a bubble says how it is done, with a link to that service's page
-(locked on a preview). "Wash it all" does the whole house.
+One big photo on the home page, after the services, half dirty and half clean.
+A tap washes it, a drag compares, the small pictures below change the surface,
+and a bubble says how it is done, with a link to that service's page (locked on
+a preview). It takes the place of `proof` on the home page.
 
-`scene { eyebrow?, h2a, h2b, intro?, alt, parts[{ part, title, text, service, page, link }] }`
+`wash { eyebrow?, h2a, h2b, intro?, first { before, after, alt }, items[{ title, text, before, after, thumb, alt, service, page, link }], more? { href, label } }`
 
-- `part`: `roof`, `gutters`, `house`, `entry`, `driveway` or `fence`. Give only the ones they really wash: the others are drawn clean and cannot be tapped
-- `text`: one or two plain sentences on how they do it, from their own services (soft wash on a roof, never high pressure)
-- `service`: the service page it opens; `page`: that service's title, named in the locked message
+- Only the business's own photos, and only pairs of the same spot that line up when one is laid over the other (square, 1000px, both cropped to what the two share). A pair that does not line up looks fake: leave it out. Three to six is right; fewer than three, use `proof`
+- `thumb`: 260px, left half after, right half before
+- `first`: the pair that shows first, the one with the clearest change; it is also the first item
