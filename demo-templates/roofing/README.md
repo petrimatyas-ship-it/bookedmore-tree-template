@@ -6,8 +6,8 @@ Slab headings (Zilla Slab), plain text (Public Sans), left aligned.
 
 Top to bottom: a slim storm strip; a white header that stays; the hero (on a
 laptop their photo is cut to the shape of a house and stands on the quote box,
-on a phone the photo comes first, edge to edge under the same roofline, with
-both buttons side by side so they fit the first screen); the quote box in three taps (what the roof needs, the ZIP, who to
+on a phone the photo comes first, edge to edge, and the text rises under it as
+a roof, with both buttons side by side so they fit the first screen); the quote box in three taps (what the roof needs, the ZIP, who to
 call); their licenses and certificates; services
 as rows that open; "Hail or wind damage? We handle the claim"; their photos;
 four steps with line drawings; about; Google reviews; why them, as a list
@@ -20,7 +20,7 @@ a roofer on that template can switch: drop `style`, keep the rest, and add:
 - `colors.accD`: the dark colour (white text sits on it). `colors.hi`: the bright one, dark enough text on it to read (their logo's gold, orange, yellow)
 - the logo: never their picture with its own box of colour round it. Cut the artwork off its flat background (transparent), trim it, and set it wide: mark on the left, their own lettering on the right (`images.heroLogo` + `logoWide: true`, about 4:1, 240px high). `headerDark: true` when the artwork is light or gold and made for a dark background: the header turns the dark colour. Without lettering of their own, the trimmed mark alone and `name` + `tagline` beside it. Look on their own site for the full logo first, and compare it with their sign or truck in the photos: a profile picture is often cropped (half a window, a missing edge); redraw what is missing to match. `icons` get the trimmed mark, filling the square
 - `alert { text, cta? }` (optional): the storm strip, one line at 360px (up to about 36 characters); only what they really offer (24/7 tarping, emergency repairs)
-- `images.hero`: a finished roof against the sky, landscape, the house in the middle and the whole roof in the upper half: the top corners are trimmed by the roofline, so there must be only sky there, never a person or the roof itself. `position` moves it. `images.heroMobile` is not used
+- `images.hero`: a finished roof against the sky, landscape, the house in the middle and the whole roof in the upper half: the top corners are trimmed by the gable on a laptop (only sky there), the bottom middle by the roof peak on a phone (lawn, driveway or wall there, never the roof or a person). `position` moves it. `images.heroMobile` is not used
 - `hero.cta` ("Get a free inspection"), used on every quote button; `hero.trust[{ icon, text }]` (up to three short facts: certified, rating, family-owned)
 - `quote.ask` (the box's question), `quote.zip` (an example ZIP), `quote.top.photos` (what photos to add)
 - `services.rows: true`
