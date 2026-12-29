@@ -843,6 +843,26 @@ h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
 .rv{background:var(--paper);border:0}
 .band::after{background:linear-gradient(90deg,color-mix(in srgb,var(--dk) 92%,transparent),color-mix(in srgb,var(--dk) 30%,transparent))}
 
+/* the steps with their own photos, the number on the picture */
+.steps4.pics li{border:0;box-shadow:0 0 0 1px var(--line);grid-template-columns:42% 1fr;min-height:148px}
+.steps4.pics .sp{position:relative;overflow:hidden}
+.steps4.pics .sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.steps4.pics .sp::before{content:"";position:absolute;inset:40% 0 0;z-index:1;background:linear-gradient(180deg,transparent,rgba(8,16,10,.62))}
+.steps4.pics .sp::after{content:counter(st);position:absolute;z-index:2;left:13px;bottom:7px;font:800 3.1rem/1 var(--sf);font-stretch:120%;letter-spacing:-.04em;color:#fff}
+.steps4.pics h3::before{content:none}
+.steps4.pics .t{align-self:center}
+@media(min-width:1080px){.steps4.pics li{grid-template-columns:1fr}.steps4.pics .sp{aspect-ratio:4/3}.steps4.pics .sp::after{font-size:4.4rem;left:18px;bottom:12px}.steps4.pics .t{align-self:start}}
+
+/* services as big photo cards to swipe (services.rows left out) */
+.svc{border-radius:16px;min-height:430px;padding:20px 18px}
+.svc h3{font-size:1.5rem}
+.svc p{font-size:1rem;line-height:1.45}
+.svc .btns{flex-wrap:nowrap}.svc .btns .btn{flex:1 1 auto;padding:8px 12px;font-size:.92rem;white-space:nowrap}
+.svc .btn-white{background:rgba(255,255,255,.94);color:var(--dk)}
+.svcs{scrollbar-width:none}.svcs::-webkit-scrollbar{display:none}
+@media(max-width:699px){.svcs:not(.grid){grid-auto-columns:82%;margin-right:-20px;padding-right:20px;scroll-padding-right:20px}}
+@media(min-width:1000px){.svcs{grid-auto-columns:minmax(270px,1fr);gap:18px}.svc{min-height:470px}}
+
 /* home order: their lawns come early, the year and the soil after the services */
 .hm{display:flex;flex-direction:column}
 .hm>*{order:9}.hm>.rh{order:0}.hm>.qx{order:1}.hm>.creds{order:2}.hm>#services{order:3}.hm>.yr{order:4}.hm>#work{order:5}.hm>.mat{order:6}.hm>#how{order:7}.hm>#reviews{order:8}
@@ -1027,7 +1047,7 @@ h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
 {{else}}        <i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>
 {{/if}}        <h3>{{title}}</h3>
         <p>{{text}}</p>
-        <div class="btns"><a class="btn btn-acc" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a><a class="btn btn-white" href="{{view.q}}" onclick="pick('{{value}}')">{{#if hero.cta}}{{hero.cta}}{{else}}Free estimate{{/if}}</a></div>
+        <div class="btns"><a class="btn btn-acc" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a><a class="btn btn-white" href="{{view.q}}" onclick="pick('{{value}}')">Free estimate</a></div>
       </article>
 {{/each}}    </div>
     {{#if view.grid}}{{else}}<p class="swipe" aria-hidden="true">Swipe for more services →</p>{{/if}}
@@ -1071,8 +1091,8 @@ h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
 {{#if view.how}}<section class="sec" id="how">
   <div class="wrap">
     <div class="sh"><h2>{{steps.h2}}</h2><p>{{steps.intro}}</p></div>
-    <ol class="steps4">
-{{#each steps.items}}      <li>{{#if art}}<div class="art"><svg class="a" viewBox="0 0 200 140" aria-hidden="true" focusable="false"><use href="#art-{{art}}"/></svg></div>{{/if}}<div class="t"><h3>{{title}}</h3><p>{{text}}</p></div></li>
+    <ol class="steps4{{#if steps.pics}} pics{{/if}}">
+{{#each steps.items}}      <li>{{#if photo}}<div class="sp"><img src="{{photo.file}}" alt="{{photo.alt}}" width="600" height="450" loading="lazy" decoding="async"></div>{{else}}{{#if art}}<div class="art"><svg class="a" viewBox="0 0 200 140" aria-hidden="true" focusable="false"><use href="#art-{{art}}"/></svg></div>{{/if}}{{/if}}<div class="t"><h3>{{title}}</h3><p>{{text}}</p></div></li>
 {{/each}}    </ol>
   </div>
 </section>{{/if}}
