@@ -606,6 +606,12 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 .tv.fx{padding:0}.fx .eb{position:absolute;left:16px;bottom:16px;margin:0;font-size:1rem;transform:rotate(-2deg)}
 .tx3 h3{display:flex;align-items:center;gap:11px;margin-top:16px;font-size:1.55rem}.tx3 h3 b{flex:none;width:36px;height:36px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:1.15rem;letter-spacing:0}.tx3 li p{color:var(--soft);margin-top:7px}.tx3 .acts{margin-top:30px}
 /* the tool wall */
+/* the break after the work: a board across the page with a saw in it, the words burned in */
+.brk{position:relative;overflow-x:clip;isolation:isolate}.sawbx{position:relative;z-index:0;height:112px}.sawim{position:absolute;width:min(104vw,470px);max-width:none;height:auto;right:-10px;bottom:-26px;transform:rotate(-22deg);transform-origin:50% 50%;filter:drop-shadow(0 6px 6px rgba(30,20,8,.28))}
+.brd{position:relative;z-index:1;background:#c99a5b url(/f/handyman-kit/w1080/board.webp) 30% 50%/auto 150%;box-shadow:inset 0 -16px 22px -12px rgba(66,34,6,.6)}.brd::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;background:linear-gradient(#f3dcb2,#dcb677);box-shadow:0 2px 3px rgba(74,40,8,.5)}
+.brd .wrap{padding-top:58px;padding-bottom:52px}.brd h2{white-space:nowrap;font-size:min(12.1vw,5.4rem);line-height:.92;color:#2a1405;opacity:.9;mix-blend-mode:multiply;text-shadow:0 0 5px rgba(90,42,6,.65),0 0 1px #2a1405}.brd h2 span{display:block}.brd .btn{margin-top:26px;background:#1b1917;color:#fff}
+.brk.cutting .sawim{animation:sawing .52s ease-in-out 5 alternate}@keyframes sawing{to{transform:rotate(-22deg) translateX(-30px)}}
+@media(min-width:760px){.sawbx{height:170px}.sawim{width:min(66vw,880px);right:max(2vw,50vw - 690px);bottom:-34px;transform:rotate(-17deg)}@keyframes sawing{to{transform:rotate(-17deg) translateX(-60px)}}.brd{background-size:cover}.brd .wrap{display:flex;align-items:center;justify-content:space-between;gap:40px;padding-top:74px;padding-bottom:70px}.brd h2{font-size:min(8vw,7rem)}.brd .btn{margin:0;min-height:64px;padding:0 34px;font-size:1.25rem}}@media(prefers-reduced-motion:reduce){.brk.cutting .sawim{animation:none}}
 .tw{position:relative;background:#1b1917;color:#fff;overflow:hidden;isolation:isolate}.twp{position:relative;isolation:isolate}.twp img{display:block;width:100%;height:auto;aspect-ratio:1024/1180;object-fit:cover;object-position:50% 0}
 .twp i{position:absolute;inset:0;background:var(--red);mix-blend-mode:multiply;-webkit-mask:url(/f/handyman-kit/w1080/tools-a.webp) 50% 0/100% auto no-repeat;mask:url(/f/handyman-kit/w1080/tools-a.webp) 50% 0/100% auto no-repeat}.twp::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:26%;background:linear-gradient(#1b191700,#1b1917)}
 .tw .wrap{padding-bottom:58px}.tw h2{text-wrap:balance;color:#fff;font-size:min(14.4vw,6.2rem);line-height:.94}.tw p{margin-top:14px;font-size:1.1rem;color:#dcd8d3;max-width:30em}.tw .btns{display:flex;flex-wrap:wrap;gap:11px;margin-top:22px}
@@ -783,6 +789,10 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 </section>
 {{/if}}{{/if}}{{/if}}{{/if}}
 
+{{#if view.home}}<section class="brk" id="cut">
+  <div class="sawbx"><img class="sawim" src="/f/handyman-kit/w1080/saw.webp" alt="" width="1486" height="354" loading="lazy" decoding="async"></div>
+  <div class="brd"><div class="wrap"><h2>{{cut.a}} <span>{{cut.b}}</span></h2><a class="btn" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a></div></div>
+</section>{{/if}}
 {{#if view.how}}<section class="sec tx3" id="how">
   <div class="wrap">
     <div class="sh"><span class="eb">{{steps.eyebrow}}</span><h2>{{steps.h2a}} <span class="a">{{steps.h2b}}</span></h2></div>
@@ -1295,6 +1305,7 @@ document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()
 })();
 </script>
 <script>/* review mode: ?review=<key> (see public/review.js) */(function(){try{var k=new URLSearchParams(location.search).get("review");if(k)localStorage.setItem("mbn-review",k);if(k||localStorage.getItem("mbn-review")){var s=document.createElement("script");s.src="/review.js";s.defer=true;document.head.appendChild(s)}}catch(e){}})()</script>
-<script>/* review mode: ?review=<key> (see public/review.js) */(function(){try{var k=new URLSearchParams(location.search).get("review");if(k)localStorage.setItem("mbn-review",k);if(k||localStorage.getItem("mbn-review")){var s=document.createElement("script");s.src="/review.js";s.defer=true;document.head.appendChild(s)}}catch(e){}})()</script>
+<script>/* review mode: ?review=<key> (see public/review.js) */(function(){try{var k=new URLSearchParams(location.search).get("review");if(k)localStorage.setItem("mbn-review",k);if(k||localStorage.getItem("mbn-review")){var s=document.createElement("script");s.src="/review.js";s.defer=true;document.head.appendChild(s)}}catch(e){}})();{const c=document.getElementById('cut');if(c&&'IntersectionObserver' in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){c.classList.add('cutting');o.disconnect()}},{threshold:.55});o.observe(c)}}
+</script>
 </body>
 </html>
