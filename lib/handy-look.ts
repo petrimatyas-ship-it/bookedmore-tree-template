@@ -38,7 +38,7 @@ function roomsOf(data: Record<string, unknown>) {
   const list: Room[] = given ?? services.map((s) => {
     const room = GUESS.find(([re, key]) => re.test(s.title) && !used.has(key))?.[1];
     if (room) used.add(room);
-    return { room, title: s.title, text: s.tag || s.text, service: s.value, photo: s.photo, position: s.position, points: s.points };
+    return { room, title: s.short || s.title, text: s.tag || s.text, service: s.value, photo: s.photo, position: s.position, points: s.points };
   });
   return list.map((r) => {
     const spot = r.room ? SPOTS[r.room] : undefined;
