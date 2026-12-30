@@ -1,26 +1,32 @@
 # Fresh wash: pressure washing, bright
 
-Blue sky, white, straight corners (the owner: "less roundy"), and real soap foam under the two dark parts. The owner picked this direction on
-30 December 2026 out of three. Reads the photo page's data (`demo-templates/handyman-photos/README.md`), so
-`gallery`, `services`, `steps`, `reviews`, `area`, `faq` and `quote` are the same. `515-surface-co-new` is the example.
+Blue sky, white, straight corners (the owner: "less roundy"), and real soap foam under the two dark parts. Every new
+pressure washing company gets this page (since 30 December 2026). `515-surface-co-new` is the example: copy its data
+(`GET /api/sites?slug=515-surface-co-new&data=1`) and replace every value. The fields are those of the photo page
+(`demo-templates/handyman-photos/README.md`) and `pressure-washing`, with what is below.
+
+**Photos decide this page.** Look at every photo on their website, Google (`gather.mts`) and Facebook before you place
+one, and use each once. Real photos of theirs everywhere; the owner does not want made pictures where a customer would
+take them for their work.
 
 From top to bottom:
 
-1. **The hero**: words on empty sky, a wall half washed under them (white where it is clean, green where it is
-   not), and the two buttons and the stars on the lower end of the photo, never on white under it. No foam, no haze.
-   **Their own photo first**, a normal one of a clean house they washed: `images.heroMobile` (upright, calm sky at the
-   top for the words, lawn or ground in the lowest quarter where the buttons lie) and `images.hero` (at least 1900 wide,
-   the house on the right, sky or a plain blue it runs into on the left; give it as `/f/<slug>/<file>`, because `/w1080/`
-   makes it soft on a laptop). Ask Google for the full size (`=s0` at the end of the photo's address). Not a before and
-   after here: the owner asked "why didnt u use a normal pic for hero?"; that one belongs in the about part. `hero.pair`
-   (as `intro.pair`) puts one on the hero only when asked. The made picture is only for companies with nothing good:
-   the man on it is not them, and the owner asked "is that a real picture of him?". The shared picture is used unless `images.hero` and `images.heroMobile` are given; give them only for a really good bright
-   photo of theirs with calm sky or wall at the top. `hero.h1a` and `hero.h1b` are two short lines (`h1b` up to 15
-   letters, so it stays on one line on a phone). `hero.lead` is one plain sentence with what they wash
-   ("We wash houses, concrete, gutters and decks."), never the price.
-2. **Services** as their photos. A photo opens what it is: `text`, `points`, `said` (a customer's words about that
-   service), "Get a price". `short` is the name on the photo (one or two words). Each needs a `photo` and
-   `photoAlt`. "Something else?" comes by itself.
+1. **The hero**: words on calm sky, a normal photo of a clean house they washed, and the two buttons and the stars on the
+   lower end of the photo, never on white under it.
+   - `images.heroMobile` (about 1080 x 1500): sky in the top third for the words, the house in the middle, lawn or
+     ground in the lowest quarter for the buttons.
+   - `images.hero` (at least 1900 wide): the house on the right, sky or a plain blue the photo runs into on the left.
+     Give it as `/f/<slug>/<file>`, because `/w1080/` makes it soft on a laptop.
+   - Ask Google for the full size (`=s0` at the end of the photo's address).
+   - No before and after here (the owner: "why didnt u use a normal pic for hero?"). `hero.pair` exists, only when asked.
+   - Nothing good? Leave both out and the page shows a made picture of a wall being washed. Say so in the warnings: the
+     man on it is not them.
+   - `hero.h1a` and `hero.h1b` are two short lines, `h1b` up to 15 letters. `hero.lead` is one plain sentence with what
+     they wash ("We wash houses, concrete, gutters and decks."), never the price.
+2. **Services** as cards (the owner: the ones on Caban's page): `photo` (about 800 x 500, `photoAlt`, `position`) on top
+   with the `icon` on its edge, `title`, `text` in one sentence, up to three `points`, "Get a free estimate" and "Learn
+   more". One row to swipe on phones, three across on a laptop. Without a photo of theirs only the icon stands there.
+   `short` is the name in the form. A blue "Something else?" fills the row when it would end one short.
 3. **Their work** (`gallery`), the same as on the other sites: `h2a` "Proud of", `h2b` "our work.", `intro`, and
    `photos[{file, caption, alt, width, height, position}]`, the first one big: five or nine come out even. Clean results,
    none that is in the steps, the about part or on a service already.
