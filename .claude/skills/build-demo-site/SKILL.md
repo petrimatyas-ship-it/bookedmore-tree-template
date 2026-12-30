@@ -351,8 +351,8 @@ found, and their Google thumbnail is not one either: draw a real one, the
 kind an owner says "wow" to. `node scripts/site-kit/draw.mjs logo.png
 "<brief>" logo` (the demo site draws it on a transparent background). The
 brief: "a wide horizontal logo for '<NAME>', a <trade> company in <town>:
-on the left <a bold emblem of the trade: a drop and a flame in a shield
-for restoration, a house and roller for painting, a tree in a circle…>,
+on the left <a bold free-standing emblem of the trade: a drop and a flame
+for restoration, a house and roller for painting, a tree…>,
 on the right the name <NAME> in strong condensed sans-serif capitals with
 the small words <WHAT THEY DO> underneath; <their two colours as hex>
 only, with white accents". Read the png: the name must be spelled right
@@ -360,7 +360,11 @@ and the mark must fit the trade; else draw again with a tighter brief, at
 most three tries. Then trim it, `logo.png` 1060×300 (fit contain,
 transparent), set `images.heroLogo` to it with `logoWide: true`, and cut
 the emblem alone for `icon.png` (512, transparent) and `icon-96.webp`
-(white background). Say in the warnings that the logo is drawn, so the
+(white background). **Never put a logo in a square or a circle** (a tile, an
+app icon, a round badge): the owner finds it unprofessional. The mark stands
+free on the header, dark on a white one, with the name beside it as part of
+the logo. A real logo that only exists white on dark is recoloured dark for
+the white header; one of thin lines is redrawn solid. Say in the warnings that the logo is drawn, so the
 owner can ask for the real one.
 
 Look at the contact sheets (Read the jpg) and at the full photos you

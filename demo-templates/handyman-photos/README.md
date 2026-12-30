@@ -45,5 +45,6 @@ The picked photos reach the owner in the lead's notes ("Like your photos: Steps 
 - `colors.cta` is the loud colour; black or white on it, and whether it can be text on white, is worked
   out in `lib/handy-photos.ts`.
 - A logo of thin lines turns to scribble in the header: redraw it solid (`draw.mjs … logo`), same subject,
-  and look at it at 40px.
+  and look at it at 40px. Never in a square or a circle: the mark stands free with the name in capitals beside
+  it, one picture, `logoWide: true`.
 - No prices, years or licences that nobody published.
