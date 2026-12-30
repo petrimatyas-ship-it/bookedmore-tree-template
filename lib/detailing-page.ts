@@ -8,6 +8,7 @@ import { withView } from "@/scripts/site-pages.mjs";
 import { lookFields } from "@/lib/roof-looks";
 import { paintFields } from "@/lib/paint-look";
 import { handyFields } from "@/lib/handy-look";
+import { freshFields } from "@/lib/fresh-look";
 import { photoFields } from "@/lib/handy-photos";
 
 /**
@@ -33,6 +34,8 @@ import { photoFields } from "@/lib/handy-photos";
  *                      navy and aqua, Sora headings; reads pressure-washing data)
  *   handyman-photos    demo-templates/handyman-photos/template.html (handymen with good photos: their
  *                      jobs are the menu, a tapped one goes into the form)
+ *   fresh-wash         demo-templates/fresh-wash/template.html (pressure washing, bright: sky, soap foam,
+ *                      a pressure gauge to tap; reads the handyman-photos data)
  *   handyman           demo-templates/handyman/template.html (handymen: a house with its
  *                      front wall off, tap a room; reads pressure-washing data and `rooms`)
  *   painting           demo-templates/painting/template.html (painters: a soft
@@ -43,7 +46,7 @@ import { photoFields } from "@/lib/handy-photos";
  *                      pressure-washing data)
  */
 
-export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "lawn", "roofing", "contractor", "cleaning", "painting", "handyman", "handyman-photos", "window-cleaning"] as const;
+export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "lawn", "roofing", "contractor", "cleaning", "painting", "handyman", "handyman-photos", "fresh-wash", "window-cleaning"] as const;
 export type TemplateName = (typeof TEMPLATES)[number];
 
 export const isTemplate = (v: unknown): v is TemplateName => typeof v === "string" && (TEMPLATES as readonly string[]).includes(v);
@@ -85,7 +88,8 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
   // the painting page's second look (demo-templates/painting/README.md, "The brush look")
   if (name === "painting") Object.assign(viewed, paintFields(data));
   if (name === "handyman") Object.assign(viewed, handyFields(viewed as Record<string, unknown>));
-  if (name === "handyman-photos") Object.assign(viewed, photoFields(viewed as Record<string, unknown>));
+  if (name === "handyman-photos" || name === "fresh-wash") Object.assign(viewed, photoFields(viewed as Record<string, unknown>));
+  if (name === "fresh-wash") Object.assign(viewed, freshFields(viewed as Record<string, unknown>));
   let html = render(templateHtml(name), viewed) as string;
   // The templates keep a preview out of Google; on its own domain the page is the customer's real
   // site and may be indexed (19 December 2026: tgpaint.com went live still carrying "noindex").
