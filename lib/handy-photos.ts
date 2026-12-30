@@ -5,7 +5,7 @@
  * readable on whatever colour the business has.
  */
 type Job = { id?: string; title: string; text?: string; service: string; photo: string; alt: string; width: string; height: string; tag?: string; ratio?: string; hidden?: boolean };
-type Service = { value: string; title: string; short?: string; tool?: string; text?: string; line?: string; group?: string; belt?: boolean };
+type Service = { value: string; title: string; short?: string; tool?: string; text?: string; points?: string[]; asks?: string[]; group?: string; belt?: boolean };
 
 /** the tools in the leather roll (`handyman-kit/belt-<tool>.webp`, 900 high): width, and the words of a service it belongs to */
 const TOOLS: Record<string, [number, RegExp]> = {
@@ -46,9 +46,9 @@ export function photoFields(data: Record<string, unknown>): Record<string, unkno
     const tool = s.tool && TOOLS[s.tool] ? s.tool : ([...free].find((t) => t !== "hammer" && TOOLS[t][1].test(words)) ?? (free.has("hammer") ? "hammer" : [...free][0]) ?? "hammer");
     free.delete(tool);
     const w = TOOLS[tool][0];
-    return { ...s, short: s.short ?? s.title, line: s.line ?? s.text ?? "", tool, tw: String(w), r: (w / 900).toFixed(3), tilt: String(TILT[i]), i: String(i), sel: "false" };
+    return { ...s, short: s.short ?? s.title, asks: (s.asks ?? s.points ?? []).slice(0, 3), tool, tw: String(w), r: (w / 900).toFixed(3), tilt: String(TILT[i]), i: String(i), sel: String(i === 0) };
   });
-  out.belt = { title: "We bring the tools.", hint: "Try it out", ...(data.belt as object), items: belt, count: String(belt.length || 1) };
+  out.belt = { title: "We bring the tools.", hint: "Tap a tool", ...(data.belt as object), items: belt, count: String(belt.length || 1) };
   // the rows, under the headings they were given ("Inside", "Outside"); one list without a heading when none is
   const groups = [...new Set(services.map((s) => s.group ?? ""))].map((g) => ({ gt: g, items: services.filter((s) => (s.group ?? "") === g) }));
   out.services = { ...(data.services as object), groups };

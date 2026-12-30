@@ -549,6 +549,9 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 .rc.on{opacity:1;visibility:visible;transform:none;transition-delay:.18s,.18s,0s}.rc h3{font-size:1.75rem;padding-right:44px}.rc p{margin:7px 0 15px;font-size:1.02rem;line-height:1.45}
 @media(max-width:600px){.rc.up{bottom:auto;top:14px}}
 .rc .acts{display:flex;align-items:center;gap:20px}.rx,.ex{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:9px;background:var(--bg2);color:var(--ink);display:grid;place-items:center;cursor:pointer}.rx .ic,.ex .ic{width:21px;height:21px}
+/* a tapped room is broken first and then put right, piece by piece */
+.bk{position:absolute;pointer-events:none}.oh-s .bk img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .22s}.oh-s .bk.on img{opacity:1}.oh-s .bk.on img.back{opacity:0;transition:opacity .42s ease-in-out}
+.fxs{display:inline-grid;margin-bottom:7px;font-weight:700;font-size:.92rem;line-height:1}.fxs[hidden]{display:none}.fxs b{grid-area:1/1;justify-self:start;display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:6px;background:#fde7e2;color:#b32a12;transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}.fxs b+b,.fxs.good b{opacity:0}.fxs b+b{background:#dff3e4;color:#14702f;transform:scale(.7)}.fxs.good b+b{opacity:1;transform:none}.fxs .ic{width:15px;height:15px;stroke-width:3.2}
 @media(prefers-reduced-motion:reduce){.oh-s,.rc{transition:none}.spot::after{animation:none}}
 @media(max-width:350px){.oh .btns .btn{padding-left:12px;padding-right:12px;font-size:.95rem}}
 @media(min-width:601px){.oh{--hh:clamp(560px,min(54vw,calc(100vh - 118px)),860px)}.oh-t{padding-top:36px}.oh h1{font-size:4.4rem}.oh .btns .btn-w{flex:none}
@@ -700,9 +703,9 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 {{/if}}  </div>
   <div class="oh-h">
     <div class="oh-s"><i class="fn" aria-hidden="true"></i><picture><source media="(min-width:601px)" srcset="/f/handyman-kit/w1080/hero-wide.webp" width="1536" height="1024"><img src="/f/handyman-kit/w1080/house.webp" alt="A house with its front wall taken off: attic, bathroom, bedroom, kitchen, living room, porch, yard and driveway" width="1024" height="1536" fetchpriority="high" decoding="async"></picture>
-{{#each rooms.items}}{{#if spot}}      <button type="button" class="spot" style="{{spot.at}}" data-room="{{value}}" aria-label="{{title}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+{{#each rooms.items}}{{#if spot}}      <button type="button" class="spot" style="{{spot.at}}" data-room="{{value}}" data-fix="{{spot.fix}}" aria-label="{{title}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
 {{/if}}{{/each}}    </div>
-{{#each rooms.items}}{{#if spot}}    <div class="rc" id="rc-{{value}}" role="dialog" aria-label="{{title}}">{{#if own}}<img class="rc-p" src="{{pic}}" alt="{{#if alt}}{{alt}}{{/if}}" width="800" height="600" loading="lazy" decoding="async">{{/if}}<div class="rc-t"><h3>{{title}}</h3><p>{{text}}</p></div><div class="acts"><a class="btn btn-red" href="#quote" onclick="pick('{{value}}')">Get a price</a>{{#if service}}<a class="lm" {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{name}}" data-svc="1"{{/if}}>Learn more</a>{{/if}}</div><button type="button" class="rx" aria-label="Back to the house"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+{{#each rooms.items}}{{#if spot}}    <div class="rc" id="rc-{{value}}" role="dialog" aria-label="{{title}}">{{#if own}}<img class="rc-p" src="{{pic}}" alt="{{#if alt}}{{alt}}{{/if}}" width="800" height="600" loading="lazy" decoding="async">{{/if}}<div class="rc-t"><span class="fxs" aria-hidden="true" hidden><b>Broken</b><b><svg class="ic"><use href="#i-check"/></svg>Fixed</b></span><h3>{{title}}</h3><p>{{text}}</p></div><div class="acts"><a class="btn btn-red" href="#quote" onclick="pick('{{value}}')">Get a price</a>{{#if service}}<a class="lm" {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{name}}" data-svc="1"{{/if}}>Learn more</a>{{/if}}</div><button type="button" class="rx" aria-label="Back to the house"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
 {{/if}}{{/each}}  </div>
 </section>
 {{else}}<section class="phero">
@@ -1098,11 +1101,17 @@ function cw(on){const w=document.getElementById('cw'),b=document.getElementById(
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!document.getElementById('cw').hidden)cw(false);closeNav()}});
 /* "Get a free estimate" on a service ticks that service in the form */
 /* the open house: tap a room and the house comes closer to it, its card slides in; tap the cross and it goes back */
-{const h=document.querySelector('.oh-h');if(h){const pic=h.querySelector('.oh-s'),im=pic.querySelector('img'),wide=matchMedia('(min-width:601px)');let on=null;
+{const h=document.querySelector('.oh-h');if(h){const pic=h.querySelector('.oh-s'),im=pic.querySelector('img'),wide=matchMedia('(min-width:601px)');let on=null,run=0,ahead=false;
+  const set=d=>{const a=(d.dataset.fix||'').split(';')[wide.matches?1:0];if(!a)return null;const p=a.split(' ');return{at:p.slice(2),src:Array.from({length:+p[1]},(_,i)=>'/f/handyman-kit/w1080/fix-'+p[0]+'-'+(i+1)+'.webp')}};
+  const fix=async d=>{const id=++run;pic.querySelectorAll('.bk').forEach(x=>x.remove());h.querySelectorAll('.fxs').forEach(x=>{x.hidden=true;x.classList.remove('good')});const s=d&&!reduceMotion&&set(d);if(!s)return;
+    const k=document.createElement('div'),t=h.querySelector('#rc-'+on+' .fxs');k.className='bk';k.style.cssText='left:'+s.at[0]+'%;top:'+s.at[1]+'%;width:'+s.at[2]+'%;height:'+s.at[3]+'%';const L=s.src.map(u=>{const i=new Image();i.alt='';i.src=u;k.append(i);return i});pic.querySelector('picture').after(k);if(t)t.hidden=false;
+    try{await Promise.all(L.map(i=>i.decode()))}catch(e){if(id===run){k.remove();if(t)t.hidden=true}return}
+    if(id!==run)return;k.offsetWidth;k.classList.add('on');L.forEach((i,n)=>setTimeout(()=>i.classList.add('back'),1250+n*520));setTimeout(()=>{if(id===run&&t)t.classList.add('good')},1250+(L.length-1)*520+260);setTimeout(()=>k.remove(),1250+L.length*520+200);
+    if(!ahead&&!(navigator.connection&&navigator.connection.saveData)){ahead=true;h.querySelectorAll('.spot').forEach(o=>{const q=set(o);if(q)q.src.forEach(u=>{new Image().src=u})})}};
   const show=v=>{const d=v&&h.querySelector('.spot[data-room="'+v+'"]');on=d?v:null;document.querySelector('.oh').classList.toggle('in',!!d);h.querySelectorAll('.rc').forEach(c=>c.classList.toggle('on',c.id==='rc-'+on));
-    if(!d){pic.style.transform='';return}
+    fix(d);if(!d){pic.style.transform='';return}
     const W=pic.offsetWidth,H=pic.offsetHeight,x=d.offsetLeft,y=d.offsetTop,big=wide.matches,z=big?1.75:2,low=!big&&y>H*.8,vw=h.offsetWidth,off=pic.offsetLeft;
-    let tx=big?vw*.7-off-x*z:W/2-x*z,ty=H*(big?.5:low?.8:.32)-y*z;ty=Math.min(0,Math.max(H-H*z,ty));tx=big?Math.max(vw-off-W*z,tx):Math.min(0,Math.max(W-W*z,tx));
+    let tx=big?vw*.7-off-x*z:W/2-x*z,ty=low?-H*z:H*(big?.5:.27)-y*z;ty=Math.min(0,Math.max(H-H*z,ty));tx=big?Math.max(vw-off-W*z,tx):Math.min(0,Math.max(W-W*z,tx));
     pic.style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')';
     const c=document.getElementById('rc-'+on);c.classList.toggle('up',low);const b=(low?h:c).getBoundingClientRect().bottom;if(low||b>innerHeight-8||c.getBoundingClientRect().top<70)scrollBy({top:b-innerHeight+(low?0:16),behavior:reduceMotion?'auto':'smooth'});c.querySelector('.rx').focus({preventScroll:true})};
   h.addEventListener('click',e=>{const d=e.target.closest('.spot');if(d)return show(d.dataset.room);if(e.target.closest('.rx')||(on&&e.target.closest('.oh-s')))show(null)});
