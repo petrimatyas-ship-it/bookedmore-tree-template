@@ -8,9 +8,12 @@ From top to bottom:
 
 1. **The hero**: words on empty sky, a wall half washed under them (white where it is clean, green where it is
    not), and the two buttons and the stars on the lower end of the photo, never on white under it. No foam, no haze.
-   **Their own photo first.** Best: a before and after of a house from the same spot as `hero.pair {before, after,
-   beforeAlt, afterAlt}` (laid over each other first, same crop, 1080 x 1173, the dirty wall in the middle and only lawn or ground in the lowest third, where the buttons lie): the words stand on
-   blue that runs into the photo, and the line can be dragged. The made picture is only for companies with nothing good:
+   **Their own photo first**, a normal one of a clean house they washed: `images.heroMobile` (upright, calm sky at the
+   top for the words, lawn or ground in the lowest quarter where the buttons lie) and `images.hero` (at least 1900 wide,
+   the house on the right, sky or a plain blue it runs into on the left; give it as `/f/<slug>/<file>`, because `/w1080/`
+   makes it soft on a laptop). Ask Google for the full size (`=s0` at the end of the photo's address). Not a before and
+   after here: the owner asked "why didnt u use a normal pic for hero?"; that one belongs in the about part. `hero.pair`
+   (as `intro.pair`) puts one on the hero only when asked. The made picture is only for companies with nothing good:
    the man on it is not them, and the owner asked "is that a real picture of him?". The shared picture is used unless `images.hero` and `images.heroMobile` are given; give them only for a really good bright
    photo of theirs with calm sky or wall at the top. `hero.h1a` and `hero.h1b` are two short lines (`h1b` up to 15
    letters, so it stays on one line on a phone). `hero.lead` is one plain sentence with what they wash
