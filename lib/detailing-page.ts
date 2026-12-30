@@ -34,7 +34,7 @@ import { photoFields } from "@/lib/handy-photos";
  *                      navy and aqua, Sora headings; reads pressure-washing data)
  *   handyman-photos    demo-templates/handyman-photos/template.html (handymen with good photos: their
  *                      jobs are the menu, a tapped one goes into the form)
- *   fresh-wash         demo-templates/fresh-wash/template.html (pressure washing, bright: sky, soap foam,
+ *   fresh-wash         demo-templates/fresh-wash/template.html (pressure washing, bright: a wall half washed,
  *                      a pressure gauge to tap; reads the handyman-photos data)
  *   handyman           demo-templates/handyman/template.html (handymen: a house with its
  *                      front wall off, tap a room; reads pressure-washing data and `rooms`)
