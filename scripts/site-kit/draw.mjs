@@ -16,11 +16,13 @@ const subject = subject0 === "-" ? "" : subject0;
 const k = (process.env.OPENAI_API_KEY || "").trim();
 const quality = (process.env.SITE_MAKER_IMAGE_QUALITY || "low").trim().toLowerCase();
 const up = shape === "upscale";
+// `edit` with a file after it: that made picture from the same camera with one thing changed
+const edit = shape === "edit";
 // `logo` with a file after it: that rough logo cutout, redrawn clean on a transparent background
 const cleanLogo = shape === "logo" && Boolean(inFile);
-const size = cleanLogo ? "1024x1024" : (up ? inShape : shape) === "portrait" ? "1024x1536" : (up ? inShape : shape) === "square" ? "1024x1024" : "1536x1024";
-const kind = shape === "logo" ? "logo" : up ? "upscale" : "photo";
-const image = up || cleanLogo ? (await import("node:fs")).readFileSync(inFile).toString("base64") : undefined;
+const size = cleanLogo ? "1024x1024" : (up || edit ? inShape : shape) === "portrait" ? "1024x1536" : (up || edit ? inShape : shape) === "square" ? "1024x1024" : "1536x1024";
+const kind = shape === "logo" ? "logo" : up ? "upscale" : edit ? "edit" : "photo";
+const image = up || edit || cleanLogo ? (await import("node:fs")).readFileSync(inFile).toString("base64") : undefined;
 if (!k) {
   const key = (process.env.SITE_MAKER_KEY || "").trim();
   if (!key) {
