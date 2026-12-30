@@ -99,7 +99,7 @@ If none of them matches, search for the business by the prospect's email,
 name and phone, and build for the business they lead to, even in another
 town or state, in another trade, or in no trade we have a template for
 (a vacation rental host, a dentist, a caterer: pick the layout that fits
-best, pressure-washing for most, and write the words for what they do),
+best, `pressure-washing` for most, and write the words for what they do),
 with no Google listing if it has none (Facebook posts and directories for
 its facts, `their_files` for its photos, the reviews on their own site
 with `reviews.source` naming where they come from). Say so first in the
@@ -131,7 +131,7 @@ By what they actually do (Google category first, then their site):
 | They are | Template | Look |
 | --- | --- | --- |
 | car detailing, mobile detailing, ceramic coating, paint correction | `detailing` | `theme: "classic"` (light, brown) unless the brand is clearly dark and automotive |
-| pressure washing, soft washing, exterior/house/roof washing | `pressure-washing` | as the template comes |
+| pressure washing, soft washing, exterior/house/roof washing | `fresh-wash` | read `demo-templates/fresh-wash/README.md` first and copy `515-surface-co-new`. A normal photo of a clean house of theirs on the hero, their best real before and after in the three steps (look on their website, Google and Facebook), their own photos everywhere; not `pressure-washing` any more |
 | window cleaning, window washing, glass cleaning | `window-cleaning` | reads the same data as `pressure-washing`; the pressure-washing page in the look of the big window cleaning brands (sky blue, navy, pills); see `demo-templates/window-cleaning/README.md` |
 | lawn care, lawn mowing, lawn maintenance, fertilizing and aeration (also when they do some beds and mulch) | `lawn` | reads landscaping data plus its own fields: read `demo-templates/lawn/README.md` first and copy `luxury-lawn-new`. Their logo's green (or its other bright colour) as `colors.hi`; the seasons and the soil layers only with services they offer, right for their region |
 | landscapers who build: hardscaping, patios, retaining walls, landscape design, planting | `landscaping` | as the template comes (gold, serif) |
@@ -189,6 +189,7 @@ node scripts/site-kit/example.mjs <slug> $W/example.json
 | `csi-auto-detailing`, `let-it-shine-mobile-detailing` | detailing | classic theme |
 | `east-cobb-softwash`, `jurassic-pressure-washing` | pressure-washing | |
 | `kleen-whipz-pressure-washing` | pressure-washing | no website: Google only |
+| `515-surface-co-new` | fresh-wash | a pressure washer with his own photos: before and after pairs found on his website, the logo cut out of its black square |
 | `g-shield-film-tint` | pressure-washing | another trade (window film) on the general layout: own colours, trade words, monogram logo |
 | `ch-bross-painting` | painting | a painter: their orange as `colors.cta`, a photo on every service row |
 | `swan-city-home-services` | handyman-photos | a handyman with great photos and no website: a job on the hero, the tool belt, the wall of jobs, a logo redrawn from his shirt |
@@ -242,7 +243,7 @@ without a template change, say so in the warnings.
   If they really have no more, repeating one is fine: keep the two far apart.
 - **"Proud of our work"** gallery: their best job photos, best first.
   Fill the grid exactly: detailing 13, 9, 5 or 3; pressure-washing,
-  painting and window-cleaning 9, 5 or 3; landscaping 9 or 5. Fewer good photos than the smallest size: leave
+  painting and window-cleaning 9, 5 or 3; fresh-wash 9 or 5; landscaping 9 or 5. Fewer good photos than the smallest size: leave
   the gallery out. `gather.mts` pulls every photo on their Google listing
   (up to about 50) and their customers' review photos: go through all of
   them, not the first sheet. The templates show the gallery and the reviews
@@ -271,7 +272,7 @@ without a template change, say so in the warnings.
   customers praise), `intake` (what to ask a customer for this trade),
   `example` (one reply in their voice), `priceDepends`.
 - **Service area map**: on every template that has one (`landscaping`,
-  `pressure-washing`, `painting`, `window-cleaning`), write `map.json` (their base town and the towns they
+  `pressure-washing`, `fresh-wash`, `painting`, `window-cleaning`), write `map.json` (their base town and the towns they
   name, see the script), run `node scripts/site-kit/area-map.mjs $W` and set
   `area.map` to the `area-map.json` it writes, so the page shows their towns
   on real streets instead of an embedded Google map.

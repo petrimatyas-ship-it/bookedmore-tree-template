@@ -591,14 +591,16 @@ body.fw{--hf:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
   .fh .wrap{padding-top:0}.fh .kick{font-size:1.25rem}.fh h1{font-size:min(6.6vw,7rem);margin-top:14px}.fh p{font-size:1.45rem;margin-top:22px}
   .fh-b{padding:30px 0 0}.fh-b .in{max-width:clamp(1160px,94vw,1600px);margin:0 auto;padding:0 20px}.fh-b .btn-red{flex:none;padding:0 30px}.fh-b .btn-s{padding:0 30px}.fh-b .rate{margin-top:18px;text-shadow:0 1px 8px rgba(3,40,92,.8)}}
 @media(max-width:759px){.cw-b{transition:opacity .2s}.ato .cw-b:not(.open){opacity:0;pointer-events:none}}
-/* what they wash: their photos, and each opens */
-.svs{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:24px}.sv{position:relative;display:block;border:0;padding:0;border-radius:var(--r);overflow:hidden;aspect-ratio:1/1.12;background:var(--bg2);cursor:pointer;text-align:left;isolation:isolate}.sv img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}@media(hover:hover){.sv:hover img{transform:scale(1.05)}}
-.svs.wide .sv:first-child{grid-column:1/-1;aspect-ratio:1.7}.sv span{position:absolute;left:9px;right:9px;bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:7px 8px 7px 14px;border-radius:6px;background:#fff;color:var(--ink);font:700 1rem/1.08 var(--hf);letter-spacing:-.01em}.sv i{flex:none;width:30px;height:30px;border-radius:5px;background:var(--red);color:var(--on);display:grid;place-items:center}.sv i .ic{width:16px;height:16px;stroke-width:3.2}
-.sv.els{background:linear-gradient(160deg,#2f8fee,#0b4fa6)}.sv.els b{position:absolute;left:14px;top:16px;right:8px;color:#fff;font:800 1.45rem/1.02 var(--sf);letter-spacing:-.03em}.sv.els img{position:absolute;right:-26%;bottom:-2%;width:86%;height:auto;opacity:.95;z-index:-1}
-@media(min-width:760px){.svs{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}.sv{aspect-ratio:1.18}.svs.wide .sv:first-child{grid-column:auto;aspect-ratio:1.18}.sv span{left:14px;right:14px;bottom:14px;min-height:56px;font-size:1.2rem;padding:8px 10px 8px 20px}.sv i{width:38px;height:38px}.sv.els b{font-size:2.3rem;left:26px;top:26px}}
-@media(min-width:1100px){.svs.n4,.svs.n8{grid-template-columns:repeat(4,1fr)}}
-.svd{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-width:none;max-height:92dvh;overflow:auto;background:#fff;border-radius:12px 12px 0 0;color:var(--text)}.svd::backdrop{background:rgba(6,30,66,.62)}.svd[open]{animation:shu .3s cubic-bezier(.3,.8,.25,1)}.svd>img{width:100%;height:auto;aspect-ratio:1.85;object-fit:cover}.svd .bx{padding:22px 20px 24px}.svd h3{font-size:2.05rem}.svd p{margin-top:9px;color:var(--soft);font-size:1.1rem;line-height:1.45}.svd .checks{margin:15px 0 0}
-.svd blockquote{margin:18px 0 0;padding:15px 17px;border-radius:8px;background:var(--bg2);color:var(--ink);font-weight:500;line-height:1.42}.svd blockquote b{display:block;margin-top:6px;font-size:.92rem;font-weight:600;color:var(--soft)}.svd .acts{display:flex;align-items:center;gap:22px;position:sticky;bottom:0;margin:8px -20px -24px;padding:12px 20px 20px;background:linear-gradient(transparent,#fff 14px)}.svd .acts .btn{flex:1}@media(min-width:600px){.svd{margin:auto;border-radius:12px}.svd .bx{padding:28px 30px 24px}.svd>img{aspect-ratio:1.6}}@media(prefers-reduced-motion:reduce){.svd[open]{animation:none}}
+/* what they wash: cards with a photo of theirs, the ones on Caban's page. On phones one row to swipe */
+.svcs{display:grid;gap:18px;margin-top:28px}@media(min-width:640px){.svcs{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.svcs{grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}.svcs:has(.svc:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}}
+.svc{background:#fff;border:1px solid var(--line);border-top:4px solid var(--deep);border-radius:8px;padding:22px;display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.svc-ph{position:relative;margin:-22px -22px 34px;aspect-ratio:16/10;background:var(--bg2)}.svc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.svc-ph i,.svc-i{display:grid;place-items:center;width:52px;height:52px;border-radius:8px;background:#fff;color:var(--deep);box-shadow:0 4px 14px rgba(12,43,87,.2)}.svc-ph i{position:absolute;left:20px;bottom:-24px}.svc-i{background:var(--bg2);box-shadow:none;margin-bottom:16px}.svc i .ic{width:25px;height:25px}
+.svc h3{font-size:1.5rem}.svc p{color:var(--soft);margin-top:8px;font-size:1.05rem;line-height:1.42}.svc ul{list-style:none;padding:0;margin:13px 0 0;display:grid;gap:7px}.svc li{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-weight:500;line-height:1.3}.svc li .ic{flex:none;width:18px;height:18px;margin-top:2px;color:var(--red);stroke-width:3}
+.svc-l{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}.svc .more{display:inline-flex;align-items:center;gap:7px;min-height:40px;font-weight:700;color:var(--ink)}.svc .more .ic{width:18px;height:18px;color:var(--red);stroke-width:2.6}.svc .lm{font-weight:600;font-size:.97rem;color:var(--soft)}
+.svc.els{background:linear-gradient(160deg,#2f8fee,#0b4fa6);border:0;justify-content:center}.svc.els h3{color:#fff;font-size:1.9rem}.svc.els p{color:#fff}.svc.els .svc-l{margin-top:0}.svc.els .btn{background:#fff;color:var(--ink);box-shadow:none}
+@media(hover:hover){.svc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(12,43,87,.13)}}.swipe{display:none}
+@media(max-width:639px){.svcs{grid-auto-flow:column;grid-auto-columns:82%;gap:13px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:2px 20px 12px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}.svcs::-webkit-scrollbar{display:none}.svc{scroll-snap-align:start;scroll-snap-stop:always}
+.svcs:has(.svc:nth-child(2))+.swipe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;font-size:.95rem;font-weight:600;color:var(--soft)}.swipe .dots{display:flex;gap:7px}.swipe .dots i{width:9px;height:9px;border-radius:2px;background:#c9d9ec;transition:background .2s}.swipe .dots i.on{background:var(--red)}}
 /* how it goes: their own photos, best of all one place before and after; without photos the numbers carry it */
 .ba{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:30px}.ba figure{position:relative;margin:0;border-radius:8px;overflow:hidden}.ba img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}.ba figcaption{position:absolute;left:10px;top:10px;padding:8px 12px;border-radius:6px;background:#fff;color:var(--ink);font:700 .95rem/1 var(--hf)}.ba .af{background:var(--red);color:var(--on)}
 .ba h3{display:flex;align-items:baseline;gap:11px;margin-top:15px;font-size:1.6rem}.ba h3 b{color:var(--red);font-weight:800}.ba p{margin-top:6px;color:var(--soft);font-size:1.1rem;line-height:1.42}
@@ -738,12 +740,19 @@ body.fw{--hf:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
 {{#if view.services}}<section class="sec" id="services">
   <div class="wrap">
     <div class="sh ctr"><span class="eb">{{services.eyebrow}}</span><h2>{{services.h2a}} <span class="a">{{services.h2b}}</span></h2><p>{{services.intro}}</p></div>
-{{#if view.home}}    <div class="svs{{#if tiles.wide}} wide{{/if}}">
-{{#each services.items}}      <button type="button" class="sv" data-sv="{{value}}" aria-haspopup="dialog">{{#if photo}}<img src="{{photo}}" alt="{{#if photoAlt}}{{photoAlt}}{{/if}}" width="800" height="600" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}>{{/if}}<span>{{#if short}}{{short}}{{else}}{{title}}{{/if}}<i aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></i></span></button>
-{{/each}}      <a class="sv els" href="#quote" onclick="pick('unsure')"><b>Something else?</b><span>Just ask<i aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></i></span></a>
-    </div>
-{{#each services.items}}    <dialog class="svd" id="svd-{{value}}" aria-label="{{title}}">{{#if photo}}<img src="{{photo}}" alt="" width="800" height="520" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}>{{/if}}<button type="button" class="ex" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button><div class="bx"><h3>{{title}}</h3><p>{{text}}</p>{{#if points}}<ul class="checks">{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>{{/if}}{{#if said}}<blockquote>“{{said.text}}”<b>{{said.name}}, Google review</b></blockquote>{{/if}}<div class="acts"><a class="btn btn-red" href="#quote" onclick="pick('{{value}}')">Get a price</a><a class="lm" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div></div></dialog>
-{{/each}}{{else}}    <div class="svg2{{#if services.panel}}{{else}}{{#if images.about}}{{else}} one{{/if}}{{/if}}" id="svg2">
+{{#if view.home}}    <div class="svcs">
+{{#each services.items}}      <article class="svc{{#if photo}} svp{{/if}}">
+{{#if photo}}        <figure class="svc-ph"><img src="{{photo}}" alt="{{#if photoAlt}}{{photoAlt}}{{/if}}" width="800" height="500" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i></figure>
+{{else}}        <i class="svc-i"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>
+{{/if}}        <h3>{{title}}</h3>
+        <p>{{text}}</p>
+{{#if points}}        <ul>{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>
+{{/if}}        <div class="svc-l"><a class="more" href="#quote" onclick="pick('{{value}}')">Get a free estimate <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a><a class="lm" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div>
+      </article>
+{{/each}}{{#if tiles.more}}      <article class="svc els"><h3>Something else?</h3><p>Just ask. Send us a photo and we tell you if we do it.</p><div class="svc-l"><a class="btn btn-w" href="#quote" onclick="pick('unsure')">Ask us</a></div></article>
+{{/if}}    </div>
+    <p class="swipe" aria-hidden="true"><span class="dots"></span><span class="cnt">Swipe for more &rarr;</span></p>
+{{else}}    <div class="svg2{{#if services.panel}}{{else}}{{#if images.about}}{{else}} one{{/if}}{{/if}}" id="svg2">
       <div class="srows">
 {{#each services.items}}        <details class="srow"{{#if @first}} open{{/if}}{{#if photo}} data-photo="{{photo}}" data-cap="{{title}}"{{/if}}>
           <summary><span class="si"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span><span class="st"><h3>{{title}}</h3>{{#if tag}}<span class="tag">{{tag}}</span>{{/if}}</span><span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
@@ -755,7 +764,7 @@ body.fw{--hf:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
           </div>
         </details>
 {{/each}}      </div>
-      <figure class="spanel" id="spanel"><img src="{{#if services.panel}}{{services.panel.file}}{{else}}{{images.about.file}}{{/if}}" alt="{{#if services.panel}}{{services.panel.alt}}{{else}}{{images.about.alt}}{{/if}}" width="800" height="1000" loading="lazy" decoding="async"><figcaption id="spcap">{{#if services.panel}}{{services.panel.caption}}{{else}}Our work{{/if}}</figcaption></figure>
+{{#if services.panel}}      <figure class="spanel" id="spanel"><img src="{{#if services.panel}}{{services.panel.file}}{{else}}{{images.about.file}}{{/if}}" alt="{{#if services.panel}}{{services.panel.alt}}{{else}}{{images.about.alt}}{{/if}}" width="800" height="1000" loading="lazy" decoding="async"><figcaption id="spcap">{{#if services.panel}}{{services.panel.caption}}{{else}}Our work{{/if}}</figcaption></figure>{{else}}{{#if images.about}}      <figure class="spanel" id="spanel"><img src="{{#if services.panel}}{{services.panel.file}}{{else}}{{images.about.file}}{{/if}}" alt="{{#if services.panel}}{{services.panel.alt}}{{else}}{{images.about.alt}}{{/if}}" width="800" height="1000" loading="lazy" decoding="async"><figcaption id="spcap">{{#if services.panel}}{{services.panel.caption}}{{else}}Our work{{/if}}</figcaption></figure>{{/if}}{{/if}}
     </div>
 {{/if}}  </div>
 </section>{{/if}}
@@ -918,13 +927,13 @@ body.fw{--hf:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
       <p style="color:var(--soft);margin-top:12px">{{area.text}}</p>
 {{#if area.links}}      <div class="alinks">{{#each area.links}}<a href="{{href}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>{{name}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>{{/each}}</div>
 {{/if}}{{#if area.cities}}      <div class="cities">{{#each area.cities}}<span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>{{this}}</span>{{/each}}</div>
-{{/if}}      <div class="hrs-card">
+{{/if}}{{#if hours}}      <div class="hrs-card">
         <h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Hours<span class="openst" id="openst"></span></h3>
         <ul class="hrs">
 {{#each hours.rows}}          <li data-h="{{key}}"><b>{{label}}</b><span>{{text}}</span></li>
 {{/each}}        </ul>
       </div>
-    </div>
+{{/if}}    </div>
 {{#if area.map}}    <figure class="amap"><a class="amap-go" href="{{#if links.googleReviews}}{{links.googleReviews}}{{else}}https://www.google.com/maps/search/?api=1&amp;query={{area.mapQuery}}{{/if}}" target="_blank" rel="noopener" aria-label="Open {{name}} on Google Maps"></a>
       <img src="{{area.map.file}}" alt="{{area.map.alt}}" width="{{area.map.width}}" height="{{area.map.height}}" loading="lazy" decoding="async">
       <svg viewBox="0 0 {{area.map.width}} {{area.map.height}}" aria-hidden="true" focusable="false">
@@ -962,7 +971,7 @@ body.fw{--hf:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
     <div class="sh ctr"><span class="eb">{{quote.eyebrow}}</span><h2>{{quote.h2a}} <span class="a">{{quote.h2b}}</span></h2><p>{{quote.intro}}</p></div>
     <div class="quote">
       <div>
-        <a class="qo" href="tel:{{phone.tel}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></i><span><b>Call {{phone.display}}</b><small>{{hours.summary}}</small></span></a>
+        <a class="qo" href="tel:{{phone.tel}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></i><span><b>Call {{phone.display}}</b><small>{{#if hours}}{{hours.summary}}{{else}}Call or text{{/if}}</small></span></a>
 {{#if phone2}}        <a class="qo" href="tel:{{phone2.tel}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></i><span><b>Call {{phone2.display}}</b><small>Our second line</small></span></a>
 {{/if}}        <a class="qo" href="sms:{{phone.tel}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-text"/></svg></i><span><b>Text {{phone.display}}</b><small>{{#if quote.textHint}}{{quote.textHint}}{{else}}Send a photo of what needs washing{{/if}}</small></span></a>
         <a class="qo" href="#" onclick="cw(true);return false"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></i><span><b>Ask the assistant</b><small>Answers in seconds, day or night</small></span></a>
@@ -1037,8 +1046,8 @@ body.fw{--hf:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
       <div><h4>Services</h4><ul>{{#each services.items}}<li><a {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>{{title}}</a></li>{{/each}}</ul></div>
       <div><h4>Company</h4><ul><li><a {{#if pages}}href="{{pages.about}}"{{else}}href="#" data-lock="About"{{/if}}>About us</a></li><li><a {{#if pages}}href="{{pages.gallery}}"{{else}}href="#" data-lock="Gallery"{{/if}}>Gallery</a></li><li><a {{#if pages}}href="{{pages.reviews}}"{{else}}href="#" data-lock="Reviews"{{/if}}>Reviews</a></li><li><a {{#if pages}}href="{{pages.areas}}"{{else}}href="#" data-lock="Service Areas"{{/if}}>Service areas</a></li><li><a {{#if pages}}href="{{pages.faq}}"{{else}}href="#" data-lock="FAQ"{{/if}}>FAQ</a></li>{{#if pages}}{{#each pages.more}}<li><a href="{{href}}">{{nav}}</a></li>{{/each}}<li><a href="{{pages.contact}}">Contact</a></li>{{/if}}</ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:{{phone.tel}}">Call {{phone.display}}</a></li><li><a href="sms:{{phone.tel}}">Text {{phone.display}}</a></li><li><a href="{{view.q}}">Free estimate</a></li>{{#if links.googleReviews}}<li><a href="{{links.googleReviews}}" target="_blank" rel="noopener">Google reviews</a></li>{{/if}}</ul></div>
-      <div><h4>Hours</h4><ul><li>{{hours.footerHtml}}</li></ul></div>
-    </div>
+{{#if hours}}      <div><h4>Hours</h4><ul><li>{{hours.footerHtml}}</li></ul></div>
+{{/if}}    </div>
     <div class="copy"><span>&copy; {{footer.year}} {{name}}. {{footer.copyNote}}</span><span>Website by <a href="https://morebookednow.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">MoreBookedNow</a></span></div>
   </div>
 </footer>
@@ -1130,9 +1139,9 @@ function liked(){const L=[...LIKED].map(n=>JOBS[n-1]);document.querySelectorAll(
   let sx=null;v.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});v.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)go(d<0?1:-1)})}}
 {const w=document.querySelector('.wall');if(w){const all=document.getElementById('wmore'),open=()=>{w.classList.add('open');if(all)all.hidden=true};if(all)all.addEventListener('click',open);
   document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.dataset.tag)open();w.querySelectorAll('.tile').forEach(t=>t.classList.toggle('off',!!b.dataset.tag&&t.dataset.tag!==b.dataset.tag))}))}}
-/* the services: a photo opens what it is */
-document.querySelectorAll('.sv[data-sv]').forEach(b=>{const d=document.getElementById('svd-'+b.dataset.sv);if(!d||!d.showModal)return;b.addEventListener('click',()=>{d.showModal();d.scrollTop=0;document.body.classList.add('est')});
-  d.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))document.body.classList.remove('est')});d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.ex')||e.target.closest('a[href="#quote"]')||e.target.closest('[data-lock]'))d.close()})});
+/* the services on a phone: a dot per card, the current one lit */
+document.querySelectorAll('.svcs').forEach(row=>{const hint=row.nextElementSibling,cards=[...row.children];if(!hint||!hint.classList.contains('swipe')||cards.length<2)return;const dots=hint.querySelector('.dots'),cnt=hint.querySelector('.cnt');dots.innerHTML=cards.map(()=>'<i></i>').join('');const is=[...dots.children];
+  const upd=()=>{const end=row.scrollLeft+row.clientWidth>row.scrollWidth-4,x=row.scrollLeft+row.clientWidth*.3;let k=0;cards.forEach((c,i)=>{if(c.offsetLeft-row.offsetLeft<=x)k=i});if(end)k=cards.length-1;is.forEach((d,i)=>d.classList.toggle('on',i===k));cnt.textContent=(k+1)+' of '+cards.length+(k<cards.length-1?' \u00b7 swipe \u2192':'')};row.addEventListener('scroll',upd,{passive:true});upd()});
 /* the gauge: a tap on a surface turns the needle to its pressure */
 {const g=document.getElementById('pressure');if(g){const T=[...g.querySelectorAll('.sfs button')],nd=g.querySelector('.nd'),lv=g.querySelector('.gauge b');const to=(i,focus,tap)=>{const t=T[i];T.forEach((x,k)=>{x.setAttribute('aria-selected',k===i);x.tabIndex=k===i?0:-1});if(focus)t.focus();nd.style.transform='rotate('+t.dataset.turn+'deg)';lv.textContent=t.dataset.level;g.querySelectorAll('.sfa>div').forEach((p,k)=>p.hidden=k!==i);if(tap){const b=g.querySelector('.sfa').getBoundingClientRect().bottom+18-innerHeight;if(b>0)scrollBy({top:b,behavior:reduceMotion?'auto':'smooth'})}};
   T.forEach((t,i)=>{t.tabIndex=i?-1:0;t.addEventListener('click',()=>to(i,false,true))});g.querySelector('.sfs').addEventListener('keydown',e=>{const i=T.indexOf(document.activeElement),d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d&&i>-1){e.preventDefault();to((i+d+T.length)%T.length,true,true)}});
@@ -1288,7 +1297,7 @@ document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()
   document.querySelectorAll('.gi button').forEach(function(b){b.addEventListener('click',function(){var i=b.querySelector('img');im.src=i.currentSrc||i.src;im.alt=i.alt;cap.textContent=b.parentNode.querySelector('figcaption').textContent;box.hidden=false})});
   box.addEventListener('click',function(e){if(e.target!==im)box.hidden=true});document.addEventListener('keydown',function(e){if(e.key==='Escape')box.hidden=true})})();
 
-/* today's hours and open-now status, in the business's own time zone */
+{{#if hours}}/* today's hours and open-now status, in the business's own time zone */
 (function(){try{
   const SCHED={{json hours.schedule}},ROW={{json hours.dayRow}},DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const p=new Intl.DateTimeFormat('en-US',{timeZone:{{json timezone}},weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
@@ -1298,7 +1307,7 @@ document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()
   const span=SCHED[key],open=!!span&&now>=span[0]&&now<span[1];
   const st=document.getElementById('openst');if(st&&SCHED[key]!==undefined){st.textContent=open?'Open now':'Closed now';if(open)st.classList.add('on')}
 }catch(e){}})();
-</script>
+{{/if}}</script>
 <script>
 /* Visit tracking, same events as the other demos, recorded as engagement:<slug>.
    Only the shape of the visit: page, scroll depth, buttons. Nothing typed. */

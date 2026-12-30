@@ -759,7 +759,7 @@ body.hp{--hf:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
           </div>
         </details>
 {{/each}}      </div>
-      <figure class="spanel" id="spanel"><img src="{{#if services.panel}}{{services.panel.file}}{{else}}{{images.about.file}}{{/if}}" alt="{{#if services.panel}}{{services.panel.alt}}{{else}}{{images.about.alt}}{{/if}}" width="800" height="1000" loading="lazy" decoding="async"><figcaption id="spcap">{{#if services.panel}}{{services.panel.caption}}{{else}}Our work{{/if}}</figcaption></figure>
+{{#if services.panel}}      <figure class="spanel" id="spanel"><img src="{{#if services.panel}}{{services.panel.file}}{{else}}{{images.about.file}}{{/if}}" alt="{{#if services.panel}}{{services.panel.alt}}{{else}}{{images.about.alt}}{{/if}}" width="800" height="1000" loading="lazy" decoding="async"><figcaption id="spcap">{{#if services.panel}}{{services.panel.caption}}{{else}}Our work{{/if}}</figcaption></figure>{{else}}{{#if images.about}}      <figure class="spanel" id="spanel"><img src="{{#if services.panel}}{{services.panel.file}}{{else}}{{images.about.file}}{{/if}}" alt="{{#if services.panel}}{{services.panel.alt}}{{else}}{{images.about.alt}}{{/if}}" width="800" height="1000" loading="lazy" decoding="async"><figcaption id="spcap">{{#if services.panel}}{{services.panel.caption}}{{else}}Our work{{/if}}</figcaption></figure>{{/if}}{{/if}}
     </div>
 {{/if}}  </div>
 </section>{{/if}}
@@ -906,13 +906,13 @@ body.hp{--hf:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
       <p style="color:var(--soft);margin-top:12px">{{area.text}}</p>
 {{#if area.links}}      <div class="alinks">{{#each area.links}}<a href="{{href}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>{{name}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>{{/each}}</div>
 {{/if}}{{#if area.cities}}      <div class="cities">{{#each area.cities}}<span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>{{this}}</span>{{/each}}</div>
-{{/if}}      <div class="hrs-card">
+{{/if}}{{#if hours}}      <div class="hrs-card">
         <h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Hours<span class="openst" id="openst"></span></h3>
         <ul class="hrs">
 {{#each hours.rows}}          <li data-h="{{key}}"><b>{{label}}</b><span>{{text}}</span></li>
 {{/each}}        </ul>
       </div>
-    </div>
+{{/if}}    </div>
 {{#if area.map}}    <figure class="amap"><a class="amap-go" href="{{#if links.googleReviews}}{{links.googleReviews}}{{else}}https://www.google.com/maps/search/?api=1&amp;query={{area.mapQuery}}{{/if}}" target="_blank" rel="noopener" aria-label="Open {{name}} on Google Maps"></a>
       <img src="{{area.map.file}}" alt="{{area.map.alt}}" width="{{area.map.width}}" height="{{area.map.height}}" loading="lazy" decoding="async">
       <svg viewBox="0 0 {{area.map.width}} {{area.map.height}}" aria-hidden="true" focusable="false">
@@ -950,7 +950,7 @@ body.hp{--hf:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
     <div class="sh ctr"><span class="eb">{{quote.eyebrow}}</span><h2>{{quote.h2a}} <span class="a">{{quote.h2b}}</span></h2><p>{{quote.intro}}</p></div>
     <div class="quote">
       <div>
-        <a class="qo" href="tel:{{phone.tel}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></i><span><b>Call {{phone.display}}</b><small>{{hours.summary}}</small></span></a>
+        <a class="qo" href="tel:{{phone.tel}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></i><span><b>Call {{phone.display}}</b><small>{{#if hours}}{{hours.summary}}{{else}}Call or text{{/if}}</small></span></a>
 {{#if phone2}}        <a class="qo" href="tel:{{phone2.tel}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></i><span><b>Call {{phone2.display}}</b><small>Our second line</small></span></a>
 {{/if}}        <a class="qo" href="sms:{{phone.tel}}"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-text"/></svg></i><span><b>Text {{phone.display}}</b><small>{{#if quote.textHint}}{{quote.textHint}}{{else}}Send a photo of what needs fixing{{/if}}</small></span></a>
         <a class="qo" href="#" onclick="cw(true);return false"><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></i><span><b>Ask the assistant</b><small>Answers in seconds, day or night</small></span></a>
@@ -1026,8 +1026,8 @@ body.hp{--hf:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
       <div><h4>Services</h4><ul>{{#each services.items}}<li><a {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>{{title}}</a></li>{{/each}}</ul></div>
       <div><h4>Company</h4><ul><li><a {{#if pages}}href="{{pages.about}}"{{else}}href="#" data-lock="About"{{/if}}>About us</a></li><li><a {{#if pages}}href="{{pages.gallery}}"{{else}}href="#" data-lock="Gallery"{{/if}}>Gallery</a></li><li><a {{#if pages}}href="{{pages.reviews}}"{{else}}href="#" data-lock="Reviews"{{/if}}>Reviews</a></li><li><a {{#if pages}}href="{{pages.areas}}"{{else}}href="#" data-lock="Service Areas"{{/if}}>Service areas</a></li><li><a {{#if pages}}href="{{pages.faq}}"{{else}}href="#" data-lock="FAQ"{{/if}}>FAQ</a></li>{{#if pages}}{{#each pages.more}}<li><a href="{{href}}">{{nav}}</a></li>{{/each}}<li><a href="{{pages.contact}}">Contact</a></li>{{/if}}</ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:{{phone.tel}}">Call {{phone.display}}</a></li><li><a href="sms:{{phone.tel}}">Text {{phone.display}}</a></li><li><a href="{{view.q}}">Free estimate</a></li>{{#if links.googleReviews}}<li><a href="{{links.googleReviews}}" target="_blank" rel="noopener">Google reviews</a></li>{{/if}}</ul></div>
-      <div><h4>Hours</h4><ul><li>{{hours.footerHtml}}</li></ul></div>
-    </div>
+{{#if hours}}      <div><h4>Hours</h4><ul><li>{{hours.footerHtml}}</li></ul></div>
+{{/if}}    </div>
     <div class="copy"><span>&copy; {{footer.year}} {{name}}. {{footer.copyNote}}</span><span>Website by <a href="https://morebookednow.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">MoreBookedNow</a></span></div>
   </div>
 </footer>
@@ -1273,7 +1273,7 @@ document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()
   document.querySelectorAll('.gi button').forEach(function(b){b.addEventListener('click',function(){var i=b.querySelector('img');im.src=i.currentSrc||i.src;im.alt=i.alt;cap.textContent=b.parentNode.querySelector('figcaption').textContent;box.hidden=false})});
   box.addEventListener('click',function(e){if(e.target!==im)box.hidden=true});document.addEventListener('keydown',function(e){if(e.key==='Escape')box.hidden=true})})();
 
-/* today's hours and open-now status, in the business's own time zone */
+{{#if hours}}/* today's hours and open-now status, in the business's own time zone */
 (function(){try{
   const SCHED={{json hours.schedule}},ROW={{json hours.dayRow}},DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const p=new Intl.DateTimeFormat('en-US',{timeZone:{{json timezone}},weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
@@ -1283,7 +1283,7 @@ document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()
   const span=SCHED[key],open=!!span&&now>=span[0]&&now<span[1];
   const st=document.getElementById('openst');if(st&&SCHED[key]!==undefined){st.textContent=open?'Open now':'Closed now';if(open)st.classList.add('on')}
 }catch(e){}})();
-</script>
+{{/if}}</script>
 <script>
 /* Visit tracking, same events as the other demos, recorded as engagement:<slug>.
    Only the shape of the visit: page, scroll depth, buttons. Nothing typed. */

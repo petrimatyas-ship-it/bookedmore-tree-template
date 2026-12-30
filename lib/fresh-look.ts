@@ -1,6 +1,6 @@
 /**
  * What the fresh pressure washing page (demo-templates/fresh-wash/README.md) adds to the photo page's
- * fields: the service photos as a grid that comes out even, and the pressure gauge: which pressure
+ * fields: whether a last card fills the row of services, and the pressure gauge: which pressure
  * each surface they wash gets. The gauge reads from the services unless the data has its own
  * (`pressure.items`), and stays away when fewer than three of their services are on it.
  */
@@ -33,10 +33,13 @@ export function freshFields(data: Record<string, unknown>): Record<string, unkno
   const steps = data.steps as { items?: { photo?: string }[] } | undefined;
   const three = (steps?.items ?? []).slice(0, 3);
   const shown = three.length > 0 && three.every((s) => s.photo);
+  // a business without a colour of its own gets the page's red on deep blue
+  const colors = (data.colors ?? {}) as Record<string, string>;
   return {
+    colors: { blue: "#0b4fa6", blueD: "#083c82", ...colors, ...(colors.cta && colors.ctaD ? {} : { cta: "#d3161d", ctaD: "#a90f15", on: "#fff", tx: "#d3161d" }) },
     ...(steps?.items ? { steps: { ...steps, plain: !shown, items: three.map((s, i) => ({ ...s, photo: shown ? s.photo : undefined, last: i === 2 })) } } : {}),
-    // with "Something else?" after them; an odd count gives the first photo the whole row
-    tiles: { wide: services.length % 2 === 0 },
+    // a last card, "Something else?", where the rows of three would end one short
+    tiles: { more: services.length % 3 === 2 },
     pressure: list.length < 3 || given?.off ? undefined : { title: "The right pressure.", intro: "Too much of it breaks things. Tap what you have.", ...given, items: list, first: list[0] },
   };
 }
