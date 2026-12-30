@@ -24,7 +24,7 @@ export function yardsFields(data: Record<string, unknown>): Record<string, unkno
   // the mulch colours are photos for the form as well, not shown among the yards
   const hidden = colours.map((m) => ({ id: m.id, photo: m.photo, title: `${m.label} mulch`, alt: m.alt, service: mulch?.service ?? "mulch", hidden: true }));
   // garden greens for a business without colours of its own
-  const own = { blue: "#1f4a22", blueD: "#163719", cta: "#a9d42c", ctaD: "#8db61f", navy: "#1f4a22", ...(data.colors as object | undefined) };
+  const own = { blue: "#1f4a22", blueD: "#163719", cta: "#a9d42c", ctaD: "#8db61f", navy: "#1f4a22", navyD: "#163719", ...(data.colors as object | undefined) };
   const base = { ...data, colors: own, jobs: { ...jobs, items: [...(jobs?.items ?? []), ...hidden] } } as Record<string, unknown>;
   const photo = photoFields(base);
   const fresh = freshFields({ ...base, ...photo });
