@@ -16,19 +16,6 @@ const SPOTS: Record<string, Spot> = {
   yard: { name: "Yard", phone: [30, 89], wide: [66, 91] },
   driveway: { name: "Driveway", phone: [87, 95], wide: [91, 96] },
 };
-/** the broken version of each room, shown when it is tapped and put right piece by piece: the pictures' name
- * (`/f/handyman-kit/fix-<name>-<n>.webp`), how many, and left, top, width and height in percent, on the phone's
- * picture; then the same on the wide one */
-const FIX: Record<string, string> = {
-  windows: "windows 2 23.05 6.51 52.73 23.44;windows 2 60.87 7.63 23.33 24.29",
-  bathroom: "bathroom 3 3.12 29.17 37.5 25;bathroom 3 50.99 31.08 17.29 25.44",
-  bedroom: "bedroom 3 39.06 29.69 55.08 24.48;bedroom 3 67.83 31.61 25.19 24.82",
-  kitchen: "kitchen 3 3.12 54.82 41.99 28;kitchen 3 51.06 57.03 19.26 26.69",
-  living: "living 3 38.28 55.34 41.41 27.6;living 3 67.23 57.47 18.84 26.21",
-  porch: "porch 3 64.45 48.18 35.55 35.55;porch 3 79.19 50.59 15.93 33.99",
-  yard: "yard 2 0 67.45 73.24 32.55;yardw 2 50 72.66 27.34 27.34",
-  driveway: "driveway 2 61.33 82.81 38.67 17.19;drivewayw 2 78.12 78.12 21.88 21.88",
-};
 /** which room a service belongs to, when the data does not say */
 const GUESS: [RegExp, string][] = [
   [/kitchen|cabinet|counter|repair|handyman/i, "kitchen"],
@@ -62,7 +49,7 @@ function roomsOf(data: Record<string, unknown>) {
       name: (services.find((s) => s.value === r.service)?.title ?? r.title ?? spot?.name) as string,
       pic: r.photo || (r.room && r.room !== "driveway" ? `/f/handyman-kit/w1080/room-${r.room}.webp` : ""),
       own: Boolean(r.photo),
-      spot: spot ? { at: `--px:${spot.phone[0]}%;--py:${spot.phone[1]}%;--wx:${spot.wide[0]}%;--wy:${spot.wide[1]}%`, fix: FIX[r.room as string] ?? "" } : false,
+      spot: spot ? { at: `--px:${spot.phone[0]}%;--py:${spot.phone[1]}%;--wx:${spot.wide[0]}%;--wy:${spot.wide[1]}%` } : false,
     };
   });
 }
@@ -74,6 +61,7 @@ export function handyFields(data: Record<string, unknown>): Record<string, unkno
   // the words burned into the board after the work
   out.cut = { a: "Big or small,", b: "we fix it.", ...(data.cut as object | undefined) };
   if (score > 0) out.rating = { ...(data.rating as object), pct: `${Math.round(score * 20)}%`, top: score >= 4.7 };
+  // `rooms.fold`: every room as a row that opens (the picture small in the row, big inside)
   // `rooms.cards`: every room as a card with a picture, also when one of them has a photo of theirs
   const cards = Boolean((data.rooms as { cards?: boolean } | undefined)?.cards);
   const items = roomsOf(data).map((r) => (cards ? { ...r, own: false } : r));
