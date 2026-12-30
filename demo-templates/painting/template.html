@@ -543,14 +543,14 @@ body.br{--hf:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:
 .br .srow{margin-bottom:10px}.br .srow .si{border-radius:50%;background:var(--ink);color:#fff;box-shadow:none}.br .srow[open] .si{background:var(--red)}
 .br .srow h3{font-size:1.45rem}
 @media(min-width:900px){.br .svg2:not(.one){grid-template-columns:.95fr 1.05fr}.br .svg2 .spanel{order:-1;aspect-ratio:4/4.6}}
-/* three steps, each with its picture; .drawn: pencil drawings, the last one's wall in their colour */
+/* three steps, each with its picture; .drawn: pencil drawings with a wash of their colour laid over them (multiplied, so the pencil shows through) */
 .br .s3{background:var(--ink)}.br .s3 h2{color:#fff}.br .s3.drawn{background:#fff}.br .s3.drawn h2{color:var(--ink)}
 .br .s3 ol{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:34px}
 .br .s3 .pic{position:relative;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.08)}.br .s3 .pic img,.br .s3 .wl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .br .s3 .pic b{position:absolute;left:14px;top:14px;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 1.9rem/1 var(--sf);padding-bottom:2px}
 .br .s3 h3{color:#fff;font-size:1.75rem;margin-top:16px}.br .s3 p{color:rgba(255,255,255,.76);margin-top:6px;font-size:1.05rem}
-.br .s3.drawn .pic{background:#fff;border-radius:0;overflow:visible}.br .s3.drawn h3{color:var(--ink)}.br .s3.drawn p{color:var(--soft)}
-.br .s3 .wl{background:var(--red);-webkit-mask:url(/f/paint-kit/w1080/sketch-wall.webp) 0 0/100% 100% no-repeat;mask:url(/f/paint-kit/w1080/sketch-wall.webp) 0 0/100% 100% no-repeat}
+.br .s3.drawn .pic{background:#fff;border-radius:0;overflow:visible;isolation:isolate}.br .s3.drawn h3{color:var(--ink)}.br .s3.drawn p{color:var(--soft)}
+.br .s3 .wl{background:var(--red);mix-blend-mode:multiply;-webkit-mask:var(--w) 0 0/100% 100% no-repeat;mask:var(--w) 0 0/100% 100% no-repeat}
 @media(min-width:900px){.br .s3 ol{grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}.br .s3 .pic b{width:62px;height:62px;font-size:2.3rem}}
 /* logos after the reviews: certificates, memberships, the paint they use, where they are rated */
 .lgs{background:var(--bg2);padding:0 0 64px}.lgs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
@@ -752,7 +752,7 @@ body.br{--hf:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:
 {{#if view.how}}{{#if brush}}<section class="sec s3{{#if steps.drawn}} drawn{{/if}}" id="how">
   <div class="wrap">
     <h2>{{steps.h2a}} <span class="a">{{steps.h2b}}</span></h2>
-    <ol>{{#each steps.items}}<li><div class="pic"><img src="{{pic}}" alt="{{alt}}" width="1080" height="720" loading="lazy" decoding="async">{{#if wall}}<i class="wl"></i><img class="sd" src="/f/paint-kit/w1080/sketch-shade.webp" alt="" width="1080" height="720" loading="lazy" decoding="async">{{/if}}<b>{{n}}</b></div><h3>{{title}}</h3><p>{{text}}</p></li>{{/each}}</ol>
+    <ol>{{#each steps.items}}<li><div class="pic"><img src="{{pic}}" alt="{{alt}}" width="1080" height="720" loading="lazy" decoding="async">{{#if wash}}<i class="wl" style="--w:url({{wash}})"></i>{{/if}}<b>{{n}}</b></div><h3>{{title}}</h3><p>{{text}}</p></li>{{/each}}</ol>
   </div>
 </section>{{else}}<section class="sec" id="how">
   <div class="wrap">

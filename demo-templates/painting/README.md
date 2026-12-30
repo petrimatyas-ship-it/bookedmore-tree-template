@@ -101,9 +101,10 @@ Example: `ch-bross-painting-new`. Its own fields:
   the same for every painter): a phone photographing an old wall, writing the
   estimate next to a colour fan, a painter rolling the wall. The pictures tell it,
   so `title` is two to four words ("Show us the room", "Get a clear price", "We prep
-  and paint") and `text` one short line. `steps.drawn: true` shows the same three as
-  pencil drawings on white, the last one's wall in the site's own colour
-  (`lib/paint-look.ts`). Example: `ch-bross-painting-sketch`.
+  and paint") and `text` one short line. They are pencil drawings with one watercolour
+  wash in the site's own colour (`colors.cta`): the wall on the phone, a few chips of
+  the fan, the wet wall (`lib/paint-look.ts`). The owner chose them over photographs;
+  `steps.drawn: false` gives those.
 - `badges { items[{ file, alt, width, height, caption, href? }] }`: a row of **logos**
   right after the reviews, the widest first, two to five words under each. **Look
   for these on every painter**: state license or registration, lead-safe (EPA RRP),
