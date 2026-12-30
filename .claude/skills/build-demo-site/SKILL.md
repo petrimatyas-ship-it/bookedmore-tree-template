@@ -133,7 +133,8 @@ By what they actually do (Google category first, then their site):
 | car detailing, mobile detailing, ceramic coating, paint correction | `detailing` | `theme: "classic"` (light, brown) unless the brand is clearly dark and automotive |
 | pressure washing, soft washing, exterior/house/roof washing | `pressure-washing` | as the template comes |
 | window cleaning, window washing, glass cleaning | `window-cleaning` | reads the same data as `pressure-washing`; the pressure-washing page in the look of the big window cleaning brands (sky blue, navy, pills); see `demo-templates/window-cleaning/README.md` |
-| landscaping, lawn care, hardscaping, landscape design | `landscaping` | as the template comes (gold, serif) |
+| lawn care, lawn mowing, lawn maintenance, fertilizing and aeration (also when they do some beds and mulch) | `lawn` | reads landscaping data plus its own fields: read `demo-templates/lawn/README.md` first and copy `luxury-lawn-new`. Their logo's green (or its other bright colour) as `colors.hi`; the seasons and the soil layers only with services they offer, right for their region |
+| landscapers who build: hardscaping, patios, retaining walls, landscape design, planting | `landscaping` | as the template comes (gold, serif) |
 | tree service, tree removal, arborist, stump grinding | `landscaping` | tree-service setup below |
 | roofing contractor, roof repair, storm and hail restoration, exterior contractor | `roofing` | reads landscaping data plus its own fields: read `demo-templates/roofing/README.md` first. Their logo's two colours; licenses and certificates looked up and shown; the insurance section only when they say they do it; a whole site with service and area pages. Leave `look` out (the save hands out the next one) unless another roofer in the same town has it |
 | painters, painting contractors, interior/exterior/cabinet painting, drywall and paint | `painting` | reads the same data as `pressure-washing`; `colors.cta` is their one brand colour (the block in the headline, the buttons); set `items[].photo` on every service that has one (the panel beside the rows swaps to it); see `demo-templates/painting/README.md` |
@@ -167,7 +168,7 @@ acc: "#1e5530", accD: "#143d22", accL: "#e3eee5", cream: "#f1f5f1" }`
 alone comes straight after the hero (the chat stays in its bubble),
 `reviews.ask: "Happy with your tree work?"`.
 
-On `landscaping` (tree services, landscapers), build the whole site, not
+On `landscaping` and `lawn` (tree services, landscapers, lawn care), build the whole site, not
 one page: `pages: true`, every service with its own `page` (lead, paras,
 points and 2 or 4 of its photos), `gallery.more` with the rest of their
 work photos, `pageHeads` (a different photo for each page's heading) and
@@ -188,6 +189,7 @@ node scripts/site-kit/example.mjs <slug> $W/example.json
 | `kleen-whipz-pressure-washing` | pressure-washing | no website: Google only |
 | `g-shield-film-tint` | pressure-washing | another trade (window film) on the general layout: own colours, trade words, monogram logo |
 | `ch-bross-painting` | painting | a painter: their orange as `colors.cta`, a photo on every service row |
+| `luxury-lawn-new` | lawn | a mowing company with 9 photos: every photo once, their yard sign on the first step, the Google pill on the hero |
 | `coreas-landscaping-services` | landscaping | |
 | `tree-top-techs` | landscaping | the tree-service setup, phone hero |
 | `domingo-tree-service` | landscaping | the tree-service setup as a whole site (`pages: true`), their logo's greens |
