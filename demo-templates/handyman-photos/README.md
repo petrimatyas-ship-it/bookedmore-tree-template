@@ -26,8 +26,9 @@ about, reviews, areas, FAQ, contact) are the shared ones and take the same data 
    one group stand together. `short` is the name on the leather and in the form. `belt: false` keeps a service
    off the tool belt (more than eight do not fit). `said` is a customer's own words from Google.
 4. **How it goes**, along a tape measure in their colour: `steps.items[]` (three): `{title, text, said}`.
-   `said` shows as a Google review card with five stars, so only quote reviews that gave five.
-   Each promise has a review behind it.
+   `said` is one short sentence of a real
+   Google review that gave five stars. It sits small under the step: the step is what people read, the review
+   only backs it up.
 5. **The tool belt**, the thing to play with: a leather roll with a real tool per service and a marker arrow
    ("Try it out", gone after the first tap). A tapped tool comes up with the service's `line`: one short
    catchy sentence, not the text from the row again. `belt: {title, hint}` ("Paul brings the tools."). `tool` is
