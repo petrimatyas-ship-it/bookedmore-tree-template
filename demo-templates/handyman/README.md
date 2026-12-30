@@ -9,6 +9,9 @@ from a label maker, plates held by screws, buttons with an edge.
   there, "Get a price" and "Learn more". The headline is a question ("What needs fixing?").
 - **Rooms, not a list of services.** The same rooms follow with a picture each and "Add"; a bar then
   says "Get a price for 2 jobs".
+- **A tapped room is broken first and then fixes itself** in about three seconds: the picture zooms in, the
+  damage goes back piece by piece and the card's label turns from "Broken" to "Fixed". The pieces are shared
+  (`/f/handyman-kit/fix-<room>-<n>.webp`, places in `FIX` in `lib/handy-look.ts`); left out with reduced motion.
 - **The form** opens as a sheet over the page wherever "Get a free estimate" is tapped, with those rooms
   ticked; the same form is at the end.
 - **Three steps** are a text conversation: a photo of a crooked cabinet door, the price, the door fixed.

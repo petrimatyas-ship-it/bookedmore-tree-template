@@ -20,8 +20,8 @@ about, reviews, areas, FAQ, contact) are the shared ones and take the same data 
    many a phone shows before "Show all". Titles in two to four words, texts say only what the photo
    shows. `hidden: true` keeps a job off the wall (the hero's).
 3. **Services**: the title is just "Services" (`h2a: "Services"`, `h2b: ""`), rows that open under one heading per
-   `group`: "Inside" and "Outside" for most. `services.items[]`: `{value, title, group, sub, short, tool, line, text,
-   points, photo, photoAlt, position, belt, said: {text, name}}`. `title` in one to three plain words, `sub` the
+   `group`: "Inside" and "Outside" for most. `services.items[]`: `{value, title, group, sub, short, tool, text,
+   points, asks, photo, photoAlt, position, belt, said: {text, name}}`. `title` in one to three plain words, `sub` the
    three or four things in it ("Drywall, doors, blinds, locks"), so nobody has to open a row to get it. Items of
    one group stand together. `short` is the name on the leather and in the form. `belt: false` keeps a service
    off the tool belt (more than eight do not fit). `said` is a customer's own words from Google.
@@ -30,9 +30,10 @@ about, reviews, areas, FAQ, contact) are the shared ones and take the same data 
    Google review that gave five stars. It sits small under the step: the step is what people read, the review
    only backs it up.
 5. **The tool belt**, the thing to play with: a leather roll with a real tool per service and a marker arrow
-   ("Try it out", gone after the first tap). A tapped tool comes up, and a bubble **above** the tools
-   points at it (never below the leather, nobody sees it there) with the service's `line`: one short
-   catchy sentence, not the text from the row again. `belt: {title, hint}` ("Paul brings the tools."). `tool` is
+   ("Tap a tool", gone after the first tap). The first one is open. A tapped tool comes up, and a card **above**
+   the tools points at it (never below the leather, nobody sees it there) with the service's `photo`, up to three
+   concrete jobs (`asks`, else `points`) and "Get a price", which opens the form with that job ticked.
+   `belt: {title, hint}` ("Paul brings the tools."). `tool` is
    one of `hammer`, `saw`, `drill`, `level`, `wrench`, `brush`, `shears`, `screwdriver`; left out,
    `lib/handy-photos.ts` picks it from the title. Five to eight services. The tools are shared, in
    `/f/handyman-kit/belt-*.webp`.
