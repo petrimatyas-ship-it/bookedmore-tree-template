@@ -549,9 +549,6 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 .rc.on{opacity:1;visibility:visible;transform:none;transition-delay:.18s,.18s,0s}.rc h3{font-size:1.75rem;padding-right:44px}.rc p{margin:7px 0 15px;font-size:1.02rem;line-height:1.45}
 @media(max-width:600px){.rc.up{bottom:auto;top:14px}}
 .rc .acts{display:flex;align-items:center;gap:20px}.rx,.ex{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:9px;background:var(--bg2);color:var(--ink);display:grid;place-items:center;cursor:pointer}.rx .ic,.ex .ic{width:21px;height:21px}
-/* a tapped room is broken first and then put right, piece by piece */
-.bk{position:absolute;pointer-events:none}.oh-s .bk img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .22s}.oh-s .bk.on img{opacity:1}.oh-s .bk.on img.back{opacity:0;transition:opacity .42s ease-in-out}
-.fxs{display:inline-grid;margin-bottom:7px;font-weight:700;font-size:.92rem;line-height:1}.fxs[hidden]{display:none}.fxs b{grid-area:1/1;justify-self:start;display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:6px;background:#fde7e2;color:#b32a12;transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}.fxs b+b,.fxs.good b{opacity:0}.fxs b+b{background:#dff3e4;color:#14702f;transform:scale(.7)}.fxs.good b+b{opacity:1;transform:none}.fxs .ic{width:15px;height:15px;stroke-width:3.2}
 @media(prefers-reduced-motion:reduce){.oh-s,.rc{transition:none}.spot::after{animation:none}}
 @media(max-width:350px){.oh .btns .btn{padding-left:12px;padding-right:12px;font-size:.95rem}}
 @media(min-width:601px){.oh{--hh:clamp(560px,min(54vw,calc(100vh - 118px)),860px)}.oh-t{padding-top:36px}.oh h1{font-size:4.4rem}.oh .btns .btn-w{flex:none}
@@ -600,6 +597,9 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 .pm{position:relative;flex:none;width:38px;height:38px;border-radius:8px;background:var(--ink)}.pm::before,.pm::after{content:"";position:absolute;left:11px;right:11px;top:17.5px;height:3px;background:#fff;border-radius:2px;transition:transform .2s}.pm::after{transform:rotate(90deg)}.rw[open] .pm::after{transform:none}.rw.on .pm{background:var(--red)}
 .rb{padding:0 2px 26px}.rb p{color:var(--soft);max-width:44em}.rb .checks{margin:14px 0 0}.rb blockquote{margin:18px 0 0;padding:0 0 0 16px;border-left:5px solid var(--red);font:600 1.12rem/1.42 var(--hf);color:var(--ink);max-width:38em}.rb blockquote b{display:block;margin-top:7px;font-size:.92rem;font-weight:500;color:var(--muted)}.rb .acts{margin-top:20px}
 @media(min-width:960px){.rws{columns:2;column-gap:48px;border:0}.rw{border:0;border-top:2px solid var(--ink);break-inside:avoid}.hy h2:has(+p){max-width:16em}}
+/* `rooms.fold`: every room as a row that opens, its picture small in the row and big inside */
+.fd .rw summary{justify-content:flex-start;gap:16px}.fd .rw summary h3{flex:1;font-size:1.4rem}.fd summary img{flex:none;width:62px;height:62px;border-radius:9px;object-fit:cover}.fd .rw[open] summary img{display:none}.fd .rb>img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:14px}.fd .rb .acts{display:flex;align-items:center;gap:20px}.sh:has(+.fd){margin-bottom:0}
+@media(min-width:960px){.fd{columns:auto;display:grid;grid-template-columns:1fr 1fr;gap:0 48px;align-items:start}}
 .tw .by{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:#fff;font-weight:600}.tw .by .st{display:flex;gap:2px;color:#ffc531}.tw .by .st .ic{width:19px;height:19px}
 @media(max-width:899px){.hy .aph.full .q{margin-top:-12px}}@media(min-width:900px){.hy .aph.full{margin-bottom:90px}.hy .aph.full .q{bottom:-84px}}
 /* broken, priced, fixed: a text conversation */
@@ -703,9 +703,9 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 {{/if}}  </div>
   <div class="oh-h">
     <div class="oh-s"><i class="fn" aria-hidden="true"></i><picture><source media="(min-width:601px)" srcset="/f/handyman-kit/w1080/hero-wide.webp" width="1536" height="1024"><img src="/f/handyman-kit/w1080/house.webp" alt="A house with its front wall taken off: attic, bathroom, bedroom, kitchen, living room, porch, yard and driveway" width="1024" height="1536" fetchpriority="high" decoding="async"></picture>
-{{#each rooms.items}}{{#if spot}}      <button type="button" class="spot" style="{{spot.at}}" data-room="{{value}}" data-fix="{{spot.fix}}" aria-label="{{title}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+{{#each rooms.items}}{{#if spot}}      <button type="button" class="spot" style="{{spot.at}}" data-room="{{value}}" aria-label="{{title}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
 {{/if}}{{/each}}    </div>
-{{#each rooms.items}}{{#if spot}}    <div class="rc" id="rc-{{value}}" role="dialog" aria-label="{{title}}">{{#if own}}<img class="rc-p" src="{{pic}}" alt="{{#if alt}}{{alt}}{{/if}}" width="800" height="600" loading="lazy" decoding="async">{{/if}}<div class="rc-t"><span class="fxs" aria-hidden="true" hidden><b>Broken</b><b><svg class="ic"><use href="#i-check"/></svg>Fixed</b></span><h3>{{title}}</h3><p>{{text}}</p></div><div class="acts"><a class="btn btn-red" href="#quote" onclick="pick('{{value}}')">Get a price</a>{{#if service}}<a class="lm" {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{name}}" data-svc="1"{{/if}}>Learn more</a>{{/if}}</div><button type="button" class="rx" aria-label="Back to the house"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+{{#each rooms.items}}{{#if spot}}    <div class="rc" id="rc-{{value}}" role="dialog" aria-label="{{title}}">{{#if own}}<img class="rc-p" src="{{pic}}" alt="{{#if alt}}{{alt}}{{/if}}" width="800" height="600" loading="lazy" decoding="async">{{/if}}<div class="rc-t"><h3>{{title}}</h3><p>{{text}}</p></div><div class="acts"><a class="btn btn-red" href="#quote" onclick="pick('{{value}}')">Get a price</a>{{#if service}}<a class="lm" {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{name}}" data-svc="1"{{/if}}>Learn more</a>{{/if}}</div><button type="button" class="rx" aria-label="Back to the house"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
 {{/if}}{{/each}}  </div>
 </section>
 {{else}}<section class="phero">
@@ -742,7 +742,11 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 {{#if view.services}}<section class="sec" id="services">
   <div class="wrap">
     <div class="sh ctr"><span class="eb">{{services.eyebrow}}</span><h2>{{services.h2a}} <span class="a">{{services.h2b}}</span></h2><p>{{services.intro}}</p></div>
-{{#if view.home}}{{#if rooms.mixed}}    <div class="jobs n{{rooms.n}}" id="jobs">
+{{#if view.home}}{{#if rooms.fold}}    <div class="rws fd">
+{{#each rooms.items}}      <details class="rw"><summary>{{#if pic}}<img src="{{pic}}" alt="" width="120" height="120" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}>{{/if}}<h3>{{title}}</h3><span class="pm" aria-hidden="true"></span></summary><div class="rb">{{#if pic}}<img src="{{pic}}" alt="{{#if alt}}{{alt}}{{/if}}" width="720" height="450" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}>{{/if}}<p>{{text}}</p>{{#if points}}<ul class="checks">{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>{{/if}}{{#if said}}<blockquote>“{{said.text}}”<b>{{said.name}}, Google review</b></blockquote>{{/if}}<div class="acts"><a class="btn btn-red" href="#quote" onclick="pick('{{value}}')">Get a price</a>{{#if service}}<a class="lm" {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{name}}" data-svc="1"{{/if}}>Learn more</a>{{/if}}</div></div></details>
+{{/each}}      <details class="rw"><summary><h3>Something else?</h3><span class="pm" aria-hidden="true"></span></summary><div class="rb"><p>{{#if rooms.other}}{{rooms.other}}{{else}}Just ask. Send a photo and we tell you if we do it.{{/if}}</p><div class="acts"><a class="btn btn-red" href="#quote" onclick="pick('unsure')">Get a price</a></div></div></details>
+    </div>
+{{else}}{{#if rooms.mixed}}    <div class="jobs n{{rooms.n}}" id="jobs">
 {{#each rooms.shown}}      <article class="job pk" data-room="{{value}}"><div class="jp"><img src="{{pic}}" alt="{{#if alt}}{{alt}}{{/if}}" width="1000" height="750" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}>{{#if label}}<span class="eb">{{label}}</span>{{/if}}</div><h3>{{title}}</h3><p>{{text}}</p><div class="acts"><button type="button" class="add" data-add="{{value}}"><i></i><span>Add</span></button>{{#if service}}<a class="lm" {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{name}}" data-svc="1"{{/if}}>Learn more</a>{{/if}}</div></article>
 {{/each}}    </div>
     {{#if rooms.more}}<h3 class="also">{{rooms.more}}</h3>{{/if}}
@@ -754,7 +758,7 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 {{#each rooms.items}}      <article class="room pk" data-room="{{value}}">{{#if pic}}<div class="rp"><img src="{{pic}}" alt="{{#if alt}}{{alt}}{{/if}}" width="720" height="620" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}></div>{{/if}}<h3>{{title}}</h3><p>{{text}}</p>{{#if service}}<a class="lm" {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{name}}" data-svc="1"{{/if}}>Learn more</a>{{/if}}<button type="button" class="add" data-add="{{value}}"><i></i><span>Add</span></button></article>
 {{/each}}      <article class="room els pk" data-room="unsure"><h3>Something else?</h3><p>{{#if rooms.other}}{{rooms.other}}{{else}}Just ask. Send a photo and we tell you if we do it.{{/if}}</p><button type="button" class="add" data-add="unsure"><i></i><span>Add</span></button></article>
     </div>
-{{/if}}{{else}}    <div class="svg2{{#if services.panel}}{{else}}{{#if images.about}}{{else}} one{{/if}}{{/if}}" id="svg2">
+{{/if}}{{/if}}{{else}}    <div class="svg2{{#if services.panel}}{{else}}{{#if images.about}}{{else}} one{{/if}}{{/if}}" id="svg2">
       <div class="srows">
 {{#each services.items}}        <details class="srow"{{#if @first}} open{{/if}}{{#if photo}} data-photo="{{photo}}" data-cap="{{title}}"{{/if}}>
           <summary><span class="si"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span><span class="st"><h3>{{title}}</h3>{{#if tag}}<span class="tag">{{tag}}</span>{{/if}}</span><span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
@@ -1101,15 +1105,9 @@ function cw(on){const w=document.getElementById('cw'),b=document.getElementById(
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!document.getElementById('cw').hidden)cw(false);closeNav()}});
 /* "Get a free estimate" on a service ticks that service in the form */
 /* the open house: tap a room and the house comes closer to it, its card slides in; tap the cross and it goes back */
-{const h=document.querySelector('.oh-h');if(h){const pic=h.querySelector('.oh-s'),im=pic.querySelector('img'),wide=matchMedia('(min-width:601px)');let on=null,run=0,ahead=false;
-  const set=d=>{const a=(d.dataset.fix||'').split(';')[wide.matches?1:0];if(!a)return null;const p=a.split(' ');return{at:p.slice(2),src:Array.from({length:+p[1]},(_,i)=>'/f/handyman-kit/w1080/fix-'+p[0]+'-'+(i+1)+'.webp')}};
-  const fix=async d=>{const id=++run;pic.querySelectorAll('.bk').forEach(x=>x.remove());h.querySelectorAll('.fxs').forEach(x=>{x.hidden=true;x.classList.remove('good')});const s=d&&!reduceMotion&&set(d);if(!s)return;
-    const k=document.createElement('div'),t=h.querySelector('#rc-'+on+' .fxs');k.className='bk';k.style.cssText='left:'+s.at[0]+'%;top:'+s.at[1]+'%;width:'+s.at[2]+'%;height:'+s.at[3]+'%';const L=s.src.map(u=>{const i=new Image();i.alt='';i.src=u;k.append(i);return i});pic.querySelector('picture').after(k);if(t)t.hidden=false;
-    try{await Promise.all(L.map(i=>i.decode()))}catch(e){if(id===run){k.remove();if(t)t.hidden=true}return}
-    if(id!==run)return;k.offsetWidth;k.classList.add('on');L.forEach((i,n)=>setTimeout(()=>i.classList.add('back'),1250+n*520));setTimeout(()=>{if(id===run&&t)t.classList.add('good')},1250+(L.length-1)*520+260);setTimeout(()=>k.remove(),1250+L.length*520+200);
-    if(!ahead&&!(navigator.connection&&navigator.connection.saveData)){ahead=true;h.querySelectorAll('.spot').forEach(o=>{const q=set(o);if(q)q.src.forEach(u=>{new Image().src=u})})}};
+{const h=document.querySelector('.oh-h');if(h){const pic=h.querySelector('.oh-s'),im=pic.querySelector('img'),wide=matchMedia('(min-width:601px)');let on=null;
   const show=v=>{const d=v&&h.querySelector('.spot[data-room="'+v+'"]');on=d?v:null;document.querySelector('.oh').classList.toggle('in',!!d);h.querySelectorAll('.rc').forEach(c=>c.classList.toggle('on',c.id==='rc-'+on));
-    fix(d);if(!d){pic.style.transform='';return}
+    if(!d){pic.style.transform='';return}
     const W=pic.offsetWidth,H=pic.offsetHeight,x=d.offsetLeft,y=d.offsetTop,big=wide.matches,z=big?1.75:2,low=!big&&y>H*.8,vw=h.offsetWidth,off=pic.offsetLeft;
     let tx=big?vw*.7-off-x*z:W/2-x*z,ty=low?-H*z:H*(big?.5:.27)-y*z;ty=Math.min(0,Math.max(H-H*z,ty));tx=big?Math.max(vw-off-W*z,tx):Math.min(0,Math.max(W-W*z,tx));
     pic.style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')';

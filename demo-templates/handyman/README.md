@@ -9,9 +9,7 @@ from a label maker, plates held by screws, buttons with an edge.
   there, "Get a price" and "Learn more". The headline is a question ("What needs fixing?").
 - **Rooms, not a list of services.** The same rooms follow with a picture each and "Add"; a bar then
   says "Get a price for 2 jobs".
-- **A tapped room is broken first and then fixes itself** in about three seconds: the picture zooms in, the
-  damage goes back piece by piece and the card's label turns from "Broken" to "Fixed". The pieces are shared
-  (`/f/handyman-kit/fix-<room>-<n>.webp`, places in `FIX` in `lib/handy-look.ts`); left out with reduced motion.
+- A tapped room zooms in as it is. No broken-then-fixed effect there: the owner tried it and took it out.
 - **The form** opens as a sheet over the page wherever "Get a free estimate" is tapped, with those rooms
   ticked; the same form is at the end.
 - **Three steps** are a text conversation: a photo of a crooked cabinet door, the price, the door fixed.
@@ -32,6 +30,8 @@ Data: the same as `pressure-washing`, plus
   as one room has a `photo` of theirs, the rooms with photos are shown big and the others become rows that
   open (nothing made is shown there). `rooms.items[].label` is the tag on the photo ("Walls reframed"),
   `points` a short list in a row, `said: { text, name }` a customer's words about that job.
+- `rooms.fold: true` (**use this**, the owner likes it best): every room as a row that opens, its picture small in the
+  row and big inside, with `points`, `said` and "Get a price". The title then reads like "What David fixes."
 - `rooms.cards: true`: all rooms as equal cards (the kit's pictures, theirs where a room has a `photo`), no
   big photos and no rows.
 - **The board**, after the work: a wooden board across the page, a hammer that drives a nail into it when it scrolls

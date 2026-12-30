@@ -48,7 +48,7 @@ export function photoFields(data: Record<string, unknown>): Record<string, unkno
     const w = TOOLS[tool][0];
     return { ...s, short: s.short ?? s.title, asks: (s.asks ?? s.points ?? []).slice(0, 3), tool, tw: String(w), r: (w / 900).toFixed(3), tilt: String(TILT[i]), i: String(i), sel: String(i === 0) };
   });
-  out.belt = { title: "We bring the tools.", hint: "Tap a tool", ...(data.belt as object), items: belt, count: String(belt.length || 1) };
+  out.belt = { title: "We bring the tools.", hint: "Try it out", ...(data.belt as object), items: belt, count: String(belt.length || 1) };
   // the rows, under the headings they were given ("Inside", "Outside"); one list without a heading when none is
   const groups = [...new Set(services.map((s) => s.group ?? ""))].map((g) => ({ gt: g, items: services.filter((s) => (s.group ?? "") === g) }));
   out.services = { ...(data.services as object), groups };
