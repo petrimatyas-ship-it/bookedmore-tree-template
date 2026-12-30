@@ -8,6 +8,7 @@ import { isTemplate, renderSite } from "@/lib/detailing-page";
 import { sitePaths } from "@/scripts/site-pages.mjs";
 import { siteMakerKeyOk } from "@/lib/site-maker-key";
 import { ROOF_LOOKS, ROOF_TURN, roofLook } from "@/lib/roof-looks";
+import { PAINT_LOOKS, paintTurn } from "@/lib/paint-look";
 
 /**
  * Sites the Replymint site maker builds (loopfinity, lib/site-maker.ts).
@@ -61,6 +62,10 @@ export async function POST(request: Request) {
   if (template === "roofing" && !ROOF_LOOKS.some((l) => l === data.look)) {
     data.look = before?.template === "roofing" ? roofLook(before.data.look) : ROOF_TURN[((await nextCount("roof-look")) - 1) % ROOF_TURN.length];
   }
+  // The same for painters and their two looks (lib/paint-look.ts); a site from before the looks has the first.
+  if (template === "painting" && !PAINT_LOOKS.some((l) => l === data.look)) {
+    data.look = before?.template === "painting" ? (before.data.look ?? "first") : paintTurn(await nextCount("paint-look"), data);
+  }
   // Every page rendered once before storing, so a site with a gap is refused, not shown broken.
   for (const path of sitePaths(data)) {
     try {
@@ -74,7 +79,7 @@ export async function POST(request: Request) {
   await putSite(site);
   const fresh = await freshPages(slug);
   const announced = await announce(site);
-  return NextResponse.json({ url: new URL(`/${slug}`, request.url).toString(), fresh, announced, ...(template === "roofing" ? { look: data.look } : {}) });
+  return NextResponse.json({ url: new URL(`/${slug}`, request.url).toString(), fresh, announced, ...(template === "roofing" || template === "painting" ? { look: data.look } : {}) });
 }
 
 export async function GET(request: Request) {
