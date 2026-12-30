@@ -6,21 +6,19 @@ pressure washing company gets this page (since 30 December 2026). `515-surface-c
 (`demo-templates/handyman-photos/README.md`) and `pressure-washing`, with what is below.
 
 **Photos decide this page.** Look at every photo on their website, Google (`gather.mts`) and Facebook before you place
-one, and use each once. Real photos of theirs everywhere; the owner does not want made pictures where a customer would
+one, and use each once. Real photos of theirs everywhere below the hero; the owner does not want made pictures where a customer would
 take them for their work.
 
 From top to bottom:
 
-1. **The hero**: words on calm sky, a normal photo of a clean house they washed, and the two buttons and the stars on the
-   lower end of the photo, never on white under it.
-   - `images.heroMobile` (about 1080 x 1500): sky in the top third for the words, the house in the middle, lawn or
-     ground in the lowest quarter for the buttons.
-   - `images.hero` (at least 1900 wide): the house on the right, sky or a plain blue the photo runs into on the left.
-     Give it as `/f/<slug>/<file>`, because `/w1080/` makes it soft on a laptop.
-   - Ask Google for the full size (`=s0` at the end of the photo's address).
+1. **The hero**: words on calm sky, and the two buttons and the stars on the lower end of the photo, never on white
+   under it. **The shared picture is the normal case** (a wall half washed, white where it is clean and green where it is
+   not): leave `images.hero` and `images.heroMobile` out. It loads at once: small, from `/wash-kit/`, asked for first.
+   - Their own photo only when it is as good as that one: bright daylight, sharp, a beautiful clean house that fills the
+     picture, calm sky at the top (`images.heroMobile`, about 1080 x 1500, under 150 KB) or on the left (`images.hero`, 1600
+     wide). An evening photo of a small plain house is not (the owner: "the hero pic is horrible, when its like that u can
+     use the stock photo"). In doubt, the shared one.
    - No before and after here (the owner: "why didnt u use a normal pic for hero?"). `hero.pair` exists, only when asked.
-   - Nothing good? Leave both out and the page shows a made picture of a wall being washed. Say so in the warnings: the
-     man on it is not them.
    - `hero.h1a` and `hero.h1b` are two short lines, `h1b` up to 15 letters. `hero.lead` is one plain sentence with what
      they wash ("We wash houses, concrete, gutters and decks."), never the price.
 2. **Services** as cards (the owner: the ones on Caban's page): `photo` (about 800 x 500, `photoAlt`, `position`) on top
@@ -49,7 +47,7 @@ From top to bottom:
    that would be quite good for pressure washing"). Another pair than the one in the steps. Then reviews, area, questions, then **the closing picture** (shared, or `band.photo`) and the form.
 
 `colors.cta` is their colour for the buttons; `colors.navy` stays a deep blue unless theirs is one. The logo stands
-free, never in a square. Shared pictures are in `/f/wash-kit/`: `hero2`, `hero2-m`, `foam`, `gauge`,
+free, never in a square. Shared pictures are in `/f/wash-kit/`: `foam`, `gauge`,
 `stripe-m`. They are made pictures: never in their gallery.
 
 Tried and taken out by the owner, so do not bring back: the washing film made in Blender, made pictures in the
