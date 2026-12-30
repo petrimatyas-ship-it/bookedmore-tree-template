@@ -11,9 +11,8 @@ about, reviews, areas, FAQ, contact) are the shared ones and take the same data 
 
 1. **Hero** `hero.kicker`, `h1a` + `h1b` (three words is best, with the owner's name: "Paul's on it."),
    `lead` (two lines on a phone). `images.heroMobile` (about 1.14:1) and `images.hero` (laptop, right half). `heroMobile.position` moves the crop.
-   Use their best finished job in daylight, whole and sharp. The person themselves only when it is a
-   photo they would be proud of, never one from behind or bent under a sink. Keep that job off the
-   wall (`hidden: true`).
+   Use their best finished job in daylight, whole and sharp. Never a photo of the person: the
+   owner finds that weird on a hero, however good it is. Keep that job off the wall (`hidden: true`).
    The rating shows from 4.7 up.
 2. **The wall** `jobs: {title, intro, first, items}`; each item `{id, title, text, service, tag, photo,
    alt, width, height}`. `service` is a `services.items[].value`: a tapped photo ticks it in the form.

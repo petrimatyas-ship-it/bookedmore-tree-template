@@ -32,7 +32,8 @@ Data: the same as `pressure-washing`, plus
 - `rooms.more`: the title above the rows ("He also does").
 - `gallery.off: true` when their few photos are already shown in the rooms, so none shows twice. The gallery
   page stays.
-- `hero.face: { file, alt, name }`: a square crop of the owner's face from a photo of theirs, with
+- `hero.face: { file, alt, name }` (leave it out on new sites, the owner does not want the person on the
+  hero): a square crop of the owner's face from a photo of theirs, with
   `hero.kicker` under the name. Only when we know it is them.
 - `steps.broken` / `steps.fixed: { file, alt }`: the same job of theirs before and after, in place of the
   cabinet door. `steps.chat: { ask, yes, more, price }` are the messages, about that job.
