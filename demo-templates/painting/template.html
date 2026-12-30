@@ -538,6 +538,8 @@ body.br{--hf:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:
 .br .hero .lead{margin:2px 0 0}.br .hero .rate{margin-top:10px;justify-content:flex-start}@media(max-width:345px){.br .hero .rate small{display:none}}
 .br .hero .hs{display:flex;flex-direction:column}.br .hero .btns{order:3;margin-top:18px;display:flex;flex-wrap:nowrap;gap:10px;justify-content:flex-start}
 .br .hero .btns .btn{flex:1 1 0;min-height:54px;padding-left:10px;padding-right:10px}.br .hero .btns .btn-red{flex-grow:1.6}.br .hero .btns .btn-ghost{border-color:rgba(255,255,255,.6)}
+/* the chat bubble waits while the two hero buttons are on a phone's screen: it would lie on "Call us" */
+@media(max-width:899px){.br .cw-b,.br #cwb{transition:opacity .25s,visibility .25s}.br.hb .cw-b,.br.hb #cwb{opacity:0;visibility:hidden;pointer-events:none}}
 .br .qh{background:var(--bg2);padding:26px 0 8px;scroll-margin-top:70px}
 .br .qh .card{background:#fff;color:var(--ink);border-radius:18px;padding:20px;box-shadow:0 18px 40px -30px rgba(0,0,0,.45)}
 .br .qh .card h2{font-size:min(8vw,1.9rem);white-space:nowrap;margin-bottom:12px}.br .qh form{display:grid;gap:10px}
@@ -1218,5 +1220,8 @@ document.querySelectorAll('#qr button').forEach(b=>b.addEventListener('click',()
 </script>
 <script>/* review mode: ?review=<key> (see public/review.js) */(function(){try{var k=new URLSearchParams(location.search).get("review");if(k)localStorage.setItem("mbn-review",k);if(k||localStorage.getItem("mbn-review")){var s=document.createElement("script");s.src="/review.js";s.defer=true;document.head.appendChild(s)}}catch(e){}})()</script>
 <script>/* review mode: ?review=<key> (see public/review.js) */(function(){try{var k=new URLSearchParams(location.search).get("review");if(k)localStorage.setItem("mbn-review",k);if(k||localStorage.getItem("mbn-review")){var s=document.createElement("script");s.src="/review.js";s.defer=true;document.head.appendChild(s)}}catch(e){}})()</script>
-</body>
+{{#if brush}}<script>
+{const b=document.querySelector('.hero .btns');if(b&&'IntersectionObserver'in window)new IntersectionObserver(e=>document.body.classList.toggle('hb',e[0].isIntersecting)).observe(b)}
+</script>
+{{/if}}</body>
 </html>
