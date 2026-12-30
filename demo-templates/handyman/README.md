@@ -30,6 +30,11 @@ Data: the same as `pressure-washing`, plus
   as one room has a `photo` of theirs, the rooms with photos are shown big and the others become rows that
   open (nothing made is shown there). `rooms.items[].label` is the tag on the photo ("Walls reframed"),
   `points` a short list in a row, `said: { text, name }` a customer's words about that job.
+- **The hero is about what this one does**, in the text alone (no new pictures): `hero.lead` is one short sentence
+  that names two jobs from their reviews or photos, one big and one small or one unusual ("From rotten floors to storm
+  shutters, tap what you need."), never the same two for everyone and never the price. Each spot on the house
+  opens a **service**: `rooms.items[].title` is "Hurricane prep" on the attic window or "Furniture assembly" in the
+  bedroom, not "Bedroom", with one line about that place. Leave out rooms nothing of theirs belongs to.
 - `rooms.fold: true` (**use this**): under the house come their **real services** (`services.items`: "Hurricane prep",
   "Lawn care"), never the rooms ("Kitchen", "Living room"), each a row that opens with its picture, `points`, `said`
   and "Get a price"; the form offers the same list. The rooms are only the spots on the house. A service without a
