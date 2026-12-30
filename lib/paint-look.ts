@@ -6,6 +6,20 @@
  * `colors.second` a second wash (`duo-n-b`: the sofa, some chips, the painter's tape); or with
  * `steps.drawn: false` photographs.
  */
+export const PAINT_LOOKS = ["first", "brush"] as const;
+
+/** Letters as they show, an entity counting as one. */
+const letters = (v: unknown): number => (typeof v === "string" ? v.replace(/&[a-z]+;|&#\d+;/g, "'").trim().length : 99);
+
+/** Whether this data fits the brush look: `hero.h1b` and `steps.h2b` stay on one line on a phone, and there are three steps for its pictures. */
+export const fitsBrush = (data: Record<string, unknown>): boolean => {
+  const steps = data.steps as { h2b?: unknown; items?: unknown[] } | undefined;
+  return letters((data.hero as { h1b?: unknown } | undefined)?.h1b) <= 16 && letters(steps?.h2b) <= 13 && Array.isArray(steps?.items) && steps.items.length >= 3;
+};
+
+/** The look a new painter gets: the brush look first (two painters already have the other one), then the two in turn. */
+export const paintTurn = (count: number, data: Record<string, unknown>): (typeof PAINT_LOOKS)[number] => (count % 2 === 1 && fitsBrush(data) ? "brush" : "first");
+
 const ALT = ["A phone taking a picture of an old, marked wall", "Writing down an estimate next to a fan of paint colors", "A painter rolling fresh paint on a living room wall"];
 
 type Step = { title?: string; text?: string; more?: string };

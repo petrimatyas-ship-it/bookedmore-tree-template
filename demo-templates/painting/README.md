@@ -97,10 +97,15 @@ first screen (the photo itself stays full height)
 (on the hero's right side on wide screens), one cream background from the hero to the
 footer with white, thin-lined cards (never alternating grey, cream and white bands: the owner's
 rule), the three steps as pictures, the gallery's big photo on the other side.
-The paint in the design breaks up the cream twice: the strip after the three steps is
+The paint in the design breaks up the cream twice: the strip after their work is
 rolled on in their colour and the reviews sit on charcoal, both with dry-brush edges; the
 strip runs down to a pencil-drawn roller (`/f/paint-kit/roller*.webp`,
 the template's own); the hero's photo ends in the same brushed edge. No data for it.
+New painters get the two looks in turn: leave `look` out and the save hands out the
+next (`lib/paint-look.ts`; the answer names it). A site keeps the look it has; `"first"` or
+`"brush"` asks for one. The brush look needs a short `h1b` and three steps, so write every
+painter's data to fit both; one that does not fit gets the first look. The steps' title is
+rolled on too, with the roller at its end: keep `steps.h2b` to 12 letters ("three steps.").
 Everything is under `body.br`; a site without `look` is not touched by it.
 Example: `ch-bross-painting-new`. Its own fields:
 
