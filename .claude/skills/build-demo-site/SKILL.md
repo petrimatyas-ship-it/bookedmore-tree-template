@@ -191,7 +191,7 @@ node scripts/site-kit/example.mjs <slug> $W/example.json
 | `kleen-whipz-pressure-washing` | pressure-washing | no website: Google only |
 | `g-shield-film-tint` | pressure-washing | another trade (window film) on the general layout: own colours, trade words, monogram logo |
 | `ch-bross-painting` | painting | a painter: their orange as `colors.cta`, a photo on every service row |
-| `swan-city-home-services` | handyman-photos | a handyman with great photos and no website: a job on the hero, 11 on the wall, one told in two photos, a logo redrawn from his shirt |
+| `swan-city-home-services` | handyman-photos | a handyman with great photos and no website: a job on the hero, the tool belt, the wall of jobs, a logo redrawn from his shirt |
 | `luxury-lawn-new` | lawn | a mowing company with 9 photos: every photo once, their yard sign on the first step, the Google pill on the hero |
 | `coreas-landscaping-services` | landscaping | |
 | `tree-top-techs` | landscaping | the tree-service setup, phone hero |

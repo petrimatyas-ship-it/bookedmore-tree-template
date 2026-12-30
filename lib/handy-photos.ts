@@ -5,7 +5,20 @@
  * readable on whatever colour the business has.
  */
 type Job = { id?: string; title: string; text?: string; service: string; photo: string; alt: string; width: string; height: string; tag?: string; ratio?: string; hidden?: boolean };
-type Service = { value: string; title: string; short?: string };
+type Service = { value: string; title: string; short?: string; tool?: string };
+
+/** the tools in the leather roll (`handyman-kit/belt-<tool>.webp`, 900 high): width, and the words of a service it belongs to */
+const TOOLS: Record<string, [number, RegExp]> = {
+  wrench: [232, /plumb|sink|faucet|toilet|shower|leak|appliance/i],
+  brush: [279, /paint|stain/i],
+  shears: [223, /yard|garden|gutter|lawn|landscap|tree|hedge/i],
+  level: [114, /mount|hang|shel|picture|\btvs?\b|tile/i],
+  screwdriver: [147, /assembl|furnitur|electric|light|fan|lock/i],
+  saw: [240, /porch|deck|fence|step|carpent|wood|trim|build|floor/i],
+  drill: [382, /door|window|install|remodel|drywall|blind/i],
+  hammer: [316, /./],
+};
+const TILT = [-2.5, 2, -1.5, 2.5, -2, 1.5, -2.5, 2];
 
 /** how light a colour is, 0 to 1 (WCAG relative luminance); an unreadable value counts as dark */
 function light(hex: unknown): number {
@@ -25,6 +38,19 @@ export function photoFields(data: Record<string, unknown>): Record<string, unkno
   // black or white on their colour, whichever reads better; their colour as text on white only when it reads
   out.colors = { ...colors, on: (l + 0.05) / 0.05 > 1.05 / (l + 0.05) * 1.6 ? "#111416" : "#fff", tx: 1.05 / (l + 0.05) >= 4 ? colors.cta : colors.navy || "#14171a" };
   const services = ((data.services as { items?: Service[] } | undefined)?.items ?? []) as Service[];
+  // one tool per service: the one asked for, else the first of its trade still free, else any free one
+  const free = new Set(Object.keys(TOOLS));
+  for (const s of services) if (s.tool && TOOLS[s.tool]) free.delete(s.tool);
+  const belt = services.slice(0, 8).map((s, i) => {
+    const words = `${s.title} ${s.value}`;
+    const tool = s.tool && TOOLS[s.tool] ? s.tool : ([...free].find((t) => t !== "hammer" && TOOLS[t][1].test(words)) ?? (free.has("hammer") ? "hammer" : [...free][0]) ?? "hammer");
+    free.delete(tool);
+    const w = TOOLS[tool][0];
+    return { ...s, short: s.short ?? s.title, tool, tw: String(w), r: (w / 900).toFixed(3), tilt: String(TILT[i]), i: String(i), sel: i ? "false" : "true" };
+  });
+  const said = data.services as { ask?: string; askText?: string } | undefined;
+  out.services = { ...(data.services as object), items: [...belt, ...services.slice(8)] };
+  out.belt = { count: String(belt.length || 1), title: said?.ask ?? "What needs fixing?", text: said?.askText ?? "Tap a tool to see what we do with it." };
   const given = data.jobs as { items?: Job[]; first?: number } | undefined;
   let shown = 0;
   const items = (given?.items ?? []).map((j, i) => ({
