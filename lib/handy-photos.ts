@@ -46,7 +46,7 @@ export function photoFields(data: Record<string, unknown>): Record<string, unkno
     const tool = s.tool && TOOLS[s.tool] ? s.tool : ([...free].find((t) => t !== "hammer" && TOOLS[t][1].test(words)) ?? (free.has("hammer") ? "hammer" : [...free][0]) ?? "hammer");
     free.delete(tool);
     const w = TOOLS[tool][0];
-    return { ...s, short: s.short ?? s.title, line: s.line ?? s.text ?? "", tool, tw: String(w), r: (w / 900).toFixed(3), tilt: String(TILT[i]), i: String(i), sel: i ? "false" : "true" };
+    return { ...s, short: s.short ?? s.title, line: s.line ?? s.text ?? "", tool, tw: String(w), r: (w / 900).toFixed(3), tilt: String(TILT[i]), i: String(i), sel: "false" };
   });
   out.belt = { title: "We bring the tools.", hint: "Try it out", ...(data.belt as object), items: belt, count: String(belt.length || 1) };
   // the rows, under the headings they were given ("Inside", "Outside"); one list without a heading when none is

@@ -30,7 +30,8 @@ about, reviews, areas, FAQ, contact) are the shared ones and take the same data 
    Google review that gave five stars. It sits small under the step: the step is what people read, the review
    only backs it up.
 5. **The tool belt**, the thing to play with: a leather roll with a real tool per service and a marker arrow
-   ("Try it out", gone after the first tap). A tapped tool comes up with the service's `line`: one short
+   ("Try it out", gone after the first tap). A tapped tool comes up, and a bubble **above** the tools
+   points at it (never below the leather, nobody sees it there) with the service's `line`: one short
    catchy sentence, not the text from the row again. `belt: {title, hint}` ("Paul brings the tools."). `tool` is
    one of `hammer`, `saw`, `drill`, `level`, `wrench`, `brush`, `shears`, `screwdriver`; left out,
    `lib/handy-photos.ts` picks it from the title. Five to eight services. The tools are shared, in
