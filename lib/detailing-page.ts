@@ -25,7 +25,7 @@ import { photoFields } from "@/lib/handy-photos";
  *   landscaping        demo-templates/landscaping/template.html (photo-led and
  *                      upscale: gold on cream, serif headings; README beside it)
  *   lawn               demo-templates/lawn/template.html (lawn care: a striped lawn with a
- *                      grass edge, the lawn cut open, the seasons; reads landscaping data)
+ *                      striped lawn, the lawn cut open, the seasons; reads landscaping data)
  *   roofing            demo-templates/roofing/template.html (roofers: their photo in the
  *                      shape of a house, a three-tap quote box; reads landscaping data)
  *   contractor         demo-templates/contractor/template.html (clean and

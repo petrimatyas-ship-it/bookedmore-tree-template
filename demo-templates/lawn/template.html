@@ -757,25 +757,23 @@ h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
 .btn{font-weight:700}
 .alert{background:var(--hi)}
 
-/* hero: their striped lawn, edge to edge, and the page grows out of it as grass */
+/* hero: their striped lawn, edge to edge, with a straight lower edge */
 .rh h1{line-height:1;letter-spacing:-.035em}
 @media(max-width:560px){.rh h1{font-size:9.4vw}}
 @media(min-width:561px){.rh h1{font-size:clamp(2.6rem,5.2vw,4.9rem)}}
 .gable,.rh.in .gable{clip-path:none}
-.gable{aspect-ratio:1.44/1}
+.gable{aspect-ratio:1.62/1}
 .rh.in .gable img{object-position:50% 36%}
 .ridge{display:none}
-.rh-p::before,.rh-p::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(46px,13vw,84px);clip-path:none;pointer-events:none}
-.rh-p::before{z-index:1;background:var(--g1);-webkit-mask:var(--gr1) repeat-x 40% 100%/auto 100%;mask:var(--gr1) repeat-x 40% 100%/auto 100%}
-.rh-p::after{z-index:2;height:clamp(34px,9.6vw,62px);background:var(--dk);-webkit-mask:var(--gr2) repeat-x 60% 100%/auto 100%;mask:var(--gr2) repeat-x 60% 100%/auto 100%}
-.rh-t{padding-top:5px}
+.rh-p::before,.rh-p::after{display:none}
+.rh-t{padding-top:20px}
 @media(min-width:960px){
 .rh-g,.rh.in .rh-g{grid-template-columns:minmax(0,1fr);padding-bottom:0;min-height:min(47vw,700px)}.rh.in .rh-g{min-height:min(27vw,420px)}
-.rh-t{max-width:min(54%,760px);padding:70px 0 214px;align-self:center}.rh.in .rh-t{padding:56px 0 130px}
-.rh-p{position:absolute;inset:0 0 104px;margin:0;order:-1}.rh.in .rh-p{inset:0 0 14px}
+.rh-t{max-width:min(54%,760px);padding:84px 0;align-self:center}.rh.in .rh-t{padding:56px 0}
+.rh-p{position:absolute;inset:0;margin:0;order:-1}
 .gable,.rh.in .gable{aspect-ratio:auto;height:100%}
 .gable::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--dk) 94%,transparent) 0,color-mix(in srgb,var(--dk) 84%,transparent) 34%,color-mix(in srgb,var(--dk) 34%,transparent) 58%,transparent 78%)}
-.rh-p::before{height:84px}.rh-p::after{height:62px;display:block}}
+}
 @media(max-width:959px){.gable picture img{object-position:var(--hpm,50% 50%)}}
 
 /* their Google rating on the photo: a small pill, the logo, five stars and "5 stars" */
