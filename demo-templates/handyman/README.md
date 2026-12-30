@@ -31,9 +31,9 @@ Data: the same as `pressure-washing`, plus
   `points` a short list in a row, `said: { text, name }` a customer's words about that job.
 - `rooms.cards: true`: all rooms as equal cards (the kit's pictures, theirs where a room has a `photo`), no
   big photos and no rows.
-- **The board**, after the work: a wooden board across the page with a handsaw in it and two short lines burned
-  in, `cut: {a, b}` ("Big or small," / "David fixes it."; plain words, no sayings or puns), then the phone number. The saw and the
-  board are shared (`/f/handyman-kit/saw.webp`, `board.webp`).
+- **The board**, after the work: a wooden board across the page, a hammer that drives a nail into it when it scrolls
+  into view, and two short lines burned in, `cut: {a, b}` ("Big or small," / "David fixes it."; plain words, no sayings or puns), then the phone number. The pictures
+  are shared (`/f/handyman-kit/hammer.webp`, `nail.webp`, `board.webp`).
 - `rooms.more`: the title above the rows ("He also does").
 - `gallery.off: true` when their few photos are already shown in the rooms, so none shows twice. The gallery
   page stays.
