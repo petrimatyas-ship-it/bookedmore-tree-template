@@ -30,8 +30,11 @@ Data: the same as `pressure-washing`, plus
   as one room has a `photo` of theirs, the rooms with photos are shown big and the others become rows that
   open (nothing made is shown there). `rooms.items[].label` is the tag on the photo ("Walls reframed"),
   `points` a short list in a row, `said: { text, name }` a customer's words about that job.
-- `rooms.fold: true` (**use this**, the owner likes it best): every room as a row that opens, its picture small in the
-  row and big inside, with `points`, `said` and "Get a price". The title then reads like "What David fixes."
+- `rooms.fold: true` (**use this**): under the house come their **real services** (`services.items`: "Hurricane prep",
+  "Lawn care"), never the rooms ("Kitchen", "Living room"), each a row that opens with its picture, `points`, `said`
+  and "Get a price"; the form offers the same list. The rooms are only the spots on the house. A service without a
+  `photo` gets the picture of the room it belongs to, or `pic` (`/f/handyman-kit/w1080/svc-storm.webp` for storm
+  shutters). `short` is its name in the row and the form. The title then reads like "What David does."
 - `rooms.cards: true`: all rooms as equal cards (the kit's pictures, theirs where a room has a `photo`), no
   big photos and no rows.
 - **The board**, after the work: a wooden board across the page, a hammer that drives a nail into it when it scrolls

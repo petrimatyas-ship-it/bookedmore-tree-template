@@ -29,7 +29,7 @@ const GUESS: [RegExp, string][] = [
 ];
 
 type Room = { room?: string; title?: string; text?: string; service?: string; photo?: string; alt?: string; position?: string; points?: string[]; label?: string; said?: { text: string; name: string } };
-type Service = { value: string; title: string; text?: string; tag?: string; photo?: string; position?: string; points?: string[] };
+type Service = { value: string; title: string; text?: string; tag?: string; photo?: string; pic?: string; short?: string; position?: string; points?: string[] };
 
 function roomsOf(data: Record<string, unknown>) {
   const given = (data.rooms as { items?: Room[] } | undefined)?.items;
@@ -61,19 +61,25 @@ export function handyFields(data: Record<string, unknown>): Record<string, unkno
   // the words burned into the board after the work
   out.cut = { a: "Big or small,", b: "we fix it.", ...(data.cut as object | undefined) };
   if (score > 0) out.rating = { ...(data.rating as object), pct: `${Math.round(score * 20)}%`, top: score >= 4.7 };
-  // `rooms.fold`: every room as a row that opens (the picture small in the row, big inside)
+  // `rooms.fold`: under the house their real services, each a row that opens, and the same list in the form;
+  // the rooms are only the spots on the house then
   // `rooms.cards`: every room as a card with a picture, also when one of them has a photo of theirs
   const cards = Boolean((data.rooms as { cards?: boolean } | undefined)?.cards);
-  const items = roomsOf(data).map((r) => (cards ? { ...r, own: false } : r));
+  const fold = Boolean((data.rooms as { fold?: boolean } | undefined)?.fold);
+  const items = roomsOf(data).map((r) => ({ ...r, own: cards ? false : r.own, form: fold ? r.service || "unsure" : r.value }));
+  const jobs = (((data.services as { items?: Service[] } | undefined)?.items ?? []) as Service[]).map((s) => {
+    const room = items.find((r) => r.service === s.value && r.pic);
+    return { ...s, title: s.short || s.title, name: s.title, service: s.value, pic: s.photo || s.pic || room?.pic || "" };
+  });
   if (items.length) {
     // with photos of their own, those rooms are shown big and the others are rows that open; with none,
     // every room gets the kit's picture
     const shown = items.filter((r) => r.own);
-    out.rooms = { ...(data.rooms as object | undefined), items, mixed: shown.length > 0, shown, rows: items.filter((r) => !r.own), n: Math.min(shown.length, 4) };
+    out.rooms = { ...(data.rooms as object | undefined), items, mixed: shown.length > 0, shown, rows: fold ? jobs : items.filter((r) => !r.own), n: Math.min(shown.length, 4) };
     out.quote = {
       ...(data.quote as object),
-      services: items.map((r) => ({ value: r.value, label: r.title, service: r.service || r.value })),
-      serviceNames: { ...Object.fromEntries(items.map((r) => [r.value, r.title])), unsure: "Something else" },
+      services: (fold ? jobs : items).map((r) => ({ value: r.value, label: r.title, service: r.service || r.value })),
+      serviceNames: { ...Object.fromEntries((fold ? jobs : items).map((r) => [r.value, r.title])), unsure: "Something else" },
     };
   }
   const steps = data.steps as { items?: object[] } | undefined;
