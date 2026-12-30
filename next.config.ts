@@ -52,6 +52,10 @@ const nextConfig: NextConfig = {
     // site or Google keeps it. The host is not known ahead of time.
     remotePatterns: [{ protocol: "https", hostname: "**" }]
   },
+  // the pressure washing page's hero: kept by the browser, a new picture gets a new name
+  async headers() {
+    return [{ source: "/wash-kit/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+  },
   async redirects() {
     return [
       ...domainRedirects.map(([from, to]) => ({
@@ -70,12 +74,12 @@ const nextConfig: NextConfig = {
       // Before the app's own pages, or "/" would be the home page on every host.
       beforeFiles: [
         // a stored site's other pages on its own host: /about -> /<slug>/about (not the app's
-        // api, its scripts, the pictures at /f/, robots.txt or the sitemap, nor /<slug> itself: the
+        // api, its scripts, the pictures at /f/ and /wash-kit/, robots.txt or the sitemap, nor /<slug> itself: the
         // rules are checked again after "/" -> "/<slug>", which would otherwise double the slug).
         ...ownDomains
           .filter(([, slug]) => pageOf(slug) === `/${slug}`)
           .map(([host, slug]) => ({
-            source: `/:path((?!api/|_next/|f/|${slug}(?:/|$)|robots\\.txt|sitemap\\.xml|favicon\\.ico).+)`,
+            source: `/:path((?!api/|_next/|f/|wash-kit/|${slug}(?:/|$)|robots\\.txt|sitemap\\.xml|favicon\\.ico).+)`,
             has: [{ type: "host" as const, value: host.replace(/\./g, "\\.") }],
             destination: `/${slug}/:path`
           })),
