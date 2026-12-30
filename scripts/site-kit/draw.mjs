@@ -33,7 +33,7 @@ if (!k) {
   const r = await fetch(`${origin}/api/draw`, {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ subject, size, kind, image }),
+    body: JSON.stringify({ subject, size, kind, image, accent: process.env.ACCENT || undefined }), // ACCENT="the wall": the one thing in orange on a sketch
   });
   if (!r.ok) {
     console.log("No picture:", r.status, (await r.text()).slice(0, 300));

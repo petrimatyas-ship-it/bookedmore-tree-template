@@ -16,7 +16,8 @@ import { siteMakerKeyOk } from "@/lib/site-maker-key";
  * `kind: "edit"` with `image` and `subject`: the same picture from the same camera with one
  * thing changed, for a made scene shown in stages (a room before, primed and painted). Only
  * for made pictures, never for a business's own photo. `kind: "sketch"` with `image`: that made
- * picture as a fine pencil and ink drawing on white, for steps.
+ * picture as a fine pencil and ink drawing on white, for steps; with `accent` (what gets it) one
+ * orange watercolour wash on that and nothing else.
  */
 
 export const maxDuration = 120;
@@ -65,7 +66,7 @@ export async function POST(request: Request) {
   if (!siteMakerKeyOk(request.headers.get("authorization"))) return no("Not allowed.", 403);
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   if (!apiKey) return no("OPENAI_API_KEY is not set.", 500);
-  let body: { subject?: unknown; size?: unknown; kind?: unknown; image?: unknown };
+  let body: { accent?: unknown; subject?: unknown; size?: unknown; kind?: unknown; image?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -74,6 +75,7 @@ export async function POST(request: Request) {
   const upscale = body.kind === "upscale";
   const sketch = body.kind === "sketch";
   const edit = body.kind === "edit" || sketch;
+  const accent = sketch && typeof body.accent === "string" ? body.accent.trim().slice(0, 500) : "";
   // kind "logo" with `image`: a rough cutout of the business's real logo (from a flyer, a photo)
   // redrawn clean, same shapes and lettering, on a transparent background
   const cleanLogo = body.kind === "logo" && typeof body.image === "string";
@@ -87,7 +89,7 @@ export async function POST(request: Request) {
   const prompt = upscale
     ? `Reproduce this exact photograph at a higher resolution. Same scene, same framing, same objects, same dirt, stains, colours and light: change nothing, add nothing, remove nothing. Only sharper and more detailed, as if taken with a better camera.${subject ? ` The photo shows ${subject}.` : ""}`
     : sketch
-    ? `Redraw this photograph as a masterful hand-drawn sketch by a professional architectural illustrator: fine confident dark graphite and ink lines, precise perspective and proportions, delicate cross-hatching for the shadows, plenty of untouched white paper, the drawing fading out loosely towards the edges. Black and white only, on a pure white background. The same scene and composition. Realistic, elegant and detailed, not a cartoon, not a comic, no thick outlines, no clip art. No text, no logos, no frame.${subject ? ` ${subject}.` : ""}`
+    ? `Redraw this photograph as a masterful hand-drawn sketch by a professional architectural illustrator: fine confident dark graphite and ink lines, precise perspective and proportions, delicate cross-hatching for the shadows, plenty of untouched white paper, the drawing fading out loosely towards the edges. ${accent ? `The whole drawing is black and white pencil on a pure white background, with exactly one accent color, a vivid orange, laid over the pencil by hand as a real transparent watercolor wash, the way a professional editorial illustrator uses a spot color: visible soft brush strokes, pooled darker edges, lighter and richer areas, a little white paper showing through, the pencil shading visible underneath, loose but confident edges. Never a flat digital fill. The orange goes only on this: ${accent}. Everything else stays colorless.` : "Black and white only, on a pure white background."} The same scene and composition. Realistic, elegant and detailed, not a cartoon, not a comic, no thick outlines, no clip art. No text, no logos, no frame.${subject ? ` ${subject}.` : ""}`
     : edit
     ? `Edit this photograph. Keep the exact same camera position, framing, lens, architecture, windows, light and objects in the same places; the two pictures must line up when laid over each other. Change only this: ${subject}. Realistic photo. No text, no logos, no brand names, no people.`
     : cleanLogo
