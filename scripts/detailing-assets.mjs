@@ -35,7 +35,6 @@ export function resolveAssets(data) {
   for (const g of d.gallery?.photos ?? []) g.file = full(base, g.file);
   // the photo under "How it works" (landscaping)
   for (const s of d.season?.tabs ?? []) if (s?.photo?.file) s.photo.file = full(base, s.photo.file);
-  for (const j of d.jobs?.items ?? []) if (j?.file) j.file = full(base, j.file);
   if (d.steps?.photo?.file) d.steps.photo.file = full(base, d.steps.photo.file);
   for (const st of d.steps?.items ?? []) if (st?.photo?.file) st.photo.file = full(base, st.photo.file);
   // a full site's other pages (scripts/site-pages.mjs): more work photos, page heads, service pages

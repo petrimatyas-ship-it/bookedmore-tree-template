@@ -83,28 +83,30 @@ Their own photos only, never stock. Icons for the rows: `brush`, `roller`,
 
 First site: CH Bross Painting (`/ch-bross-painting`).
 
-## The magazine look (`look: "magazine"`)
+## The brush look (`look: "brush"`)
 
-The same page and data with another face, so two painters do not get the same
-site: white, quiet, a serif (Fraunces), thin lines, no cards. Everything is
-under `body.mag`; a site without `look` is not touched by it. **It is not
-handed out by itself: use it when the owner asks for it.** Example:
-`ch-bross-painting-new`.
+The same page and the same data in other clothes, so the next painter does not
+think they got somebody else's site. The owner likes the first look (True
+Glaze, CH Bross) a lot, so this one stays close to it: the dark photo hero with
+the words on their colour, services as rows, the gallery, round corners and
+pills. What people recognize is different: tall narrow capitals (Barlow
+Condensed), a real brush stroke of paint behind `hero.h1b` instead of the block,
+the short form inside the hero, white and tinted bands, one room from start to
+finish instead of the three steps, the gallery's big photo on the other side.
+Everything is under `body.br`; a site without `look` is not touched by it.
+Example: `ch-bross-painting-new`. Its own fields:
 
-- The hero photo fills a phone's first screen with the words on it and the small
-  Google pill (`rating.label`, "5 stars"; without it the score). Give
-  `images.heroMobile` a good upright photo; keep `hero.h1b` short enough for one
-  line ("freshly painted.") and `hero.lead` under 32 characters.
-- `jobs { h2, intro, items[{ name, hex, ink, file, alt, caption, position }] }`:
-  five or six colours from their own job photos, one photo each. A tap on a
-  colour turns the whole section that colour and shows the job. `hex` is read
-  from the photo (the middle of the painted surface, a touch cleaner), `ink` is
-  `#ffffff` on a dark colour and `#1d1b18` on a light one, `name` is a plain
-  description ("Sage green"), never a paint brand's name for it, `caption` what
-  was painted. Different colours next to each other. It replaces the photo strip
-  and the gallery on the home page, so use photos the services do not use.
+- `hero.h1b` stays on one line on a phone: 16 letters at most ("freshly painted.").
+- `creds[{ icon or file, title, text }]`: up to three facts right under the hero.
+  **Look for these on every painter**: the paint they use (their posts often name
+  it: "Sherwin-Williams Duration"), a state license or registration with its
+  number, lead-safe (EPA RRP) certification, memberships, years, the languages
+  they speak. `file` is a certificate's or membership's logo. Only what they say
+  themselves or a public register shows; a paint brand is written, its logo is
+  not used, and nothing says they are certified by it unless they are.
 - `room { h2, intro, items[4]{ title, text } }`: one room before, covered and
   repaired, being painted, done. The four pictures are the template's own, made
-  from one camera spot, the same for every painter (`/f/paint-kit/`). It replaces
-  the three steps. Only say what they really do.
-- The home page has no dark call band.
+  from one camera spot, the same for every painter (`/f/paint-kit/`). Only say
+  what they really do. Without `room` the three steps show.
+
+On the first look the same facts go in `badges` (logos) or `why`.
