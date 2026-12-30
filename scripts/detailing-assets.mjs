@@ -22,9 +22,8 @@ export function resolveAssets(data) {
   for (const s of d.services?.items ?? []) if (s.photo) s.photo = full(base, s.photo);
   // the handyman page's rooms, where one has a photo of theirs
   for (const r of d.rooms?.items ?? []) if (r.photo) r.photo = full(base, r.photo);
-  // the photo-first handyman page: the wall of jobs, and one job in two photos
+  // the photo-first handyman page: the wall of jobs
   for (const j of d.jobs?.items ?? []) if (j.photo) j.photo = full(base, j.photo);
-  for (const o of [d.story?.before, d.story?.after]) if (o?.file) o.file = full(base, o.file);
   // and the owner's face on its hero, a broken and a fixed thing of theirs in its steps
   for (const o of [d.hero?.face, d.steps?.broken, d.steps?.fixed]) if (o?.file) o.file = full(base, o.file);
   // the painting page's photo panel beside the service rows

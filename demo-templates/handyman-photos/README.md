@@ -14,18 +14,20 @@ about, reviews, areas, FAQ, contact) are the shared ones and take the same data 
    Use their best finished job in daylight, whole and sharp. Never a photo of the person: the
    owner finds that weird on a hero, however good it is. Keep that job off the wall (`hidden: true`).
    The rating shows from 4.7 up.
-2. **The wall** `jobs: {title, intro, first, items}`; each item `{id, title, text, service, tag, photo,
+2. **The tool belt** (services): a leather roll with a real tool per service. A tapped tool comes up and its
+   service shows below. `services.ask` ("What needs fixing?") and `askText`; each `services.items[]`:
+   `{value, title, short, tool, text, points, photo, photoAlt, position, said: {text, name}}`. `short` is the
+   name on the leather and in the form (one or two words). `tool` is one of `hammer`, `saw`, `drill`, `level`,
+   `wrench`, `brush`, `shears`, `screwdriver`; left out, `lib/handy-photos.ts` picks it from the title. Five to
+   eight services. `said` is a customer's own words. The tools are shared, in `/f/handyman-kit/belt-*.webp`.
+3. **The wall** `jobs: {title, intro, first, items}`; each item `{id, title, text, service, tag, photo,
    alt, width, height}`. `service` is a `services.items[].value`: a tapped photo ticks it in the form.
    `tag` makes the filters (three or four short words; none when all are the same). `first` (8) is how
    many a phone shows before "Show all". Titles in two to four words, texts say only what the photo
-   shows. `hidden: true` keeps a job off the wall but lets the story below use it.
-3. **One job in two photos** `story: {before, after, title, text, job, button}` (optional; `job` is a
-   job's `id`). Only a real pair of the same spot. Tapping swaps the two.
-4. **Services** `services.items[]`: `{value, title, short, text, points, photo, photoAlt, position,
-   said: {text, name}}`. `short` is the label in the form (two or three words). `said` is a customer's
-   own words from Google.
-5. **How it goes** `steps.items[]` (three): `{title, text, said}`. Each promise has a review behind it.
-6. **About**, **reviews**, **area**, **FAQ**, then the closing picture `band: {title, text, photo}` (their
+   shows. `hidden: true` keeps a job off the wall (the hero's).
+4. **How it goes**, along a tape measure in their colour: `steps.items[]` (three): `{title, text, said}`.
+   Each promise has a review behind it.
+5. **About**, **reviews**, **area**, **FAQ**, then the closing picture `band: {title, text, photo}` (their
    widest or most atmospheric photo; without one it is plain dark) right above the **form**.
 
 The gallery page needs `gallery.photos` and `gallery.more` (`[]` when there are no others).
@@ -35,8 +37,8 @@ The picked photos reach the owner in the lead's notes ("Like your photos: Steps 
 ## Rules
 
 - Only the business's own photos. A handyman's Google listing usually has them; take the originals.
-- One photo, one place on the wall, the story, the hero, about and the closing picture. The small
-  service thumbnails may repeat the wall.
+- One photo, one place: the hero, the wall, about, the closing picture. On a laptop the belt shows one of the
+  wall's photos beside each service.
 - `colors.cta` is the loud colour; black or white on it, and whether it can be text on white, is worked
   out in `lib/handy-photos.ts`.
 - No prices, years or licences that nobody published.

@@ -581,20 +581,26 @@ body.hp{--hf:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
 .jv-t .acts{display:flex;gap:9px;margin-top:18px}.jv-t .btn{flex:1;padding-left:12px;padding-right:12px}.nx{flex:none;width:56px;height:56px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer}.nx .ic{width:22px;height:22px}.nx[data-d="-1"] .ic{transform:rotate(180deg)}
 .hp .ex{position:absolute;right:12px;top:12px;width:46px;height:46px;border:0;border-radius:50%;background:var(--bg2);color:var(--ink);display:grid;place-items:center;cursor:pointer}.hp .ex .ic{width:22px;height:22px}
 @media(min-width:900px){#jv{height:min(84vh,820px);border-radius:18px}#jv[open]{flex-direction:row}.jv-t{width:400px;padding:44px 36px;display:flex;flex-direction:column;justify-content:center}.jv-t h3{font-size:3rem}.jv-t p{font-size:1.14rem;margin-top:14px}.jv-t .acts{flex-wrap:wrap;margin-top:30px}.jv-t .btn{flex:1 0 100%}}
-/* one job in two photos */
-.story{padding-top:0!important}.story .wrap{display:grid;gap:26px}.duo{position:relative;display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;margin-bottom:34px}.duo img{display:block;object-fit:cover;border-radius:var(--r)}.duo .b{width:100%;height:auto;aspect-ratio:1.12}.duo .a{position:absolute;right:14px;bottom:-34px;width:41%;height:auto;aspect-ratio:.84;border:5px solid #fff;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
-.duo img{transition:opacity .25s}.duo.sw .a{inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:var(--r);box-shadow:none}.story p{font-size:1.14rem;line-height:1.48;color:var(--soft);margin:14px 0 22px}
-@media(min-width:900px){.story .wrap{grid-template-columns:1.25fr .75fr;align-items:center;gap:72px}.duo{margin-bottom:44px}.duo .b{aspect-ratio:1.4}.duo .a{width:33%;right:-34px;bottom:-44px;border-width:8px}.story p{font-size:1.24rem}}
-/* what they do: rows that open */
-.hp .rws{margin-top:26px;border-top:1px solid var(--line)}.rw{border-bottom:1px solid var(--line)}.rw summary{list-style:none;display:flex;align-items:center;gap:15px;min-height:88px;padding:11px 0;cursor:pointer}.rw summary::-webkit-details-marker{display:none}.rw summary img{flex:none;width:64px;height:64px;border-radius:12px;object-fit:cover}.rw summary h3{flex:1;font-size:1.46rem;line-height:1.02;padding-top:.12em}
-.pm{position:relative;flex:none;width:30px;height:30px}.pm::before,.pm::after{content:"";position:absolute;left:5px;right:5px;top:13.5px;height:3px;border-radius:2px;background:var(--ink);transition:transform .25s}.pm::after{transform:rotate(90deg)}.rw[open] .pm::after{transform:none}
-.rb{padding:2px 0 28px}.rb p{color:var(--soft);font-size:1.08rem;max-width:40em}.rb .checks{margin:14px 0 0}.rb blockquote{margin:18px 0 0;padding:16px 18px;border-radius:12px;background:var(--bg2);font-weight:600;line-height:1.42;color:var(--ink);max-width:36em}.rb blockquote b{display:block;margin-top:6px;font-weight:500;font-size:.94rem;color:var(--soft)}
-.rb .acts{display:flex;align-items:center;gap:22px;margin-top:20px}.add{border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;min-height:52px;padding:0 22px;display:flex;align-items:center;gap:10px;cursor:pointer}.add i{display:none}.rw.on .add{background:var(--red);color:var(--on)}
-@media(min-width:960px){.hp .rws{columns:2;column-gap:64px;border:0}.rw{break-inside:avoid;border:0;border-top:1px solid var(--line)}.rw summary{min-height:112px}.rw summary img{width:84px;height:84px}.rw summary h3{font-size:1.9rem}}
-/* how it goes */
-.how{background:var(--ink);color:#fff}.how h2,.how h3{color:#fff}.how ol{list-style:none;margin-top:30px;display:grid;gap:36px}.how li{display:grid;grid-template-columns:76px 1fr;gap:0 6px;align-items:start}.how li>b{font:700 6.4rem/.74 var(--sf);letter-spacing:-.06em;color:var(--red);padding-top:.09em}.how h3{font-size:1.8rem}.how p{margin-top:8px;color:rgba(255,255,255,.86);font-size:1.08rem;line-height:1.45}
+/* what they do: a leather roll with a tool for each service. Tap a tool, it comes up and its service shows */
+.belt{position:relative;margin-top:20px;--h:min(57vw,250px);overflow:hidden;padding-top:44px}.tls{display:flex;justify-content:space-between;align-items:flex-end;padding:0 18px;height:calc(var(--h)*1.06)}
+.tl{position:relative;flex:0 1 auto;width:calc(var(--h)*var(--r));min-width:0;height:100%;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.tl img{position:absolute;left:50%;bottom:0;height:var(--h);width:auto;max-width:none;transform:translate(-50%,13%) rotate(var(--t));transform-origin:50% 90%;transition:transform .5s cubic-bezier(.3,1.5,.5,1),filter .3s;filter:drop-shadow(0 6px 7px rgba(20,16,10,.34))}
+.tl[aria-selected=true] img{transform:translate(-50%,-9%) rotate(0);filter:drop-shadow(0 16px 14px rgba(20,16,10,.36))}@media(hover:hover){.tl[aria-selected=false]:hover img{transform:translate(-50%,6%) rotate(var(--t))}}.tl:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:12px}
+.lea{position:absolute;left:0;right:0;bottom:0;height:calc(var(--h)*.5);background:#7a3a1c url(/f/handyman-kit/w1080/belt-leather.webp) 50% 0/auto 185%;box-shadow:inset 0 -26px 34px -14px rgba(30,10,0,.55),0 -5px 9px -2px rgba(20,8,0,.5);pointer-events:none;display:flex;justify-content:space-between;padding:0 18px}
+.lea span{position:relative;flex:0 1 auto;width:calc(var(--h)*var(--r));min-width:0;color:transparent}.lea span+span::before{content:"";position:absolute;left:0;top:13%;bottom:0;border-left:2.5px dashed #e6cda2;filter:drop-shadow(1px 1px 0 rgba(40,12,0,.7))}
+.nms{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:14px 20px 0}.nms button{flex:none;border:0;border-radius:999px;background:var(--bg2);color:var(--ink);font-weight:700;font-size:.97rem;padding:0 16px;min-height:44px;cursor:pointer}.nms .on{background:var(--ink);color:#fff}
+.svp[hidden]{display:none}.svp{padding-top:24px}.svp h3{font-size:2.1rem}.svp p{margin-top:9px;color:var(--soft);font-size:1.1rem;line-height:1.46;max-width:36em}.svp .checks{margin:14px 0 0}.svp blockquote{margin:18px 0 0;padding-left:16px;border-left:4px solid var(--red);font-weight:600;line-height:1.42;color:var(--ink);max-width:36em}.svp blockquote b{display:block;margin-top:5px;font-weight:500;font-size:.94rem;color:var(--soft)}
+.svp .acts{display:flex;align-items:center;gap:22px;margin-top:20px}.svp .ph2{display:none}.add{border:0;border-radius:12px;background:var(--red);color:var(--on);font-weight:700;min-height:56px;padding:0 24px;cursor:pointer}.pk.on .add{background:var(--ink);color:#fff}.add i{display:none}
+#services{padding-bottom:34px}.belt.in .tl img{animation:tlup .7s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i)*70ms)}@keyframes tlup{from{transform:translate(-50%,62%) rotate(0)}}@media(prefers-reduced-motion:reduce){.belt.in .tl img{animation:none}.tl img{transition:none}}
+@media(min-width:760px){.belt{--h:min(36vw,440px);padding-top:60px;margin-top:26px}.tls,.lea{justify-content:center;gap:0;padding:0}.tl,.lea span{width:calc((min(100vw,1280px) - 40px)/var(--n));flex:none}.lea{height:calc(var(--h)*.44);background-size:cover;background-position:50% 0}.lea span{display:grid;place-items:center;text-align:center;padding:22px 12px 0;color:#f0d9b1;font:700 clamp(.95rem,1.62vw,1.5rem)/1.14 var(--hf);text-shadow:0 1px 1px rgba(40,10,0,.9)}.nms{display:none}
+  .svp{padding-top:44px}.svp:not([hidden]){display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}.svp h3{font-size:3.4rem}.svp p{font-size:1.24rem;margin-top:14px}.svp .ph2{display:block;width:100%;height:400px;object-fit:cover;border-radius:18px}#services{padding-bottom:60px}}
+/* how it goes: along a tape measure in their colour */
+.how{background:var(--ink);color:#fff;overflow:hidden}.how h2,.how h3{color:#fff}.how{padding-bottom:0!important}.how ol{list-style:none;margin:34px 0 0 -20px;padding:30px 0 64px;position:relative;display:grid;gap:44px}
+.how ol::before{content:"";position:absolute;left:0;top:0;bottom:0;width:78px;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 24%,rgba(255,255,255,.22) 48%,transparent 74%,rgba(0,0,0,.3)),repeating-linear-gradient(transparent 0 58px,rgba(17,20,22,.92) 58px 60px) 100% 0/26px 100% no-repeat,repeating-linear-gradient(transparent 0 13.5px,rgba(17,20,22,.8) 13.5px 15px) 100% 0/13px 100% no-repeat,var(--red)}
+.how ol::after{content:"";position:absolute;left:-2px;top:-9px;width:86px;height:16px;border-radius:4px 4px 2px 2px;background:linear-gradient(#f3f4f4,#9ea3a5 45%,#62686b);box-shadow:0 6px 12px rgba(0,0,0,.5)}
+.how li{position:relative;display:grid;grid-template-columns:78px 1fr;gap:0 20px;align-items:start}.how li>b{font:700 4.6rem/.8 var(--sf);letter-spacing:-.05em;color:var(--on);padding:.1em 0 0 13px}.how h3{font-size:1.8rem}.how p{margin-top:8px;color:rgba(255,255,255,.86);font-size:1.08rem;line-height:1.45}
 .how blockquote{margin-top:12px;color:#fff;font-weight:600;line-height:1.42}.how cite{font-style:normal;font-weight:500;color:rgba(255,255,255,.66);white-space:nowrap}
-@media(min-width:900px){.how ol{grid-template-columns:repeat(3,1fr);gap:56px;margin-top:60px}.how li{display:block}.how li>b{display:block;font-size:11rem;margin-bottom:34px}.how h3{font-size:2.2rem}}
+@media(min-width:900px){.how ol{grid-template-columns:repeat(3,1fr);gap:56px;margin:56px 0 0;padding:0 0 104px}.how ol::before{left:0;right:-50vw;bottom:auto;width:auto;height:128px;background:linear-gradient(rgba(0,0,0,.28),transparent 24%,rgba(255,255,255,.22) 48%,transparent 74%,rgba(0,0,0,.3)),repeating-linear-gradient(90deg,transparent 0 78px,rgba(17,20,22,.92) 78px 80px) 0 100%/100% 40px no-repeat,repeating-linear-gradient(90deg,transparent 0 18.4px,rgba(17,20,22,.8) 18.4px 20px) 0 100%/100% 21px no-repeat,var(--red)}
+  .how ol::after{left:-8px;top:-5px;width:17px;height:140px;border-radius:4px 2px 2px 4px;background:linear-gradient(90deg,#f3f4f4,#9ea3a5 45%,#62686b)}.how li{display:block}.how li>b{display:block;font-size:6.6rem;height:128px;padding:14px 0 0 30px;margin-bottom:34px}.how h3{font-size:2.2rem}}
 /* the closing picture */
 .big{position:relative;background:#0f1113;color:#fff;overflow:hidden;isolation:isolate;display:grid;align-items:end;min-height:600px}.big>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.big.has::after{content:"";position:absolute;inset:20% 0 0;z-index:-1;background:linear-gradient(transparent,rgba(10,11,12,.93) 72%)}.big .wrap{width:100%;padding-top:70px;padding-bottom:44px}.big h2{color:#fff;font-size:min(15vw,7.4rem);line-height:.88}.big p{margin-top:14px;font-size:1.14rem;line-height:1.42;color:rgba(255,255,255,.92);max-width:26em}.big .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.big:not(.has){min-height:0}
 @media(max-width:560px){.big .btns .btn{width:100%}}@media(min-width:900px){.big.has{min-height:min(86vh,820px)}.big .wrap{padding-bottom:84px}.big p{font-size:1.3rem}}
@@ -712,30 +718,15 @@ body.hp{--hf:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
 {{/each}}  </div></div>
 {{/if}}</section>
 {{/if}}
-{{#if view.home}}<section class="sec" id="work">
-  <div class="wrap">
-    <div class="sh"><h2>{{jobs.title}}</h2><p>{{jobs.intro}}</p></div>
-{{#if jobs.tags}}    <div class="chips" role="group" aria-label="Show">{{#each jobs.tags}}<button type="button" data-tag="{{key}}" aria-pressed="{{on}}">{{label}}</button>{{/each}}</div>
-{{/if}}    <div class="wall">
-{{#each jobs.items}}      <button type="button" class="tile{{#if late}} late{{/if}}" data-job="{{n}}" data-tag="{{tag}}" style="--ar:{{ratio}}"><img src="{{photo}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"><span>{{title}}</span><i aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i></button>
-{{/each}}    </div>
-{{#if jobs.more}}    <button type="button" class="btn btn-line" id="wmore">Show all {{jobs.count}} photos</button>
-{{/if}}  </div>
-</section>
-{{#if story}}<section class="sec story" id="story">
-  <div class="wrap">
-    <button type="button" class="duo" aria-label="See the other photo"><img class="b" src="{{story.after.file}}" alt="{{story.after.alt}}" width="{{story.after.width}}" height="{{story.after.height}}" loading="lazy" decoding="async"><img class="a" src="{{story.before.file}}" alt="{{story.before.alt}}" width="{{story.before.width}}" height="{{story.before.height}}" loading="lazy" decoding="async"></button>
-    <div><h2>{{story.title}}</h2><p>{{story.text}}</p>{{#if story.job}}<a class="btn btn-red" href="#quote" onclick="like('{{story.job}}',true)">{{story.button}}</a>{{/if}}</div>
-  </div>
-</section>
-{{/if}}{{/if}}
 {{#if view.services}}<section class="sec" id="services">
   <div class="wrap">
-    <div class="sh ctr"><span class="eb">{{services.eyebrow}}</span><h2>{{services.h2a}} <span class="a">{{services.h2b}}</span></h2><p>{{services.intro}}</p></div>
-{{#if view.home}}    <div class="rws">
-{{#each services.items}}      <details class="rw pk" data-room="{{value}}"><summary>{{#if photo}}<img src="{{photo}}" alt="" width="120" height="120" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}>{{/if}}<h3>{{title}}</h3><span class="pm" aria-hidden="true"></span></summary><div class="rb"><p>{{text}}</p>{{#if points}}<ul class="checks">{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>{{/if}}{{#if said}}<blockquote>“{{said.text}}”<b>{{said.name}}, Google review</b></blockquote>{{/if}}<div class="acts"><button type="button" class="add" data-add="{{value}}"><i></i><span>Add</span></button><a class="lm" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div></div></details>
-{{/each}}    </div>
-{{else}}    <div class="svg2{{#if services.panel}}{{else}}{{#if images.about}}{{else}} one{{/if}}{{/if}}" id="svg2">
+    <div class="sh ctr"><span class="eb">{{services.eyebrow}}</span>{{#if view.home}}<h2>{{belt.title}}</h2><p>{{belt.text}}</p>{{else}}<h2>{{services.h2a}} <span class="a">{{services.h2b}}</span></h2><p>{{services.intro}}</p>{{/if}}</div>
+{{#if view.home}}  </div>
+  <div class="belt" style="--n:{{belt.count}}"><div class="tls" role="tablist" aria-label="Services">{{#each services.items}}<button type="button" class="tl" role="tab" data-svp="{{value}}" aria-controls="svp-{{value}}" aria-label="{{title}}" aria-selected="{{sel}}" style="--r:{{r}};--t:{{tilt}}deg;--i:{{i}}"><img src="/f/handyman-kit/w1080/belt-{{tool}}.webp" alt="" width="{{tw}}" height="900" decoding="async"></button>{{/each}}</div><div class="lea" aria-hidden="true">{{#each services.items}}<span style="--r:{{r}}">{{short}}</span>{{/each}}</div></div>
+  <div class="nms">{{#each services.items}}<button type="button" data-svp="{{value}}"{{#if @first}} class="on"{{/if}}>{{short}}</button>{{/each}}</div>
+  <div class="wrap">
+{{#each services.items}}    <div class="svp pk" id="svp-{{value}}" role="tabpanel" data-room="{{value}}"{{#if @first}}{{else}} hidden{{/if}}><div><h3>{{title}}</h3><p>{{text}}</p>{{#if points}}<ul class="checks">{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>{{/if}}{{#if said}}<blockquote>“{{said.text}}”<b>{{said.name}}, Google review</b></blockquote>{{/if}}<div class="acts"><button type="button" class="add" data-add="{{value}}"><i></i><span>Add to my list</span></button><a class="lm" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div></div>{{#if photo}}<img class="ph2" src="{{photo}}" alt="{{photoAlt}}" width="800" height="600" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}>{{/if}}</div>
+{{/each}}{{else}}    <div class="svg2{{#if services.panel}}{{else}}{{#if images.about}}{{else}} one{{/if}}{{/if}}" id="svg2">
       <div class="srows">
 {{#each services.items}}        <details class="srow"{{#if @first}} open{{/if}}{{#if photo}} data-photo="{{photo}}" data-cap="{{title}}"{{/if}}>
           <summary><span class="si"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span><span class="st"><h3>{{title}}</h3>{{#if tag}}<span class="tag">{{tag}}</span>{{/if}}</span><span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
@@ -751,7 +742,17 @@ body.hp{--hf:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
     </div>
 {{/if}}  </div>
 </section>{{/if}}
-
+{{#if view.home}}<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sh"><h2>{{jobs.title}}</h2><p>{{jobs.intro}}</p></div>
+{{#if jobs.tags}}    <div class="chips" role="group" aria-label="Show">{{#each jobs.tags}}<button type="button" data-tag="{{key}}" aria-pressed="{{on}}">{{label}}</button>{{/each}}</div>
+{{/if}}    <div class="wall">
+{{#each jobs.items}}      <button type="button" class="tile{{#if late}} late{{/if}}" data-job="{{n}}" data-tag="{{tag}}" style="--ar:{{ratio}}"><img src="{{photo}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"><span>{{title}}</span><i aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i></button>
+{{/each}}    </div>
+{{#if jobs.more}}    <button type="button" class="btn btn-line" id="wmore">Show all {{jobs.count}} photos</button>
+{{/if}}  </div>
+</section>
+{{/if}}
 {{#if view.home}}{{else}}{{#if view.work}}{{#if view.all}}{{#if gallery}}<section class="sec" id="work">
   <div class="wrap">
 {{#if gallery.groups}}{{#each gallery.groups}}    <div class="sh"><h2>{{title}}</h2>{{#if intro}}<p>{{intro}}</p>{{/if}}</div>
@@ -1079,7 +1080,7 @@ const at=f=>[...f.querySelectorAll('fieldset')].findIndex(x=>x.classList.contain
 /* the ticked jobs: the button says how many, the next step repeats them, and the form in the sheet, the one at the end and the rooms stay the same */
 const JOBS={{json jobs.data}},LIKED=new Set();
 function list(f){const c=[...f.querySelectorAll('.opts input:checked')],b=f.querySelector('.opts+.nav .btn'),n=c.length+[...LIKED].reduce((s,j)=>{const v=JOBS[j-1].service;s.n+=s.seen[v]||!c.some(i=>i.value===v)?1:0;s.seen[v]=1;return s},{n:0,seen:{}}).n;const w=n?'Get a price for '+n+(n===1?' job':' jobs'):'Next';b.textContent=w;const lb=document.getElementById('lb');if(lb){lb.classList.toggle('on',n>0);if(n)lb.firstElementChild.textContent=w}
-  document.querySelectorAll('.pk').forEach(r=>{const y=c.some(i=>i.value===r.dataset.room);if(r.classList.contains('on')!==y){r.classList.toggle('on',y);r.querySelector('.add span').textContent=y?'On your list':'Add';r.querySelector('.add').setAttribute('aria-pressed',y)}});f.querySelector('.pkd').textContent=c.map(i=>i.parentNode.textContent.trim()).join(', ')}
+  document.querySelectorAll('.pk').forEach(r=>{const y=c.some(i=>i.value===r.dataset.room);if(r.classList.contains('on')!==y){r.classList.toggle('on',y);r.querySelector('.add span').textContent=y?'On your list':'Add to my list';r.querySelector('.add').setAttribute('aria-pressed',y)}});f.querySelector('.pkd').textContent=c.map(i=>i.parentNode.textContent.trim()).join(', ')}
 /* the photos are the menu: tap a job, see it big, and take it into the form as "like this one" */
 function like(n,on){n=+n||JOBS.findIndex(j=>j.id===n)+1;if(!n)return;const j=JOBS[n-1],i=document.querySelector('#quote .opts input[value="'+j.service+'"]');
   if(on)LIKED.add(n);else LIKED.delete(n);if(i&&(on||![...LIKED].some(k=>JOBS[k-1].service===j.service)))i.checked=on;if(i)i.dispatchEvent(new Event('change',{bubbles:true}));liked()}
@@ -1099,7 +1100,12 @@ function liked(){const L=[...LIKED].map(n=>JOBS[n-1]);document.querySelectorAll(
   let sx=null;v.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});v.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)go(d<0?1:-1)})}}
 {const w=document.querySelector('.wall');if(w){const all=document.getElementById('wmore'),open=()=>{w.classList.add('open');if(all)all.hidden=true};if(all)all.addEventListener('click',open);
   document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.dataset.tag)open();w.querySelectorAll('.tile').forEach(t=>t.classList.toggle('off',!!b.dataset.tag&&t.dataset.tag!==b.dataset.tag))}))}}
-{const d=document.querySelector('.duo');if(d)d.addEventListener('click',()=>d.classList.toggle('sw'))}
+/* the tool belt: a tap on a tool (or its name) brings it up and shows that service */
+{const g=document.querySelector('.belt');if(g){const T=[...g.querySelectorAll('.tl')],n=document.querySelector('.nms');const to=(v,focus)=>{T.forEach(t=>{const y=t.dataset.svp===v;t.setAttribute('aria-selected',y);t.tabIndex=y?0:-1;if(y&&focus)t.focus()});document.querySelectorAll('.svp').forEach(p=>p.hidden=p.dataset.room!==v);
+    n.querySelectorAll('button').forEach(b=>{const y=b.dataset.svp===v;b.classList.toggle('on',y);if(y)n.scrollTo({left:b.offsetLeft-(n.clientWidth-b.offsetWidth)/2,behavior:'smooth'})})};
+  document.querySelectorAll('[data-svp]').forEach(b=>b.addEventListener('click',()=>to(b.dataset.svp)));
+  g.addEventListener('keydown',e=>{const i=T.indexOf(document.activeElement),d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d&&i>-1){e.preventDefault();to(T[(i+d+T.length)%T.length].dataset.svp,true)}});
+  T.forEach((t,i)=>t.tabIndex=i?-1:0);if('IntersectionObserver' in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){g.classList.add('in');o.disconnect()}},{threshold:.35});o.observe(g)}}}
 
 document.querySelectorAll('form.qx').forEach(f=>{f.classList.add('js');
   f.addEventListener('change',e=>{if(e.target.name!=='service')return;document.querySelectorAll('form.qx').forEach(o=>{const i=o.querySelector('.opts input[value="'+e.target.value+'"]');if(i)i.checked=e.target.checked;list(o)})});
