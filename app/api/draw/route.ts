@@ -15,7 +15,8 @@ import { siteMakerKeyOk } from "@/lib/site-maker-key";
  *
  * `kind: "edit"` with `image` and `subject`: the same picture from the same camera with one
  * thing changed, for a made scene shown in stages (a room before, primed and painted). Only
- * for made pictures, never for a business's own photo.
+ * for made pictures, never for a business's own photo. `kind: "sketch"` with `image`: that made
+ * picture as a fine pencil and ink drawing on white, for steps.
  */
 
 export const maxDuration = 120;
@@ -71,12 +72,13 @@ export async function POST(request: Request) {
     return no("Send JSON.", 400);
   }
   const upscale = body.kind === "upscale";
-  const edit = body.kind === "edit";
+  const sketch = body.kind === "sketch";
+  const edit = body.kind === "edit" || sketch;
   // kind "logo" with `image`: a rough cutout of the business's real logo (from a flyer, a photo)
   // redrawn clean, same shapes and lettering, on a transparent background
   const cleanLogo = body.kind === "logo" && typeof body.image === "string";
   const subject = typeof body.subject === "string" ? body.subject.trim().slice(0, 600) : "";
-  if (!upscale && subject.length < 8) return no("Say what the picture shows (subject).", 400);
+  if (!upscale && !sketch && subject.length < 8) return no("Say what the picture shows (subject).", 400);
   const input = (upscale || edit || cleanLogo) && typeof body.image === "string" ? Buffer.from(body.image.replace(/^data:[^,]*,/, ""), "base64") : null;
   if ((upscale || edit || cleanLogo) && (!input || input.length < 1000 || input.length > 3_000_000)) return no("Send the picture as base64 (image), under 3 MB.", 400);
   const size = typeof body.size === "string" && SIZES.has(body.size) ? body.size : "1536x1024";
@@ -84,6 +86,8 @@ export async function POST(request: Request) {
   const logo = body.kind === "logo";
   const prompt = upscale
     ? `Reproduce this exact photograph at a higher resolution. Same scene, same framing, same objects, same dirt, stains, colours and light: change nothing, add nothing, remove nothing. Only sharper and more detailed, as if taken with a better camera.${subject ? ` The photo shows ${subject}.` : ""}`
+    : sketch
+    ? `Redraw this photograph as a masterful hand-drawn sketch by a professional architectural illustrator: fine confident dark graphite and ink lines, precise perspective and proportions, delicate cross-hatching for the shadows, plenty of untouched white paper, the drawing fading out loosely towards the edges. Black and white only, on a pure white background. The same scene and composition. Realistic, elegant and detailed, not a cartoon, not a comic, no thick outlines, no clip art. No text, no logos, no frame.${subject ? ` ${subject}.` : ""}`
     : edit
     ? `Edit this photograph. Keep the exact same camera position, framing, lens, architecture, windows, light and objects in the same places; the two pictures must line up when laid over each other. Change only this: ${subject}. Realistic photo. No text, no logos, no brand names, no people.`
     : cleanLogo
