@@ -91,8 +91,8 @@ Glaze, CH Bross) a lot, so this one stays close to it: the dark photo hero with
 the words on their colour, services as rows, the gallery, round corners and
 pills. What people recognize is different: tall narrow capitals (Barlow
 Condensed), a real brush stroke of paint behind `hero.h1b` instead of the block,
-the photo with the words and two buttons
-side by side, the form lying over the photo's bottom so its top shows on a phone's
+the photo with the words, the button and "View our work" in
+the middle (left on wide screens), the form lying over the photo's bottom so its top shows on a phone's
 first screen (the photo itself stays full height)
 (on the hero's right side on wide screens), one white background from the hero to the
 footer with thin-lined cards (never alternating grey, cream and white bands: the owner's
