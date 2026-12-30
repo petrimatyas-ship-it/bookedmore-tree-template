@@ -15,8 +15,12 @@ From top to bottom:
    service), "Get a price". `short` is the name on the photo (one or two words). Each needs a `photo` and
    `photoAlt`. "Something else?" comes by itself.
 3. **Their work** (`jobs`): photos that are not on the services already, four or five is plenty.
-4. **Three steps** as a before and after (the owner: "for pressure washing that is the best"): the same house dirty,
-   half washed and clean, one step under each, so the words fit the picture: tell us, we wash, like new. Short: a title and one line.
+4. **Three steps**, best as a before and after with **their own real photos** (`steps.items[].photo`, `label`:
+   "Before", "Washing", "After", `alt`, `position`): the same place dirty and clean, and them at work between.
+   Look for a pair on their website, Google and Facebook first (file names often say before and after). **Never
+   a made picture here**: the owner took one out ("dont use ai pics"). All three have a photo or none does; without
+   photos the steps are big numbers with a line under each. Check that a photo called "after" is the clean one, and
+   that no "before" lands in the gallery or on a service.
 5. **The pressure gauge**: tap a surface, the needle turns. It fills itself from the services
    (`lib/fresh-look.ts`), low to high, and stays away with fewer than three. `pressure: {title, intro, items:
    [{value, short, level: "Low"|"Medium"|"High", title, text}]}` changes it, `pressure: {off: true}` takes it out.
@@ -24,5 +28,5 @@ From top to bottom:
 6. About, reviews, area, questions, then **the closing picture** (shared, or `band.photo`) and the form.
 
 `colors.cta` is their colour for the buttons; `colors.navy` stays a deep blue unless theirs is one. The logo stands
-free, never in a square. Shared pictures are in `/f/wash-kit/`: `hero2`, `hero2-m`, `foam`, `gauge`, `ba-1` to `ba-3`,
+free, never in a square. Shared pictures are in `/f/wash-kit/`: `hero2`, `hero2-m`, `foam`, `gauge`,
 `stripe-m`. They are made pictures: never in their gallery.

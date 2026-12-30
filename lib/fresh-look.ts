@@ -30,11 +30,12 @@ export function freshFields(data: Record<string, unknown>): Record<string, unkno
   });
   const LEVELS = ["Low", "Medium", "High"];
   const list = [...items].sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)).slice(0, 4).map((x, i) => ({ ...x, turn: TURN[x.level] ?? "0", on: i === 0 ? "true" : "false" }));
-  // the steps stand under the same house dirty, half washed and clean
-  const steps = data.steps as { items?: object[] } | undefined;
-  const label = ["Before", "Washing", "After"];
+  // each step may stand under one of their own photos, never a made one; all three or none
+  const steps = data.steps as { items?: { photo?: string }[] } | undefined;
+  const three = (steps?.items ?? []).slice(0, 3);
+  const shown = three.length > 0 && three.every((s) => s.photo);
   return {
-    ...(steps?.items ? { steps: { ...steps, items: steps.items.slice(0, 3).map((s, i) => ({ label: label[i], ...s })) } } : {}),
+    ...(steps?.items ? { steps: { ...steps, plain: !shown, items: three.map((s, i) => ({ ...s, photo: shown ? s.photo : undefined, last: i === 2 })) } } : {}),
     // with "Something else?" after them; an odd count gives the first photo the whole row
     tiles: { wide: services.length % 2 === 0, cols: String(jobs <= 5 ? Math.max(jobs, 3) : jobs % 4 === 0 ? 4 : 3) },
     pressure: list.length < 3 || given?.off ? undefined : { title: "The right pressure.", intro: "Too much of it breaks things. Tap what you have.", ...given, items: list, first: list[0] },
