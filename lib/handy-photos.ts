@@ -76,12 +76,7 @@ export function photoFields(data: Record<string, unknown>): Record<string, unkno
     services: services.map((s) => ({ value: s.value, label: s.short ?? s.title, service: s.value })),
     serviceNames: { ...Object.fromEntries(services.map((s) => [s.value, s.title])), unsure: "Something else" },
   };
-  // a customer's words in a step are shown as a review card, with their initial
-  const steps = data.steps as { items?: { said?: { name?: string } }[] } | undefined;
-  if (steps?.items)
-    out.steps = {
-      ...steps,
-      items: steps.items.slice(0, 3).map((s, i) => ({ ...s, n: i + 1, ...(s.said ? { said: { ...s.said, initial: (s.said.name ?? "").trim().charAt(0).toUpperCase() } } : {}) })),
-    };
+  const steps = data.steps as { items?: object[] } | undefined;
+  if (steps?.items) out.steps = { ...steps, items: steps.items.slice(0, 3).map((s, i) => ({ ...s, n: i + 1 })) };
   return out;
 }
