@@ -28,7 +28,7 @@ const GUESS: [RegExp, string][] = [
   [/shel|mount|tv|drywall|trim|electric|floor|light/i, "living"],
 ];
 
-type Room = { room?: string; title?: string; text?: string; service?: string; photo?: string; alt?: string; position?: string; points?: string[] };
+type Room = { room?: string; title?: string; text?: string; service?: string; photo?: string; alt?: string; position?: string; points?: string[]; label?: string; said?: { text: string; name: string } };
 type Service = { value: string; title: string; text?: string; tag?: string; photo?: string; position?: string; points?: string[] };
 
 function roomsOf(data: Record<string, unknown>) {
@@ -48,6 +48,7 @@ function roomsOf(data: Record<string, unknown>) {
       title: r.title || spot?.name,
       name: (services.find((s) => s.value === r.service)?.title ?? r.title ?? spot?.name) as string,
       pic: r.photo || (r.room && r.room !== "driveway" ? `/f/handyman-kit/w1080/room-${r.room}.webp` : ""),
+      own: Boolean(r.photo),
       spot: spot ? { at: `--px:${spot.phone[0]}%;--py:${spot.phone[1]}%;--wx:${spot.wide[0]}%;--wy:${spot.wide[1]}%` } : false,
     };
   });
@@ -60,7 +61,10 @@ export function handyFields(data: Record<string, unknown>): Record<string, unkno
   if (score > 0) out.rating = { ...(data.rating as object), pct: `${Math.round(score * 20)}%`, top: score >= 4.7 };
   const items = roomsOf(data);
   if (items.length) {
-    out.rooms = { ...(data.rooms as object | undefined), items };
+    // with photos of their own, those rooms are shown big and the others are rows that open; with none,
+    // every room gets the kit's picture
+    const shown = items.filter((r) => r.own);
+    out.rooms = { ...(data.rooms as object | undefined), items, mixed: shown.length > 0, shown, rows: items.filter((r) => !r.own), n: Math.min(shown.length, 4) };
     out.quote = {
       ...(data.quote as object),
       services: items.map((r) => ({ value: r.value, label: r.title, service: r.service || r.value })),
@@ -68,6 +72,6 @@ export function handyFields(data: Record<string, unknown>): Record<string, unkno
     };
   }
   const steps = data.steps as { items?: object[] } | undefined;
-  if (steps?.items) out.steps = { ...steps, items: steps.items.slice(0, 3).map((s, i) => ({ ...s, n: i + 1, s1: i === 0, s2: i === 1, s3: i === 2 })) };
+  if (steps?.items) out.steps = { ...steps, items: steps.items.slice(0, 3).map((s, i) => ({ ...s, n: i + 1, s1: i === 0, s2: i === 1, s3: i === 2 })), chat: { ask: "Can you fix this?", yes: "Yes. Anything else while I am there?", more: "The door next to it sticks too", price: "Got it. Here is your price for both.", ...(data.steps as { chat?: object }).chat } };
   return out;
 }
