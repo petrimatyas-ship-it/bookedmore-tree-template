@@ -26,11 +26,12 @@ export function photoFields(data: Record<string, unknown>): Record<string, unkno
   out.colors = { ...colors, on: (l + 0.05) / 0.05 > 1.05 / (l + 0.05) * 1.6 ? "#111416" : "#fff", tx: 1.05 / (l + 0.05) >= 4 ? colors.cta : colors.navy || "#14171a" };
   const services = ((data.services as { items?: Service[] } | undefined)?.items ?? []) as Service[];
   const given = data.jobs as { items?: Job[]; first?: number } | undefined;
+  let shown = 0;
   const items = (given?.items ?? []).map((j, i) => ({
     ...j,
     n: i + 1,
     tag: j.tag ?? "",
-    late: i >= (given?.first ?? 8),
+    late: !j.hidden && ++shown > (given?.first ?? 8),
     // the wall keeps each photo's own shape, but nothing taller than 3:4 or wider than 4:3
     ratio: j.ratio ?? String(Math.min(1.34, Math.max(0.75, Number(j.width) / Number(j.height) || 1)).toFixed(3)),
   }));
