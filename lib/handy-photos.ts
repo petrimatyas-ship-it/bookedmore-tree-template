@@ -5,7 +5,7 @@
  * readable on whatever colour the business has.
  */
 type Job = { id?: string; title: string; text?: string; service: string; photo: string; alt: string; width: string; height: string; tag?: string; ratio?: string; hidden?: boolean };
-type Service = { value: string; title: string; short?: string; tool?: string };
+type Service = { value: string; title: string; short?: string; tool?: string; text?: string; line?: string };
 
 /** the tools in the leather roll (`handyman-kit/belt-<tool>.webp`, 900 high): width, and the words of a service it belongs to */
 const TOOLS: Record<string, [number, RegExp]> = {
@@ -46,11 +46,9 @@ export function photoFields(data: Record<string, unknown>): Record<string, unkno
     const tool = s.tool && TOOLS[s.tool] ? s.tool : ([...free].find((t) => t !== "hammer" && TOOLS[t][1].test(words)) ?? (free.has("hammer") ? "hammer" : [...free][0]) ?? "hammer");
     free.delete(tool);
     const w = TOOLS[tool][0];
-    return { ...s, short: s.short ?? s.title, tool, tw: String(w), r: (w / 900).toFixed(3), tilt: String(TILT[i]), i: String(i), sel: i ? "false" : "true" };
+    return { ...s, short: s.short ?? s.title, line: s.line ?? s.text ?? "", tool, tw: String(w), r: (w / 900).toFixed(3), tilt: String(TILT[i]), i: String(i), sel: i ? "false" : "true" };
   });
-  const said = data.services as { ask?: string; askText?: string } | undefined;
-  out.services = { ...(data.services as object), items: [...belt, ...services.slice(8)] };
-  out.belt = { count: String(belt.length || 1), title: said?.ask ?? "What needs fixing?", text: said?.askText ?? "Tap a tool to see what we do with it." };
+  out.belt = { title: "We bring the tools.", hint: "Try it out", ...(data.belt as object), items: belt, count: String(belt.length || 1) };
   const given = data.jobs as { items?: Job[]; first?: number } | undefined;
   let shown = 0;
   const items = (given?.items ?? []).map((j, i) => ({
