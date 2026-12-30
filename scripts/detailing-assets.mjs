@@ -43,6 +43,7 @@ export function resolveAssets(data) {
   for (const s of d.season?.tabs ?? []) if (s?.photo?.file) s.photo.file = full(base, s.photo.file);
   if (d.steps?.photo?.file) d.steps.photo.file = full(base, d.steps.photo.file);
   for (const st of d.steps?.items ?? []) if (st?.photo?.file) st.photo.file = full(base, st.photo.file);
+  for (const c of d.papers?.items ?? []) if (c?.file) c.file = full(base, c.file);
   // the fresh pressure washing page: a before and after beside the story, and step photos by file name
   for (const p of [d.hero?.pair, d.intro?.pair]) for (const k of ["before", "after"]) if (p?.[k]) p[k] = full(base, p[k]);
   for (const st of d.steps?.items ?? []) if (typeof st?.photo === "string" && st.photo) st.photo = full(base, st.photo);
