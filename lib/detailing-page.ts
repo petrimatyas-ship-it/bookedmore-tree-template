@@ -30,8 +30,8 @@ import { handyFields } from "@/lib/handy-look";
  *                      direct, Bert Roofing style, colours from the data)
  *   cleaning           demo-templates/cleaning/template.html (exterior cleaning:
  *                      navy and aqua, Sora headings; reads pressure-washing data)
- *   handyman           demo-templates/handyman/template.html (handymen: a note to tick the jobs
- *                      on, a tape measure, pencil drawings; reads pressure-washing data)
+ *   handyman           demo-templates/handyman/template.html (handymen: a house with its
+ *                      front wall off, tap a room; reads pressure-washing data and `rooms`)
  *   painting           demo-templates/painting/template.html (painters: a soft
  *                      tinted page, round pills, a coloured block in the headline;
  *                      reads pressure-washing data)
@@ -81,7 +81,7 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
   if (name === "roofing") Object.assign(viewed, lookFields(data.look));
   // the painting page's second look (demo-templates/painting/README.md, "The brush look")
   if (name === "painting") Object.assign(viewed, paintFields(data));
-  if (name === "handyman") Object.assign(viewed, handyFields(data));
+  if (name === "handyman") Object.assign(viewed, handyFields(viewed as Record<string, unknown>));
   let html = render(templateHtml(name), viewed) as string;
   // The templates keep a preview out of Google; on its own domain the page is the customer's real
   // site and may be indexed (19 December 2026: tgpaint.com went live still carrying "noindex").

@@ -1,23 +1,30 @@
-# Handyman template
+# Handyman template: the open house
 
-For handymen and home repair: many small jobs, one person, and usually few good photos, so the page
-does not lean on photos. Its idea is the to-do list. Made from the painting page's brush look
-(`demo-templates/painting/`), with its own font, form and drawings.
+For handymen and home repair. A handyman does a bit of everything, so the page shows all of it in one
+picture: a house with its front wall off. It needs no good photos of theirs. The feel is sturdy and
+practical, not the painter's soft one: their own colour in one solid block, big heavy letters, eyebrows
+from a label maker, plates held by screws, buttons with an edge.
 
-- **The hero's note.** The quote form is a sheet from a notepad (ruled paper, a strip of tape in the
-  site's colour). Its first step is the jobs with boxes to tick, several at once; the button then says
-  "Get a price for 2 jobs", and the ZIP step repeats them. The note at the end of the page is the same
-  form and keeps the same ticks. In the services, "Add it to my list" ticks that job.
-- **The headline** ends in a tick drawn by hand: write `hero.h1a` / `hero.h1b` so that fits
-  ("Your to-do list," / "done.").
-- **Three steps** are pencil drawings with the site's own colour in them, from the shared kit
-  `/f/handyman-kit/` (`lib/handy-look.ts`; `step-n` the pencil, `step-n-a` where the colour goes). The
-  title's second line is on the blade of a tape measure: keep `steps.h2b` to 12 letters.
-- **Two breaks** in the one light background: the strip is a tape blade with its marks, the reviews
-  are cut out with saw teeth.
-- **Stars** are filled as far as the score goes, and the rating is on the hero only from 4.7 up.
+- **The house** is the hero. Tapping a room brings the house closer to it and opens a card: what they do
+  there, "Get a price" and "Learn more". The headline is a question ("What needs fixing?").
+- **Rooms, not a list of services.** The same rooms follow with a picture each and "Add"; a bar then
+  says "Get a price for 2 jobs".
+- **The form** opens as a sheet over the page wherever "Get a free estimate" is tapped, with those rooms
+  ticked; the same form is at the end.
+- **Three steps** are a text conversation: a photo of a crooked cabinet door, the price, the door fixed.
+- **The strip** is a wall of tools; the yellow on them turns into their colour.
 
-Data: the same as `pressure-washing`, plus `services.panel { file, alt, caption }` (the photo beside the
-rows on a wide screen), `items[].photo` where they have one, `quote.ask`, `quote.zip` (an example),
-three `steps.items` each with a `more`, `colors.heroAccent` (the tick on the photo: a light version of
-their colour). The hero photo is one of their own, a person at work before a torn-up room.
+Everything shared is in `/f/handyman-kit/` and is made, not their work: `house` (phones), `hero-wide` and
+`fence` (from 601px), `room-*`, `peg` / `hero-peg` with `-a` masks, `broken`, `fixed`, `screw-*`. Where
+each room is on the pictures is in `lib/handy-look.ts`; a new house picture means measuring those again.
+
+Data: the same as `pressure-washing`, plus
+
+- `rooms.items`: `{ room, title, text, service, photo?, alt? }`. `room` is one of `kitchen`, `bathroom`,
+  `bedroom`, `living`, `windows`, `porch`, `yard`, `driveway`; `service` is the service it belongs to
+  (`services.items[].value`). Only rooms where they really do something, `text` one short line of theirs.
+  `driveway` has no picture in the kit, so give it a photo of theirs or leave it out. Without `rooms`
+  they are worked out from the services' names.
+- `rooms.other`: the line on the "Something else?" card.
+- `band.title` short and loud ("One call. Every tool."); `steps.items`: three, a title and a line each.
+- `images.about`: the owner or the crew at work. `images.hero` is not shown on the home page.
