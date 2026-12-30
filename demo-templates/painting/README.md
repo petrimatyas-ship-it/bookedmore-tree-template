@@ -91,8 +91,9 @@ Glaze, CH Bross) a lot, so this one stays close to it: the dark photo hero with
 the words on their colour, services as rows, the gallery, round corners and
 pills. What people recognize is different: tall narrow capitals (Barlow
 Condensed), a real brush stroke of paint behind `hero.h1b` instead of the block,
-the photo filling a phone's first screen
-with the words at its top and two buttons side by side at its foot, the short form right under it
+the photo with the words and two buttons
+side by side at its foot, short enough that the top of the short form under it shows
+on a phone's first screen
 (on the hero's right side on wide screens), white and tinted bands, the three steps as
 pictures, the gallery's big photo on the other side.
 Everything is under `body.br`; a site without `look` is not touched by it.
