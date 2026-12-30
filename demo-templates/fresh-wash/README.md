@@ -16,8 +16,8 @@ From top to bottom:
    stock photo kills their trust the fastest").
    - Pick a bright daytime photo of a whole clean house or wall with some blue sky over it, also from their website. Not an
      evening or dark one (the owner called that one horrible), no before and after.
-   - `node scripts/site-kit/sky-hero.mjs <photo> $W/site <top> <bottom>` carries the photo's own sky on, up for phones and
-     to the left for laptops, and writes `hero-own-m.webp` (`images.heroMobile`, `position: "50% 100%"`) and `hero-own.webp`
+   - `node scripts/site-kit/sky-hero.mjs <photo> $W/site <top> <bottom>` carries the photo's own sky on upwards for phones
+     and leaves it as it is for laptops, where it stands sharp beside the words (no fading into blue), and writes `hero-own-m.webp` (`images.heroMobile`, `position: "50% 100%"`) and `hero-half.webp`
      (`images.hero`). `top` just above the roof, `bottom` a little into the lawn. Look at both before you use them.
    - Only with no such photo at all: leave both out, the page shows a made picture of a wall being washed, and say so in
      the warnings.

@@ -1,7 +1,7 @@
 // node scripts/site-kit/sky-hero.mjs <photo> <out-dir> [top] [bottom]
 // The hero of the fresh pressure washing page from one normal photo of the business: a clean house in daylight with
-// some blue sky over it. Carries the photo's own sky on, up (phones) and to the left (laptops), so the words stand
-// on calm blue. Writes hero-own-m.webp (1080 x 1860) and hero-own.webp (1800 x 1000).
+// some blue sky over it. Phones: the photo's own sky is carried on upwards, so the words stand on calm blue.
+// Laptops: the photo as it is, beside the words. Writes hero-own-m.webp (1080 x 1860) and hero-half.webp (1200 x 1060).
 // top and bottom (0 to 1, of the photo's height): the part to show, from just above the roof to the lawn.
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -33,5 +33,7 @@ async function make(name, W, H, box, fade) {
   console.log(name, `${r.width} x ${r.height}`, Math.round(r.size / 1024) + " KB");
 }
 await make("hero-own-m.webp", 1080, 1860, { x: 0, y: 870, w: 1080, h: 990 }, { up: true, to: 0.13 });
-await make("hero-own.webp", 1800, 1000, { x: 790, y: 0, w: 1010, h: 1000 }, { up: false, to: 0.24 });
+// laptops: the photo itself, sharp to its edge, beside the words
+const r = await sharp(part).resize({ width: 1200, height: 1060, fit: "cover", position: "top" }).sharpen({ sigma: 0.6 }).webp({ quality: 80, effort: 6 }).toFile(path.join(out, "hero-half.webp"));
+console.log("hero-half.webp", `${r.width} x ${r.height}`, Math.round(r.size / 1024) + " KB");
 console.log("sky", mix(0));

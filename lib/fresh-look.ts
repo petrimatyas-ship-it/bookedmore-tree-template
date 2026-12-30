@@ -41,7 +41,10 @@ export function freshFields(data: Record<string, unknown>): Record<string, unkno
   const papers = (own?.items ?? []).map((x) => ({ icon: "shield", ...x }));
   const listing = (data.links as { googleReviews?: string } | undefined)?.googleReviews;
   if (rating?.top && listing && !papers.some((x) => x.icon === "google")) papers.push({ icon: "google", solid: true, title: `${rating.score} on Google`, text: `From ${rating.count} customers.`, href: listing, link: "Read them" } as never);
+  // on laptops a wide photo of theirs lies behind the words, one that is not stands beside them
+  const wide = (data.images as { hero?: { width?: string; height?: string } } | undefined)?.hero;
   return {
+    heroHalf: !!wide && Number(wide.width) / Number(wide.height) < 1.5,
     strip: { a: "If it is dirty,", b: "we wash it.", ...(data.strip as object | undefined) },
     papers: papers.length > 1 ? { title: "Good to know.", ...own, items: papers } : undefined,
     colors: { blue: "#0b4fa6", blueD: "#083c82", ...colors, ...(colors.cta && colors.ctaD ? {} : { cta: "#d3161d", ctaD: "#a90f15", on: "#fff", tx: "#d3161d" }) },
