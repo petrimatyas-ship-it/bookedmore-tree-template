@@ -92,8 +92,8 @@ the words on their colour, services as rows, the gallery, round corners and
 pills. What people recognize is different: tall narrow capitals (Barlow
 Condensed), a real brush stroke of paint behind `hero.h1b` instead of the block,
 the photo with the words and two buttons
-side by side at its foot, short enough that the top of the form under it shows
-on a phone's first screen
+side by side, the form lying over the photo's bottom so its top shows on a phone's
+first screen (the photo itself stays full height)
 (on the hero's right side on wide screens), one white background from the hero to the
 footer with thin-lined cards (never alternating grey, cream and white bands: the owner's
 rule), the three steps as pictures, the gallery's big photo on the other side.
