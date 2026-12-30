@@ -91,7 +91,7 @@ Glaze, CH Bross) a lot, so this one stays close to it: the dark photo hero with
 the words on their colour, services as rows, the gallery, round corners and
 pills. What people recognize is different: tall narrow capitals (Barlow
 Condensed), a real brush stroke of paint behind `hero.h1b` instead of the block,
-the photo with the words, the button and "View our work" in
+the photo with the words, "Get a free estimate" beside "Call us" and "View our work" under them in
 the middle (left on wide screens), the form lying over the photo's bottom so its top shows on a phone's
 first screen (the photo itself stays full height)
 (on the hero's right side on wide screens), one cream background from the hero to the
