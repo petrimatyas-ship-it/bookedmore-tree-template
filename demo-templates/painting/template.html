@@ -515,9 +515,11 @@ footer .btn{margin-top:14px}
 
 /* ---- the brush look (look: "brush"): the same page in tall narrow capitals, white and
    tinted bands, a painted brush stroke behind the words, the form in the hero, the steps as pictures ---- */
-body.br{--hf:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:'Barlow Condensed','Arial Narrow',sans-serif;background:#fff;font-size:1.03rem}
+/* everything but the pictures a little bigger: every size here counts from this one */
+html:has(body.br){font-size:109%}
+body.br{--hf:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:'Barlow Condensed','Arial Narrow',sans-serif;background:#fff;font-size:1.04rem}
 .br h1,.br h2,.br h3{font-family:var(--sf);font-weight:700;text-transform:uppercase;letter-spacing:0;line-height:1}
-.br h2{font-size:clamp(2.5rem,10vw,4rem)}.br h3{font-size:1.5rem}
+.br h2{font-size:clamp(2rem,11.5vw,4rem)}.br h3{font-size:1.5rem}
 .br .eb,.br .hero .kick{font-family:var(--hf);letter-spacing:.02em;text-transform:none;font-size:1rem;font-weight:600}
 .br .sh.ctr{text-align:left;margin-left:0}
 .br .btn{font-weight:700}
@@ -528,7 +530,7 @@ body.br{--hf:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:
 .br .hero.hph{padding:0;min-height:min(calc(100svh - 106px),660px);display:flex;align-items:flex-end}.br .hero .wrap{width:100%;padding-top:60px;padding-bottom:26px}
 .br .hero.hph::after{background:linear-gradient(180deg,rgba(20,18,18,.18),rgba(20,18,18,.3) 38%,rgba(20,18,18,.86))}
 .br .hero .hg,.br .hero .ht,.br .hero .hs{text-align:left}.br .hero .hg{gap:10px}.br .hero .kick{margin-bottom:8px}
-.br .hero h1{font-size:min(12.9vw,5.4rem);line-height:.94;font-weight:700;letter-spacing:-.005em}
+.br .hero h1{font-size:min(13.3vw,5.4rem);line-height:.94;font-weight:700;letter-spacing:-.005em}
 .br .hero.hph h1 .b{background:none;border-radius:0;margin:.06em 0 0 -.2em;padding:.1em .62em .13em .24em;isolation:isolate;position:relative;display:inline-block}
 .br .hero.hph h1 .b::before,.br .hero.hph h1 .b::after{display:block;content:"";position:absolute;inset:0;z-index:-1;width:auto}
 .br .hero.hph h1 .b::before{background:var(--hb,var(--red));-webkit-mask:var(--stroke) 0 0/100% 100% no-repeat;mask:var(--stroke) 0 0/100% 100% no-repeat}
@@ -546,13 +548,13 @@ body.br{--hf:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:
 .br .qh input,.br .qh select{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 14px;color:var(--ink)}.br .qh .btn{width:100%}
 @media(min-width:900px){.br .hero.hph{min-height:min(calc(100svh - 120px),640px);align-items:center}.br .hero .wrap{padding-top:70px;padding-bottom:70px}.br .hero.hph::after{background:linear-gradient(90deg,rgba(20,18,18,.82),rgba(20,18,18,.6) 55%,rgba(20,18,18,.5))}
 .br .hero h1{font-size:min(7vw,6.8rem)}.br .hero .hg{grid-template-columns:minmax(0,1fr) minmax(340px,430px);column-gap:70px;row-gap:14px}.br .hero .ht,.br .hero .hs{grid-column:1}.br .hero .lead{font-size:1.3rem}.br .hero .btns .btn,.br .hero .btns .btn-red{flex:0 0 auto;padding-left:26px;padding-right:26px}
-.br .qh{position:absolute;inset:0;z-index:2;background:none;padding:0;display:grid;align-items:center;pointer-events:none}.br .qh .wrap{width:100%;display:flex;justify-content:flex-end}.br .qh .card{width:clamp(340px,30vw,430px);padding:28px;pointer-events:auto}.br .qh .card h2{font-size:2.2rem}}
+.br .qh{position:absolute;inset:0;z-index:2;background:none;padding:0;display:grid;align-items:center;pointer-events:none}.br .qh .wrap{width:100%;display:flex;justify-content:flex-end}.br .qh .card{width:clamp(340px,30vw,430px);padding:28px;pointer-events:auto}.br .qh .card h2{font-size:min(2.8vw,2.2rem)}}
 /* a second colour of theirs (colors.second), in small amounts: icons and the drawings */
-.br .s3 .wl.w2{background:var(--c2)}.br[style*="--c2"] .srow:not([open]) .si{background:var(--c2)}.br[style*="--c2"] .checks .ic,.br[style*="--c2"] .srow .sb li .ic{color:var(--c2)}
+.br .s3 .wl.w2{background:var(--c2)}.br[style*="--c2"] .srow:not([open]) .si{background:var(--c2)}.br[style*="--c2"] .checks .ic{background:var(--c2);color:#fff}.br[style*="--c2"] .srow .sb li .ic{color:var(--c2)}
 /* services: the photo on the left, rows with a coloured edge when open */
 .br #services{background:var(--bg2)}
 .br .srow{margin-bottom:10px}.br .srow .si{border-radius:50%;background:var(--ink);color:#fff;box-shadow:none}.br .srow[open] .si{background:var(--red)}
-.br .srow h3{font-size:1.45rem}
+.br .srow h3{font-size:1.45rem}@media(max-width:699px){.br .srow summary{gap:12px;padding:16px 14px}.br .srow .si{width:44px;height:44px}.br .srow .pl{width:32px;height:32px}}
 @media(min-width:900px){.br .svg2:not(.one){grid-template-columns:.95fr 1.05fr}.br .svg2 .spanel{order:-1;aspect-ratio:4/4.6}}
 /* three steps, each with its picture; .drawn: pencil drawings with a wash of their colour laid over them (multiplied, so the pencil shows through) */
 .br .s3{background:var(--ink)}.br .s3 h2{color:#fff}.br .s3.drawn{background:#fff}.br .s3.drawn h2{color:var(--ink)}
