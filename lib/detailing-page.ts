@@ -35,6 +35,8 @@ import { photoFields } from "@/lib/handy-photos";
  *                      navy and aqua, Sora headings; reads pressure-washing data)
  *   handyman-photos    demo-templates/handyman-photos/template.html (handymen with good photos: their
  *                      jobs are the menu, a tapped one goes into the form)
+ *   trees              demo-templates/trees/template.html (tree services: the roofing page with a treeline, a big
+ *                      tree by a house to tap and a cut trunk; reads the roofing data)
  *   yards              demo-templates/yards/template.html (landscapers: their yards as the page, "photos" or
  *                      "magazine"; reads the handyman-photos data)
  *   fresh-wash         demo-templates/fresh-wash/template.html (pressure washing, bright: a wall half washed,
@@ -49,7 +51,7 @@ import { photoFields } from "@/lib/handy-photos";
  *                      pressure-washing data)
  */
 
-export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "lawn", "roofing", "contractor", "cleaning", "painting", "handyman", "handyman-photos", "fresh-wash", "yards", "window-cleaning"] as const;
+export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "lawn", "roofing", "contractor", "cleaning", "painting", "handyman", "handyman-photos", "fresh-wash", "yards", "trees", "window-cleaning"] as const;
 export type TemplateName = (typeof TEMPLATES)[number];
 
 export const isTemplate = (v: unknown): v is TemplateName => typeof v === "string" && (TEMPLATES as readonly string[]).includes(v);
@@ -83,11 +85,12 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
   // a service's own page: the list under it is the other services, not this one again. Only the two
   // templates whose footer does not list the services too.
   const v = viewed as { view?: { others?: boolean; service?: { value?: string } }; services?: { items: { value?: string }[] } };
-  if ((name === "roofing" || name === "landscaping" || name === "lawn") && v.view?.others && v.services) {
+  if ((name === "roofing" || name === "trees" || name === "landscaping" || name === "lawn") && v.view?.others && v.services) {
     const rest = v.services.items.filter((s) => s.value !== v.view?.service?.value);
     if (rest.length) v.services = { ...v.services, items: rest };
   }
   if (name === "roofing") Object.assign(viewed, lookFields(data.look));
+  if (name === "trees") Object.assign(viewed, lookFields("peak"));
   // the painting page's second look (demo-templates/painting/README.md, "The brush look")
   if (name === "painting") Object.assign(viewed, paintFields(data));
   if (name === "handyman") Object.assign(viewed, handyFields(viewed as Record<string, unknown>));
