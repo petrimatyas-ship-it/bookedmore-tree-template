@@ -12,6 +12,10 @@ import { siteMakerKeyOk } from "@/lib/site-maker-key";
  * `kind: "upscale"` with `image` (a base64 JPEG or PNG, under 3 MB) asks the
  * image editor for the same photo at a higher resolution: for a business's own
  * small pictures (an Instagram collage cut in half) that must stay what they are.
+ *
+ * `kind: "edit"` with `image` and `subject`: the same picture from the same camera with one
+ * thing changed, for a made scene shown in stages (a room before, primed and painted). Only
+ * for made pictures, never for a business's own photo.
  */
 
 export const maxDuration = 120;
@@ -67,18 +71,21 @@ export async function POST(request: Request) {
     return no("Send JSON.", 400);
   }
   const upscale = body.kind === "upscale";
+  const edit = body.kind === "edit";
   // kind "logo" with `image`: a rough cutout of the business's real logo (from a flyer, a photo)
   // redrawn clean, same shapes and lettering, on a transparent background
   const cleanLogo = body.kind === "logo" && typeof body.image === "string";
   const subject = typeof body.subject === "string" ? body.subject.trim().slice(0, 600) : "";
   if (!upscale && subject.length < 8) return no("Say what the picture shows (subject).", 400);
-  const input = (upscale || cleanLogo) && typeof body.image === "string" ? Buffer.from(body.image.replace(/^data:[^,]*,/, ""), "base64") : null;
-  if ((upscale || cleanLogo) && (!input || input.length < 1000 || input.length > 3_000_000)) return no("Send the picture as base64 (image), under 3 MB.", 400);
+  const input = (upscale || edit || cleanLogo) && typeof body.image === "string" ? Buffer.from(body.image.replace(/^data:[^,]*,/, ""), "base64") : null;
+  if ((upscale || edit || cleanLogo) && (!input || input.length < 1000 || input.length > 3_000_000)) return no("Send the picture as base64 (image), under 3 MB.", 400);
   const size = typeof body.size === "string" && SIZES.has(body.size) ? body.size : "1536x1024";
   // kind "logo": a flat logo on a transparent background, for a business that has none; else a photo
   const logo = body.kind === "logo";
   const prompt = upscale
     ? `Reproduce this exact photograph at a higher resolution. Same scene, same framing, same objects, same dirt, stains, colours and light: change nothing, add nothing, remove nothing. Only sharper and more detailed, as if taken with a better camera.${subject ? ` The photo shows ${subject}.` : ""}`
+    : edit
+    ? `Edit this photograph. Keep the exact same camera position, framing, lens, architecture, windows, light and objects in the same places; the two pictures must line up when laid over each other. Change only this: ${subject}. Realistic photo. No text, no logos, no brand names, no people.`
     : cleanLogo
     ? `Redraw this exact logo clean: the same shapes, the same lettering, the same colours and layout, nothing added, nothing removed, nothing reworded. Crisp edges, flat and sharp like the original vector file. Nothing but the logo, centered, on a fully transparent background: no background scene, no photo, no texture, no shadow.${subject ? ` The logo: ${subject}.` : ""}`
     : logo
@@ -91,8 +98,8 @@ export async function POST(request: Request) {
   for (const model of new Set(list.filter((m): m is string => Boolean(m)))) {
     tried.push(model);
     const isDalle = model.startsWith("dall-e");
-    if ((upscale || cleanLogo) && isDalle) continue;
-    if ((upscale || cleanLogo) && input) {
+    if ((upscale || edit || cleanLogo) && isDalle) continue;
+    if ((upscale || edit || cleanLogo) && input) {
       const fd = new FormData();
       fd.append("model", model);
       fd.append("image", new Blob([new Uint8Array(input)], { type: cleanLogo ? "image/png" : "image/jpeg" }), cleanLogo ? "in.png" : "in.jpg");
