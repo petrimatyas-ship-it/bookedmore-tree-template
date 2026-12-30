@@ -522,10 +522,10 @@ body.br{--hf:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:
 .br .sh.ctr{text-align:left;margin-left:0}
 .br .btn{font-weight:700}
 .br .sec{padding:60px 0}@media(min-width:900px){.br .sec{padding:96px 0}}
-/* hero: the photo fills a phone's first screen, words and two buttons at its foot; the form comes under it
-   and lies over the hero's right side on wide screens */
+/* hero: the photo with the words and two buttons at its foot, short enough that the top of the form shows on
+   a phone's first screen; the form comes under it and lies over the hero's right side on wide screens */
 .br .hw{position:relative}
-.br .hero.hph{padding:0;min-height:min(calc(100svh - 106px),660px);display:flex;align-items:flex-end}.br .hero .wrap{width:100%;padding-top:60px;padding-bottom:26px}
+.br .hero.hph{padding:0;min-height:min(calc(100svh - 212px),560px);display:flex;align-items:flex-end}.br .hero .wrap{width:100%;padding-top:60px;padding-bottom:26px}
 .br .hero.hph::after{background:linear-gradient(180deg,rgba(20,18,18,.18),rgba(20,18,18,.3) 38%,rgba(20,18,18,.86))}
 .br .hero .hg,.br .hero .ht,.br .hero .hs{text-align:left}.br .hero .hg{gap:10px}.br .hero .kick{margin-bottom:8px}
 .br .hero h1{font-size:min(12.9vw,5.4rem);line-height:.94;font-weight:700;letter-spacing:-.005em}
@@ -547,8 +547,6 @@ body.br{--hf:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:
 @media(min-width:900px){.br .hero.hph{min-height:min(calc(100svh - 120px),640px);align-items:center}.br .hero .wrap{padding-top:70px;padding-bottom:70px}.br .hero.hph::after{background:linear-gradient(90deg,rgba(20,18,18,.82),rgba(20,18,18,.6) 55%,rgba(20,18,18,.5))}
 .br .hero h1{font-size:min(7vw,6.8rem)}.br .hero .hg{grid-template-columns:minmax(0,1fr) minmax(340px,430px);column-gap:70px;row-gap:14px}.br .hero .ht,.br .hero .hs{grid-column:1}.br .hero .lead{font-size:1.3rem}.br .hero .btns .btn,.br .hero .btns .btn-red{flex:0 0 auto;padding-left:26px;padding-right:26px}
 .br .qh{position:absolute;inset:0;z-index:2;background:none;padding:0;display:grid;align-items:center;pointer-events:none}.br .qh .wrap{width:100%;display:flex;justify-content:flex-end}.br .qh .card{width:clamp(340px,30vw,430px);padding:28px;pointer-events:auto}.br .qh .card h2{font-size:min(2.8vw,2.2rem)}}
-@media(max-width:899px){.br .hero.hph{align-items:stretch}.br .hero .wrap{padding-top:30px;display:flex}.br .hero .hg{flex:1;display:flex;flex-direction:column;min-width:0}.br .hero .hs{flex:1;align-self:stretch;width:100%;max-width:none;margin:0}.br .hero .lead{margin-left:0;margin-right:0}.br .hero .btns{margin-top:auto;padding-top:20px}
-.br .hero.hph::after{background:linear-gradient(180deg,rgba(20,18,18,.74),rgba(20,18,18,.6) 40%,rgba(20,18,18,.12) 66%,rgba(20,18,18,.62))}}
 /* a second colour of theirs (colors.second), in the drawings only: the owner does not want it on the rest of the page */
 .br .s3 .wl.w2{background:var(--c2)}.br .s3 .pic:not(.ok) .wl{opacity:0}
 /* services: the photo on the left, rows with a coloured edge when open */
