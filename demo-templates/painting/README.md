@@ -92,14 +92,18 @@ the words on their colour, services as rows, the gallery, round corners and
 pills. What people recognize is different: tall narrow capitals (Barlow
 Condensed), a real brush stroke of paint behind `hero.h1b` instead of the block,
 the photo with the words and two buttons
-side by side at its foot, short enough that the top of the short form under it shows
+side by side at its foot, short enough that the top of the form under it shows
 on a phone's first screen
-(on the hero's right side on wide screens), white and tinted bands, the three steps as
-pictures, the gallery's big photo on the other side.
+(on the hero's right side on wide screens), one white background from the hero to the
+footer with thin-lined cards (never alternating grey, cream and white bands: the owner's
+rule), the three steps as pictures, the gallery's big photo on the other side.
 Everything is under `body.br`; a site without `look` is not touched by it.
 Example: `ch-bross-painting-new`. Its own fields:
 
 - `hero.h1b` stays on one line on a phone: 16 letters at most ("freshly painted.").
+- The form is roofing's three taps, under the hero and again at the page's end: what
+  needs painting (`quote.ask`, `quote.services`), the ZIP (`quote.zip`, an example of
+  theirs), then name, phone, email and photos.
 - `steps.items`: three, each with a picture (the template's own, `/f/paint-kit/`,
   the same for every painter): a phone photographing an old wall, writing the
   estimate next to a colour fan, a painter rolling the wall. The pictures tell it,
