@@ -593,10 +593,10 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 .tx3 h3{display:flex;align-items:center;gap:11px;margin-top:16px;font-size:1.55rem}.tx3 h3 b{flex:none;width:36px;height:36px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:1.15rem;letter-spacing:0}.tx3 li p{color:var(--soft);margin-top:7px}.tx3 .acts{margin-top:30px}
 /* the tool wall */
 .tw{position:relative;background:#1b1917;color:#fff;overflow:hidden;isolation:isolate}.twp{position:relative;isolation:isolate}.twp img{display:block;width:100%;height:auto;aspect-ratio:1024/1180;object-fit:cover;object-position:50% 0}
-.twp i{position:absolute;inset:0;background:var(--red);mix-blend-mode:multiply;-webkit-mask:url(/f/handyman-kit/w1080/peg-a.webp) 50% 0/100% auto no-repeat;mask:url(/f/handyman-kit/w1080/peg-a.webp) 50% 0/100% auto no-repeat}.twp::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:26%;background:linear-gradient(#1b191700,#1b1917)}
+.twp i{position:absolute;inset:0;background:var(--red);mix-blend-mode:multiply;-webkit-mask:url(/f/handyman-kit/w1080/tools-a.webp) 50% 0/100% auto no-repeat;mask:url(/f/handyman-kit/w1080/tools-a.webp) 50% 0/100% auto no-repeat}.twp::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:26%;background:linear-gradient(#1b191700,#1b1917)}
 .tw .wrap{padding-bottom:58px}.tw h2{text-wrap:balance;color:#fff;font-size:min(14.4vw,6.2rem);line-height:.94}.tw p{margin-top:14px;font-size:1.1rem;color:#dcd8d3;max-width:30em}.tw .btns{display:flex;flex-wrap:wrap;gap:11px;margin-top:22px}
 @media(max-width:560px){.tw .btns .btn{width:100%}}
-@media(min-width:800px){.twp{position:absolute;inset:0;z-index:-1}.twp img,.twp i{position:absolute;inset:0 0 0 auto;width:auto;height:100%;aspect-ratio:1.5;max-width:none}.twp i{-webkit-mask-image:url(/f/handyman-kit/w1080/hero-peg-a.webp);mask-image:url(/f/handyman-kit/w1080/hero-peg-a.webp);-webkit-mask-size:100% 100%;mask-size:100% 100%}.twp::after{top:0;bottom:0;height:auto;right:auto;width:calc(100% - min(48vw,800px));background:linear-gradient(90deg,#1b1917 45%,#1b191700)}
+@media(min-width:800px){.twp{position:absolute;inset:0;z-index:-1}.twp img,.twp i{position:absolute;inset:0 0 0 auto;width:auto;height:100%;aspect-ratio:1.5;max-width:none}.twp i{-webkit-mask-image:url(/f/handyman-kit/w1080/hero-tools-a.webp);mask-image:url(/f/handyman-kit/w1080/hero-tools-a.webp);-webkit-mask-size:100% 100%;mask-size:100% 100%}.twp::after{top:0;bottom:0;height:auto;background:linear-gradient(270deg,#1b191700 470px,#1b1917 740px)}
   .tw .wrap{padding-top:150px;padding-bottom:150px}.tw .wrap>*{max-width:47vw}.tw h2{font-size:min(7vw,7rem)}}
 /* the rest */
 .st.pt{-webkit-mask:linear-gradient(90deg,#000 var(--p),rgba(0,0,0,.28) var(--p));mask:linear-gradient(90deg,#000 var(--p),rgba(0,0,0,.28) var(--p))}.hy .score .st,.hy .rv .st,.hy .rvask .rs{color:#f0a500}.hy .score a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
@@ -876,7 +876,7 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 {{/each}}{{/if}}
 
 {{#if view.band}}<section class="tw">
-  <div class="twp" aria-hidden="true"><picture><source media="(min-width:800px)" srcset="/f/handyman-kit/w1080/hero-peg.webp" width="1536" height="1024"><img src="/f/handyman-kit/w1080/peg.webp" alt="" width="1024" height="1240" loading="lazy" decoding="async"></picture><i></i></div>
+  <div class="twp" aria-hidden="true"><picture><source media="(min-width:800px)" srcset="/f/handyman-kit/w1080/hero-tools.webp" width="1536" height="1024"><img src="/f/handyman-kit/w1080/tools.webp" alt="" width="1024" height="1240" loading="lazy" decoding="async"></picture><i></i></div>
   <div class="wrap">
     <h2>{{band.title}}</h2>
     <p>{{band.text}}</p>
