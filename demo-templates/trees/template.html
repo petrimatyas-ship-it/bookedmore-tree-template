@@ -919,6 +919,21 @@ body.tr{--sf:'Barlow Condensed','Arial Narrow',sans-serif;--bf:'Barlow',system-u
 @media(max-width:959px){.tr .rh-t{margin-top:-13px;padding-top:0}.tr .rh .kick{margin-bottom:5px}.tr .qx .hd h2{font-size:1.92rem;line-height:1}}
 /* the dark panel starts as a treeline, not as shingles */
 .tr .claim{position:relative;margin-top:clamp(50px,13vw,120px);overflow:visible;clip-path:none!important;-webkit-mask:none!important;mask:none!important}.tr .claim::after{display:none!important}.tr .claim::before{content:"";display:block!important;position:absolute;left:0;right:0;top:auto;bottom:calc(100% - 1px);height:clamp(56px,14vw,130px);background:var(--dk);-webkit-mask:url(/tree-kit/line.webp) 62% 100%/auto 100% repeat-x;mask:url(/tree-kit/line.webp) 62% 100%/auto 100% repeat-x}
+/* the hero like the painting page's: their photo all over, the words low on it, the second line on a splintered board */
+.tr .rh.big h1{text-transform:uppercase;font-size:min(13.6vw,6.2rem);line-height:1.02;letter-spacing:-.01em}
+.tr .rh.big h1 span{display:table;white-space:nowrap;background:linear-gradient(transparent 22%,rgba(20,50,10,.13) 22% 23.5%,transparent 23.5% 71%,rgba(20,50,10,.1) 71% 72.5%,transparent 72.5%),var(--hi);color:var(--dk);padding:.05em .72em .05em .17em;margin:.03em 0 0 -.17em;clip-path:polygon(0 0,calc(100% - .5em) 0,calc(100% - 0.09em) 3%,calc(100% - 0.59em) 9%,calc(100% - 0.18em) 15%,calc(100% - 0.56em) 21%,calc(100% - 0.10em) 29%,calc(100% - 0.60em) 34%,calc(100% - 0.04em) 42%,calc(100% - 0.57em) 47%,calc(100% - 0.13em) 55%,calc(100% - 0.66em) 63%,calc(100% - 0.02em) 68%,calc(100% - 0.51em) 76%,calc(100% - 0.02em) 82%,calc(100% - 0.66em) 89%,calc(100% - 0.14em) 95%,calc(100% - .55em) 100%,.03em 100%)}
+.stars{display:flex;align-items:center;gap:4px;margin-top:14px;font-size:1.06rem;color:#fff}.stars .ic{width:19px;height:19px;fill:#ffbf2e;color:#ffbf2e}.stars b{margin-left:8px}.stars small{font-size:.94rem;opacity:.85;margin-left:3px}
+@media(max-width:959px){.tr .rh.big .rh-g{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(520px,calc(100svh - 96px),760px);padding-bottom:52px}
+.tr .rh.big .rh-p{position:absolute;inset:0;margin:0 calc(50% - 50vw);z-index:0}.tr .rh.big .gable{aspect-ratio:auto;height:100%}.tr .rh.big .gable::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,20,9,.08) 0,rgba(6,20,9,.1) 30%,rgba(6,20,9,.62) 62%,rgba(6,20,9,.86))}.tr .rh.big .rh-p::after{height:44px;z-index:1}
+.tr .rh.big .rh-t{margin:0;z-index:2}.tr .rh.big .kick{color:#fff;font-size:1.08rem;margin-bottom:6px}.tr .rh.big .lead{color:#fff;font-size:1.12rem;line-height:1.36;margin-top:12px}.tr .rh.big .btns{margin-top:17px}.tr .rh.big .btns .btn{min-height:52px}.tr .rh.big .btn-ghost{border-color:rgba(255,255,255,.75);background:rgba(6,20,9,.25)}
+.tr .hm .qx{background:linear-gradient(var(--dk) 58%,transparent 58%);padding-top:22px;margin-top:0}.tr .hm .qx .card{margin-top:0}}
+@media(min-width:960px){.tr .rh.big h1{font-size:min(5.5vw,5.3rem)}.stars{margin-top:22px;font-size:1.2rem}.stars .ic{width:23px;height:23px}}
+/* the services: Caban's cards with a bigger photo and fewer words; one row to swipe on phones */
+.tcr{display:grid;gap:22px;margin-top:26px}.tc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}.tc figure{position:relative;margin:0;aspect-ratio:1/1.02;background:var(--dk)}.tc figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tc i{position:absolute;left:18px;bottom:-25px;width:54px;height:54px;border-radius:var(--r);background:var(--hi);color:var(--dk);display:grid;place-items:center}.tc i .ic{width:28px;height:28px}
+.tc.np figure::before{content:"";position:absolute;left:0;right:0;bottom:0;height:64%;background:color-mix(in srgb,var(--acc) 78%,var(--hi));-webkit-mask:url(/tree-kit/line.webp) 20% 100%/auto 100% repeat-x;mask:url(/tree-kit/line.webp) 20% 100%/auto 100% repeat-x}
+.tc>div{padding:38px 18px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;flex:1;align-content:flex-start}.tc h3{font-size:1.95rem;line-height:1;width:100%}.tc p{width:100%;color:var(--soft);font-size:1.06rem;line-height:1.36;margin-bottom:10px}.tc .btn{min-height:46px;padding-top:0;padding-bottom:0;margin-top:auto}.tc .lm{font-weight:600;color:var(--ink);min-height:46px;display:inline-flex;align-items:center;margin-top:auto;text-decoration:underline;text-underline-offset:4px}
+.tcd{display:none}@media(max-width:639px){.tcr{grid-auto-flow:column;grid-auto-columns:84%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:0 20px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}.tcr::-webkit-scrollbar{display:none}.tc{scroll-snap-align:start;scroll-snap-stop:always}.tcd{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--soft)}.tcd span{display:flex;gap:7px}.tcd i{width:9px;height:9px;border-radius:50%;background:var(--line)}.tcd i.on{background:var(--acc)}.tcd b{font-weight:600;font-size:.96rem}}
+@media(min-width:640px){.tcr{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.tcr{grid-template-columns:repeat(3,1fr);margin-top:34px}.tcr:has(.tc:nth-child(4):last-child),.tcr:has(.tc:nth-child(8):last-child){grid-template-columns:repeat(4,1fr)}}
 </style>
 {{#if schema}}<script type="application/ld+json">{{json schema}}</script>
 {{/if}}</head>
@@ -985,13 +1000,14 @@ body.tr{--sf:'Barlow Condensed','Arial Narrow',sans-serif;--bf:'Barlow',system-u
 </header>
 
 <main id="top"{{#if view.home}} class="hm"{{/if}}>
-{{#if view.home}}<section class="rh"{{#if images.hero.position}} style="--hp:{{images.hero.position}}{{#if images.heroMobile}}{{#if images.heroMobile.position}};--hpm:{{images.heroMobile.position}}{{/if}}{{/if}}"{{/if}}>
+{{#if view.home}}<section class="rh big"{{#if images.hero.position}} style="--hp:{{images.hero.position}}{{#if images.heroMobile}}{{#if images.heroMobile.position}};--hpm:{{images.heroMobile.position}}{{/if}}{{/if}}"{{/if}}>
   <div class="wrap rh-g">
     <div class="rh-t">
       <span class="kick">{{hero.kicker}}</span>
-      <h1>{{hero.h1}}</h1>
+      <h1>{{hero.h1}}{{#if hero.mark}} <span>{{hero.mark}}</span>{{/if}}</h1>
       <p class="lead">{{hero.lead}}</p>
-      <div class="btns"><a class="btn btn-acc" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Get a free estimate{{/if}}</a><a class="btn btn-ghost" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span class="num">{{phone.display}}</span><span class="cl">Call us</span></a></div>
+{{#if hero.stars}}      <p class="stars" aria-label="{{hero.stars.rating}} stars on Google, {{hero.stars.count}} reviews"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><b>{{hero.stars.rating}} on Google</b><small>&middot; {{hero.stars.count}} reviews</small></p>
+{{/if}}      <div class="btns"><a class="btn btn-acc" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Get a free estimate{{/if}}</a><a class="btn btn-ghost" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span class="num">{{phone.display}}</span><span class="cl">Call us</span></a></div>
 {{#if hero.trust}}      <ul class="trust">{{#each hero.trust}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg>{{text}}</li>{{/each}}</ul>
 {{/if}}    </div>
     <div class="rh-p">
@@ -1072,7 +1088,20 @@ body.tr{--sf:'Barlow Condensed','Arial Narrow',sans-serif;--bf:'Barlow',system-u
 {{#if creds}}{{#if view.creds}}<section class="creds" aria-label="Licenses and certificates"><div class="wrap"><ul>
 {{#each creds}}  <li>{{#if file}}<img src="{{file}}" alt="" width="88" height="88" loading="lazy" decoding="async">{{else}}<i class="m"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>{{/if}}<div><b>{{title}}</b><span>{{text}}</span>{{#if href}} <a href="{{href}}" target="_blank" rel="noopener">{{#if link}}{{link}}{{else}}Check it{{/if}}</a>{{/if}}</div></li>
 {{/each}}</ul></div></section>
-{{/if}}{{/if}}{{#if view.services}}<section class="sec" id="services">
+{{/if}}{{/if}}{{#if view.services}}{{#if view.home}}<section class="sec tcs" id="services">
+  <div class="wrap">
+    <div class="sh"><h2>{{services.h2}}</h2><p>{{services.intro}}</p></div>
+    <div class="tcr">
+{{#each services.items}}      <article class="tc{{#if photo}}{{else}} np{{/if}}">
+        <figure>{{#if photo}}<img src="{{photo}}" alt="{{photoAlt}}"{{#if position}} style="object-position:{{position}}"{{/if}} width="900" height="900" loading="lazy" decoding="async">{{/if}}<i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i></figure>
+        <div><h3>{{title}}</h3>
+        <p>{{#if short}}{{short}}{{else}}{{text}}{{/if}}</p>
+        <a class="btn btn-acc" href="{{view.q}}" onclick="pick('{{value}}')">Get a price</a><a class="lm" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div>
+      </article>
+{{/each}}    </div>
+    <p class="tcd" aria-hidden="true"><span></span><b></b></p>
+  </div>
+</section>{{else}}<section class="sec" id="services">
   <div class="wrap">
     <div class="svc-top">
       <div class="sh"><span class="tag">{{services.eyebrow}}</span><h2>{{#if view.others}}Our other services{{else}}{{services.h2}}{{/if}}</h2>{{#if view.others}}{{else}}<p>{{services.intro}}</p>{{/if}}</div>
@@ -1104,7 +1133,7 @@ body.tr{--sf:'Barlow Condensed','Arial Narrow',sans-serif;--bf:'Barlow',system-u
     {{#if view.grid}}{{else}}<p class="swipe" aria-hidden="true">Swipe for more services →</p>{{/if}}
 {{/if}}
   </div>
-</section>{{/if}}
+</section>{{/if}}{{/if}}
 
 {{#if view.home}}{{#if claim}}<section class="claim" id="claim">
   <div class="wrap cl-g">
@@ -1360,6 +1389,8 @@ function qopen(focus){const f=document.getElementById('qform');if(!f)return;f.hi
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#quote"]');if(a)qopen(false)});
 function pick(v){qopen(false);const c=document.getElementById('pk-'+v);if(c){c.checked=true;if(c.type==='radio')step(1)}const s=document.getElementById('q1s');if(s)s.value=v}
 {const hb=document.querySelector('.rh .btns');if(hb&&'IntersectionObserver'in window)new IntersectionObserver(e=>document.body.classList.toggle('hb',e[0].isIntersecting)).observe(hb)}
+/* the services on a phone: a dot per card */
+document.querySelectorAll('.tcr').forEach(row=>{const h=row.nextElementSibling,cs=[...row.children];if(cs.length<2)return;h.firstChild.innerHTML=cs.map(()=>'<i></i>').join('');const is=[...h.firstChild.children],up=()=>{const x=row.scrollLeft+row.clientWidth*.3;let k=0;cs.forEach((c,i)=>{if(c.offsetLeft-row.offsetLeft<=x)k=i});if(row.scrollLeft+row.clientWidth>row.scrollWidth-4)k=cs.length-1;is.forEach((d,i)=>d.classList.toggle('on',i===k));h.lastChild.textContent=(k+1)+' of '+cs.length};row.addEventListener('scroll',up,{passive:true});up()});
 /* the cut trunk turns with the page */
 {const k=document.querySelector('.trk img');if(k&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const go=()=>{const r=k.getBoundingClientRect();if(r.bottom>-50&&r.top<innerHeight+50)k.style.rotate=((innerHeight-r.top)/innerHeight*26-20).toFixed(1)+'deg'};addEventListener('scroll',go,{passive:true});go()}}
 /* the tree by the house: a tap on a spot, its number or its name brings it closer and opens its bubble */
