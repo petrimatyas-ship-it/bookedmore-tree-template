@@ -363,8 +363,10 @@ the emblem alone for `icon.png` (512, transparent) and `icon-96.webp`
 (white background). **Never put a logo in a square or a circle** (a tile, an
 app icon, a round badge): the owner finds it unprofessional. The mark stands
 free on the header, dark on a white one, with the name beside it as part of
-the logo. A real logo that only exists white on dark is recoloured dark for
-the white header; one of thin lines is redrawn solid. Say in the warnings that the logo is drawn, so the
+the logo. **Their real logo stays their real logo**,
+also when it is a line drawing: lift it clean (from a shirt, a truck, a sign),
+dark on the white header, lines a little thicker if they fade, never redrawn
+into something else. Say in the warnings that the logo is drawn, so the
 owner can ask for the real one.
 
 Look at the contact sheets (Read the jpg) and at the full photos you
