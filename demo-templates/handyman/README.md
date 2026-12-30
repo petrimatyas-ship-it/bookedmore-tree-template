@@ -29,6 +29,8 @@ Data: the same as `pressure-washing`, plus
   as one room has a `photo` of theirs, the rooms with photos are shown big and the others become rows that
   open (nothing made is shown there). `rooms.items[].label` is the tag on the photo ("Walls reframed"),
   `points` a short list in a row, `said: { text, name }` a customer's words about that job.
+- `rooms.cards: true`: all rooms as equal cards (the kit's pictures, theirs where a room has a `photo`), no
+  big photos and no rows.
 - `rooms.more`: the title above the rows ("He also does").
 - `gallery.off: true` when their few photos are already shown in the rooms, so none shows twice. The gallery
   page stays.

@@ -59,7 +59,9 @@ export function handyFields(data: Record<string, unknown>): Record<string, unkno
   const score = Number((data.rating as { score?: string } | undefined)?.score);
   const out: Record<string, unknown> = {};
   if (score > 0) out.rating = { ...(data.rating as object), pct: `${Math.round(score * 20)}%`, top: score >= 4.7 };
-  const items = roomsOf(data);
+  // `rooms.cards`: every room as a card with a picture, also when one of them has a photo of theirs
+  const cards = Boolean((data.rooms as { cards?: boolean } | undefined)?.cards);
+  const items = roomsOf(data).map((r) => (cards ? { ...r, own: false } : r));
   if (items.length) {
     // with photos of their own, those rooms are shown big and the others are rows that open; with none,
     // every room gets the kit's picture
