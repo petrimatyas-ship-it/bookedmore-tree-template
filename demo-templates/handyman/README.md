@@ -15,7 +15,7 @@ from a label maker, plates held by screws, buttons with an edge.
 - **The strip** is a wall of tools; the yellow on them turns into their colour.
 
 Everything shared is in `/f/handyman-kit/` and is made, not their work: `house` (phones), `hero-wide` and
-`fence` (from 601px), `room-*`, `peg` / `hero-peg` with `-a` masks, `broken`, `fixed`, `screw-*`. Where
+`fence` (from 601px), `room-*`, `tools` / `hero-tools` with `-a` masks, `broken`, `fixed`, `screw-*`. Where
 each room is on the pictures is in `lib/handy-look.ts`; a new house picture means measuring those again.
 
 Data: the same as `pressure-washing`, plus
