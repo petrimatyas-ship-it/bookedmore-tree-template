@@ -59,7 +59,7 @@ export function handyFields(data: Record<string, unknown>): Record<string, unkno
   const score = Number((data.rating as { score?: string } | undefined)?.score);
   const out: Record<string, unknown> = {};
   // the words burned into the board after the work
-  out.cut = { a: "Measure twice.", b: "Call once.", ...(data.cut as object | undefined) };
+  out.cut = { a: "Big or small,", b: "we fix it.", ...(data.cut as object | undefined) };
   if (score > 0) out.rating = { ...(data.rating as object), pct: `${Math.round(score * 20)}%`, top: score >= 4.7 };
   // `rooms.cards`: every room as a card with a picture, also when one of them has a photo of theirs
   const cards = Boolean((data.rooms as { cards?: boolean } | undefined)?.cards);
