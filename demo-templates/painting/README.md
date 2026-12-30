@@ -91,7 +91,9 @@ Glaze, CH Bross) a lot, so this one stays close to it: the dark photo hero with
 the words on their colour, services as rows, the gallery, round corners and
 pills. What people recognize is different: tall narrow capitals (Barlow
 Condensed), a real brush stroke of paint behind `hero.h1b` instead of the block,
-the short form inside the hero, white and tinted bands, the three steps as
+two buttons side by side at the hero's
+foot with the photo filling a phone's first screen, the short form right under it
+(on the hero's right side on wide screens), white and tinted bands, the three steps as
 pictures, the gallery's big photo on the other side.
 Everything is under `body.br`; a site without `look` is not touched by it.
 Example: `ch-bross-painting-new`. Its own fields:
@@ -103,7 +105,10 @@ Example: `ch-bross-painting-new`. Its own fields:
   so `title` is two to four words ("Show us the room", "Get a clear price", "We prep
   and paint") and `text` one short line. They are pencil drawings with one watercolour
   wash in the site's own colour (`colors.cta`): the wall on the phone, a few chips of
-  the fan, the wet wall (`lib/paint-look.ts`). The owner chose them over photographs;
+  the fan, the wet wall (`lib/paint-look.ts`). `colors.second` (the other colour of
+  their logo, bright enough to see next to the first) adds a second wash in small
+  amounts, the sofa, some chips, the painter's tape, and colours the icons. Leave it
+  out for a logo of one colour. The owner chose them over photographs;
   `steps.drawn: false` gives those.
 - `badges { items[{ file, alt, width, height, caption, href? }] }`: a row of **logos**
   right after the reviews, the widest first, two to five words under each. **Look
