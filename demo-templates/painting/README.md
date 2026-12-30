@@ -94,8 +94,8 @@ Condensed), a real brush stroke of paint behind `hero.h1b` instead of the block,
 the photo with the words, the button and "View our work" in
 the middle (left on wide screens), the form lying over the photo's bottom so its top shows on a phone's
 first screen (the photo itself stays full height)
-(on the hero's right side on wide screens), one white background from the hero to the
-footer with thin-lined cards (never alternating grey, cream and white bands: the owner's
+(on the hero's right side on wide screens), one cream background from the hero to the
+footer with white, thin-lined cards (never alternating grey, cream and white bands: the owner's
 rule), the three steps as pictures, the gallery's big photo on the other side.
 Everything is under `body.br`; a site without `look` is not touched by it.
 Example: `ch-bross-painting-new`. Its own fields:
