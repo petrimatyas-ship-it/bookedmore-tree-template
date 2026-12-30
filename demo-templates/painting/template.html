@@ -522,10 +522,10 @@ body.br{--hf:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:
 .br .sh.ctr{text-align:left;margin-left:0}
 .br .btn{font-weight:700}
 .br .sec{padding:42px 0}@media(min-width:900px){.br .sec{padding:66px 0}}
-/* hero: the photo with the words and two buttons at its foot, short enough that the top of the form shows on
-   a phone's first screen; the form comes under it and lies over the hero's right side on wide screens */
+/* hero: the photo fills a phone's first screen and the form lies over its bottom, with the words and two buttons
+   right above the form; on wide screens the form lies over the hero's right side */
 .br .hw{position:relative}
-.br .hero.hph{padding:0;min-height:min(calc(100svh - 212px),560px);display:flex;align-items:flex-end}.br .hero .wrap{width:100%;padding-top:60px;padding-bottom:26px}
+.br .hero.hph{padding:0;min-height:min(calc(100svh - 106px),666px);display:flex;align-items:flex-end}.br .hero .wrap{width:100%;padding-top:60px;padding-bottom:132px}
 .br .hero.hph::after{background:linear-gradient(180deg,rgba(20,18,18,.18),rgba(20,18,18,.3) 38%,rgba(20,18,18,.86))}
 .br .hero .hg,.br .hero .ht,.br .hero .hs{text-align:left}.br .hero .hg{gap:10px}.br .hero .kick{margin-bottom:8px}
 .br .hero h1{font-size:min(12.9vw,5.4rem);line-height:.94;font-weight:700;letter-spacing:-.005em}
@@ -540,7 +540,7 @@ body.br{--hf:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:
 .br .hero .btns .btn{flex:1 1 0;min-height:54px;padding-left:10px;padding-right:10px}.br .hero .btns .btn-red{flex-grow:1.6}.br .hero .btns .btn-ghost{border-color:rgba(255,255,255,.6)}
 /* the chat bubble waits while the two hero buttons are on a phone's screen: it would lie on "Call us" */
 @media(max-width:899px){.br .cw-b,.br #cwb{transition:opacity .25s,visibility .25s}.br.hb .cw-b,.br.hb #cwb{opacity:0;visibility:hidden;pointer-events:none}}
-.br .qh{background:#fff;padding:26px 0 8px;scroll-margin-top:70px}
+.br .qh{position:relative;z-index:2;margin-top:-106px;padding:26px 0 8px;scroll-margin-top:70px}
 .br .qh .card{background:#fff;color:var(--ink);border-radius:18px;padding:20px;box-shadow:0 18px 40px -30px rgba(0,0,0,.45)}
 .br .qx fieldset{border:0;min-width:0}.br .qx.js fieldset:not(.on){display:none}
 .br .qx .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}.br .qx h3{font-size:min(6.2vw,1.8rem);white-space:nowrap}.br .qx .n{color:var(--muted);font-weight:600;font-size:.9rem;white-space:nowrap}
@@ -554,7 +554,7 @@ body.br{--hf:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:
 .br .qx .nav{display:flex;gap:8px;margin-top:14px}.br .qx .nav .btn{flex:1;width:auto;margin:0;min-height:52px}.br .qx .back{background:none;border:0;font:600 1rem/1 var(--hf);color:var(--soft);padding:0 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media(min-width:900px){.br .hero.hph{min-height:min(calc(100svh - 120px),640px);align-items:center}.br .hero .wrap{padding-top:70px;padding-bottom:70px}.br .hero.hph::after{background:linear-gradient(90deg,rgba(20,18,18,.82),rgba(20,18,18,.6) 55%,rgba(20,18,18,.5))}
 .br .hero h1{font-size:min(7vw,6.8rem)}.br .hero .hg{grid-template-columns:minmax(0,1fr) minmax(340px,430px);column-gap:70px;row-gap:14px}.br .hero .ht,.br .hero .hs{grid-column:1}.br .hero .lead{font-size:1.3rem}.br .hero .btns .btn,.br .hero .btns .btn-red{flex:0 0 auto;padding-left:26px;padding-right:26px}
-.br .qh{position:absolute;inset:0;z-index:2;background:none;padding:0;display:grid;align-items:center;pointer-events:none}.br .qh .wrap{width:100%;display:flex;justify-content:flex-end}.br .qh .card{width:clamp(340px,30vw,430px);padding:28px;pointer-events:auto}}
+.br .qh{position:absolute;inset:0;margin:0;padding:0;display:grid;align-items:center;pointer-events:none}.br .qh .wrap{width:100%;display:flex;justify-content:flex-end}.br .qh .card{width:clamp(340px,30vw,430px);padding:28px;pointer-events:auto}}
 /* a second colour of theirs (colors.second), in the drawings only: the owner does not want it on the rest of the page */
 .br .s3 .wl.w2{background:var(--c2)}.br .s3 .pic:not(.drew) .wl{opacity:0}
 /* one white background from the hero to the footer (no alternating bands: the owner's rule); the cards get a thin line instead */
