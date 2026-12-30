@@ -535,7 +535,7 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 /* the hero */
 .oh{position:relative;background:var(--red-d);color:#fff;overflow:hidden;isolation:isolate}
 .oh-t{padding-top:26px;position:relative;z-index:2}.oh .eb{margin-bottom:12px}
-.oh h1{color:#fff;font-size:min(13.2vw,3.6rem);line-height:.96}.oh-t p{text-wrap:balance;margin-top:12px;font-size:1.08rem;line-height:1.4;color:rgba(255,255,255,.94);max-width:30em}
+.oh h1 span{display:block;white-space:nowrap}.oh h1{color:#fff;font-size:min(13.2vw,3.6rem);line-height:.96}.oh-t p{text-wrap:balance;margin-top:12px;font-size:1.08rem;line-height:1.4;color:rgba(255,255,255,.94);max-width:30em}
 .oh .btns{display:flex;gap:10px;margin-top:18px}.oh .btns .btn{padding-left:18px;padding-right:18px}.oh .btns .btn-w{flex:1 1 auto}
 .oh .rate{color:#fff;margin-top:14px}.oh .rate .st{color:#ffc531}
 .oh-h{position:relative;margin-top:6px;overflow:hidden}
@@ -585,6 +585,20 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 .hy .qx .nav{display:flex;align-items:center;gap:18px;margin-top:18px}.hy .qx .nav .btn{flex:1;width:auto;margin:0}.hy .qx .back{border:0;background:none;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:14px 4px;cursor:pointer}
 .hy .qx .pkd{margin:-6px 0 14px;font-weight:600;color:var(--red-d)}.hy .qx .pkd:empty{display:none}
 .hy .drop{position:relative;display:flex!important;align-items:center;gap:13px;margin:14px 0 0!important;padding:13px 15px;border:2px dashed #b9c0bc;border-radius:8px;cursor:pointer}.hy .drop .ic{width:25px;height:25px;color:var(--red)}.hy .drop b{display:block}.hy .drop small{font-weight:500}.hy .fcard .fine{margin-top:16px}.hy .fine a{font-weight:700;color:var(--ink);white-space:nowrap}
+/* theirs: the owner on the hero, their jobs big, the rest in rows that open */
+.boss{display:flex;align-items:center;gap:13px;margin-bottom:14px}.boss img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.35)}.boss span{font-size:.98rem;line-height:1.3;color:rgba(255,255,255,.92)}.boss b{display:block;font:800 1.3rem/1.15 var(--sf);color:#fff;letter-spacing:-.01em}
+.rc{display:grid;grid-template-columns:auto 1fr;gap:0 15px}.rc-p{width:92px;height:92px;border-radius:9px;object-fit:cover}.rc-t{min-width:0;grid-column:2}.rc:not(:has(.rc-p)) .rc-t{grid-column:1/-1}.rc .acts{grid-column:1/-1}.rc:has(.rc-p) p{margin-bottom:12px}
+@media(min-width:960px){.rc-p{grid-column:1/-1;width:100%;height:auto;aspect-ratio:16/10;margin-bottom:20px}.rc-t{grid-column:1/-1}}
+.jobs{display:grid;gap:34px;margin-top:28px}.job{position:relative;min-width:0}.jp{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:var(--bg2);margin-bottom:15px}.jp img{width:100%;height:100%;object-fit:cover}.jp .eb{position:absolute;left:14px;bottom:14px;margin:0;transform:rotate(-1.5deg)}
+.job h3{font-size:1.65rem}.job p{color:var(--soft);margin:6px 0 13px}.job .acts,.rb .acts{display:flex;align-items:center;gap:20px}.job .add,.rb .add{width:auto;margin:0;padding:0 20px 3px;min-height:50px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line),inset 0 -4px 0 #d9dddb}.job.on .jp{outline:4px solid var(--red);outline-offset:-1px}
+.pk.on .add{background:var(--red);color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.24)}.pk.on .add i{background:rgba(0,0,0,.25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") 50%/15px no-repeat;box-shadow:none}
+@media(min-width:760px){.jobs.n2,.jobs.n4{grid-template-columns:1fr 1fr;gap:34px 24px}.jobs.n3{grid-template-columns:repeat(3,1fr);gap:24px}.jobs.n1 .job{display:grid;grid-template-columns:1.1fr .9fr;gap:0 40px;align-content:center}.jobs.n1 .jp{grid-row:1/9;margin:0}}
+.also{margin:44px 0 0;font-size:1.65rem!important}.rws{margin-top:20px;border-top:2px solid var(--ink)}.rw{border-bottom:2px solid var(--ink)}.rw summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:14px 2px;cursor:pointer}.rw summary::-webkit-details-marker{display:none}.rw summary h3{font-size:1.45rem}
+.pm{position:relative;flex:none;width:38px;height:38px;border-radius:8px;background:var(--ink)}.pm::before,.pm::after{content:"";position:absolute;left:11px;right:11px;top:17.5px;height:3px;background:#fff;border-radius:2px;transition:transform .2s}.pm::after{transform:rotate(90deg)}.rw[open] .pm::after{transform:none}.rw.on .pm{background:var(--red)}
+.rb{padding:0 2px 26px}.rb p{color:var(--soft);max-width:44em}.rb .checks{margin:14px 0 0}.rb blockquote{margin:18px 0 0;padding:0 0 0 16px;border-left:5px solid var(--red);font:600 1.12rem/1.42 var(--hf);color:var(--ink);max-width:38em}.rb blockquote b{display:block;margin-top:7px;font-size:.92rem;font-weight:500;color:var(--muted)}.rb .acts{margin-top:20px}
+@media(min-width:960px){.rws{columns:2;column-gap:48px;border:0}.rw{border:0;border-top:2px solid var(--ink);break-inside:avoid}.hy h2:has(+p){max-width:16em}}
+.tw .by{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:#fff;font-weight:600}.tw .by .st{display:flex;gap:2px;color:#ffc531}.tw .by .st .ic{width:19px;height:19px}
+@media(max-width:899px){.hy .aph.full .q{margin-top:-12px}}@media(min-width:900px){.hy .aph.full{margin-bottom:90px}.hy .aph.full .q{bottom:-84px}}
 /* broken, priced, fixed: a text conversation */
 .tx3{background:#fff}.tx3 ol{list-style:none;display:grid;gap:34px;margin-top:30px}@media(min-width:800px){.tx3 ol{grid-template-columns:repeat(3,1fr);gap:26px}}
 .tv{position:relative;display:flex;flex-direction:column;justify-content:center;gap:9px;height:318px;padding:16px;border-radius:12px;background:#e6e9e7;overflow:hidden}@media(min-width:800px){.tv{height:min(30vw,420px);padding:24px}}@media(min-width:1200px){.tv .bb{font-size:1.2rem}}
@@ -599,7 +613,7 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 @media(min-width:800px){.twp{position:absolute;inset:0;z-index:-1}.twp img,.twp i{position:absolute;inset:0 0 0 auto;width:auto;height:100%;aspect-ratio:1.5;max-width:none}.twp i{-webkit-mask-image:url(/f/handyman-kit/w1080/hero-tools-a.webp);mask-image:url(/f/handyman-kit/w1080/hero-tools-a.webp);-webkit-mask-size:100% 100%;mask-size:100% 100%}.twp::after{top:0;bottom:0;height:auto;background:linear-gradient(270deg,#1b191700 470px,#1b1917 740px)}
   .tw .wrap{padding-top:150px;padding-bottom:150px}.tw .wrap>*{max-width:47vw}.tw h2{font-size:min(7vw,7rem)}}
 /* the rest */
-.st.pt{-webkit-mask:linear-gradient(90deg,#000 var(--p),rgba(0,0,0,.28) var(--p));mask:linear-gradient(90deg,#000 var(--p),rgba(0,0,0,.28) var(--p))}.hy .score .st,.hy .rv .st,.hy .rvask .rs{color:#f0a500}.hy .score a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.st.pt{width:max-content;-webkit-mask:linear-gradient(90deg,#000 var(--p),rgba(0,0,0,.28) var(--p));mask:linear-gradient(90deg,#000 var(--p),rgba(0,0,0,.28) var(--p))}.hy .score .st,.hy .rv .st,.hy .rvask .rs{color:#f0a500}.hy .score a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .hy .gi{border-radius:10px}.hy .aph img{border:0;border-radius:10px;box-shadow:none}.hy .aph{margin-top:0}.hy .rv{border:1px solid var(--line);box-shadow:none}.hy .rv .av{border-radius:8px;background:var(--ink);color:#fff}
 .hy .checks .ic{border-radius:6px}.hy .faqs details{border:1px solid var(--line)}.hy .faqs summary{font-family:var(--hf);font-weight:700}.hy .faqs summary::after{border:0;border-radius:8px;background:var(--bg2);width:34px;height:34px}.hy .qo{border:1px solid var(--line)}.hy .qo i{border-radius:10px}.hy .cities span{border-radius:7px}
 .hy .phero{background:var(--red-d);color:#fff}.hy .phero h1,.hy .crumb a,.hy .crumb b{color:#fff}.hy .phero .lead,.hy .crumb{color:rgba(255,255,255,.92)}.hy .phero .btn-red{background:#fff;color:var(--ink);box-shadow:inset 0 -4px 0 #cfd5d1}.hy .phero .btn-line{background:rgba(0,0,0,.24);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
@@ -670,8 +684,8 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 <main id="top"{{#if view.home}} class="hm"{{/if}}>
 {{#if view.home}}<section class="oh" id="house">
   <div class="wrap oh-t">
-    <span class="eb">{{hero.kicker}}</span>
-    <h1>{{hero.h1a}} {{hero.h1b}}</h1>
+    {{#if hero.face}}<div class="boss"><img src="{{hero.face.file}}" alt="{{hero.face.alt}}" width="300" height="300"><span><b>{{hero.face.name}}</b>{{hero.kicker}}</span></div>{{else}}<span class="eb">{{hero.kicker}}</span>{{/if}}
+    <h1>{{hero.h1a}} <span>{{hero.h1b}}</span></h1>
     <p>{{hero.lead}}</p>
     <div class="btns"><a class="btn btn-w" href="#quote">Get a free estimate</a><a class="btn btn-o" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Call us</a></div>
 {{#if rating.top}}    <a class="rate" href="{{links.googleReviews}}" target="_blank" rel="noopener"><span class="st pt" style="--p:{{rating.pct}}" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span><span class="tx">{{rating.score}} on Google</span></a>
@@ -680,7 +694,7 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
     <div class="oh-s"><i class="fn" aria-hidden="true"></i><picture><source media="(min-width:601px)" srcset="/f/handyman-kit/w1080/hero-wide.webp" width="1536" height="1024"><img src="/f/handyman-kit/w1080/house.webp" alt="A house with its front wall taken off: attic, bathroom, bedroom, kitchen, living room, porch, yard and driveway" width="1024" height="1536" fetchpriority="high" decoding="async"></picture>
 {{#each rooms.items}}{{#if spot}}      <button type="button" class="spot" style="{{spot.at}}" data-room="{{value}}" aria-label="{{title}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
 {{/if}}{{/each}}    </div>
-{{#each rooms.items}}{{#if spot}}    <div class="rc" id="rc-{{value}}" role="dialog" aria-label="{{title}}"><h3>{{title}}</h3><p>{{text}}</p><div class="acts"><a class="btn btn-red" href="#quote" onclick="pick('{{value}}')">Get a price</a>{{#if service}}<a class="lm" {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{name}}" data-svc="1"{{/if}}>Learn more</a>{{/if}}</div><button type="button" class="rx" aria-label="Back to the house"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+{{#each rooms.items}}{{#if spot}}    <div class="rc" id="rc-{{value}}" role="dialog" aria-label="{{title}}">{{#if own}}<img class="rc-p" src="{{pic}}" alt="{{#if alt}}{{alt}}{{/if}}" width="800" height="600" loading="lazy" decoding="async">{{/if}}<div class="rc-t"><h3>{{title}}</h3><p>{{text}}</p></div><div class="acts"><a class="btn btn-red" href="#quote" onclick="pick('{{value}}')">Get a price</a>{{#if service}}<a class="lm" {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{name}}" data-svc="1"{{/if}}>Learn more</a>{{/if}}</div><button type="button" class="rx" aria-label="Back to the house"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
 {{/if}}{{/each}}  </div>
 </section>
 {{else}}<section class="phero">
@@ -717,11 +731,19 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 {{#if view.services}}<section class="sec" id="services">
   <div class="wrap">
     <div class="sh ctr"><span class="eb">{{services.eyebrow}}</span><h2>{{services.h2a}} <span class="a">{{services.h2b}}</span></h2><p>{{services.intro}}</p></div>
-{{#if view.home}}    <div class="rooms">
-{{#each rooms.items}}      <article class="room" data-room="{{value}}">{{#if pic}}<div class="rp"><img src="{{pic}}" alt="{{#if alt}}{{alt}}{{/if}}" width="720" height="620" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}></div>{{/if}}<h3>{{title}}</h3><p>{{text}}</p>{{#if service}}<a class="lm" {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{name}}" data-svc="1"{{/if}}>Learn more</a>{{/if}}<button type="button" class="add" data-add="{{value}}"><i></i><span>Add</span></button></article>
-{{/each}}      <article class="room els" data-room="unsure"><h3>Something else?</h3><p>{{#if rooms.other}}{{rooms.other}}{{else}}Just ask. Send a photo and we tell you if we do it.{{/if}}</p><button type="button" class="add" data-add="unsure"><i></i><span>Add</span></button></article>
+{{#if view.home}}{{#if rooms.mixed}}    <div class="jobs n{{rooms.n}}" id="jobs">
+{{#each rooms.shown}}      <article class="job pk" data-room="{{value}}"><div class="jp"><img src="{{pic}}" alt="{{#if alt}}{{alt}}{{/if}}" width="1000" height="750" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}>{{#if label}}<span class="eb">{{label}}</span>{{/if}}</div><h3>{{title}}</h3><p>{{text}}</p><div class="acts"><button type="button" class="add" data-add="{{value}}"><i></i><span>Add</span></button>{{#if service}}<a class="lm" {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{name}}" data-svc="1"{{/if}}>Learn more</a>{{/if}}</div></article>
+{{/each}}    </div>
+    {{#if rooms.more}}<h3 class="also">{{rooms.more}}</h3>{{/if}}
+    <div class="rws">
+{{#each rooms.rows}}      <details class="rw pk" data-room="{{value}}"{{#if @first}} open{{/if}}><summary><h3>{{title}}</h3><span class="pm" aria-hidden="true"></span></summary><div class="rb"><p>{{text}}</p>{{#if points}}<ul class="checks">{{#each points}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul>{{/if}}{{#if said}}<blockquote>“{{said.text}}”<b>{{said.name}}, Google review</b></blockquote>{{/if}}<div class="acts"><button type="button" class="add" data-add="{{value}}"><i></i><span>Add</span></button>{{#if service}}<a class="lm" {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{name}}" data-svc="1"{{/if}}>Learn more</a>{{/if}}</div></div></details>
+{{/each}}      <details class="rw pk" data-room="unsure"><summary><h3>Something else?</h3><span class="pm" aria-hidden="true"></span></summary><div class="rb"><p>{{#if rooms.other}}{{rooms.other}}{{else}}Just ask. Send a photo and we tell you if we do it.{{/if}}</p><div class="acts"><button type="button" class="add" data-add="unsure"><i></i><span>Add</span></button></div></div></details>
     </div>
-{{else}}    <div class="svg2{{#if services.panel}}{{else}}{{#if images.about}}{{else}} one{{/if}}{{/if}}" id="svg2">
+{{else}}    <div class="rooms">
+{{#each rooms.items}}      <article class="room pk" data-room="{{value}}">{{#if pic}}<div class="rp"><img src="{{pic}}" alt="{{#if alt}}{{alt}}{{/if}}" width="720" height="620" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}></div>{{/if}}<h3>{{title}}</h3><p>{{text}}</p>{{#if service}}<a class="lm" {{#if pages}}href="{{pages.services}}/{{service}}"{{else}}href="#" data-lock="{{name}}" data-svc="1"{{/if}}>Learn more</a>{{/if}}<button type="button" class="add" data-add="{{value}}"><i></i><span>Add</span></button></article>
+{{/each}}      <article class="room els pk" data-room="unsure"><h3>Something else?</h3><p>{{#if rooms.other}}{{rooms.other}}{{else}}Just ask. Send a photo and we tell you if we do it.{{/if}}</p><button type="button" class="add" data-add="unsure"><i></i><span>Add</span></button></article>
+    </div>
+{{/if}}{{else}}    <div class="svg2{{#if services.panel}}{{else}}{{#if images.about}}{{else}} one{{/if}}{{/if}}" id="svg2">
       <div class="srows">
 {{#each services.items}}        <details class="srow"{{#if @first}} open{{/if}}{{#if photo}} data-photo="{{photo}}" data-cap="{{title}}"{{/if}}>
           <summary><span class="si"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></span><span class="st"><h3>{{title}}</h3>{{#if tag}}<span class="tag">{{tag}}</span>{{/if}}</span><span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
@@ -738,7 +760,7 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 {{/if}}  </div>
 </section>{{/if}}
 
-{{#if view.home}}{{#if gallery}}<section class="sec" id="work">
+{{#if view.home}}{{#if gallery.off}}{{else}}{{#if gallery}}<section class="sec" id="work">
   <div class="wrap">
     <div class="gtop"><div class="sh"><span class="eb">{{gallery.eyebrow}}</span><h2>{{gallery.h2a}} <span class="a">{{gallery.h2b}}</span></h2><p>{{gallery.intro}}</p></div><a class="go" {{#if pages}}href="{{pages.gallery}}"{{else}}href="#" data-lock="Gallery"{{/if}}><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></i>See all our work</a></div>
     <div class="gal">
@@ -747,7 +769,7 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 {{#if gallery.note}}    <p class="gal-note">{{gallery.note}}</p>
 {{/if}}  </div>
 </section>
-{{/if}}{{else}}{{#if view.work}}{{#if view.all}}{{#if gallery}}<section class="sec" id="work">
+{{/if}}{{/if}}{{else}}{{#if view.work}}{{#if view.all}}{{#if gallery}}<section class="sec" id="work">
   <div class="wrap">
 {{#if gallery.groups}}{{#each gallery.groups}}    <div class="sh"><h2>{{title}}</h2>{{#if intro}}<p>{{intro}}</p>{{/if}}</div>
     <div class="gal all">
@@ -764,7 +786,7 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 {{#if view.how}}<section class="sec tx3" id="how">
   <div class="wrap">
     <div class="sh"><span class="eb">{{steps.eyebrow}}</span><h2>{{steps.h2a}} <span class="a">{{steps.h2b}}</span></h2></div>
-    <ol>{{#each steps.items}}<li>{{#if s1}}<div class="tv"><span class="bb me ph"><img src="/f/handyman-kit/w1080/broken.webp" alt="A kitchen cabinet door hanging off one hinge" width="720" height="720" loading="lazy" decoding="async"></span><span class="bb me">Can you fix this?</span></div>{{/if}}{{#if s2}}<div class="tv"><span class="bb he">Yes. Anything else while I am there?</span><span class="bb me">The door next to it sticks too</span><span class="bb he">Got it. Here is your price for both.</span></div>{{/if}}{{#if s3}}<div class="tv fx"><img src="/f/handyman-kit/w1080/fixed.webp" alt="The same cabinet door, straight and closed" width="720" height="720" loading="lazy" decoding="async"><span class="eb">Fixed</span></div>{{/if}}<h3><b>{{n}}</b>{{title}}</h3><p>{{text}}</p></li>{{/each}}</ol>
+    <ol>{{#each steps.items}}<li>{{#if s1}}<div class="tv"><span class="bb me ph"><img src="{{#if steps.broken}}{{steps.broken.file}}{{else}}/f/handyman-kit/w1080/broken.webp{{/if}}" alt="{{#if steps.broken}}{{steps.broken.alt}}{{else}}A kitchen cabinet door hanging off one hinge{{/if}}" width="720" height="720" loading="lazy" decoding="async"></span><span class="bb me">{{steps.chat.ask}}</span></div>{{/if}}{{#if s2}}<div class="tv"><span class="bb he">{{steps.chat.yes}}</span><span class="bb me">{{steps.chat.more}}</span><span class="bb he">{{steps.chat.price}}</span></div>{{/if}}{{#if s3}}<div class="tv fx"><img src="{{#if steps.fixed}}{{steps.fixed.file}}{{else}}/f/handyman-kit/w1080/fixed.webp{{/if}}" alt="{{#if steps.fixed}}{{steps.fixed.alt}}{{else}}The same cabinet door, straight and closed{{/if}}" width="720" height="720" loading="lazy" decoding="async"><span class="eb">Fixed</span></div>{{/if}}<h3><b>{{n}}</b>{{title}}</h3><p>{{text}}</p></li>{{/each}}</ol>
     <div class="acts"><a class="btn btn-red" href="sms:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-text"/></svg>Text us a photo</a></div>
   </div>
 </section>{{/if}}
@@ -804,7 +826,7 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 {{/each}}      <ul class="checks">
 {{#each intro.checks}}        <li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>
 {{/each}}      </ul>
-      <div class="acts"><a class="btn btn-red" href="{{view.q}}">Get a free estimate <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>{{#if gallery}}<a class="go" {{#if view.home}}href="#work"{{else}}{{#if pages}}href="{{pages.gallery}}"{{else}}href="#" data-lock="Gallery"{{/if}}{{/if}}><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></i>View our work</a>{{/if}}</div>
+      <div class="acts"><a class="btn btn-red" href="{{view.q}}">Get a free estimate <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>{{#if gallery}}<a class="go" {{#if view.home}}href="{{#if gallery.off}}#services{{else}}#work{{/if}}"{{else}}{{#if pages}}href="{{pages.gallery}}"{{else}}href="#" data-lock="Gallery"{{/if}}{{/if}}><i><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></i>View our work</a>{{/if}}</div>
     </div>
   </div>
 </section>{{/if}}
@@ -879,7 +901,8 @@ body.hy{--hf:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   <div class="twp" aria-hidden="true"><picture><source media="(min-width:800px)" srcset="/f/handyman-kit/w1080/hero-tools.webp" width="1536" height="1024"><img src="/f/handyman-kit/w1080/tools.webp" alt="" width="1024" height="1240" loading="lazy" decoding="async"></picture><i></i></div>
   <div class="wrap">
     <h2>{{band.title}}</h2>
-    <p>{{band.text}}</p>
+{{#if band.by}}    <p class="by"><span class="st" aria-hidden="true"><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg><svg class="ic f"><use href="#i-star"/></svg></span>{{band.by}}</p>
+{{/if}}    <p>{{band.text}}</p>
     <div class="btns"><a class="btn btn-red" href="{{view.q}}">Get a free estimate</a><a class="btn btn-o" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Call {{phone.display}}</a></div>
   </div>
 </section>{{/if}}
@@ -1085,7 +1108,7 @@ function step(f,n,focus){const s=f.querySelectorAll('fieldset');s.forEach((x,i)=
 const at=f=>[...f.querySelectorAll('fieldset')].findIndex(x=>x.classList.contains('on'));
 /* the ticked jobs: the button says how many, the next step repeats them, and the form in the sheet, the one at the end and the rooms stay the same */
 function list(f){const c=[...f.querySelectorAll('.opts input:checked')],b=f.querySelector('.opts+.nav .btn'),n=c.length;const w=n?'Get a price for '+n+(n===1?' job':' jobs'):'Next';b.textContent=w;const lb=document.getElementById('lb');if(lb){lb.classList.toggle('on',n>0);if(n)lb.firstElementChild.textContent=w}
-  document.querySelectorAll('.room').forEach(r=>{const y=c.some(i=>i.value===r.dataset.room);if(r.classList.contains('on')!==y){r.classList.toggle('on',y);r.querySelector('.add span').textContent=y?'On your list':'Add';r.querySelector('.add').setAttribute('aria-pressed',y)}});f.querySelector('.pkd').textContent=c.map(i=>i.parentNode.textContent.trim()).join(', ')}
+  document.querySelectorAll('.pk').forEach(r=>{const y=c.some(i=>i.value===r.dataset.room);if(r.classList.contains('on')!==y){r.classList.toggle('on',y);r.querySelector('.add span').textContent=y?'On your list':'Add';r.querySelector('.add').setAttribute('aria-pressed',y)}});f.querySelector('.pkd').textContent=c.map(i=>i.parentNode.textContent.trim()).join(', ')}
 document.querySelectorAll('form.qx').forEach(f=>{f.classList.add('js');
   f.addEventListener('change',e=>{if(e.target.name!=='service')return;document.querySelectorAll('form.qx').forEach(o=>{const i=o.querySelector('.opts input[value="'+e.target.value+'"]');if(i)i.checked=e.target.checked;list(o)})});
   f.addEventListener('reset',()=>setTimeout(()=>list(f)));

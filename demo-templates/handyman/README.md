@@ -25,6 +25,20 @@ Data: the same as `pressure-washing`, plus
   (`services.items[].value`). Only rooms where they really do something, `text` one short line of theirs.
   `driveway` has no picture in the kit, so give it a photo of theirs or leave it out. Without `rooms`
   they are worked out from the services' names.
+- **Theirs first.** Use every usable photo they have; the kit's rooms are for a handyman with none. As soon
+  as one room has a `photo` of theirs, the rooms with photos are shown big and the others become rows that
+  open (nothing made is shown there). `rooms.items[].label` is the tag on the photo ("Walls reframed"),
+  `points` a short list in a row, `said: { text, name }` a customer's words about that job.
+- `rooms.more`: the title above the rows ("He also does").
+- `gallery.off: true` when their few photos are already shown in the rooms, so none shows twice. The gallery
+  page stays.
+- `hero.face: { file, alt, name }`: a square crop of the owner's face from a photo of theirs, with
+  `hero.kicker` under the name. Only when we know it is them.
+- `steps.broken` / `steps.fixed: { file, alt }`: the same job of theirs before and after, in place of the
+  cabinet door. `steps.chat: { ask, yes, more, price }` are the messages, about that job.
+- `band.title` can be a customer's words in quotes, with `band.by` ("Carl L., Google review") and the stars.
+- `intro.paras`: what their reviews tell about them, with names and what happened, not a list of services.
+  `images.about` with `full: true` shows a wide photo whole: their truck, their crew.
 - `rooms.other`: the line on the "Something else?" card.
 - `band.title` short and loud ("One call. Every tool."); `steps.items`: three, a title and a line each.
 - `images.about`: the owner or the crew at work. `images.hero` is not shown on the home page.
