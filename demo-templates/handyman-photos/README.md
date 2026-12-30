@@ -26,6 +26,7 @@ about, reviews, areas, FAQ, contact) are the shared ones and take the same data 
    one group stand together. `short` is the name on the leather and in the form. `belt: false` keeps a service
    off the tool belt (more than eight do not fit). `said` is a customer's own words from Google.
 4. **How it goes**, along a tape measure in their colour: `steps.items[]` (three): `{title, text, said}`.
+   `said` shows as a Google review card with five stars, so only quote reviews that gave five.
    Each promise has a review behind it.
 5. **The tool belt**, the thing to play with: a leather roll with a real tool per service and a marker arrow
    ("Try it out", gone after the first tap). A tapped tool comes up with the service's `line`: one short
@@ -33,8 +34,10 @@ about, reviews, areas, FAQ, contact) are the shared ones and take the same data 
    one of `hammer`, `saw`, `drill`, `level`, `wrench`, `brush`, `shears`, `screwdriver`; left out,
    `lib/handy-photos.ts` picks it from the title. Five to eight services. The tools are shared, in
    `/f/handyman-kit/belt-*.webp`.
-6. **About**, **reviews**, **area**, **FAQ**, then the closing picture `band: {title, text, photo}` (their
-   widest or most atmospheric photo; without one it is plain dark) right above the **form**.
+6. **About**, **reviews**, **area**, **FAQ**, then the closing picture `band: {title, text, photo}` right above
+   the **form**. `photo` only when they have a really good, bright one that is on the page nowhere else; left
+   out, the shared one is used (`/f/handyman-kit/band*.webp`: a blank list, a pencil and tools on a bench).
+   `text` is one short line, no prices.
 
 The gallery page needs `gallery.photos` and `gallery.more` (`[]` when there are no others).
 
