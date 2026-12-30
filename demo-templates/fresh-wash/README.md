@@ -25,7 +25,11 @@ From top to bottom:
    (`lib/fresh-look.ts`), low to high, and stays away with fewer than three. `pressure: {title, intro, items:
    [{value, short, level: "Low"|"Medium"|"High", title, text}]}` changes it, `pressure: {off: true}` takes it out.
    Only what they really do: no claim about a method their site or photos contradict.
-6. About, reviews, area, questions, then **the closing picture** (shared, or `band.photo`) and the form.
+6. About: when they have a second real before and after, `intro.pair {before, after, beforeAlt, afterAlt}` puts it
+   there in place of `images.about`, with `intro.review` under it. Two photos from the same spot are laid exactly over
+   each other first (match the house, not the grass; same crop, 900 x 818) and get `same: true`: one picture to drag
+   from dirty to clean. Without `same` they stand side by side (the owner: "before after if there is,
+   that would be quite good for pressure washing"). Another pair than the one in the steps. Then reviews, area, questions, then **the closing picture** (shared, or `band.photo`) and the form.
 
 `colors.cta` is their colour for the buttons; `colors.navy` stays a deep blue unless theirs is one. The logo stands
 free, never in a square. Shared pictures are in `/f/wash-kit/`: `hero2`, `hero2-m`, `foam`, `gauge`,

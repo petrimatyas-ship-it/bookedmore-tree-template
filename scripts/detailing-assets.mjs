@@ -43,7 +43,8 @@ export function resolveAssets(data) {
   for (const s of d.season?.tabs ?? []) if (s?.photo?.file) s.photo.file = full(base, s.photo.file);
   if (d.steps?.photo?.file) d.steps.photo.file = full(base, d.steps.photo.file);
   for (const st of d.steps?.items ?? []) if (st?.photo?.file) st.photo.file = full(base, st.photo.file);
-  // the fresh pressure washing page gives the file name itself
+  // the fresh pressure washing page: a before and after beside the story, and step photos by file name
+  for (const k of ["before", "after"]) if (d.intro?.pair?.[k]) d.intro.pair[k] = full(base, d.intro.pair[k]);
   for (const st of d.steps?.items ?? []) if (typeof st?.photo === "string" && st.photo) st.photo = full(base, st.photo);
   // a full site's other pages (scripts/site-pages.mjs): more work photos, page heads, service pages
   for (const g of d.gallery?.more ?? []) g.file = full(base, g.file);
