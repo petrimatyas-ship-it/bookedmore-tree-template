@@ -594,6 +594,8 @@ body.fw{--hf:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
 @media(max-width:759px){.cw-b{transition:opacity .2s}.ato .cw-b:not(.open){opacity:0;pointer-events:none}}
 /* the shared picture stands there blurred from the first moment, until the sharp one is in */
 .fh-p.kit{background:#4d93df url(data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADQBQCdASoYACQAPu1oqU6ppiOiKrgN+TAdiWQAuxH/4Kczf0cd7p0Psq0ZAQ5FCbD5NX1dPzwAAMziNFm2/OKYINf/ggv4gv4goy/1q8qvWVuyn0C+ijERqAya5xMeakeN17BueNJ2z4jangZWnFQTgyBCUPahGdoi0Lg6ctmuB5zbRHtbYxURRg/wTYIzHmwSHuYI0YC2K+d98b1nX+BsATuzlkNcOETcoUN1Op9C69TleXxwTLs6khs0lJKDytQAAAAA) 50% 60%/cover}.fh-p.kit img{object-position:50% 60%}@media(min-width:900px){.fh-p.kit{background-image:url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABQBACdASoYABAAPu1orU6ppiSiMAgBMB2JbACdMoAKRe07VS7fHU9+u5owAPyBJxTraN+sDq6+Pl5d5xdlumP8FOl3Y9c6yBKdaOPbviPdcWH/wQXrlBFCLc53g9fdavxv3Y15gIiemDYtzfczDIL6VkpZ8i6rQ8BpBsocQneRPRdO3Zniyg1M4AA=);background-position:100% 60%}.fh-p.kit img{object-position:100% 60%}}
+/* a photo of theirs: the words stay off the house */
+@media(min-width:600px) and (max-width:899px){.fh-p:not(.kit) img{object-position:50% 60%!important}}@media(min-width:900px){.fh-p:not(.kit)~.wrap h1{font-size:min(5.9vw,6.3rem)}.fh-p:not(.kit) img{object-position:100% 40%!important}}
 /* what they wash: cards with a photo of theirs, the ones on Caban's page. On phones one row to swipe */
 .svcs{display:grid;gap:18px;margin-top:28px}@media(min-width:640px){.svcs{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.svcs{grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}.svcs:has(.svc:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}}
 .svc{background:#fff;border:1px solid var(--line);border-top:4px solid var(--deep);border-radius:8px;padding:22px;display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,box-shadow .2s}
@@ -604,6 +606,16 @@ body.fw{--hf:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
 @media(hover:hover){.svc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(12,43,87,.13)}}.swipe{display:none}
 @media(max-width:639px){.svcs{grid-auto-flow:column;grid-auto-columns:82%;gap:13px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:2px 20px 12px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}.svcs::-webkit-scrollbar{display:none}.svc{scroll-snap-align:start;scroll-snap-stop:always}
 .svcs:has(.svc:nth-child(2))+.swipe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;font-size:.95rem;font-weight:600;color:var(--soft)}.swipe .dots{display:flex;gap:7px}.swipe .dots i{width:9px;height:9px;border-radius:2px;background:#c9d9ec;transition:background .2s}.swipe .dots i.on{background:var(--red)}}
+/* a break after the work: water from the nozzle over deep blue. It switches on when it comes into view */
+@property --j{syntax:"<percentage>";inherits:true;initial-value:150%}
+.jet{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(200deg,#0d4a9c,#072348 62%);color:#fff;--j:150%}.jet .spr{position:absolute;inset:0 0 auto;height:330px;z-index:-1;mix-blend-mode:screen;-webkit-mask:radial-gradient(circle at 86% 20%,#000 calc(var(--j) - 22%),transparent var(--j));mask:radial-gradient(circle at 86% 20%,#000 calc(var(--j) - 22%),transparent var(--j))}.jet .spr img{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 0;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+.jet .wrap{padding-top:262px;padding-bottom:46px}.jet h2{color:#fff;font-size:min(13vw,3.4rem);line-height:1;text-wrap:initial}.jet h2 span{display:block}.jet .btn{margin-top:20px;background:#fff;color:var(--ink);font-size:1.12rem}.jet .btn .ic{width:21px;height:21px;color:var(--red)}
+.jet.off{--j:0%}.jet.on{animation:jet 1.1s cubic-bezier(.2,.7,.3,1) both}@keyframes jet{from{--j:0%}to{--j:150%}}@media(prefers-reduced-motion:reduce){.jet.on{animation:none}}
+@media(min-width:760px){.jet .spr{left:auto;width:min(78%,1240px);height:100%}.jet .spr img{-webkit-mask:linear-gradient(90deg,transparent,#000 46%);mask:linear-gradient(90deg,transparent,#000 46%)}.jet .wrap{padding-top:0;padding-bottom:0;min-height:480px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.jet h2{font-size:min(6.4vw,6rem)}.jet .btn{margin-top:28px}}
+/* what stands behind them: licence, press, ratings */
+.crd{padding-top:10px!important}.crd ul{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:11px}.crd li{border:1px solid var(--line);border-top:4px solid var(--deep);border-radius:8px;background:#fff}.crd li>a,.crd li:not(:has(>a)){display:flex;flex-direction:column;padding:17px 16px 18px}.crd li:has(>a){display:grid}.crd i{display:grid;place-items:center;width:50px;height:50px;border-radius:8px;background:var(--bg2);color:var(--deep)}.crd i .ic{width:27px;height:27px}.crd li img{height:54px;width:auto;max-width:100%;object-fit:contain;object-position:0 50%}
+.crd li:last-child:nth-child(odd){grid-column:1/-1}.crd h3{margin-top:14px;font-size:1.24rem;line-height:1.08}.crd p{margin-top:6px;color:var(--soft);font-size:1rem;line-height:1.36}.crd .lk{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:12px;font-weight:700;color:var(--ink)}.crd .lk .ic{width:17px;height:17px;color:var(--red);stroke-width:2.6}
+@media(min-width:900px){.crd li:last-child:nth-child(odd){grid-column:auto}.crd ul{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:38px}.crd li>a,.crd li:not(:has(>a)){padding:26px 26px 24px}.crd h3{font-size:1.5rem}.crd p{font-size:1.08rem}}
 /* how it goes: their own photos, best of all one place before and after; without photos the numbers carry it */
 .ba{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:30px}.ba figure{position:relative;margin:0;border-radius:8px;overflow:hidden}.ba img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}.ba figcaption{position:absolute;left:10px;top:10px;padding:8px 12px;border-radius:6px;background:#fff;color:var(--ink);font:700 .95rem/1 var(--hf)}.ba .af{background:var(--red);color:var(--on)}
 .ba h3{display:flex;align-items:baseline;gap:11px;margin-top:15px;font-size:1.6rem}.ba h3 b{color:var(--red);font-weight:800}.ba p{margin-top:6px;color:var(--soft);font-size:1.1rem;line-height:1.42}
@@ -650,7 +662,7 @@ body.fw{--hf:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24"><path d="M4 21a2 2 0 0 1-2-2V9h4v10a2 2 0 0 1-2 2Zm0 0h15a3 3 0 0 0 3-3V4a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v5M10 7h8M10 11h8M10 15h5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.53L12 17.5l-5.87 3.07 1.12-6.53L2.5 9.41l6.56-.95z"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
@@ -782,6 +794,11 @@ body.fw{--hf:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
 {{/if}}  </div>
 </section>
 {{/if}}{{/if}}
+{{#if view.home}}<section class="jet" id="jet">
+  <picture class="spr"><source type="image/avif" srcset="/wash-kit/spray.avif"><img src="/wash-kit/spray.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></picture>
+  <div class="wrap"><h2>{{strip.a}} <span>{{strip.b}}</span></h2><a class="btn btn-w" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a></div>
+</section>
+{{/if}}
 {{#if view.home}}{{else}}{{#if view.work}}{{#if view.all}}{{#if gallery}}<section class="sec" id="work">
   <div class="wrap">
 {{#if gallery.groups}}{{#each gallery.groups}}    <div class="sh"><h2>{{title}}</h2>{{#if intro}}<p>{{intro}}</p>{{/if}}</div>
@@ -901,6 +918,13 @@ body.fw{--hf:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
 </section>
 {{/if}}{{/if}}
 
+{{#if view.home}}{{#if papers}}<section class="sec crd" id="papers">
+  <div class="wrap">
+    <div class="sh"><h2>{{papers.title}}</h2></div>
+    <ul>{{#each papers.items}}<li>{{#if href}}<a href="{{href}}" target="_blank" rel="noopener">{{/if}}{{#if file}}<img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async">{{else}}<i><svg class="ic{{#if solid}} f{{/if}}" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>{{/if}}<h3>{{title}}</h3><p>{{text}}</p>{{#if href}}<span class="lk">{{#if link}}{{link}}{{else}}Have a look{{/if}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></a>{{/if}}</li>{{/each}}</ul>
+  </div>
+</section>
+{{/if}}{{/if}}
 {{#if view.home}}{{#if badges}}<section class="lgs" id="badges"><div class="wrap"><ul>{{#each badges.items}}<li>{{#if href}}<a href="{{href}}" target="_blank" rel="noopener">{{/if}}<span><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async"></span><small>{{caption}}</small>{{#if href}}</a>{{/if}}</li>{{/each}}</ul></div></section>{{/if}}{{/if}}
 
 {{#if view.article2}}{{#each view.article2.sections}}<section class="sec">
@@ -1151,6 +1175,8 @@ document.querySelectorAll('.svcs').forEach(row=>{const hint=row.nextElementSibli
   if('IntersectionObserver' in window){nd.style.transform='rotate(-135deg)';const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){to(0);o.disconnect()}},{threshold:.6});o.observe(g.querySelector('.gauge'))}}}
 /* their before and after: drag from dirty to clean. It washes itself once when it comes into view */
 document.querySelectorAll('.cmp').forEach(c=>{const i=c.querySelector('input'),set=()=>{c.classList.remove('sweep','held');c.style.setProperty('--p',i.value+'%')};i.addEventListener('input',set);if(reduceMotion||!('IntersectionObserver' in window))return;c.classList.add('held');const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();c.classList.add('sweep');requestAnimationFrame(()=>c.classList.remove('held'))}},{threshold:.55});o.observe(c)});
+/* the water switches on once, when it comes into view */
+{const r=document.getElementById('jet');if(r&&!reduceMotion&&'IntersectionObserver' in window){r.classList.add('off');const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();r.classList.add('on');r.classList.remove('off')}},{threshold:.35});o.observe(r)}}
 
 document.querySelectorAll('form.qx').forEach(f=>{f.classList.add('js');
   f.addEventListener('change',e=>{if(e.target.name!=='service')return;document.querySelectorAll('form.qx').forEach(o=>{const i=o.querySelector('.opts input[value="'+e.target.value+'"]');if(i)i.checked=e.target.checked;list(o)})});

@@ -35,7 +35,15 @@ export function freshFields(data: Record<string, unknown>): Record<string, unkno
   const shown = three.length > 0 && three.every((s) => s.photo);
   // a business without a colour of its own gets the page's red on deep blue
   const colors = (data.colors ?? {}) as Record<string, string>;
+  // licence, insurance, memberships, press; Google's rating joins them by itself. One alone is not a section
+  const rating = data.rating as { score?: string; count?: string; top?: boolean } | undefined;
+  const own = data.papers as { title?: string; items?: { icon?: string; file?: string; title: string }[] } | undefined;
+  const papers = (own?.items ?? []).map((x) => ({ icon: "shield", ...x }));
+  const listing = (data.links as { googleReviews?: string } | undefined)?.googleReviews;
+  if (rating?.top && listing && !papers.some((x) => x.icon === "google")) papers.push({ icon: "google", solid: true, title: `${rating.score} on Google`, text: `From ${rating.count} customers.`, href: listing, link: "Read them" } as never);
   return {
+    strip: { a: "If it is dirty,", b: "we wash it.", ...(data.strip as object | undefined) },
+    papers: papers.length > 1 ? { title: "Good to know.", ...own, items: papers } : undefined,
     colors: { blue: "#0b4fa6", blueD: "#083c82", ...colors, ...(colors.cta && colors.ctaD ? {} : { cta: "#d3161d", ctaD: "#a90f15", on: "#fff", tx: "#d3161d" }) },
     ...(steps?.items ? { steps: { ...steps, plain: !shown, items: three.map((s, i) => ({ ...s, photo: shown ? s.photo : undefined, last: i === 2 })) } } : {}),
     // a last card, "Something else?", where the rows of three would end one short

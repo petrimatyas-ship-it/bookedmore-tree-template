@@ -11,14 +11,16 @@ take them for their work.
 
 From top to bottom:
 
-1. **The hero**: words on calm sky, and the two buttons and the stars on the lower end of the photo, never on white
-   under it. **The shared picture is the normal case** (a wall half washed, white where it is clean and green where it is
-   not): leave `images.hero` and `images.heroMobile` out. It loads at once: small, from `/wash-kit/`, asked for first.
-   - Their own photo only when it is as good as that one: bright daylight, sharp, a beautiful clean house that fills the
-     picture, calm sky at the top (`images.heroMobile`, about 1080 x 1500, under 150 KB) or on the left (`images.hero`, 1600
-     wide). An evening photo of a small plain house is not (the owner: "the hero pic is horrible, when its like that u can
-     use the stock photo"). In doubt, the shared one.
-   - No before and after here (the owner: "why didnt u use a normal pic for hero?"). `hero.pair` exists, only when asked.
+1. **The hero**: words on calm sky, a normal photo of a clean house **they** washed, the two buttons and the stars on the
+   lower end of it. Never the shared picture when they have anything usable (the owner: "use a normal image of theirs, cuz
+   stock photo kills their trust the fastest").
+   - Pick a bright daytime photo of a whole clean house or wall with some blue sky over it, also from their website. Not an
+     evening or dark one (the owner called that one horrible), no before and after.
+   - `node scripts/site-kit/sky-hero.mjs <photo> $W/site <top> <bottom>` carries the photo's own sky on, up for phones and
+     to the left for laptops, and writes `hero-own-m.webp` (`images.heroMobile`, `position: "50% 100%"`) and `hero-own.webp`
+     (`images.hero`). `top` just above the roof, `bottom` a little into the lawn. Look at both before you use them.
+   - Only with no such photo at all: leave both out, the page shows a made picture of a wall being washed, and say so in
+     the warnings.
    - `hero.h1a` and `hero.h1b` are two short lines, `h1b` up to 15 letters. `hero.lead` is one plain sentence with what
      they wash ("We wash houses, concrete, gutters and decks."), never the price.
 2. **Services** as cards (the owner: the ones on Caban's page): `photo` (about 800 x 500, `photoAlt`, `position`) on top
@@ -28,6 +30,8 @@ From top to bottom:
 3. **Their work** (`gallery`), the same as on the other sites: `h2a` "Proud of", `h2b` "our work.", `intro`, and
    `photos[{file, caption, alt, width, height, position}]`, the first one big: five or nine come out even. Clean results,
    none that is in the steps, the about part or on a service already.
+   **After it comes the break**, by itself: water from a pressure washer nozzle over deep blue, "If it is dirty, we wash it."
+   and the phone number. `strip {a, b}` changes the words, two short plain lines.
 4. **Three steps**, best as a before and after with **their own real photos** (`steps.items[].photo`, `label`:
    "Before", "Washing", "After", `alt`, `position`): the same place dirty and clean, and them at work between.
    **Their best pair always goes here** (the owner: "use the best before after always"), cropped to where the dirt is
@@ -44,11 +48,20 @@ From top to bottom:
    there (another one than in the steps) in place of `images.about`, with `intro.review` under it. Two photos from the same spot are laid exactly over
    each other first (match the house, not the grass; same crop, 900 x 818) and get `same: true`: one picture to drag
    from dirty to clean. Without `same` they stand side by side (the owner: "before after if there is,
-   that would be quite good for pressure washing"). Another pair than the one in the steps. Then reviews, area, questions, then **the closing picture** (shared, or `band.photo`) and the form.
+   that would be quite good for pressure washing"). Another pair than the one in the steps. Then reviews,
+   **what stands behind them**, area, questions, then **the closing picture** (shared, or `band.photo`) and the form.
+
+**What stands behind them** (`papers {title, items[{icon | file + alt + width + height, title, text, href?, link?}]}`): never
+leave it out without looking, the owner asked for it twice. Look on their website, flyer, Google posts, Facebook and in the
+news for: licence and state registration number, insurance, BBB, chamber of commerce, PWNA or UAMCC membership,
+manufacturer certificates, awards, an article in the local newspaper. A real logo or certificate as `file`; otherwise an
+`icon` (`shield` licence and insurance, `news` press, `pin` local, `spark` award). Only what they say or show themselves, or
+what you can link to. The Google rating joins by itself.
 
 `colors.cta` is their colour for the buttons; `colors.navy` stays a deep blue unless theirs is one. The logo stands
 free, never in a square. Shared pictures are in `/f/wash-kit/`: `foam`, `gauge`,
 `stripe-m`. They are made pictures: never in their gallery.
 
 Tried and taken out by the owner, so do not bring back: the washing film made in Blender, made pictures in the
-steps, soap bubbles and round corners, numbers washed into concrete, a before and after on the hero.
+steps, soap bubbles and round corners, numbers washed into concrete, a before and after on the hero,
+a surface cleaner rolling over concrete.
