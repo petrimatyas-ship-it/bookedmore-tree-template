@@ -19,9 +19,12 @@ about, reviews, areas, FAQ, contact) are the shared ones and take the same data 
    `tag` makes the filters (three or four short words; none when all are the same). `first` (8) is how
    many a phone shows before "Show all". Titles in two to four words, texts say only what the photo
    shows. `hidden: true` keeps a job off the wall (the hero's).
-3. **Services**, rows that open: `services.items[]`: `{value, title, short, tool, line, text, points, photo,
-   photoAlt, position, said: {text, name}}`. `short` is the name on the leather and in the form (one or two
-   words). `said` is a customer's own words from Google.
+3. **Services**: the title is just "Services" (`h2a: "Services"`, `h2b: ""`), rows that open under one heading per
+   `group`: "Inside" and "Outside" for most. `services.items[]`: `{value, title, group, sub, short, tool, line, text,
+   points, photo, photoAlt, position, belt, said: {text, name}}`. `title` in one to three plain words, `sub` the
+   three or four things in it ("Drywall, doors, blinds, locks"), so nobody has to open a row to get it. Items of
+   one group stand together. `short` is the name on the leather and in the form. `belt: false` keeps a service
+   off the tool belt (more than eight do not fit). `said` is a customer's own words from Google.
 4. **How it goes**, along a tape measure in their colour: `steps.items[]` (three): `{title, text, said}`.
    Each promise has a review behind it.
 5. **The tool belt**, the thing to play with: a leather roll with a real tool per service and a marker arrow
