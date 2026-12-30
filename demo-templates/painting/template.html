@@ -572,6 +572,17 @@ body.br{--hf:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:
 .br .s3.drawn .pic{background:#fff;border-radius:0;overflow:visible;isolation:isolate}.br .s3.drawn h3{color:var(--ink)}.br .s3.drawn p{color:var(--soft)}
 .br .s3 .wl{background:var(--red);mix-blend-mode:multiply;-webkit-mask:var(--w) 0 0/100% 100% no-repeat;mask:var(--w) 0 0/100% 100% no-repeat}
 @media(min-width:900px){.br .s3 ol{grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}.br .s3 .pic b{width:62px;height:62px;font-size:2.3rem}}
+/* a tap on a step (its number, picture or title) opens a bubble under the number: a little more, and a link */
+.br .s3 li:has(.spop) .pic{cursor:pointer;transition:margin-bottom .25s}.br .s3 .pic img{transition:opacity .25s}.br .s3 .wl{transition:opacity .25s}.br .s3 li.on .pic img,.br .s3 li.on .wl{opacity:.32}
+.br .s3 .sq{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:44px}.br .s3 h3:has(.sq){margin-top:10px}.br .s3 .sq:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.br .s3 .sq i{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;transition:transform .2s}.br .s3 .sq .ic{width:16px;height:16px}.br .s3 li.on .sq i{transform:rotate(45deg);color:var(--red)}
+.br .spop{position:absolute;left:0;right:0;top:80px;z-index:3;background:#fff;border-radius:14px;padding:16px 46px 14px 18px;box-shadow:0 20px 44px -20px rgba(0,0,0,.5),0 0 0 1px var(--line);cursor:auto;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.br .s3 li.on .spop{opacity:1;visibility:visible;transform:none;transition:opacity .2s .08s,transform .2s .08s}
+.br .spop::before{content:"";position:absolute;left:31px;top:-8px;width:18px;height:18px;background:#fff;transform:rotate(45deg);box-shadow:-1px -1px 0 0 var(--line)}
+.br .s3 .spop p{margin:0;color:var(--text);font-size:1.03rem;line-height:1.45}.br .spop a{display:inline-flex;align-items:center;min-height:40px;margin-top:4px;font-weight:700;color:var(--red-d);text-decoration:underline;text-underline-offset:3px}
+.br .spop button{position:absolute;right:4px;top:4px;width:42px;height:42px;border:0;background:none;color:var(--soft);display:grid;place-items:center;cursor:pointer}.br .spop button .ic{width:20px;height:20px}
+.br .spop .tch{display:none}@media(hover:none) and (pointer:coarse){.br .spop .tch{display:inline-flex}.br .spop .mse{display:none}}
+@media(min-width:900px){.br .spop{top:90px}.br .spop::before{left:36px}}@media(prefers-reduced-motion:reduce){.br .s3 *{transition:none!important}}
 /* logos after the reviews: certificates, memberships, the paint they use, where they are rated */
 .lgs{padding:0 0 64px}.lgs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
 .lgs li{flex:1 1 calc(50% - 6px)}.lgs li:first-child{flex-basis:100%}
@@ -788,7 +799,7 @@ body.br{--hf:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:
 {{#if view.how}}{{#if brush}}<section class="sec s3{{#if steps.drawn}} drawn{{/if}}" id="how">
   <div class="wrap">
     <h2>{{steps.h2a}} <span class="a">{{steps.h2b}}</span></h2>
-    <ol>{{#each steps.items}}<li><div class="pic"><img src="{{pic}}" alt="{{alt}}" width="1080" height="720" loading="lazy" decoding="sync" onload="this.parentNode.classList.add('drew')">{{#if wash}}<i class="wl" style="--w:url({{wash}})"></i>{{/if}}{{#if wash2}}<i class="wl w2" style="--w:url({{wash2}})"></i>{{/if}}<b>{{n}}</b></div><h3>{{title}}</h3><p>{{text}}</p></li>{{/each}}</ol>
+    <ol>{{#each steps.items}}<li><div class="pic"><img src="{{pic}}" alt="{{alt}}" width="1080" height="720" loading="lazy" decoding="sync" onload="this.parentNode.classList.add('drew')">{{#if wash}}<i class="wl" style="--w:url({{wash}})"></i>{{/if}}{{#if wash2}}<i class="wl w2" style="--w:url({{wash2}})"></i>{{/if}}<b>{{n}}</b>{{#if more}}<div class="spop" id="sp{{n}}"><p>{{more}}</p>{{#if sms}}<a class="tch" href="{{sms}}">Text us a photo</a>{{/if}}<a{{#if sms}} class="mse"{{/if}} href="{{href}}">{{link}}</a><button type="button" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>{{/if}}</div>{{#if more}}<h3><button type="button" class="sq" aria-expanded="false" aria-controls="sp{{n}}">{{title}}<i aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></i></button></h3>{{else}}<h3>{{title}}</h3>{{/if}}<p>{{text}}</p></li>{{/each}}</ol>
   </div>
 </section>{{else}}<section class="sec" id="how">
   <div class="wrap">
@@ -1082,7 +1093,11 @@ const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function cw(on){const w=document.getElementById('cw'),b=document.getElementById('cwb');if(on===undefined)on=w.hidden;w.hidden=!on;b.classList.toggle('open',on);b.setAttribute('aria-expanded',on?'true':'false');if(on){const i=document.getElementById('chatin');if(i&&i.offsetParent)i.focus({preventScroll:true})}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!document.getElementById('cw').hidden)cw(false);closeNav()}});
 /* "Get a free estimate" on a service ticks that service in the form */
-{{#if brush}}/* the three-tap forms: a service, a ZIP, then name and phone */
+{{#if brush}}/* the three steps: one bubble open at a time; the picture makes room when a bubble is taller than it */
+{const ol=document.querySelector('.s3 ol');if(ol){const show=li=>ol.querySelectorAll('li').forEach(x=>{const on=x===li,q=x.querySelector('.sq'),c=x.querySelector('.pic'),o=x.querySelector('.spop');if(!q)return;x.classList.toggle('on',on);q.setAttribute('aria-expanded',on);c.style.marginBottom=on?Math.max(0,o.offsetTop+o.offsetHeight+6-c.offsetHeight)+'px':''});
+  ol.addEventListener('click',e=>{const li=e.target.closest('li');if(e.target.closest('.spop button'))return show(null);if(!li||e.target.closest('.spop'))return;if(e.target.closest('.pic,.sq'))show(li.classList.contains('on')?null:li)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')show(null)});addEventListener('resize',()=>{const o=ol.querySelector('li.on');if(o)show(o)})}}
+/* the three-tap forms: a service, a ZIP, then name and phone */
 function step(f,n,focus){const s=f.querySelectorAll('fieldset');s.forEach((x,i)=>x.classList.toggle('on',i===n));if(focus){const i=s[n].querySelector('input:not([type=radio])');if(i)i.focus({preventScroll:true})}}
 const at=f=>[...f.querySelectorAll('fieldset')].findIndex(x=>x.classList.contains('on'));
 document.querySelectorAll('form.qx').forEach(f=>{f.classList.add('js');
