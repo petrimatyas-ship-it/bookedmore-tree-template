@@ -91,22 +91,25 @@ Glaze, CH Bross) a lot, so this one stays close to it: the dark photo hero with
 the words on their colour, services as rows, the gallery, round corners and
 pills. What people recognize is different: tall narrow capitals (Barlow
 Condensed), a real brush stroke of paint behind `hero.h1b` instead of the block,
-the short form inside the hero, white and tinted bands, one room from start to
-finish instead of the three steps, the gallery's big photo on the other side.
+the short form inside the hero, white and tinted bands, the three steps as
+pictures, the gallery's big photo on the other side.
 Everything is under `body.br`; a site without `look` is not touched by it.
 Example: `ch-bross-painting-new`. Its own fields:
 
 - `hero.h1b` stays on one line on a phone: 16 letters at most ("freshly painted.").
-- `creds[{ icon or file, title, text }]`: up to three facts right under the hero.
-  **Look for these on every painter**: the paint they use (their posts often name
-  it: "Sherwin-Williams Duration"), a state license or registration with its
-  number, lead-safe (EPA RRP) certification, memberships, years, the languages
-  they speak. `file` is a certificate's or membership's logo. Only what they say
-  themselves or a public register shows; a paint brand is written, its logo is
-  not used, and nothing says they are certified by it unless they are.
-- `room { h2, intro, items[4]{ title, text } }`: one room before, covered and
-  repaired, being painted, done. The four pictures are the template's own, made
-  from one camera spot, the same for every painter (`/f/paint-kit/`). Only say
-  what they really do. Without `room` the three steps show.
+- `steps.items`: three, each with a picture (the template's own, `/f/paint-kit/`,
+  the same for every painter): a phone photographing an old wall, writing the
+  estimate next to a colour fan, a painter rolling the wall. The pictures tell it,
+  so `title` is two to four words ("Show us the room", "Get a clear price", "We prep
+  and paint") and `text` one short line. `steps.drawn: true` shows the same three as
+  pencil drawings on white, the last one's wall in the site's own colour
+  (`lib/paint-look.ts`). Example: `ch-bross-painting-sketch`.
+- `badges { items[{ file, alt, width, height, caption, href? }] }`: a row of **logos**
+  right after the reviews, the widest first, two to five words under each. **Look
+  for these on every painter**: state license or registration, lead-safe (EPA RRP),
+  memberships, the paint they use (their posts often name it), Google with the
+  score. Logos, not text: the owner wants to see them. Only what they say
+  themselves or a public register shows; a paint brand's logo says "The paint we
+  use", never that they are certified or approved by it unless they are.
 
-On the first look the same facts go in `badges` (logos) or `why`.
+On the first look the same goes in `badges` with its heading fields.
