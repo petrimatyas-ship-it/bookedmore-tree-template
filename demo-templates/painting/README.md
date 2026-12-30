@@ -115,6 +115,9 @@ Example: `ch-bross-painting-new`. Its own fields:
   amounts: the sofa, some chips, the painter's tape. It shows in the drawings only;
   the rest of the page keeps the one colour. Leave it out for a logo of one colour. The owner chose them over photographs;
   `steps.drawn: false` gives those.
+  `more` (one to three short sentences, only what they say themselves) makes a step
+  tappable: its number, picture or title opens a bubble with it and a link (a text
+  message, the form, the gallery). Leave it out and the step is plain.
 - `badges { items[{ file, alt, width, height, caption, href? }] }`: a row of **logos**
   right after the reviews, the widest first, two to five words under each. **Look
   for these on every painter**: state license or registration, lead-safe (EPA RRP),
