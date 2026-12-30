@@ -107,8 +107,8 @@ Example: `ch-bross-painting-new`. Its own fields:
   wash in the site's own colour (`colors.cta`): the wall on the phone, a few chips of
   the fan, the wet wall (`lib/paint-look.ts`). `colors.second` (the other colour of
   their logo, bright enough to see next to the first) adds a second wash in small
-  amounts, the sofa, some chips, the painter's tape, and colours the icons. Leave it
-  out for a logo of one colour. The owner chose them over photographs;
+  amounts: the sofa, some chips, the painter's tape. It shows in the drawings only;
+  the rest of the page keeps the one colour. Leave it out for a logo of one colour. The owner chose them over photographs;
   `steps.drawn: false` gives those.
 - `badges { items[{ file, alt, width, height, caption, href? }] }`: a row of **logos**
   right after the reviews, the widest first, two to five words under each. **Look
