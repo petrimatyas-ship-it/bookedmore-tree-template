@@ -138,7 +138,9 @@ By what they actually do (Google category first, then their site):
 | tree service, tree removal, arborist, stump grinding | `landscaping` | tree-service setup below |
 | roofing contractor, roof repair, storm and hail restoration, exterior contractor | `roofing` | reads landscaping data plus its own fields: read `demo-templates/roofing/README.md` first. Their logo's two colours; licenses and certificates looked up and shown; the insurance section only when they say they do it; a whole site with service and area pages. Leave `look` out (the save hands out the next one) unless another roofer in the same town has it |
 | painters, painting contractors, interior/exterior/cabinet painting, drywall and paint | `painting` | reads the same data as `pressure-washing`; `colors.cta` is their one brand colour (the block in the headline, the buttons); set `items[].photo` on every service that has one (the panel beside the rows swaps to it); look up and show their licenses, certificates and the paint they use (their posts name it); there are two looks and the save hands out the next one, so leave `look` out (unless another painter in the same town has it already: then ask for the other, `"first"` or `"brush"`) and write the data to fit both: `hero.h1b` at most 16 letters, `steps.h2b` at most 12, three `steps.items` each with a `more`; see `demo-templates/painting/README.md` |
-| **any other trade**: window tint and film, fencing, decks, concrete, handyman, plumbing, HVAC, electricians, flooring, junk removal, movers, pest control, pool service, cleaners of anything | `pressure-washing` | the general contractor layout, in their colours (below) |
+| handyman, home repair, home maintenance, with **eight or more good photos** of their jobs (look on Google, their site and Facebook first) | `handyman-photos` | read `demo-templates/handyman-photos/README.md` first and copy `swan-city-home-services`. Their photos are the menu; the hero is their best finished job, **never a photo of the person** |
+| handyman, home repair, home maintenance, with fewer or poor photos | `handyman` | the open house: read `demo-templates/handyman/README.md` first; `trulybroke-handyman-new` shows the data's shape. No face on the hero (leave `hero.face` out) |
+| **any other trade**: window tint and film, fencing, decks, concrete, plumbing, HVAC, electricians, flooring, junk removal, movers, pest control, pool service, cleaners of anything | `pressure-washing` | the general contractor layout, in their colours (below) |
 
 Every trade gets a site. A trade not in the table is never a reason to
 skip: build it on `pressure-washing` as a general local contractor:
@@ -189,6 +191,7 @@ node scripts/site-kit/example.mjs <slug> $W/example.json
 | `kleen-whipz-pressure-washing` | pressure-washing | no website: Google only |
 | `g-shield-film-tint` | pressure-washing | another trade (window film) on the general layout: own colours, trade words, monogram logo |
 | `ch-bross-painting` | painting | a painter: their orange as `colors.cta`, a photo on every service row |
+| `swan-city-home-services` | handyman-photos | a handyman with great photos and no website: a job on the hero, 11 on the wall, one told in two photos, a logo redrawn from his shirt |
 | `luxury-lawn-new` | lawn | a mowing company with 9 photos: every photo once, their yard sign on the first step, the Google pill on the hero |
 | `coreas-landscaping-services` | landscaping | |
 | `tree-top-techs` | landscaping | the tree-service setup, phone hero |
