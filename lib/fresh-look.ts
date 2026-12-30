@@ -1,0 +1,38 @@
+/**
+ * What the fresh pressure washing page (demo-templates/fresh-wash/README.md) adds to the photo page's
+ * fields: the service photos and their jobs as grids that come out even, and the pressure gauge: which pressure
+ * each surface they wash gets. The gauge reads from the services unless the data has its own
+ * (`pressure.items`), and stays away when fewer than three of their services are on it.
+ */
+type Service = { value: string; title: string; short?: string };
+type Surface = { value: string; short: string; level: "Low" | "Medium" | "High"; title: string; text: string };
+
+const SURFACES: [RegExp, Omit<Surface, "value">][] = [
+  [/roof/i, { short: "Roof", level: "Low", title: "Soft wash only", text: "Soap does the work. High pressure would tear up the shingles." }],
+  [/house|siding|soft ?wash|exterior wash/i, { short: "House", level: "Low", title: "Low and soapy", text: "The green comes off and the siding stays on." }],
+  [/gutter|soffit|fascia/i, { short: "Gutters", level: "Low", title: "Low and close", text: "Cleaned out by hand, then the outside washed down." }],
+  [/window|glass|solar/i, { short: "Windows", level: "Low", title: "Barely any", text: "A gentle rinse, so nothing gets past the seals." }],
+  [/deck|wood|fence|stain/i, { short: "Wood", level: "Medium", title: "Enough for the grey", text: "It lifts the old grey layer and does not chew up the boards." }],
+  [/concrete|driveway|patio|paver|sidewalk|walkway|flatwork/i, { short: "Concrete", level: "High", title: "Full power", text: "A round surface cleaner keeps it even, so there are no stripes." }],
+];
+const TURN = { Low: "-84", Medium: "0", High: "84" };
+
+export function freshFields(data: Record<string, unknown>): Record<string, unknown> {
+  const services = ((data.services as { items?: Service[] } | undefined)?.items ?? []) as Service[];
+  const jobs = ((data.jobs as { items?: unknown[] } | undefined)?.items ?? []).length;
+  const given = data.pressure as { items?: Surface[]; off?: boolean } | undefined;
+  const seen = new Set<string>();
+  const items: Surface[] = given?.items ?? services.flatMap((s) => {
+    const hit = SURFACES.find(([re, x]) => re.test(`${s.title} ${s.value}`) && !seen.has(x.short));
+    if (!hit) return [];
+    seen.add(hit[1].short);
+    return [{ value: s.value, ...hit[1] }];
+  });
+  const LEVELS = ["Low", "Medium", "High"];
+  const list = [...items].sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)).slice(0, 4).map((x, i) => ({ ...x, turn: TURN[x.level] ?? "0", on: i === 0 ? "true" : "false" }));
+  return {
+    // with "Something else?" after them; an odd count gives the first photo the whole row
+    tiles: { wide: services.length % 2 === 0, cols: String(jobs <= 5 ? Math.max(jobs, 3) : jobs % 4 === 0 ? 4 : 3) },
+    pressure: list.length < 3 || given?.off ? undefined : { title: "The right pressure.", intro: "Too much of it breaks things. Tap what you have.", ...given, items: list, first: list[0] },
+  };
+}
