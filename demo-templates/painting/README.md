@@ -82,3 +82,29 @@ Their own photos only, never stock. Icons for the rows: `brush`, `roller`,
 `fence`, `window`, `spark`, `target`, `drop`, `truck`, `gutter`).
 
 First site: CH Bross Painting (`/ch-bross-painting`).
+
+## The magazine look (`look: "magazine"`)
+
+The same page and data with another face, so two painters do not get the same
+site: white, quiet, a serif (Fraunces), thin lines, no cards. Everything is
+under `body.mag`; a site without `look` is not touched by it. **It is not
+handed out by itself: use it when the owner asks for it.** Example:
+`ch-bross-painting-new`.
+
+- The hero photo fills a phone's first screen with the words on it and the small
+  Google pill (`rating.label`, "5 stars"; without it the score). Give
+  `images.heroMobile` a good upright photo; keep `hero.h1b` short enough for one
+  line ("freshly painted.") and `hero.lead` under 32 characters.
+- `jobs { h2, intro, items[{ name, hex, ink, file, alt, caption, position }] }`:
+  five or six colours from their own job photos, one photo each. A tap on a
+  colour turns the whole section that colour and shows the job. `hex` is read
+  from the photo (the middle of the painted surface, a touch cleaner), `ink` is
+  `#ffffff` on a dark colour and `#1d1b18` on a light one, `name` is a plain
+  description ("Sage green"), never a paint brand's name for it, `caption` what
+  was painted. Different colours next to each other. It replaces the photo strip
+  and the gallery on the home page, so use photos the services do not use.
+- `room { h2, intro, items[4]{ title, text } }`: one room before, covered and
+  repaired, being painted, done. The four pictures are the template's own, made
+  from one camera spot, the same for every painter (`/f/paint-kit/`). It replaces
+  the three steps. Only say what they really do.
+- The home page has no dark call band.

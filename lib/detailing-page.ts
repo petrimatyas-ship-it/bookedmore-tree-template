@@ -75,6 +75,48 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
     if (rest.length) v.services = { ...v.services, items: rest };
   }
   if (name === "roofing") Object.assign(viewed, lookFields(data.look));
+  // the painting page's second look: a quieter, magazine-like page built on their own colours and one room
+  // shown from start to finish (demo-templates/painting/README.md). Its home page has no extra call band.
+  if (name === "painting") {
+    const mag = data.look === "magazine";
+    const view = (viewed as { view?: { home?: boolean; band?: boolean } }).view;
+    Object.assign(viewed, { mag }, mag && view?.home ? { view: { ...view, band: false } } : {});
+  }
+  // the painting page's second look: a quieter, magazine-like page built on their own colours and one room
+  // shown from start to finish (demo-templates/painting/README.md). Its home page has no extra call band.
+  if (name === "painting") {
+    const mag = data.look === "magazine";
+    const view = (viewed as { view?: { home?: boolean; band?: boolean } }).view;
+    Object.assign(viewed, { mag }, mag && view?.home ? { view: { ...view, band: false } } : {});
+  }
+  // the painting page's second look: a quieter, magazine-like page built on their own colours and one room
+  // shown from start to finish (demo-templates/painting/README.md). Its home page has no extra call band.
+  if (name === "painting") {
+    const mag = data.look === "magazine";
+    const view = (viewed as { view?: { home?: boolean; band?: boolean } }).view;
+    Object.assign(viewed, { mag }, mag && view?.home ? { view: { ...view, band: false } } : {});
+  }
+  // the painting page's second look: a quieter, magazine-like page built on their own colours and one room
+  // shown from start to finish (demo-templates/painting/README.md). Its home page has no extra call band.
+  if (name === "painting") {
+    const mag = data.look === "magazine";
+    const view = (viewed as { view?: { home?: boolean; band?: boolean } }).view;
+    Object.assign(viewed, { mag }, mag && view?.home ? { view: { ...view, band: false } } : {});
+  }
+  // the painting page's second look: a quieter, magazine-like page built on their own colours and one room
+  // shown from start to finish (demo-templates/painting/README.md). Its home page has no extra call band.
+  if (name === "painting") {
+    const mag = data.look === "magazine";
+    const view = (viewed as { view?: { home?: boolean; band?: boolean } }).view;
+    Object.assign(viewed, { mag }, mag && view?.home ? { view: { ...view, band: false } } : {});
+  }
+  // the painting page's second look: a quieter, magazine-like page built on their own colours and one room
+  // shown from start to finish (demo-templates/painting/README.md). Its home page has no extra call band.
+  if (name === "painting") {
+    const mag = data.look === "magazine";
+    const view = (viewed as { view?: { home?: boolean; band?: boolean } }).view;
+    Object.assign(viewed, { mag }, mag && view?.home ? { view: { ...view, band: false } } : {});
+  }
   let html = render(templateHtml(name), viewed) as string;
   // The templates keep a preview out of Google; on its own domain the page is the customer's real
   // site and may be indexed (19 December 2026: tgpaint.com went live still carrying "noindex").
