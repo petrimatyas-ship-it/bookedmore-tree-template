@@ -13,6 +13,7 @@ import { freshFields } from "@/lib/fresh-look";
 import { gardenFields } from "@/lib/garden-look";
 import { yardsFields } from "@/lib/yards-look";
 import { photoFields } from "@/lib/handy-photos";
+import { remodelFields } from "@/lib/remodel-look";
 
 /**
  * The demo templates rendered at request time, for sites the Replymint site
@@ -45,6 +46,8 @@ import { photoFields } from "@/lib/handy-photos";
  *                      that gets fixed with a tap; reads the trees data)
  *   yards              demo-templates/yards/template.html (landscapers: their yards as the page, "photos" or
  *                      "magazine"; reads the handyman-photos data)
+ *   remodel            demo-templates/remodel/template.html (remodelers and builders: a floor plan to walk
+ *                      through, their jobs step by step; reads the handyman-photos data)
  *   fresh-wash         demo-templates/fresh-wash/template.html (pressure washing, bright: a wall half washed,
  *                      a pressure gauge to tap; reads the handyman-photos data)
  *   handyman           demo-templates/handyman/template.html (handymen: a house with its
@@ -57,7 +60,7 @@ import { photoFields } from "@/lib/handy-photos";
  *                      pressure-washing data)
  */
 
-export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "lawn", "roofing", "contractor", "cleaning", "painting", "handyman", "handyman-photos", "fresh-wash", "yards", "trees", "garden", "window-cleaning"] as const;
+export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "lawn", "roofing", "contractor", "cleaning", "painting", "handyman", "handyman-photos", "remodel", "fresh-wash", "yards", "trees", "garden", "window-cleaning"] as const;
 export type TemplateName = (typeof TEMPLATES)[number];
 
 export const isTemplate = (v: unknown): v is TemplateName => typeof v === "string" && (TEMPLATES as readonly string[]).includes(v);
@@ -102,6 +105,7 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
   if (name === "garden") Object.assign(viewed, gardenFields(viewed as Record<string, unknown>, data.look));
   if (name === "handyman") Object.assign(viewed, handyFields(viewed as Record<string, unknown>));
   if (name === "handyman-photos" || name === "fresh-wash") Object.assign(viewed, photoFields(viewed as Record<string, unknown>));
+  if (name === "remodel") Object.assign(viewed, remodelFields(viewed as Record<string, unknown>));
   if (name === "yards") Object.assign(viewed, yardsFields(viewed as Record<string, unknown>));
   if (name === "fresh-wash") Object.assign(viewed, freshFields(viewed as Record<string, unknown>));
   let html = brandName(render(templateHtml(name), viewed) as string, viewed as Record<string, unknown>);

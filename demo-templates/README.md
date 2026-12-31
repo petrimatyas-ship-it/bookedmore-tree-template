@@ -1,6 +1,6 @@
 # Demo templates
 
-One folder per template (`detailing`, `pressure-washing`, `cleaning`, `landscaping`, `contractor`), each with its
+One folder per template (`detailing`, `pressure-washing`, `cleaning`, `landscaping`, `contractor`, `remodel`, ...), each with its
 `template.html` and a README listing its data. Stored sites render from them at request time (`lib/detailing-page.ts`).
 
 ## The preview's offer (every template)
