@@ -3,7 +3,7 @@
 // node scripts/site-kit/draw.mjs <out.png> "<the logo, or ->" logo <rough-cutout.png>
 //   (the business's own logo, cut roughly from a flyer or a photo, redrawn clean on a transparent background)
 // node scripts/site-kit/draw.mjs <out.png> "<what the photo shows, or ->" upscale <in.jpg> [portrait|square]
-//   (the same photo at a higher resolution, for a business's own small pictures; through the demo site only)
+//   (paints the photo again, larger: it changes faces and lettering, so not for a business's own photos; those get sharpen.py)
 //   (a flat logo on a transparent background, for a business with no logo of its own; through the demo site only)
 // A last-resort picture from OpenAI's image model, for a service card none of their photos fits. Never for
 // the hero, the work gallery or the about section, at most five a site, and every one named in the report's

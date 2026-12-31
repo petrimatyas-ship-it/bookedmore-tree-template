@@ -244,13 +244,17 @@ without a template change, say so in the warnings.
   the words; the phone decides, a laptop may get another one. None good: try
   other crops or other photos. Copy the kept `try/` file to `site/` under its
   own name and put the printed block in `images.hero` / `images.heroMobile`.
-- **A good photo that is too small** (`hero-try.mjs` says so): make it sharper with
-  `node scripts/site-kit/draw.mjs $W/site/<name>.png - upscale <in.jpg> portrait`
-  (about 4 cents and 20 seconds; the input under 2 MB), for the hero and at most two
-  more a site. Compare it with the original: nothing may be added, moved or gone. It
-  makes up what it cannot see, so **never use its version of a face**: a photo where a
-  face can be made out stays as it is, or keeps the original face laid over it. The
-  same for writing on a truck, a sign or a shirt.
+- **Google's photos exist in full size** (3000 px and more; `photos/` holds smaller
+  copies): `hero-try.mjs` fetches the original by itself (`try/full-<name>.jpg`), so a
+  person who is small in the picture can be brought close and stay sharp. Look for the
+  one of their crew up close at work, face and all, before anything is upscaled.
+- **A good photo that is too small** (under about 1000 px wide) and has no larger
+  original: `python3 scripts/site-kit/sharpen.py <photo> $W/site/<name>.webp`
+  (`--real 640` when the file was only stretched from 640 px). Free, 3 to 10 seconds,
+  and it makes nothing up: letters stay right, a blurry face stays blurry. Compare it
+  with the original. **Never redraw a real photo of theirs with the picture model**
+  (`draw.mjs … upscale`): it looks prettier, but it paints the photo again and gave a
+  man another face, changed the name on a crane and put dirt on a clean shirt.
 - **Customers' review photos count as theirs**: Google reviews often carry
   the best before/after shots of their jobs (the `r` photos). Use them like
   listing photos.
