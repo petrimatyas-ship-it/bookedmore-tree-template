@@ -92,11 +92,13 @@ export function worksFields(data: Record<string, unknown>, name: unknown): Recor
   const mess = data.mess as { items?: Mess[] } | undefined, broken = (mess?.items ?? []).filter((m) => m && Object.keys(MESS).includes(m.key)).map((m) => ({ service: "", ...MESS[m.key], ...m }));
   const colors = { ...kit.colors, ...(data.colors as object | undefined) };
   const free = (data.quote as { free?: boolean } | undefined)?.free !== false, dir = key === "electric" ? "plumb" : key;
+  // a plumber whose edge is that they come at any hour (true), or one who works in houses (false): the README says what changes
+  const urgent = key === "plumb" && data.urgent === true;
   return {
     gold: false,
     colors,
     mess: mess && broken.length > 1 ? { h2: "What's wrong?", intro: "Tap it. We tell you what to do until we get there.", ...mess, items: broken } : null,
     yard: yard && items.length ? { service: items[0].service ?? "", ...yard, items } : null,
-    kit: { key, css: dir === key ? `k-${key}` : `k-${dir} k-${key}`, dir: `${dir}-kit`, free, est: (data.quote as { label?: string } | undefined)?.label ?? (free ? "Free estimate" : "Estimate"), fonts: kit.fonts.replace(/&/g, "&amp;"), w: String(bw), h: String(bh), alt: kit.alt, call: Boolean(kit.call), layers: kit.layers ?? null },
+    kit: { key, css: (dir === key ? `k-${key}` : `k-${dir} k-${key}`) + (urgent ? " urgent" : ""), urgent, dir: `${dir}-kit`, free, est: (data.quote as { label?: string } | undefined)?.label ?? (free ? "Free estimate" : "Estimate"), fonts: kit.fonts.replace(/&/g, "&amp;"), w: String(bw), h: String(bh), alt: kit.alt, call: Boolean(kit.call) && data.urgent !== false, layers: kit.layers ?? null },
   };
 }

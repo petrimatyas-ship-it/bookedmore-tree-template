@@ -29,13 +29,20 @@ One page with five kits (31 December 2026), generated once from `garden`, so it 
   cardboard, a tap marks what has to go and the button counts them. Six services look best, each with its own clear photo.
 - **plumb** was started over on 31 December 2026 (the owner: "straight to the point ... the checklist straight after the
   hero: this is shit, okay, this is our advice, call us"). No drawn or moving pictures anywhere:
+  - **two kinds of plumbers, `urgent`** (the owner: "for those that their edge is that they are 24/7 ... those who don't,
+    their main work is plumbing in houses, don't lean on it that much, but still have it"):
+    `urgent: true` when they answer at any hour (their own site or Google says 24 hours): the number is the main button,
+    it and the red dots beat, the list of problems stands straight after the hero, the steps are "You call. We come." on
+    dark with reviews about nights and weekends, and the number again. `urgent: false` for work in houses: the free
+    estimate is the main button, nothing beats, the steps are calm, and the list of problems comes after them;
   - a light, slim header with a small logo and the plain name;
   - the hero is one of their photos, whole, at work (a pump truck with a man rather than a parked pickup), then
     `hero.h1` "Call. We're on the way.", one line, and the number as the biggest button;
   - straight after it `mess { items[] { key, service } }`: "What's wrong?", our advice in numbered steps, call. `key`: `leak`,
     `toilet`, `sewage` (red, cannot wait), `drain`, `hot`, `yard`, `pump` (grey, with "Not urgent? Send it to us"). Only what
     this company fixes. The words are in `lib/works-look.ts`, the same for every plumber;
-  - `services.groups[] { name, items[] }`: a plain list that opens (Plumbing, Septic), no photo cards;
+  - `services.groups[] { name, items[] }`: a plain list that opens (Plumbing, Septic); the open one shows its photo
+    (`photo`, 16:10). The form comes after it;
   - `steps { h2, call: true, items[3] { title, text, said, by } }`: you call, we tell you the cost, we fix it, with real
     reviews about how fast they came; no `why`.
 - **remodel** is a page to research on, not to order from (the owner: "people look at the site and research more, they
