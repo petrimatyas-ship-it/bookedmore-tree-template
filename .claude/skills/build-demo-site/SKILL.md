@@ -138,10 +138,17 @@ By what they actually do (Google category first, then their site):
 | tree service, tree removal, arborist, stump grinding | `trees` | read `demo-templates/trees/README.md` first and copy `domingo-tree-service-new` (many photos, a whole site) or `tree-top-techs-new` (few photos). The best photo of their own on the hero; the board, the oak and the icons come with the page |
 | roofing contractor, roof repair, storm and hail restoration, exterior contractor | `roofing` | reads landscaping data plus its own fields: read `demo-templates/roofing/README.md` first. Their logo's two colours; licenses and certificates looked up and shown; the insurance section only when they say they do it; a whole site with service and area pages. Leave `look` out (the save hands out the next one) unless another roofer in the same town has it |
 | painters, painting contractors, interior/exterior/cabinet painting, drywall and paint | `painting` | reads the same data as `pressure-washing`; `colors.cta` is their one brand colour (the block in the headline, the buttons); set `items[].photo` on every service that has one (the panel beside the rows swaps to it); look up and show their licenses, certificates and the paint they use (their posts name it); there are two looks and the save hands out the next one, so leave `look` out (unless another painter in the same town has it already: then ask for the other, `"first"` or `"brush"`) and write the data to fit both: `hero.h1b` at most 16 letters, `steps.h2b` at most 12, three `steps.items` each with a `more`; see `demo-templates/painting/README.md` |
-| remodelers, general contractors, home builders: kitchens, bathrooms, additions, basements, whole houses (also when they do some roofing or painting) | `remodel` | read `demo-templates/remodel/README.md` first. Needs a finished room of theirs for the hero and at least three rooms with a photo; with less than that, `pressure-washing`. Look twice at every "finished" picture: builders post 3D drawings and stock kitchens next to their own jobs |
+| remodelers, general contractors, home builders with **a very good wide photo of a finished room and at least three jobs with several photos each** (look on their site, Google and Facebook first) | `works`, `kit: "remodel"` | read `demo-templates/works/README.md` first and copy `a-1-construction-house`. A page to research on: photos, projects, "Book a visit"; no drawings. Look twice at every "finished" picture: builders post 3D drawings and stock kitchens |
+| remodelers, general contractors, home builders: kitchens, bathrooms, additions, basements, whole houses (also when they do some roofing or painting) | `remodel` | for those with **fewer job photos** than the row above asks. Read `demo-templates/remodel/README.md` first. Needs a finished room of theirs for the hero and at least three rooms with a photo; with less than that, `pressure-washing`. Look twice at every "finished" picture: builders post 3D drawings and stock kitchens next to their own jobs |
+| fences, gates, decks, pergolas | `works`, `kit: "fence"` | read `demo-templates/works/README.md` first and copy `brothers-fences-yard`. `yard.items` only with what they really build |
+| concrete, driveways, patios, pavers, masonry, foundations | `works`, `kit: "concrete"` | read `demo-templates/works/README.md` first and copy `jr-concrete-driveway`. A finished driveway or patio on the hero, not wet concrete |
+| junk removal, hauling, cleanouts, dumpsters | `works`, `kit: "junk"` | read `demo-templates/works/README.md` first and copy `chucky-ducks-junk` |
+| plumbers, septic, drains, water heaters, **who answer at any hour** (their site or Google says 24 hours) | `works`, `kit: "plumb"`, `urgent: true` | read `demo-templates/works/README.md` first and copy `steady-flo-plumbing`. Lean on the call: the number, "What's wrong?", reviews about nights and weekends. Never claim an hour they do not |
+| plumbers and septic, everyone else: mostly work in houses | `works`, `kit: "plumb"`, `urgent: false` | read `demo-templates/works/README.md` first and copy `come-and-plumb-it-plumber`. The free estimate first (`quote.free: false` when they do not offer one), the pipes come by themselves |
+| electricians | `works`, `kit: "electric"` | read `demo-templates/works/README.md` first and copy `jaes-electric` |
 | handyman, home repair, home maintenance, with **eight or more good photos** of their jobs (look on Google, their site and Facebook first) | `handyman-photos` | read `demo-templates/handyman-photos/README.md` first and copy `swan-city-home-services`. Their photos are the menu; the hero is their best finished job, **never a photo of the person** |
 | handyman, home repair, home maintenance, with fewer or poor photos | `handyman` | the open house: read `demo-templates/handyman/README.md` first; `trulybroke-handyman-new` shows the data's shape. No face on the hero (leave `hero.face` out) |
-| **any other trade**: window tint and film, fencing, decks, concrete, plumbing, HVAC, electricians, flooring, junk removal, movers, pest control, pool service, cleaners of anything | `pressure-washing` | the general contractor layout, in their colours (below) |
+| **any other trade**: window tint and film, HVAC, flooring, movers, pest control, pool service, cleaners of anything | `pressure-washing` | the general contractor layout, in their colours (below) |
 
 Every trade gets a site. A trade not in the table is never a reason to
 skip: build it on `pressure-washing` as a general local contractor:
@@ -168,7 +175,7 @@ another colour), the dark header with the light logo, short lines on the cards, 
 tree icons, the steps as a text with their own photos. `demo-templates/trees/README.md`
 has it all.
 
-On `trees`, `garden`, `landscaping` and `lawn` (tree services, landscapers, lawn care), build the whole site, not
+On `trees`, `garden`, `works`, `landscaping` and `lawn` (tree services, landscapers, the trades of `works`, lawn care), build the whole site, not
 one page: `pages: true`, every service with its own `page` (lead, paras,
 points and 2 or 4 of its photos), `gallery.more` with the rest of their
 work photos, `pageHeads` (a different photo for each page's heading) and
@@ -192,6 +199,7 @@ node scripts/site-kit/example.mjs <slug> $W/example.json
 | `ch-bross-painting` | painting | a painter: their orange as `colors.cta`, a photo on every service row |
 | `swan-city-home-services` | handyman-photos | a handyman with great photos and no website: a job on the hero, the tool belt, the wall of jobs, a logo redrawn from his shirt |
 | `luxury-lawn-new` | lawn | a mowing company with 9 photos: every photo once, their yard sign on the first step, the Google pill on the hero |
+| `a-1-construction-house`, `brothers-fences-yard`, `jr-concrete-driveway`, `chucky-ducks-junk`, `steady-flo-plumbing`, `come-and-plumb-it-plumber`, `jaes-electric` | works | one for each kit, two for plumbers |
 | `coreas-landscaping-new` | garden | a landscaper with many photos: seven labels in the garden, a whole site with a page per service |
 | `domingo-tree-service-new` | trees | a tree service with many photos, a whole site with area pages, a green logo cut free with a light version |
 | `tree-top-techs-new` | trees | a tree service with few photos: the crane with their name, the climber in their shirt |
