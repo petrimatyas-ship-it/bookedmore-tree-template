@@ -1191,6 +1191,11 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
 @media(max-width:959px){.tr.gd.k-electric .rh.big .rh-g{min-height:0!important}.tr.gd.k-electric .rh.big .rh-p{flex:none!important;height:clamp(180px,calc(100svh - 462px),74vw);min-height:0!important}}
 .wk.k-plumb.urgent:not(.k-electric) #about{padding-top:34px!important}@media(min-width:900px){.wk.k-plumb.urgent:not(.k-electric) #about{padding-top:60px!important}}
 /* calmfix */.k-plumb .mi.now summary i{background:#d7222a}.wk.k-plumb:not(.urgent):not(.k-electric) .ms{padding-bottom:30px!important}.wk.k-plumb:not(.urgent):not(.k-electric) #about{padding-top:16px!important}@media(min-width:900px){.wk.k-plumb:not(.urgent):not(.k-electric) .ms{padding-bottom:56px!important}}
+/* between the photos and the steps of a plumber who works in houses: one copper pipe right across the page */
+.pbr{--h:168px;height:var(--h);overflow:hidden;background:linear-gradient(#fff 82.5%,#eef1f4 0);margin-top:6px}.pbr img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;filter:drop-shadow(0 7px 7px rgba(20,28,40,.22))}.k-electric .pbr{display:none}.k-plumb .pbr + .cll{padding-top:34px!important}
+@media(min-width:900px){.pbr{--h:236px;margin-top:0}.k-plumb .pbr + .cll{padding-top:54px!important}}
+/* a logo is never cut, also not at its corners */
+.wk.k-plumb:not(.k-electric) .brand img{border-radius:0!important}
 /* photos that go round by themselves, right under the hero */
 .mv{overflow-x:auto;overflow-y:hidden;background:var(--cream);padding:6px 0 10px;scrollbar-width:none}.mv::-webkit-scrollbar{display:none}.mv.auto{overflow:hidden;overflow:clip;touch-action:pan-y;cursor:grab}.mvt{display:flex;gap:8px;width:max-content;will-change:transform}.mv figure{flex:none;margin:0}.mv button{display:block;border:0;padding:0;background:none;cursor:inherit;-webkit-tap-highlight-color:transparent}.mv img{display:block;height:clamp(150px,44vw,300px);width:auto;border-radius:2px;-webkit-user-drag:none;user-select:none}
 /* the hero is the photo: whole, nothing on it, nothing cut into it */
@@ -1645,7 +1650,7 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
     <div class="chs" role="group" aria-label="Mulch colour">{{#each mulch.items}}<button type="button" data-w="{{label}}"{{#if @first}} aria-pressed="true"{{else}} aria-pressed="false"{{/if}}><img src="{{chip}}" alt="" width="160" height="138" loading="lazy" decoding="async">{{label}}</button>{{/each}}</div>
     <a class="btn btn-acc" href="{{view.q}}" id="mulgo" data-s="{{mulch.service}}">I want this one</a></div>
 </section>{{/if}}{{/if}}
-{{#if steps}}{{#if steps.call}}{{#if view.how}}<section class="sec cll" id="how">
+{{#if steps}}{{#if steps.call}}{{#if view.how}}{{#if view.home}}{{#if kit.urgent}}{{else}}<div class="pbr" aria-hidden="true"><img src="/plumb-kit/pipe-1.webp" alt="" width="3428" height="412" loading="lazy" decoding="async"></div>{{/if}}{{/if}}<section class="sec cll" id="how">
   <div class="wrap">
     <h2>{{steps.h2}}</h2>{{#if steps.intro}}<p class="msi">{{steps.intro}}</p>{{/if}}
     <ol>{{#each steps.items}}<li><div><h3>{{title}}</h3><p>{{text}}</p>{{#if said}}<blockquote>{{said}}<cite>{{by}}</cite></blockquote>{{/if}}</div></li>{{/each}}</ol>
