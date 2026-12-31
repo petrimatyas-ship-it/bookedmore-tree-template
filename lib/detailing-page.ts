@@ -3,6 +3,7 @@ import { readFileSync } from "fs";
 import path from "path";
 import { render } from "@/scripts/render-template.mjs";
 import { resolveAssets } from "@/scripts/detailing-assets.mjs";
+import { chatButton } from "./chat-button";
 import { thumbsBar } from "./thumbs-bar";
 import { withView } from "@/scripts/site-pages.mjs";
 import { brandName } from "@/lib/brand-name";
@@ -117,6 +118,7 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
   if (name === "fresh-wash") Object.assign(viewed, freshFields(viewed as Record<string, unknown>));
   (viewed as Record<string, unknown>).banner = OFFER_BANNER && !(viewed as Record<string, unknown>).ownDomain;
   let html = brandName(render(templateHtml(name), viewed) as string, viewed as Record<string, unknown>);
+  html = chatButton(html, name, viewed as Record<string, unknown>);
   // The templates keep a preview out of Google; on its own domain the page is the customer's real
   // site and may be indexed (19 December 2026: tgpaint.com went live still carrying "noindex").
   if (viewed.ownDomain) html = html.replace(/<meta name="robots" content="noindex, nofollow">/g, '<meta name="robots" content="index, follow">');
