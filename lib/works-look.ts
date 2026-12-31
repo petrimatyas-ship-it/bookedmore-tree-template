@@ -65,6 +65,15 @@ const KITS: Record<string, Kit> = {
 // Electricians: the plumber's house, with their own edge, and the light runs along the wires instead of the water.
 const ELECTRIC = ["panel", "charger", "light", "outlets", "wiring", "heater", "furnace", "shower", "sink"];
 KITS.electric = { ...KITS.plumb, alt: "A house with its front wall off: the wires, outlets and lights in the walls, the breaker panel and a car charger", spots: Object.fromEntries(Object.entries(KITS.plumb.spots).filter(([k]) => ELECTRIC.includes(k))) };
+// `pipes` (plumb, in houses): which pipes are in the house, and are they fine. The same words for every plumber; the data only
+// says what the estimate picks.
+const PIPES = [
+  { key: "copper", h: 118, tone: "fine", title: "Copper", look: "Orange or brown metal", verdict: "Good pipe.", text: "It often lasts 50 years or more. Green spots or a small drip mean it is wearing through.", ask: false },
+  { key: "pex", h: 158, tone: "fine", title: "PEX", look: "Red, blue or white bendy plastic", verdict: "You are fine.", text: "Newer houses have it. It does not rust. If it leaks, it is usually at a joint.", ask: false },
+  { key: "steel", h: 165, tone: "bad", title: "Galvanized steel", look: "Gray metal, a magnet sticks", verdict: "Plan to replace it.", text: "It rusts from the inside. Weak water, or brown water in the morning, is the sign.", ask: true },
+  { key: "poly", h: 125, tone: "bad", title: "Gray plastic", look: "Soft pipe, houses from 1978 to 1995", verdict: "Have it looked at.", text: "It is called polybutylene. It can split without warning, and it is not used in new houses anymore.", ask: true },
+  { key: "iron", h: 232, tone: "mid", title: "Cast iron", look: "Thick black drain in older houses", verdict: "It depends.", text: "Slow drains or a sewer smell mean it may be cracked or rusted through.", ask: true },
+];
 // `mess` (plumb): what is wrong, our advice, call. The words are ours, the same for every plumber, so the advice is right;
 // the data only says which ones they fix and what the estimate picks. now: it cannot wait (the red dot).
 type Mess = { key: string; service?: string };
@@ -89,6 +98,7 @@ export function worksFields(data: Record<string, unknown>, name: unknown): Recor
       const x = ((kit.spots[i.key][0] - bx) / bw) * 100, y = ((kit.spots[i.key][1] - by) / bh) * 100;
       return { ...i, text: i.text ?? "", x: x.toFixed(1), y: y.toFixed(1), a: x > 80 ? "-88%" : x > 70 ? "-72%" : x < 16 ? "-12%" : x < 27 ? "-28%" : "-50%" };
     });
+  const pipes = data.pipes as { service?: string; drains?: string } | undefined;
   const mess = data.mess as { items?: Mess[] } | undefined, broken = (mess?.items ?? []).filter((m) => m && Object.keys(MESS).includes(m.key)).map((m) => ({ service: "", ...MESS[m.key], ...m }));
   const colors = { ...kit.colors, ...(data.colors as object | undefined) };
   const free = (data.quote as { free?: boolean } | undefined)?.free !== false, dir = key === "electric" ? "plumb" : key;
@@ -97,6 +107,7 @@ export function worksFields(data: Record<string, unknown>, name: unknown): Recor
   return {
     gold: false,
     colors,
+    pipes: key === "plumb" && !urgent && data.pipes !== false ? { h2: "What pipes are in your house?", intro: "Look under a sink or next to the water heater. Then tap the one you see.", service: pipes?.service ?? "", items: PIPES.map((p) => ({ ...p, service: (p.key === "iron" && pipes?.drains) || (pipes?.service ?? ""), note: `My pipes: ${p.title.toLowerCase().replace("pex", "PEX")}.` })) } : null,
     mess: mess && broken.length > 1 ? { h2: "What's wrong?", intro: "Tap it. We tell you what to do until we get there.", ...mess, items: broken } : null,
     yard: yard && items.length ? { service: items[0].service ?? "", ...yard, items } : null,
     kit: { key, css: (dir === key ? `k-${key}` : `k-${dir} k-${key}`) + (urgent ? " urgent" : ""), urgent, dir: `${dir}-kit`, free, est: (data.quote as { label?: string } | undefined)?.label ?? (free ? "Free estimate" : "Estimate"), fonts: kit.fonts.replace(/&/g, "&amp;"), w: String(bw), h: String(bh), alt: kit.alt, call: Boolean(kit.call) && data.urgent !== false, layers: kit.layers ?? null },
