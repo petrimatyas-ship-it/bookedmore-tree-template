@@ -1008,7 +1008,7 @@ body.tr{--sf:'Barlow Condensed','Arial Narrow',sans-serif;--bf:'Barlow',system-u
 
 <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></symbol>
 </svg>
-{{#if ownDomain}}{{else}}<div class="demo-ribbon"><a class="mk" href="/{{slug}}/live" data-track="make-live">How it works &rarr;</a></div>{{/if}}
+{{#if banner}}<div class="demo-ribbon"><a class="mk" href="/{{slug}}/live" data-track="make-live">How it works &rarr;</a></div>{{/if}}
 {{#if alert}}<div class="alert"><div class="wrap"><span>{{alert.text}}</span><a href="tel:{{phone.tel}}">{{#if alert.cta}}{{alert.cta}}{{else}}{{phone.display}}{{/if}}</a></div></div>
 {{/if}}<header class="top">
   <div class="wrap">

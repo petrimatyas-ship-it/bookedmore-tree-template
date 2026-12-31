@@ -305,6 +305,8 @@ without a template change, say so in the warnings.
   "Send a photo of what needs cleaning") in its own words.
 - **Whole sites stay locked as previews**: build every page as before (`pages: true`), but never set
   `live: true`; that is set by hand once the business pays, and only then do the pages open.
+- (The green banner button is off on every site since 31 December 2026, the owner's call: `OFFER_BANNER` in
+  `lib/detailing-page.ts`. The rest of this stays.)
 - **The preview's offer** is in every template: the banner's "Make it live →"
   (no price on it) and the locked pages open `/<slug>/live`, the owner's
   offer page, where the $99 is.

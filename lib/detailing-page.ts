@@ -91,6 +91,9 @@ const fastAssets = (data: Record<string, unknown>) => {
   return m ? { ...data, assets: `/f/${m[1]}/w1080/` } : data;
 };
 
+/** The green "How it works" button above every preview. Off since 31 December 2026 (the owner); the page behind it and the box that says what unlocks stay. */
+const OFFER_BANNER = false;
+
 export function renderSite(name: TemplateName, data: Record<string, unknown>, path = ""): string | null {
   const viewed = withView(resolveAssets(fastAssets(data)), path);
   if (!viewed) return null;
@@ -112,6 +115,7 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
   if (name === "remodel") Object.assign(viewed, remodelFields(viewed as Record<string, unknown>));
   if (name === "yards") Object.assign(viewed, yardsFields(viewed as Record<string, unknown>));
   if (name === "fresh-wash") Object.assign(viewed, freshFields(viewed as Record<string, unknown>));
+  (viewed as Record<string, unknown>).banner = OFFER_BANNER && !(viewed as Record<string, unknown>).ownDomain;
   let html = brandName(render(templateHtml(name), viewed) as string, viewed as Record<string, unknown>);
   // The templates keep a preview out of Google; on its own domain the page is the customer's real
   // site and may be indexed (19 December 2026: tgpaint.com went live still carrying "noindex").
