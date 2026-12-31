@@ -4,8 +4,10 @@
 // <work-dir>/photos/ (g04, s02, r01) or a file from <work-dir>/site/. @x,y is what must stay in view, in
 // percent from the left and the top (g04@50,20); a third number zooms in on it and puts it in the top third,
 // clear of the words (s09@47,30,1.4). Needs site.json with its words in place; changes nothing in it. Prints the
-// block for data.images of each, and the file to copy to site/ for the one kept.
+// block for data.images of each, and the file to copy to site/ for the one kept. A Google photo (g.., r..) is
+// taken in its full size, kept as try/full-<name>.jpg: cut other sizes of it from there.
 import { readFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { ROOT, launch, routeOutside, renderPages, servePages, few } from "./lib.mjs";
@@ -27,12 +29,24 @@ const find = (name) => {
   }
   throw new Error(`No photo named ${name} in photos/ or site/.`);
 };
+// Google keeps the photo as it was taken (3000 px and more) behind the smaller copy gather.mts saves: a hero is cut from that
+const known = existsSync(path.join(dir, "photos.json")) ? JSON.parse(readFileSync(path.join(dir, "photos.json"), "utf8")) : [];
+async function original(name) {
+  const small = find(name), url = known.find((p) => p.name === path.parse(small).name)?.url ?? "";
+  if (!/^https:\/\/lh\d\.googleusercontent\.com\//.test(url)) return small;
+  const full = path.join(tryDir, `full-${path.parse(small).name}.jpg`);
+  if (!existsSync(full)) {
+    const r = spawnSync("curl", ["-sfL", "-m", "60", "-o", full, url.replace(/=[\w-]+$/, "") + "=s0"]);
+    if (r.status !== 0) return small;
+  }
+  return full;
+}
 const jobs = [];
 for (const [i, pick] of picks.entries()) {
   const [name, at] = pick.split("@");
   let [x, y, zoom = 1] = (at ?? "50,40").split(",").map(Number);
   const file = `try-${String.fromCharCode(97 + i)}.webp`;
-  let src = await sharp(find(name)).rotate().toBuffer({ resolveWithObject: true });
+  let src = await sharp(await original(name)).rotate().toBuffer({ resolveWithObject: true });
   if (zoom > 1) {
     const { width: W, height: H } = src.info, w = Math.round(W / zoom), h = Math.round(H / zoom);
     const left = Math.max(0, Math.min(W - w, Math.round((x / 100) * W - w / 2))), top = Math.max(0, Math.min(H - h, Math.round((y / 100) * H - h * 0.24)));

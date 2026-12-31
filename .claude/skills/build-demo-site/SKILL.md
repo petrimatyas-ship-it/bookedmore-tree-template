@@ -244,7 +244,11 @@ without a template change, say so in the warnings.
   the words; the phone decides, a laptop may get another one. None good: try
   other crops or other photos. Copy the kept `try/` file to `site/` under its
   own name and put the printed block in `images.hero` / `images.heroMobile`.
-- **A good photo that is too small** (`hero-try.mjs` says so): make it sharper with
+- **Google's photos exist in full size** (3000 px and more; `photos/` holds smaller
+  copies): `hero-try.mjs` fetches the original by itself (`try/full-<name>.jpg`), so a
+  person who is small in the picture can be brought close and stay sharp. Look for the
+  one of their crew up close at work, face and all, before anything is upscaled.
+- **A good photo that is too small** and has no larger original (`hero-try.mjs` says so): make it sharper with
   `node scripts/site-kit/draw.mjs $W/site/<name>.png - upscale <in.jpg> portrait`
   (about 4 cents and 20 seconds; the input under 2 MB), for the hero and at most two
   more a site. Compare it with the original: nothing may be added, moved or gone. It
