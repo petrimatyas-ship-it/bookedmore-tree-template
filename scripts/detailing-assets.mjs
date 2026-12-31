@@ -19,7 +19,7 @@ export function resolveAssets(data) {
   d.asset = { icon: full(base, d.icons?.png ?? "icon.png"), icon96: full(base, d.icons?.small ?? "icon-96.webp") };
   // every named picture (heroLogo, about, hero, and the landscaping page's about2)
   for (const k of Object.keys(d.images ?? {})) if (d.images[k]?.file) d.images[k].file = full(base, d.images[k].file);
-  for (const s of d.services?.items ?? []) if (s.photo) s.photo = full(base, s.photo);
+  for (const s of [...(d.services?.items ?? []), ...(d.services?.groups ?? []).flatMap((g) => g?.items ?? [])]) if (s.photo) s.photo = full(base, s.photo);
   // the handyman page's rooms, where one has a photo of theirs
   for (const r of d.rooms?.items ?? []) if (r.photo) r.photo = full(base, r.photo);
   // the photo-first handyman page: the wall of jobs

@@ -1172,9 +1172,24 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
 /* services: a plain list */
 .psg{display:grid;gap:24px;margin-top:18px}.psg h3{font-size:1.3rem!important;padding-bottom:10px;border-bottom:3px solid var(--ink)}.psv details{border-bottom:1px solid #d7dce2}.psv summary{display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;min-height:68px;padding:10px 2px;cursor:pointer;list-style:none;color:var(--ink)}.psv summary::-webkit-details-marker{display:none}.psv summary b{font:700 1.2rem/1.2 var(--bf)!important}.psv summary span{grid-row:2;color:#5a6472;font:400 1.04rem/1.3 var(--bf);margin-top:3px}.psv summary .ic{grid-row:1/3;grid-column:2;width:24px;height:24px;transition:transform .2s}.psv details[open] summary .ic{transform:rotate(45deg)}.psv details>div{padding:0 2px 18px}.psv details p{font-size:1.08rem;line-height:1.45;color:#2b3341}.psv ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:7px}.psv li{padding-left:18px;position:relative;font-size:1.06rem}.psv li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--hi)}.psv details a{display:inline-block;margin-top:13px;color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media(min-width:760px){.psg{grid-template-columns:1fr 1fr;gap:56px}}
-/* how it goes */
-.cll ol{list-style:none;counter-reset:c;margin:18px 0 0;padding:0;display:grid;gap:22px}.cll li{counter-increment:c;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px}.cll li::before{content:counter(c);color:var(--hi);font:800 1.5rem/1.15 var(--bf)}.cll h3{font-size:1.36rem!important;line-height:1.2}.cll p{margin-top:4px;font-size:1.1rem;color:#4b5563}.cll blockquote{margin:11px 0 0;font:600 1.06rem/1.42 var(--bf);color:var(--ink)}.cll cite{display:block;font:400 1rem/1.3 var(--bf);color:#5a6472;margin-top:5px}
-@media(min-width:900px){.cll ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
+/* how it goes: three steps on one line */
+.cll{background:var(--dk);color:#fff}.k-plumb .cll h2,.k-plumb .cll h3{color:#fff!important}.cll .msi{color:#cbd2dc}.cll ol{list-style:none;counter-reset:c;margin:22px 0 0;padding:0;display:grid}.cll li{counter-increment:c;position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;padding-bottom:26px}.cll li:last-child{padding-bottom:4px}.cll li::before{content:counter(c);position:relative;z-index:1;width:46px;height:46px;border-radius:50%;background:var(--hi);color:#fff;display:grid;place-items:center;font:800 1.3rem/1 var(--bf)}.cll li:not(:last-child)::after{content:"";position:absolute;left:21.500px;top:46px;bottom:0;width:3px;background:color-mix(in srgb,var(--hi) 60%,var(--dk))}
+.cll h3{font-size:1.45rem!important;line-height:1.15;padding-top:8px}.cll li p{margin-top:4px;font-size:1.1rem;line-height:1.4;color:#cbd2dc}.cll blockquote{margin:13px 0 0;background:rgba(255,255,255,.08);border-radius:var(--r);padding:14px 15px;font:600 1.08rem/1.42 var(--bf);color:#fff}.cll cite{display:block;font:400 1rem/1.3 var(--bf);color:#cbd2dc;margin-top:6px}.cll a.big{margin-top:20px;min-height:64px;font-size:min(7.4vw,1.9rem)}
+.k-plumb:not(.urgent) .cll{background:#eef1f4;color:var(--ink)}.k-plumb:not(.urgent) .cll h2,.k-plumb:not(.urgent) .cll h3{color:var(--ink)!important}.k-plumb:not(.urgent) .cll li p,.k-plumb:not(.urgent) .cll cite,.k-plumb:not(.urgent) .cll .msi{color:#4b5563}.k-plumb:not(.urgent) .cll blockquote{background:#fff;color:var(--ink)}.k-plumb:not(.urgent) .cll li:not(:last-child)::after{background:color-mix(in srgb,var(--hi) 35%,#fff)}
+@media(min-width:900px){.cll ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:30px}.cll li{grid-template-columns:minmax(0,1fr);gap:8px;padding:0;align-content:start}.cll li:not(:last-child)::after{left:46px;right:-36px;top:21.500px;bottom:auto;width:auto;height:3px}.cll a.big{display:inline-flex;padding:0 34px;margin-top:32px}}
+/* the picture in an open service */
+.psv details>div>img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r);margin:2px 0 12px}
+/* */.k-plumb .psv details p{padding:0!important;margin:0}
+/* they come at any hour: what is red beats */
+.urgent .cf .big,.urgent .cll a.big{animation:beat 1.6s ease-out infinite}.urgent .mi.now summary i{animation:beat 1.6s ease-out infinite}@keyframes beat{0%{box-shadow:0 0 0 0 rgba(226,40,50,.7)}70%{box-shadow:0 0 0 13px rgba(226,40,50,0)}100%{box-shadow:0 0 0 0 rgba(226,40,50,0)}}.urgent .mi.now summary i{animation-name:beatd}@keyframes beatd{0%{box-shadow:0 0 0 0 rgba(226,40,50,.75)}70%{box-shadow:0 0 0 9px rgba(226,40,50,0)}100%{box-shadow:0 0 0 0 rgba(226,40,50,0)}}
+@media(prefers-reduced-motion:reduce){.urgent .cf .big,.urgent .cll a.big,.urgent .mi.now summary i{animation:none}}
+.tr .hm .psv + .qx{background:#eef1f4!important;padding:26px 0!important;margin:0!important}.tr .psv + .qx .card{margin-top:0!important}
+/* the calm one: work in houses */
+.k-plumb:not(.k-electric):not(.urgent) .ms{background:#fff}.k-plumb:not(.urgent) .mls .mi{border:1.5px solid #dfe3e8}
+@media(max-width:959px){.wk.k-plumb:not(.k-electric):not(.urgent) .rh.big .btns:not(.cf){margin-top:14px;justify-content:flex-start}}
+/* electricians on a phone: the photo gets the room */
+@media(max-width:959px){.tr.gd.k-electric .rh.big .rh-g{min-height:0!important}.tr.gd.k-electric .rh.big .rh-p{flex:none!important;height:clamp(180px,calc(100svh - 462px),74vw);min-height:0!important}}
+.wk.k-plumb.urgent:not(.k-electric) #about{padding-top:34px!important}@media(min-width:900px){.wk.k-plumb.urgent:not(.k-electric) #about{padding-top:60px!important}}
 /* photos that go round by themselves, right under the hero */
 .mv{overflow-x:auto;overflow-y:hidden;background:var(--cream);padding:6px 0 10px;scrollbar-width:none}.mv::-webkit-scrollbar{display:none}.mv.auto{overflow:hidden;overflow:clip;touch-action:pan-y;cursor:grab}.mvt{display:flex;gap:8px;width:max-content;will-change:transform}.mv figure{flex:none;margin:0}.mv button{display:block;border:0;padding:0;background:none;cursor:inherit;-webkit-tap-highlight-color:transparent}.mv img{display:block;height:clamp(150px,44vw,300px);width:auto;border-radius:2px;-webkit-user-drag:none;user-select:none}
 /* the hero is the photo: whole, nothing on it, nothing cut into it */
@@ -1410,14 +1425,14 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
 {{/if}}</section>
 {{/each}}{{/if}}
 {{#if view.home}}{{#if strip}}<div class="mv" id="mv" role="group" aria-label="Our recent work"><div class="mvt">{{#each strip}}<figure><button type="button" aria-label="See this photo big: {{photo.caption}}"><img src="{{photo.file}}" alt="{{photo.alt}}" width="{{photo.width}}" height="{{photo.height}}" loading="lazy" decoding="async"></button></figure>{{/each}}</div></div>{{/if}}{{/if}}
-{{#if view.home}}{{#if mess}}<section class="ms" id="mess">
+{{#if view.home}}{{#if mess}}{{#if kit.urgent}}<section class="ms" id="mess">
   <div class="wrap">
     <h2>{{mess.h2}}</h2><p class="msi">{{mess.intro}}</p>
     <div class="mls">{{#each mess.items}}<details class="mi{{#if now}} now{{/if}}" name="wrong"{{#if @first}} open{{/if}}><summary><i></i>{{title}}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <div class="mb"><ol>{{#each steps}}<li>{{this}}</li>{{/each}}</ol><a class="big" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Call {{phone.display}}</a>{{#if now}}{{else}}<a class="msq" href="{{view.q}}" data-s="{{service}}">Not urgent? Send it to us</a>{{/if}}</div></details>{{/each}}</div>
   </div>
-</section>{{/if}}{{/if}}
-{{#if view.home}}{{#if gold}}{{#if stats}}<div class="wrap ogs"><ul>{{#each stats}}<li><b>{{big}}{{#if star}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>{{/if}}</b><span>{{label}}</span></li>{{/each}}</ul></div>{{/if}}{{/if}}{{/if}}{{#if quote.visit}}{{else}}{{#if view.qtop}}<section class="qx{{#if view.home}}{{else}} pg{{/if}}" id="quote">
+</section>{{/if}}{{/if}}{{/if}}
+{{#if view.home}}{{#if gold}}{{#if stats}}<div class="wrap ogs"><ul>{{#each stats}}<li><b>{{big}}{{#if star}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>{{/if}}</b><span>{{label}}</span></li>{{/each}}</ul></div>{{/if}}{{/if}}{{/if}}{{#if quote.visit}}{{else}}{{#if services.groups}}{{#if view.home}}{{else}}{{#if view.qtop}}<section class="qx{{#if view.home}}{{else}} pg{{/if}}" id="quote">
   <div class="wrap"><div class="card">
     <form onsubmit="quote(event,'ok1')" id="qx" novalidate><input type="hidden" name="notes">
       <fieldset class="on">
@@ -1442,7 +1457,32 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
     <p class="fine">Rather talk? Call or text <a href="tel:{{phone.tel}}">{{phone.display}}</a></p>
   </div></div>
 </section>
-{{/if}}{{/if}}
+{{/if}}{{/if}}{{else}}{{#if view.qtop}}<section class="qx{{#if view.home}}{{else}} pg{{/if}}" id="quote">
+  <div class="wrap"><div class="card">
+    <form onsubmit="quote(event,'ok1')" id="qx" novalidate><input type="hidden" name="notes">
+      <fieldset class="on">
+        <div class="hd"><h2>{{#if quote.ask}}{{quote.ask}}{{else}}What do you need?{{/if}}</h2><span class="n">Step 1 of 3</span></div>
+        <p class="qm">Tap everything you need.</p>
+        <div class="opts">{{#each quote.services}}<label><input type="checkbox" name="service" value="{{value}}" id="pk-{{value}}">{{#if pic}}<i class="pi" style="--m:url(/{{kit.dir}}/i-{{pic}}.webp)" aria-hidden="true"></i>{{/if}}{{label}}</label>{{/each}}<label><input type="checkbox" name="service" value="unsure">Not sure yet</label></div>
+        <div class="nav qn"><button type="button" class="btn btn-acc nx" data-go="1">Next</button></div>
+      </fieldset>
+      <fieldset>
+        <div class="hd"><h2>Where is the house?</h2><span class="n">Step 2 of 3</span></div>
+        <div class="f"><label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="{{#if quote.zip}}{{quote.zip}}{{else}}12345{{/if}}" required></label></div>
+        <div class="nav"><button type="button" class="btn btn-acc nx" data-go="2">Next</button><button type="button" class="back" data-go="0">Back</button></div>
+      </fieldset>
+      <fieldset>
+        <div class="hd"><h2>Who do we call?</h2><span class="n">Step 3 of 3</span></div>
+        <div class="f c3"><label>Your name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label><span>Email <small>(optional)</small></span><input name="email" type="email" autocomplete="email"></label></div>
+        <div class="f" style="margin-top:12px"><label class="drop"><input type="file" accept="image/*" multiple onchange="dropped(this)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cam"/></svg><div><b>{{#if quote.top.photos}}{{quote.top.photos}}{{else}}Photos of the job{{/if}}</b><span id="dropn">Optional, but it helps</span></div></label></div>
+        <div class="nav"><button type="submit" class="btn btn-acc nx">{{#if hero.cta}}{{hero.cta}}{{else}}Get my free estimate{{/if}}</button><button type="button" class="back" data-go="1">Back</button></div>
+      </fieldset>
+    </form>
+    <div class="ok" id="ok1" role="status"></div>
+    <p class="fine">Rather talk? Call or text <a href="tel:{{phone.tel}}">{{phone.display}}</a></p>
+  </div></div>
+</section>
+{{/if}}{{/if}}{{/if}}
 {{#if creds}}{{#if view.creds}}<section class="creds" aria-label="Licenses and certificates"><div class="wrap"><ul>
 {{#each creds}}  <li>{{#if file}}<img src="{{file}}" alt="" width="88" height="88" loading="lazy" decoding="async">{{else}}<i class="m"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>{{/if}}<div><b>{{title}}</b><span>{{text}}</span>{{#if href}} <a href="{{href}}" target="_blank" rel="noopener">{{#if link}}{{link}}{{else}}Check it{{/if}}</a>{{/if}}</div></li>
 {{/each}}</ul></div></section>
@@ -1471,9 +1511,34 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
 {{else}}{{#if services.groups}}<section class="sec psv" id="services">
   <div class="wrap">
     <h2>{{services.h2}}</h2><p class="msi">{{services.intro}}</p>
-    <div class="psg">{{#each services.groups}}<div><h3>{{name}}</h3>{{#each items}}<details name="svc"><summary><b>{{title}}</b><span>{{short}}</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><div><p>{{text}}</p>{{#if points}}<ul>{{#each points}}<li>{{this}}</li>{{/each}}</ul>{{/if}}<a href="{{view.q}}" onclick="pick('{{value}}')">Get a free estimate</a></div></details>{{/each}}</div>{{/each}}</div>
+    <div class="psg">{{#each services.groups}}<div><h3>{{name}}</h3>{{#each items}}<details name="svc"><summary><b>{{title}}</b><span>{{short}}</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><div>{{#if photo}}<img src="{{photo}}" alt="{{photoAlt}}" width="900" height="600" loading="lazy" decoding="async">{{/if}}<p>{{text}}</p>{{#if points}}<ul>{{#each points}}<li>{{this}}</li>{{/each}}</ul>{{/if}}<a href="{{view.q}}" onclick="pick('{{value}}')">Get a free estimate</a></div></details>{{/each}}</div>{{/each}}</div>
   </div>
+</section>{{#if view.qtop}}<section class="qx{{#if view.home}}{{else}} pg{{/if}}" id="quote">
+  <div class="wrap"><div class="card">
+    <form onsubmit="quote(event,'ok1')" id="qx" novalidate><input type="hidden" name="notes">
+      <fieldset class="on">
+        <div class="hd"><h2>{{#if quote.ask}}{{quote.ask}}{{else}}What do you need?{{/if}}</h2><span class="n">Step 1 of 3</span></div>
+        <p class="qm">Tap everything you need.</p>
+        <div class="opts">{{#each quote.services}}<label><input type="checkbox" name="service" value="{{value}}" id="pk-{{value}}">{{#if pic}}<i class="pi" style="--m:url(/{{kit.dir}}/i-{{pic}}.webp)" aria-hidden="true"></i>{{/if}}{{label}}</label>{{/each}}<label><input type="checkbox" name="service" value="unsure">Not sure yet</label></div>
+        <div class="nav qn"><button type="button" class="btn btn-acc nx" data-go="1">Next</button></div>
+      </fieldset>
+      <fieldset>
+        <div class="hd"><h2>Where is the house?</h2><span class="n">Step 2 of 3</span></div>
+        <div class="f"><label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="{{#if quote.zip}}{{quote.zip}}{{else}}12345{{/if}}" required></label></div>
+        <div class="nav"><button type="button" class="btn btn-acc nx" data-go="2">Next</button><button type="button" class="back" data-go="0">Back</button></div>
+      </fieldset>
+      <fieldset>
+        <div class="hd"><h2>Who do we call?</h2><span class="n">Step 3 of 3</span></div>
+        <div class="f c3"><label>Your name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label><span>Email <small>(optional)</small></span><input name="email" type="email" autocomplete="email"></label></div>
+        <div class="f" style="margin-top:12px"><label class="drop"><input type="file" accept="image/*" multiple onchange="dropped(this)"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cam"/></svg><div><b>{{#if quote.top.photos}}{{quote.top.photos}}{{else}}Photos of the job{{/if}}</b><span id="dropn">Optional, but it helps</span></div></label></div>
+        <div class="nav"><button type="submit" class="btn btn-acc nx">{{#if hero.cta}}{{hero.cta}}{{else}}Get my free estimate{{/if}}</button><button type="button" class="back" data-go="1">Back</button></div>
+      </fieldset>
+    </form>
+    <div class="ok" id="ok1" role="status"></div>
+    <p class="fine">Rather talk? Call or text <a href="tel:{{phone.tel}}">{{phone.display}}</a></p>
+  </div></div>
 </section>
+{{/if}}
 {{else}}<section class="sec tcs" id="services">
   <div class="wrap">
     <div class="sh"><h2>{{services.h2}}</h2><p>{{services.intro}}</p></div>
@@ -1581,8 +1646,9 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
 </section>{{/if}}{{/if}}
 {{#if steps}}{{#if steps.call}}{{#if view.how}}<section class="sec cll" id="how">
   <div class="wrap">
-    <h2>{{steps.h2}}</h2>
+    <h2>{{steps.h2}}</h2>{{#if steps.intro}}<p class="msi">{{steps.intro}}</p>{{/if}}
     <ol>{{#each steps.items}}<li><div><h3>{{title}}</h3><p>{{text}}</p>{{#if said}}<blockquote>{{said}}<cite>{{by}}</cite></blockquote>{{/if}}</div></li>{{/each}}</ol>
+    {{#if kit.urgent}}<a class="big" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone.display}}</a>{{/if}}
   </div>
 </section>{{/if}}
 {{else}}{{#if view.how}}<section class="sec tx3" id="how">
@@ -1603,6 +1669,13 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
     <ol>{{#each goes.items}}<li><div class="got"><h3>{{title}}</h3><p>{{text}}</p>{{#if said}}<blockquote>{{said}}<cite>{{by}}</cite></blockquote>{{/if}}</div>{{#if photos}}<div class="gop">{{#each photos}}<img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async">{{/each}}</div>{{/if}}</li>{{/each}}</ol>
   </div>
 </section>{{/if}}{{/if}}
+{{#if view.home}}{{#if mess}}{{#if kit.urgent}}{{else}}<section class="ms" id="mess">
+  <div class="wrap">
+    <h2>{{mess.h2}}</h2><p class="msi">{{mess.intro}}</p>
+    <div class="mls">{{#each mess.items}}<details class="mi{{#if now}} now{{/if}}" name="wrong"{{#if @first}} open{{/if}}><summary><i></i>{{title}}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="mb"><ol>{{#each steps}}<li>{{this}}</li>{{/each}}</ol><a class="big" href="tel:{{phone.tel}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Call {{phone.display}}</a>{{#if now}}{{else}}<a class="msq" href="{{view.q}}" data-s="{{service}}">Not urgent? Send it to us</a>{{/if}}</div></details>{{/each}}</div>
+  </div>
+</section>{{/if}}{{/if}}{{/if}}
 {{#if view.about}}<section class="sec" id="about" style="padding-top:0">
   <div class="wrap">
     <div class="ab-top">
