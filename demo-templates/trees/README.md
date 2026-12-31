@@ -1,16 +1,16 @@
 # Trees template
 
 For tree services: the roofing page with trees in it. A real treeline over the
-lower edge of the hero photo, a big oak by a house that can be tapped, a cut
-trunk after their work, a treeline into the dark panel. Narrow tall letters
+lower edge of the hero photo, a big oak by a house that can be
+tapped, a treeline into the dark panel. Narrow tall letters
 (Barlow Condensed), deep green and the yellow-green of work shirts.
 
 Top to bottom: a slim storm strip; the dark green header; the hero (phones: their
 photo all over, the words low on it, the second line on a real snapped board, stars, both
 buttons on the first screen; laptops: words left, photo right to the edge); the quote
 box in three taps; services as cards with a big photo, one short line and "Get a
-price", one row to swipe on phones; the dark panel; their photos; the cut trunk; the
-tree to tap; four steps with drawings; about; reviews; why; band; FAQ; map; footer.
+price", one row to swipe on phones; the dark panel; their photos; the
+tree to tap; three steps as a text with their photos; about; reviews; why; band; FAQ; map; footer.
 No block with insured, rating and years (the owner took it out): that is in the hero.
 
 ## Data
@@ -24,11 +24,11 @@ The **roofing** data (`demo-templates/roofing/README.md`), without `look`, plus:
 - `images.heroLogo`: their mark cut off its background, without the lettering (the name stands next to it). `images.footLogo { file }`: the same with its dark parts white. With it the header is their dark green too, so make it always; without it the header stays white
 - `claim`: what they are called for most, not insurance: a tree on a roof (`pick: "storm"`) when they do storm work and have a photo of it, else trees right next to a house
 - `materials { h2, intro, alt, layers[4] { n, title, text, service } }`: the oak, always in this order: 1 dead limb, 2 branch over the roof, 3 the whole tree, 4 old stump. `service` is what "Get a price" picks in the quote box. Leave the section out when they do not do one of the four
-- `cut { a, b, text }` (optional): the two short lines and one sentence beside the cut trunk, with their number
-- `steps.items[].art`: `call`, `look`, `climb`, `clean`
+- `steps { h2, ask { file, alt, width, height }, done { file, alt, width, height, label }, chat { ask, how, answer, price }, one, two, three { title, text } }`: a text with a photo, the answer, the job done. Always their own photos: `ask` a whole tree that has to go (over a house, dead, leaning), `done` a felled tree, a stump or the clean yard, with one word on the board ("Down.", "Gone."). The chat is an example of how it goes: no prices, no names
+- `area.map`: our own map (`scripts/site-kit/area-map.mjs`), always, with five or six towns they cover and two rings, so it shows their whole area and not only the base town. Give the file a new name when it changes
 - `gallery.more`: a list, empty when there is nothing more
 
 `hero.lead` says what they do in one line and does not repeat the headline.
 
-The oak, the trunk, the board, the icons and the treeline are made pictures (`public/tree-kit/`), the
+The oak, the board, the log slices, the icons and the treeline are made pictures (`public/tree-kit/`), the
 same for everyone. Never put a made picture in their gallery, services or hero.
