@@ -24,7 +24,7 @@ export function resolveAssets(data) {
   for (const r of d.rooms?.items ?? []) if (r.photo) r.photo = full(base, r.photo);
   // the photo-first handyman page: the wall of jobs
   for (const j of d.jobs?.items ?? []) if (j.photo) j.photo = full(base, j.photo);
-  // the remodeler's page: the rooms on its floor plan, its steps, and a pair of the same spot
+  // the remodeler's page: its rooms, its steps, and a pair of the same spot
   for (const i of [...(d.plan?.items ?? []), d.plan?.whole, ...(d.steps?.items ?? [])]) if (i?.photo) i.photo = full(base, i.photo);
   if (d.reveal?.before) Object.assign(d.reveal, { before: full(base, d.reveal.before), after: full(base, d.reveal.after) });
   // and the owner's face on its hero, a broken and a fixed thing of theirs in its steps (the tree page: the tree asked about and the job done)

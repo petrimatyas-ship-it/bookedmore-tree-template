@@ -46,8 +46,8 @@ import { remodelFields } from "@/lib/remodel-look";
  *                      that gets fixed with a tap; reads the trees data)
  *   yards              demo-templates/yards/template.html (landscapers: their yards as the page, "photos" or
  *                      "magazine"; reads the handyman-photos data)
- *   remodel            demo-templates/remodel/template.html (remodelers and builders: a floor plan to walk
- *                      through, their jobs step by step; reads the handyman-photos data)
+ *   remodel            demo-templates/remodel/template.html (remodelers and builders: their rooms to tap,
+ *                      their jobs step by step; reads the handyman-photos data)
  *   fresh-wash         demo-templates/fresh-wash/template.html (pressure washing, bright: a wall half washed,
  *                      a pressure gauge to tap; reads the handyman-photos data)
  *   handyman           demo-templates/handyman/template.html (handymen: a house with its

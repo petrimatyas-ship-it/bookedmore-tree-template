@@ -12,15 +12,12 @@ sturdy typeface (Archivo), square corners, their photos large.
 2. **Before and after**, optional: `reveal { h2, intro?, before, after, alt, ratio }` (`ratio` as a number, "1.33"). Only
    a pair of the **same spot from the same place**. A drag shows the one under the other, so a pair that does not line
    up looks fake: leave it out, the steps can show a job growing instead.
-3. **The floor plan** `plan { h2, intro, items[], whole? }`: one drawn house, the same for everyone. Tap a room: it fills
-   with their photo, and below it stands what they do there, with a button that ticks that service in the form.
-   `items[] { key, title, label?, text, service, photo, alt, position? }`, `key` one of `kitchen`, `bath`, `bedroom`,
-   `living`, `basement`, `garage`, `addition`, `patio`, `rooms` (the front rooms: floors, drywall, trim, an office).
-   **Only what they really do**: a room that is not named is drawn faint and cannot be tapped; without `addition` and
-   `patio` the drawing starts at the back wall. The first item is open from the start: their best room. Fewer than three:
-   the section stays away. `label` is a shorter name for the drawing (up to about 12 letters). `service` is a
-   `services.items[].value`. `whole { title, text, service, photo, alt }` is the button under the plan for whole-house
-   jobs. The drawing is SVG in `lib/remodel-look.ts`, nothing to load.
+3. **The rooms** `plan { h2, intro, items[], whole? }`: names to tap ("Kitchen", "Bath"), each with a large photo of theirs,
+   what they do there and a button that ticks that service in the form. `items[] { key, title, label?, text, service, photo,
+   alt, position? }`: `key` is any short word, `service` a `services.items[].value`, `label` a shorter name for the button.
+   Only rooms with a real photo; fewer than three and the section stays away. The first one is open from the start: their
+   best room. `whole { title, text, service, photo, alt }` comes last, for whole-house jobs.
+   **No drawings, no animations**: a drawn plan of a house stood here and the owner took it out (31 December 2026).
 4. **Their jobs** `jobs`, **services** in groups, as on the handyman page.
 5. **How it goes** `steps { h2a, h2b, intro?, items[] }`: up to five, `{ title, text, said?, photo?, alt?, caption?,
    position? }`. Photos of one job growing (framed, closed in) are worth more here than finished ones. The words must
@@ -32,6 +29,6 @@ sturdy typeface (Archivo), square corners, their photos large.
 - Builders mix 3D drawings and stock kitchens in with their own jobs, also on their Google listing. A drawing is never
   shown as a job, and never as the "after" of a real "before".
 - How long a job takes, licences and prices only when they publish them.
-- `colors.navy` is the dark of the plan section and the headings; `colors.cta` the buttons and the chosen room.
+- `colors.navy` is the dark of the rooms section and the headings; `colors.cta` the buttons and the chosen room.
 
 First data: A-1 Construction Services (Durant, OK), built locally to make the page; not published.
