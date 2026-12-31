@@ -11,6 +11,7 @@ import { paintFields } from "@/lib/paint-look";
 import { handyFields } from "@/lib/handy-look";
 import { freshFields } from "@/lib/fresh-look";
 import { gardenFields } from "@/lib/garden-look";
+import { worksFields } from "@/lib/works-look";
 import { yardsFields } from "@/lib/yards-look";
 import { photoFields } from "@/lib/handy-photos";
 import { remodelFields } from "@/lib/remodel-look";
@@ -44,6 +45,8 @@ import { remodelFields } from "@/lib/remodel-look";
  *                      page in gold, a whole garden to tap; reads the trees data)
  *   garden             demo-templates/garden/template.html (landscapers: the headline on a stone slab, a tired yard
  *                      that gets fixed with a tap; reads the trees data)
+ *   works              demo-templates/works/template.html (remodelers, fences and decks, concrete, junk removal,
+ *                      plumbing/septic/electric: a cut-open scene to tap, one kit per trade; reads the garden data)
  *   yards              demo-templates/yards/template.html (landscapers: their yards as the page, "photos" or
  *                      "magazine"; reads the handyman-photos data)
  *   remodel            demo-templates/remodel/template.html (remodelers and builders: their rooms to tap,
@@ -60,7 +63,7 @@ import { remodelFields } from "@/lib/remodel-look";
  *                      pressure-washing data)
  */
 
-export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "lawn", "roofing", "contractor", "cleaning", "painting", "handyman", "handyman-photos", "remodel", "fresh-wash", "yards", "trees", "garden", "window-cleaning"] as const;
+export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "lawn", "roofing", "contractor", "cleaning", "painting", "handyman", "handyman-photos", "remodel", "fresh-wash", "yards", "trees", "garden", "works", "window-cleaning"] as const;
 export type TemplateName = (typeof TEMPLATES)[number];
 
 export const isTemplate = (v: unknown): v is TemplateName => typeof v === "string" && (TEMPLATES as readonly string[]).includes(v);
@@ -94,15 +97,16 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
   // a service's own page: the list under it is the other services, not this one again. Only the two
   // templates whose footer does not list the services too.
   const v = viewed as { view?: { others?: boolean; service?: { value?: string } }; services?: { items: { value?: string }[] } };
-  if ((name === "roofing" || name === "trees" || name === "garden" || name === "landscaping" || name === "lawn") && v.view?.others && v.services) {
+  if ((name === "roofing" || name === "trees" || name === "garden" || name === "works" || name === "landscaping" || name === "lawn") && v.view?.others && v.services) {
     const rest = v.services.items.filter((s) => s.value !== v.view?.service?.value);
     if (rest.length) v.services = { ...v.services, items: rest };
   }
   if (name === "roofing") Object.assign(viewed, lookFields(data.look));
-  if (name === "trees" || name === "garden") Object.assign(viewed, lookFields("peak"));
+  if (name === "trees" || name === "garden" || name === "works") Object.assign(viewed, lookFields("peak"));
   // the painting page's second look (demo-templates/painting/README.md, "The brush look")
   if (name === "painting") Object.assign(viewed, paintFields(data));
   if (name === "garden") Object.assign(viewed, gardenFields(viewed as Record<string, unknown>, data.look));
+  if (name === "works") Object.assign(viewed, worksFields(viewed as Record<string, unknown>, data.kit));
   if (name === "handyman") Object.assign(viewed, handyFields(viewed as Record<string, unknown>));
   if (name === "handyman-photos" || name === "fresh-wash") Object.assign(viewed, photoFields(viewed as Record<string, unknown>));
   if (name === "remodel") Object.assign(viewed, remodelFields(viewed as Record<string, unknown>));
