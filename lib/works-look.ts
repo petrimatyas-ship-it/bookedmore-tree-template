@@ -66,14 +66,15 @@ const KITS: Record<string, Kit> = {
 const ELECTRIC = ["panel", "charger", "light", "outlets", "wiring", "heater", "furnace", "shower", "sink"];
 KITS.electric = { ...KITS.plumb, alt: "A house with its front wall off: the wires, outlets and lights in the walls, the breaker panel and a car charger", spots: Object.fromEntries(Object.entries(KITS.plumb.spots).filter(([k]) => ELECTRIC.includes(k))) };
 // `mess` (plumb): what can be broken. The words are ours, the same for every plumber, so the advice is right; the data only
-// says which ones they fix and what the estimate picks. x, y: where to tap, in % of the picture; sh: how far it moves up.
+// says which ones they fix and what the estimate picks. x, y: where to tap, in % of the picture; sh: how far it moves up;
+// off: the step that stops the water (the valve in the picture ticks it).
 type Mess = { key: string; service?: string };
-const MESS: Record<string, { tab: string; pic: string; title: string; first: string; tap: string; after: string; x: number; y: number; sh: number }> = {
-  burst: { tab: "Pipe", pic: "faucet", title: "Burst pipe", first: "First, turn the valve to the right.", tap: "Shut it off", after: "The water is off. Now call us.", x: 94, y: 29.5, sh: 3 },
-  toilet: { tab: "Toilet", pic: "toilet", title: "Toilet running over", first: "Do not flush. Shut the valve behind it.", tap: "Shut it off", after: "It stopped. Now call us.", x: 12, y: 36, sh: 14 },
-  drain: { tab: "Drain", pic: "drain", title: "It comes back up", first: "Stop all water. The line is clogged.", tap: "Clear the line", after: "Cleared. That is what we do.", x: 69, y: 36, sh: 6 },
-  heater: { tab: "Heater", pic: "heater", title: "Water heater leaking", first: "Power or gas off, then the water.", tap: "Shut it off", after: "It stopped. Now call us.", x: 52, y: 80, sh: 50 },
-  septic: { tab: "Septic", pic: "septic", title: "Wet, smelly yard", first: "The tank is full. Keep pets away.", tap: "Pump it out", after: "Pumped and dry. That is what we do.", x: 47, y: 62, sh: 32 },
+const MESS: Record<string, { tab: string; pic: string; title: string; steps: [string, string, string]; off: number; tap: string; x: number; y: number; sh: number }> = {
+  burst: { tab: "Pipe", pic: "faucet", title: "Burst pipe", steps: ["Turn the valve to the right.", "Open a faucet in the house.", "Stay away from wet outlets."], off: 0, tap: "Shut it off", x: 94, y: 29.5, sh: 3 },
+  toilet: { tab: "Toilet", pic: "toilet", title: "Toilet running over", steps: ["Do not flush again.", "Shut the valve behind it.", "Keep everyone out of the water."], off: 1, tap: "Shut it off", x: 12, y: 36, sh: 14 },
+  drain: { tab: "Drain", pic: "drain", title: "It comes back up", steps: ["Stop all water: sinks, washer.", "Do not flush any toilet.", "Keep kids and pets out of it."], off: 0, tap: "Stop all water", x: 69, y: 36, sh: 6 },
+  heater: { tab: "Heater", pic: "heater", title: "Water heater leaking", steps: ["Turn off its power or gas.", "Shut the cold valve on top.", "Stay back, the water is hot."], off: 1, tap: "Shut it off", x: 52, y: 80, sh: 50 },
+  septic: { tab: "Septic", pic: "septic", title: "Wet, smelly yard", steps: ["Use as little water as you can.", "Keep kids and pets off that spot.", "Do not drive over it."], off: 0, tap: "", x: 47, y: 62, sh: 32 },
 };
 export const WORKS_KITS = Object.keys(KITS);
 
@@ -93,7 +94,7 @@ export function worksFields(data: Record<string, unknown>, name: unknown): Recor
   return {
     gold: false,
     colors,
-    mess: mess && broken.length > 1 ? { h2: "What is broken?", ...mess, items: broken } : null,
+    mess: mess && broken.length > 1 ? { h2: "What is wrong?", intro: "Tap it. Do this until we get there.", ...mess, items: broken.map((m) => ({ ...m, list: m.steps.join("|") })) } : null,
     yard: yard && items.length ? { service: items[0].service ?? "", ...yard, items } : null,
     kit: { key, css: dir === key ? `k-${key}` : `k-${dir} k-${key}`, dir: `${dir}-kit`, free, est: free ? "Free estimate" : "Estimate", fonts: kit.fonts.replace(/&/g, "&amp;"), w: String(bw), h: String(bh), alt: kit.alt, call: Boolean(kit.call), layers: kit.layers ?? null },
   };

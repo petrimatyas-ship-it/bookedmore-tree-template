@@ -24,17 +24,26 @@ One page with five kits (31 December 2026), generated once from `garden`, so it 
 - **junk**: a tap makes the thing disappear and puts it on the list for the estimate. `yard.hint`, `yard.note` (the box
   under it, before the first tap) and `yard.service`; the items need no `text`. The layers that hide things are part of
   the kit (`off-*.webp`).
-- **plumb** has no house (the owner: "you call a plumber when something is shit, not for fancy"). `mess { items[] { key,
-  service } }` instead of `yard`: right after the hero they pick what is broken, see the real mess with the water running,
-  shut it off with one tap, and the number is under it. `key`: `burst`, `toilet`, `drain`, `heater`, `septic`, only what
-  this company fixes, at least two, the most common first. Words and advice are in `lib/works-look.ts`, the same for every
-  plumber. Pictures `plumb-kit/mess-<key>.webp`, `-off.webp` (the same with the water off) and `-map` (where it flows);
-  `plumb-kit/mess-1.js` makes it run. The headline says what they feel: "Big mess?" / "Call us now."
-- **remodel** has no house either: `room` is one old kitchen that turns into a new one when a style is tapped, with a line
-  to slide between old and new, and the same for a bathroom. `room { h2, intro, tabs, service, old, alt, rooms[] { rk, name,
-  service, old, styles[] { label, photo, chip } } }`, pictures `remodel-kit/room-<kitchen|bath>-<old|white|wood|green|dark>`
-  (and `-s` for the small ones): copy the block from `a-1-construction-house`. Only kitchens or only bathrooms: one entry
-  in `rooms`, no `tabs`. The intro says that it is an example; their own jobs are in the gallery.
+  Its services are a wall instead of the swiping cards (the owner wanted another look): all photos at once, names on torn
+  cardboard, a tap marks what has to go and the button counts them. Six services look best, each with its own clear photo.
+- **plumb** has no house (the owner: "you call a plumber when something is shit, not for fancy"; urgency is what counts).
+  The hero says one thing, the number is right under it: `hero.h1` "Call us." / `mark` "We're on it.", `hero.trust[]
+  { icon: "check", text }` three short true facts (24/7, Licensed, Flat rate). `mess { items[] { key, service } }` instead
+  of `yard`: they pick what is wrong, see the real mess with the water running, tick off what to do until the plumber
+  comes (the valve in the picture ticks its step and stops the water), and the number is under it. `key`: `burst`,
+  `toilet`, `drain`, `heater`, `septic`, only what this company fixes, at least two, the most common first. Words and
+  advice are in `lib/works-look.ts`, the same for every plumber. Pictures `plumb-kit/mess-<key>.webp`, `-off.webp` (the
+  same with the water off) and `-map` (where it flows); `plumb-kit/mess-1.js` makes it run.
+  The steps are a phone call, not a texted photo: `steps { h2, call: true, who, items[3] { title, text, by, photo } }`,
+  the first one without a photo (it shows the call), the second best with a real review about how fast they came.
+- **remodel** has no house either: `room` is a new kitchen in four styles, and the same for a bathroom; a tap changes the
+  picture and the style goes into the notes of the estimate. `room { h2, intro, tabs, service, rooms[] { rk, name, service,
+  styles[] { label, alt, photo, chip } } }`, pictures `remodel-kit/room-<kitchen|bath>-<green|white|wood|dark>` (and `-s` for
+  the small ones): copy the block from `a-1-construction-house`. Only kitchens or only bathrooms: one entry in `rooms`, no
+  `tabs`. The intro says that it is an example; their own jobs are in the gallery. No old room, no line to slide (the owner:
+  "it makes it buggy"). No `steps`: nobody gets a remodel quote from a photo, the estimate is a visit.
+  The hero is clean: their best room untouched (`images.hero` and `heroMobile` the same wide photo, about 3:2, 1400 or more),
+  the words on a light panel under it, or beside it on a laptop.
 - **plumb**: the phone number is the main button in the hero, the free estimate comes second. `alert { text, cta }` is
   the strip on top: only say 24/7 when they really answer day and night. For a septic company use the lower half.
 - **electric**: `key` panel, outlets, charger, light, wiring (also heater, furnace, shower, sink); `pic` panel, outlet, light,
