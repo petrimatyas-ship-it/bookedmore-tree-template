@@ -1062,6 +1062,7 @@ body.go{--sf:'Noto Serif',Georgia,serif;--r:16px;--ink:#1c1b19;background:#fff}
 .gd.wk .tx3 .tv{background:color-mix(in srgb,var(--acc-l) 80%,#8886)}.gd.wk .tx3 .tv.fx{background:none}
 .wk .qx .opts label{min-width:0}@media(max-width:380px){.wk .qx .opts label{font-size:.96rem;gap:8px}}@media(max-width:340px){.wk .qx .opts label{font-size:.9rem}}
 @media(max-width:560px){body.wk:not(.lw) .top .brand img{max-width:104px}}
+@media(max-width:340px){.tr.wk .qx .opts label,.tr.wk .qx .opts label:has(.pi){font-size:.85rem;gap:6px;padding-left:7px;padding-right:3px}.wk .qx .opts .pi{width:24px;height:24px}}@media(max-height:600px) and (max-width:480px){.wk .qs .card.card{padding:12px 16px 14px}.wk .qs .qx .f{gap:8px}.wk .qs .qx .f textarea{min-height:52px;height:52px}.wk .qs .qx .f label:not(.drop){gap:3px}}
 /* remodel: marble, a fine serif, fine brass lines, square edges */
 body.k-remodel{--sf:'Cormorant Garamond',Georgia,serif;--bf:'Jost',system-ui,sans-serif;--r:2px;--hw:600;--paper:#efe9de}
 .k-remodel h1,.k-remodel h2,.k-remodel h3,.k-remodel .qsh b,.k-remodel .yt b,.k-remodel .yc b{letter-spacing:-.015em;font-variant-numeric:lining-nums}.k-remodel .ab b,.k-remodel .rvask b{font-variant-numeric:lining-nums}
@@ -1607,10 +1608,10 @@ document.querySelectorAll('.tcr').forEach(row=>{const h=row.nextElementSibling,c
 if(Y&&!go){const v=Y.querySelector('.yv'),z=Y.querySelector('.yz'),c=Y.querySelector('.yc'),all=[...Y.querySelectorAll('[data-y]')];let cur='';
   const show=k=>{cur=k;all.forEach(e=>{const on=e.dataset.y===k;e.classList.toggle('me',on);(e.tagName==='LI'?e.firstElementChild:e).setAttribute('aria-expanded',on)});v.classList.toggle('on',!!k);
     if(!k){z.style.transform='';c.hidden=true;return}
-    const l=z.querySelector('[data-y="'+k+'"]'),li=Y.querySelector('li[data-y="'+k+'"]'),W=v.clientWidth,H=v.clientHeight,s=1.7,x=l.offsetLeft,y=l.offsetTop,cl=(a,b)=>Math.max(b,Math.min(0,a));
-    z.style.setProperty('--s',s);z.style.transform='translate('+cl(W/2-x*s,W-W*s)+'px,'+cl(H*.56-y*s,H-H*s)+'px) scale('+s+')';
+    const l=z.querySelector('[data-y="'+k+'"]'),li=Y.querySelector('li[data-y="'+k+'"]'),W=v.clientWidth,H=v.clientHeight,s=1.7,x=l.offsetLeft,y=l.offsetTop,cl=(a,b,m=0)=>Math.max(b,Math.min(m,a));
+    z.style.setProperty('--s',s);z.style.transform='translate('+cl(W/2-x*s,W-W*s)+'px,'+cl(H*.56-y*s,H-H*s,H*.34)+'px) scale('+s+')';
     c.firstElementChild.innerHTML='<b>'+li.querySelector('b').innerHTML+'</b>'+li.lastElementChild.innerHTML;c.hidden=false;
-    const e=(c.offsetHeight?c:li).getBoundingClientRect(),low=e.bottom+16-innerHeight;if(low>0)scrollBy({top:low,behavior:'smooth'})};
+    const e=(c.offsetHeight?c:li).getBoundingClientRect(),/* the card comes up, but never so far that the label goes under the header */low=Math.min(e.bottom+16-innerHeight,v.getBoundingClientRect().top+cl(H*.56-y*s,H-H*s,H*.34)+y*s-118);if(low>0)scrollBy({top:low,behavior:'smooth'})};
   Y.addEventListener('click',e=>{if(e.target.closest('a'))return;if(e.target.closest('.yx'))return show('');if(e.target.closest('.yc'))return;const t=e.target.closest('[data-y]');if(t){if(t.tagName==='LI'&&!e.target.closest('button'))return;show(t.dataset.y===cur?'':t.dataset.y)}else if(cur&&e.target.closest('.yv'))show('')});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)show('')});addEventListener('resize',()=>{if(cur&&innerWidth!==z.dataset.w*1)show('');z.dataset.w=innerWidth});z.dataset.w=innerWidth}}
 {{#if gold}}{{#if view.home}}/* the header is clear while it lies on the hero */
@@ -1633,7 +1634,7 @@ if(QX){QX.closest('.qx').classList.add('js');
   /* the tapped button stays where it is on the screen, whatever the form above it does */
   let tap=null,at=0;const pin=()=>{if(tap&&tap.isConnected){const d=tap.getBoundingClientRect().top-at;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})}};
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#quote"]');if(a&&!D.open){tap=a;at=a.getBoundingClientRect().top}},true);
-  const open=(v,l)=>{if(D.open)return;mark.style.cssText='height:'+card.offsetHeight+'px;margin-top:'+getComputedStyle(card).marginTop;card.before(mark);D.lastElementChild.append(card);/* always from the first step, with what was tapped already picked (the owner) */if(QX)step(0);R().forEach(r=>r.checked=r.value===v);name(v,l);html=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';D.showModal();pin()};
+  const open=(v,l)=>{if(D.open)return;mark.style.cssText='height:'+card.offsetHeight+'px;margin-top:'+getComputedStyle(card).marginTop;card.before(mark);D.lastElementChild.append(card);/* always from the first step, with what was tapped already picked (the owner) */if(QX)step(0);card.querySelectorAll('.ok').forEach(o=>o.style.display='none');R().forEach(r=>r.checked=r.value===v);name(v,l);html=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';D.showModal();pin()};
   D.addEventListener('close',()=>{document.documentElement.style.overflow=html;mark.replaceWith(card);pin()});
   D.addEventListener('click',e=>{if(e.target===D||e.target.closest('.qsh button'))D.close()});
   /* the heading follows what is picked: its name, or how many */

@@ -1450,7 +1450,7 @@ if(QX){QX.closest('.qx').classList.add('js');
   /* the tapped button stays where it is on the screen, whatever the form above it does */
   let tap=null,at=0;const pin=()=>{if(tap&&tap.isConnected){const d=tap.getBoundingClientRect().top-at;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})}};
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#quote"]');if(a&&!D.open){tap=a;at=a.getBoundingClientRect().top}},true);
-  const open=(v,l)=>{if(D.open)return;mark.style.cssText='height:'+card.offsetHeight+'px;margin-top:'+getComputedStyle(card).marginTop;card.before(mark);D.lastElementChild.append(card);/* always from the first step, with what was tapped already picked (the owner) */if(QX)step(0);R().forEach(r=>r.checked=r.value===v);name(v,l);html=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';D.showModal();pin()};
+  const open=(v,l)=>{if(D.open)return;mark.style.cssText='height:'+card.offsetHeight+'px;margin-top:'+getComputedStyle(card).marginTop;card.before(mark);D.lastElementChild.append(card);/* always from the first step, with what was tapped already picked (the owner) */if(QX)step(0);card.querySelectorAll('.ok').forEach(o=>o.style.display='none');R().forEach(r=>r.checked=r.value===v);name(v,l);html=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';D.showModal();pin()};
   D.addEventListener('close',()=>{document.documentElement.style.overflow=html;mark.replaceWith(card);pin()});
   D.addEventListener('click',e=>{if(e.target===D||e.target.closest('.qsh button'))D.close()});
   /* the heading follows what is picked: its name, or how many */
