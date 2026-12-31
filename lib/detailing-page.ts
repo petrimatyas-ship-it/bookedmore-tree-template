@@ -96,6 +96,8 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
   if (name === "trees" || name === "garden") Object.assign(viewed, lookFields("peak"));
   // the painting page's second look (demo-templates/painting/README.md, "The brush look")
   if (name === "painting") Object.assign(viewed, paintFields(data));
+  // garden, look gold: the old landscaping page, better (demo-templates/garden/README.md)
+  if (name === "garden") Object.assign(viewed, { gold: data.look === "gold" });
   if (name === "handyman") Object.assign(viewed, handyFields(viewed as Record<string, unknown>));
   if (name === "handyman-photos" || name === "fresh-wash") Object.assign(viewed, photoFields(viewed as Record<string, unknown>));
   if (name === "yards") Object.assign(viewed, yardsFields(viewed as Record<string, unknown>));
