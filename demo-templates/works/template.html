@@ -1179,7 +1179,7 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
 .tr.gd.k-remodel .yd{margin-top:0;padding-top:34px}.tr.gd.k-remodel .yd::before{display:none}.k-remodel .why2 li{grid-template-columns:1fr}.k-remodel .why2 li>.ic,.k-remodel .why2 li>svg{display:none}
 @media(max-width:959px){.tr.gd.k-remodel .rh.big .rh-t{padding:16px 0 18px}.tr.gd.k-remodel .rh.big .lead{margin-top:8px}.tr.gd.k-remodel .rh.big .btns{margin-top:13px}.tr.gd.k-remodel .rh.big .stars{margin-top:12px}}
 /* a phone: the photo as tall as the screen allows, with the town on it */
-@media(max-width:959px){.tr.gd.k-remodel .rh.big .gable img{aspect-ratio:auto;height:clamp(196px,calc(100svh - 314px),88vw);object-position:78% 50%}.tr.gd.k-remodel .rh.big .rh-p{position:relative}.tr.gd.k-remodel .rh.big .rh-p::after{display:block;content:"";position:absolute;inset:auto 0 0;height:76px;background:linear-gradient(rgba(20,17,12,0),rgba(20,17,12,.62));pointer-events:none}.tr.gd.k-remodel .rh.big .rh-t{position:relative;z-index:2}.tr.gd.k-remodel .rh.big .kick{position:absolute;left:0;top:-31px;margin:0;color:#fff;font-size:.95rem!important;letter-spacing:.12em!important}}/* taller */
+@media(max-width:959px){.tr.gd.k-remodel .rh.big .gable img{aspect-ratio:auto;height:clamp(196px,calc(100svh - 314px),88vw);object-position:78% 50%}.tr.gd.k-remodel .rh.big .rh-p{position:relative}.tr.gd.k-remodel .rh.big .rh-p::after{display:block;content:"";position:absolute;inset:0 0 auto;height:74px;background:linear-gradient(rgba(20,17,12,.6),rgba(20,17,12,0));pointer-events:none}.tr.gd.k-remodel .rh.big .rh-g{position:relative}.tr.gd.k-remodel .rh.big .rh-t{position:static}.tr.gd.k-remodel .rh.big .kick{position:absolute;z-index:3;left:20px;top:15px;margin:0;color:#fff;font-size:.95rem!important;letter-spacing:.12em!important}}/* taller */
 /* the remodelers' projects: big photos, few words; a tap opens all of one project */
 .k-remodel .pjs .pjg{display:grid;gap:34px;margin-top:22px}.k-remodel .pjs .pj>button{position:relative;display:block;width:calc(100% + 40px);margin:0 -20px;border:0;padding:0;background:#ddd6c9;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}.k-remodel .pjs .pj>button img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}.k-remodel .pjs .pj>button span{position:absolute;right:12px;bottom:12px;background:rgba(24,21,16,.82);color:#fff;font:500 .95rem/1 var(--bf);padding:9px 12px}.k-remodel .pjs .pj>button:focus-visible{outline:3px solid var(--hi);outline-offset:-3px}
 .k-remodel .pjs .pjt{padding-top:14px}.k-remodel .pjs small{display:block;color:var(--acc);font:600 .84rem/1 var(--bf);letter-spacing:.14em;text-transform:uppercase}.k-remodel .pjs h3{font:600 2.1rem/1 var(--sf)!important;margin-top:8px;color:var(--ink)}.k-remodel .pjs .pjt p{margin-top:6px;font-size:1.1rem;line-height:1.4;color:#4b463d}
@@ -1207,18 +1207,20 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
 .k-remodel .vf textarea{min-height:104px;resize:vertical}.k-remodel .vf ::placeholder{color:#857d6f;opacity:1}.k-remodel .vf textarea:focus,.k-remodel .vr input:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
 .k-remodel .vs{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;padding:9px 0 9px 13px;border-left:2px solid var(--hi);font-size:1rem;color:#37332b}.k-remodel .vs[hidden]{display:none}.k-remodel .vs button{border:0;background:none;font:500 .95rem/1 var(--bf);color:#6b6252;text-decoration:underline;text-underline-offset:3px;padding:8px 0;cursor:pointer}
 .k-remodel .vr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.k-remodel .vr label{display:grid;gap:5px;font-weight:500;font-size:.98rem;color:#4a453b;min-width:0}.k-remodel .vr small{font-size:.9rem;color:#857d6f}
-.k-remodel .vp{position:relative;cursor:pointer}.k-remodel .vp input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.k-remodel .vp b{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px dashed #b9ad97;border-radius:2px;font:500 1.02rem/1.2 var(--bf);color:#4a453b;padding:0 6px;text-align:center}.k-remodel .vp:has(:focus-visible) b{outline:2px solid var(--acc)}
 .k-remodel .vb{display:grid;gap:9px}.k-remodel .vf .btn{width:100%;min-height:56px;background:var(--hi);color:#211f1b;border-radius:2px;font-size:1.1rem}.k-remodel .vf .fine{margin:0;color:#6b6252;font-size:1rem;text-align:center}
 .k-remodel .vf .ok{background:#f3eee3;color:#23211d;border-radius:2px;margin-top:16px;font-size:1.02rem;line-height:1.45}
 /* in the sheet the button stays in reach; with the keyboard up it goes back into the form */
 .k-remodel .qs .fpanel.vf{border:0;padding:6px 20px 0}.k-remodel .qs .vf form{margin-top:12px;gap:20px}
-.k-remodel .qs .vb{position:sticky;bottom:0;background:#fff;margin:0 -20px;padding:10px 20px 14px;box-shadow:0 -10px 18px -12px rgba(33,31,27,.28);z-index:2}.k-remodel .qs .vf .ok{margin:0 0 18px}.k-remodel .qs .vf .ok[style*=block]{order:-1}
-@media(max-height:470px){.k-remodel .qs .vb{position:static;box-shadow:none}}
 @media(max-width:340px){.k-remodel .vc label{padding:0 11px;font-size:.98rem}.k-remodel .vr{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:760px){.k-remodel .fpanel.vf{padding:36px 38px 30px}.k-remodel .qs .fpanel.vf{padding:8px 34px 0}.k-remodel .qs .vb{margin:0 -34px;padding:12px 34px 18px}.k-remodel .vf h3{font-size:2.7rem}}
 .k-remodel .contact:has(.vf){border:0;padding:0;background:none;box-shadow:none}.k-remodel .vc[data-two]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.k-remodel .vc[data-two] label{justify-content:center;text-align:center;padding:4px 8px}
 @media(max-width:759px){.k-remodel .fpanel.vf{padding:24px 18px 20px}.k-remodel .qs .fpanel.vf{padding:6px 20px 0}}
 .k-remodel:has(#vform) .qx.pg{display:none}
+/* one question at a time */
+.k-remodel .vf fieldset{border:0;padding:0;margin:0;min-width:0;display:none;gap:16px}.k-remodel .vf fieldset.on{display:grid}.k-remodel .vf legend{padding:0;margin:0 0 14px;font-size:1.9rem;line-height:1.05}.k-remodel .vf form,.k-remodel .qs .vf form{gap:16px}
+.k-remodel .vh{display:grid;gap:8px;font-size:.98rem;color:#6b6252}.k-remodel .vh i{display:block;height:3px;background:#e9e2d4}.k-remodel .vh b{display:block;height:100%;width:33%;background:var(--hi);transition:width .3s}
+.k-remodel .vf .vc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.k-remodel .vf .vc label{min-height:58px;justify-content:center;text-align:center;padding:6px 8px;font-size:1.1rem}.k-remodel .vf .vc label:has([value=unsure]){grid-column:1/-1}.k-remodel .vf .vc .mo{display:none}.k-remodel .vf .vc:has([value=unsure]:checked) .mo,.k-remodel .vf .vc .mo:has(:checked){display:flex}
+.k-remodel .vr .w{grid-column:1/-1}.k-remodel .vf .vr textarea{min-height:76px}.k-remodel .vk{justify-self:center;border:0;background:none;color:#4a453b;font:500 1.02rem/1 var(--bf);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 18px;cursor:pointer}.k-remodel .qs .fpanel.vf{padding-bottom:18px}
 </style>
 {{#if schema}}<script type="application/ld+json">{{json schema}}</script>
 {{/if}}</head>
@@ -1658,15 +1660,18 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
         <h3>{{quote.title}}</h3>
         <form onsubmit="visit(event)" id="vform">
           <input type="hidden" name="notes" value="">
-          <div class="vq"><span class="vl" id="vwhat">{{quote.what}}</span>
-            <div class="vc" role="group" aria-labelledby="vwhat">{{#each quote.chips}}<label><input type="checkbox" name="service" value="{{value}}">{{label}}</label>{{/each}}{{#if quote.more}}{{#each quote.more}}<label class="mo"><input type="checkbox" name="service" value="{{value}}">{{label}}</label>{{/each}}{{/if}}<label><input type="checkbox" name="service" value="unsure">Something else</label></div>
-            <textarea name="about" rows="3" aria-labelledby="vwhat" placeholder="{{quote.placeholder}}"></textarea>
+          <div class="vh"><span class="vn">Step 1 of 3</span><i aria-hidden="true"><b></b></i></div>
+          <fieldset class="on"><legend class="vl">{{quote.what}}</legend>
+            <div class="vc">{{#each quote.chips}}<label><input type="checkbox" name="service" value="{{value}}">{{label}}</label>{{/each}}{{#if quote.more}}{{#each quote.more}}<label class="mo"><input type="checkbox" name="service" value="{{value}}">{{label}}</label>{{/each}}{{/if}}<label><input type="checkbox" name="service" value="unsure">Something else</label></div>
             <p class="vs" hidden><span></span><button type="button">Remove</button></p>
-          </div>
-          <div class="vq"><span class="vl" id="vwhen">{{quote.whenask}}</span>
-            <div class="vc" role="group" aria-labelledby="vwhen" data-two>{{#each quote.when}}<label><input type="checkbox" name="when" value="{{this}}">{{this}}</label>{{/each}}</div></div>
-          <div class="vr"><label>Your name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label>Town or ZIP<input name="zip" autocomplete="postal-code"></label><label class="vp"><span>Photo <small>(optional)</small></span><input type="file" accept="image/*" multiple><b>Add a photo</b></label></div>
-          <div class="vb"><button type="submit" class="btn btn-acc">{{quote.button}}</button><p class="fine">{{quote.after}}</p></div>
+            <button type="button" class="btn btn-acc" data-to="1">Next</button></fieldset>
+          <fieldset><legend class="vl">{{quote.whenask}}</legend>
+            <div class="vc">{{#each quote.when}}<label><input type="radio" name="when" value="{{this}}">{{this}}</label>{{/each}}</div>
+            <button type="button" class="vk" data-to="0">Back</button></fieldset>
+          <fieldset><legend class="vl">{{quote.who}}</legend>
+            <div class="vr"><label>Your name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label class="w"><span>Anything we should know? <small>(optional)</small></span><textarea name="about" rows="2" placeholder="{{quote.placeholder}}"></textarea></label></div>
+            <button type="submit" class="btn btn-acc">{{quote.button}}</button><p class="fine">{{quote.after}}</p>
+            <button type="button" class="vk" data-to="1">Back</button></fieldset>
         </form>
         <div class="ok" id="ok2" role="status" data-after="{{quote.after}}"></div>
       </div>
@@ -1806,16 +1811,17 @@ document.querySelectorAll('.tcr').forEach(row=>{const h=row.nextElementSibling,c
   P.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}});P.addEventListener('close',()=>{document.documentElement.style.overflow=back;u.replaceChildren()});
   P.querySelector('.btn').addEventListener('click',()=>P.close(),true)}}
 /* book a visit (remodel): what they think about, when it suits them, who to call. All of it goes out as one request */
-{const F=document.getElementById('vform');if(F){/* inner pages always bring the three-step form along: here there is one form only */document.querySelectorAll('.qx.pg').forEach(x=>x.remove());const n=F.elements.notes,s=F.querySelector('.vs'),fi=F.querySelector('[type=file]'),fb=F.querySelector('.vp b'),ft=fb.textContent,ok=document.getElementById('ok2');
+{const F=document.getElementById('vform');if(F){/* inner pages always bring the three-step form along: here there is one form only */document.querySelectorAll('.qx.pg').forEach(x=>x.remove());const n=F.elements.notes,s=F.querySelector('.vs'),ok=document.getElementById('ok2');
   /* the style they liked further up stands in the form, and can go again */
   const liked=()=>{s.hidden=!n.value;s.firstElementChild.textContent=n.value};new MutationObserver(liked).observe(n,{attributes:true,attributeFilter:['value']});s.lastElementChild.addEventListener('click',()=>{n.value='';liked()});
-  const files=()=>{const k=fi.files.length;fb.textContent=k?k+' photo'+(k>1?'s':'')+' added':ft};fi.addEventListener('change',files);
-  const cf=F.elements.when,first=[...cf].pop();F.addEventListener('change',e=>{if(e.target.name!=='when'||!e.target.checked)return;[...cf].forEach(x=>{if(x!==e.target&&(x===first||e.target===first))x.checked=false})});
-  window.visit=async e=>{e.preventDefault();SVC.unsure='Something else';const keep=n.value,when=[...cf].filter(x=>x.checked).map(x=>x.value).join(', '),about=F.elements.about.value.trim();
+  /* three short steps: what, when (a tap goes on by itself), who to call */
+  const S=[...F.querySelectorAll('fieldset')],vn=F.querySelector('.vn'),bar=F.querySelector('.vh b'),go=(i,f)=>{S.forEach((x,k)=>x.classList.toggle('on',k===i));vn.textContent='Step '+(i+1)+' of '+S.length;bar.style.width=(i+1)/S.length*100+'%';const box=F.closest('dialog')||document.getElementById('qcard');if(f){if(box.tagName==='DIALOG')box.scrollTop=0;else{const t=box.getBoundingClientRect().top;if(t<70)scrollBy({top:t-80,behavior:'instant'})}if(i===2)F.elements.name.focus({preventScroll:true})}};go(0);
+  F.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b)go(+b.dataset.to,true);else if(e.target.name==='when'&&e.detail>0)setTimeout(()=>go(2,true),220)});F.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.name==='service'){e.preventDefault();go(1,true)}else if(e.key==='Enter'&&e.target.name==='when'){e.preventDefault();go(2,true)}});
+  window.visit=async e=>{e.preventDefault();SVC.unsure='Something else';const keep=n.value,when=F.elements.when.value,about=F.elements.about.value.trim();
     n.value=[about,keep,when&&'Best time: '+when].filter(Boolean).join('\n');s.hidden=!keep;s.firstElementChild.textContent=keep;const p=quote(e,'ok2');await p;await 0;
-    const sent=/^Thanks/.test(ok.textContent);n.value=sent?'':keep;liked();if(sent){ok.lastChild.textContent=' '+ok.dataset.after+' Sooner? Call '+PHONE+'.';files()}};
+    const sent=/^Thanks/.test(ok.textContent);n.value=sent?'':keep;liked();if(sent){ok.lastChild.textContent=' '+ok.dataset.after+' Sooner? Call '+PHONE+'.'}};
   /* the sheet's heading */
-  const h=()=>{const b=document.querySelector('.qs .qsh b'),m=document.querySelector('.qs .qsh small');if(!b)return;const f=()=>{if(/estimate$/.test(b.textContent)){b.textContent=F.previousElementSibling.textContent;m.textContent='No obligation'}};new MutationObserver(f).observe(b,{childList:true,characterData:true,subtree:true})};setTimeout(h)}}
+  const h=()=>{const b=document.querySelector('.qs .qsh b'),m=document.querySelector('.qs .qsh small');if(!b)return;const f=()=>{if(/estimate$/.test(b.textContent)){b.textContent=F.previousElementSibling.textContent;m.textContent='No obligation'}};new MutationObserver(f).observe(b,{childList:true,characterData:true,subtree:true})};setTimeout(h);setTimeout(()=>{const q=document.querySelector('dialog.qs');if(q)new MutationObserver(()=>{if(q.open)go(0)}).observe(q,{attributes:true,attributeFilter:['open']})})}}
 /* the wall of junk: tap what has to go, the button counts, the form opens with exactly that */
 {const W=document.querySelector('.jw'),g=document.getElementById('jq');if(W&&g){const T=[...W.querySelectorAll('button')],t0=g.textContent,on=()=>T.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.v);
   W.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');const n=on().length;g.textContent=n?t0+' for '+n:t0});
