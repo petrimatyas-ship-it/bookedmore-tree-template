@@ -96,6 +96,6 @@ export function worksFields(data: Record<string, unknown>, name: unknown): Recor
     colors,
     mess: mess && broken.length > 1 ? { h2: "What is wrong?", intro: "Tap it. Do this until we get there.", ...mess, items: broken.map((m) => ({ ...m, list: m.steps.join("|") })) } : null,
     yard: yard && items.length ? { service: items[0].service ?? "", ...yard, items } : null,
-    kit: { key, css: dir === key ? `k-${key}` : `k-${dir} k-${key}`, dir: `${dir}-kit`, free, est: free ? "Free estimate" : "Estimate", fonts: kit.fonts.replace(/&/g, "&amp;"), w: String(bw), h: String(bh), alt: kit.alt, call: Boolean(kit.call), layers: kit.layers ?? null },
+    kit: { key, css: dir === key ? `k-${key}` : `k-${dir} k-${key}`, dir: `${dir}-kit`, free, est: (data.quote as { label?: string } | undefined)?.label ?? (free ? "Free estimate" : "Estimate"), fonts: kit.fonts.replace(/&/g, "&amp;"), w: String(bw), h: String(bh), alt: kit.alt, call: Boolean(kit.call), layers: kit.layers ?? null },
   };
 }

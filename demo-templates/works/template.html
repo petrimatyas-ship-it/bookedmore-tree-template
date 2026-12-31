@@ -1170,6 +1170,55 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
 @media(max-width:959px){.wk.k-plumb .cf{gap:0;margin-top:14px}.wk.k-plumb .cf .btn-ghost{min-height:46px;border:0;background:none;text-decoration:underline;text-underline-offset:4px;font-weight:600}.k-plumb .rh.big .stars{margin-top:2px!important}.k-plumb .rh.big .trust{display:flex;justify-content:center;gap:16px;margin:9px 0 0;padding:0;list-style:none;flex-wrap:nowrap}.k-plumb .rh.big .trust li{display:flex;align-items:center;gap:6px;font-weight:600;font-size:1rem;white-space:nowrap}}
 .k-plumb .rh.big .trust .ic{width:18px;height:18px;stroke-width:3.2;color:var(--hi)}
 .ms button,.ms a{-webkit-tap-highlight-color:transparent}
+/* photos that go round by themselves, right under the hero */
+.mv{overflow-x:auto;overflow-y:hidden;background:var(--cream);padding:6px 0 10px;scrollbar-width:none}.mv::-webkit-scrollbar{display:none}.mv.auto{overflow:hidden;overflow:clip;touch-action:pan-y;cursor:grab}.mvt{display:flex;gap:8px;width:max-content;will-change:transform}.mv figure{flex:none;margin:0}.mv button{display:block;border:0;padding:0;background:none;cursor:inherit;-webkit-tap-highlight-color:transparent}.mv img{display:block;height:clamp(150px,44vw,300px);width:auto;border-radius:2px;-webkit-user-drag:none;user-select:none}
+/* the hero is the photo: whole, nothing on it, nothing cut into it */
+@media(max-width:959px){.tr.gd.k-remodel .rh.big .rh-g{min-height:0;padding-bottom:0}.tr.gd.k-remodel .rh.big .rh-p{flex:none;min-height:0;margin:0 -20px}.tr.gd.k-remodel .rh.big .gable{position:static;height:auto}.tr.gd.k-remodel .rh.big .gable img{position:static;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}.tr.gd.k-remodel .rh.big .rh-t{margin:0;width:100%;padding:20px 0 24px}.tr.gd.k-remodel .rh.big .rh-t::before{display:none}.tr.gd.k-remodel .rh.big .btns{width:100%}.tr.gd.k-remodel .rh.big .lead{width:100%}}
+@media(min-width:960px){.tr.gd.k-remodel .rh.big .rh-g{grid-template-columns:minmax(0,.72fr) minmax(0,1fr)}}
+/* the cards say what they do there, no drawings, no second button */
+.k-remodel .tc p{color:#fff;font-size:1.06rem;line-height:1.35;margin:3px 0 0;grid-column:1/-1;text-shadow:0 1px 6px rgba(0,0,0,.6)}.k-remodel .tc>div{grid-template-columns:1fr!important}
+/* no drawings on this page: the tool silhouettes and the line icons go */
+.tr.gd.k-remodel .yd{margin-top:0;padding-top:34px}.tr.gd.k-remodel .yd::before{display:none}.k-remodel .why2 li{grid-template-columns:1fr}.k-remodel .why2 li>.ic,.k-remodel .why2 li>svg{display:none}
+@media(max-width:959px){.tr.gd.k-remodel .rh.big .rh-t{padding:16px 0 18px}.tr.gd.k-remodel .rh.big .lead{margin-top:8px}.tr.gd.k-remodel .rh.big .btns{margin-top:13px}.tr.gd.k-remodel .rh.big .stars{margin-top:12px}}
+/* the remodelers' projects: big photos, few words; a tap opens all of one project */
+.k-remodel .pjs .pjg{display:grid;gap:34px;margin-top:22px}.k-remodel .pjs .pj>button{position:relative;display:block;width:calc(100% + 40px);margin:0 -20px;border:0;padding:0;background:#ddd6c9;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}.k-remodel .pjs .pj>button img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}.k-remodel .pjs .pj>button span{position:absolute;right:12px;bottom:12px;background:rgba(24,21,16,.82);color:#fff;font:500 .95rem/1 var(--bf);padding:9px 12px}.k-remodel .pjs .pj>button:focus-visible{outline:3px solid var(--hi);outline-offset:-3px}
+.k-remodel .pjs .pjt{padding-top:14px}.k-remodel .pjs small{display:block;color:var(--acc);font:600 .84rem/1 var(--bf);letter-spacing:.14em;text-transform:uppercase}.k-remodel .pjs h3{font:600 2.1rem/1 var(--sf)!important;margin-top:8px;color:var(--ink)}.k-remodel .pjs .pjt p{margin-top:6px;font-size:1.1rem;line-height:1.4;color:#4b463d}
+.k-remodel .pjs blockquote,.k-remodel .gos blockquote{margin:12px 0 0;padding:0 0 0 15px;border-left:2px solid var(--hi);font:italic 600 1.42rem/1.2 var(--sf);color:#2b2822}.k-remodel .pjs cite,.k-remodel .gos cite{display:block;margin-top:6px;font:400 .95rem/1.3 var(--bf);color:#6b655a}
+@media(max-width:699px){.k-remodel .pjs .pjg{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:28px}.k-remodel .pjs .pj:nth-child(-n+2){grid-column:1/-1}.k-remodel .pjs .pj:nth-child(n+3)>button{width:100%;margin:0}.k-remodel .pjs .pj:nth-child(n+3)>button img{aspect-ratio:4/5}.k-remodel .pjs .pj:nth-child(n+3)>button span{right:8px;bottom:8px;padding:7px 9px;font-size:.88rem}.k-remodel .pjs .pj:nth-child(n+3) h3{font-size:1.62rem!important;margin-top:6px}.k-remodel .pjs .pj:nth-child(n+3) small{font-size:.76rem;letter-spacing:.1em}.k-remodel .pjs .pj:nth-child(n+3) .pjt{padding-top:11px}.k-remodel .pjs .pj:nth-child(n+3) .pjt p{font-size:1rem}}
+@media(min-width:700px){.k-remodel .pjs .pjg{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 22px;margin-top:30px}.k-remodel .pjs .pj{grid-column:span 2}.k-remodel .pjs .pj>button{width:100%;margin:0}.k-remodel .pjs .pj:nth-child(-n+2)>button img{aspect-ratio:4/3}.k-remodel .pjs .pj>button img{transition:transform .6s}.k-remodel .pjs .pj>button:hover img{transform:scale(1.03)}.k-remodel .pjs h3{font-size:2.5rem!important}}
+@media(min-width:1000px){.k-remodel .pjs .pj:nth-child(n+3){grid-column:span 1}.k-remodel .pjs .pj:nth-child(n+3)>button img{aspect-ratio:4/5}.k-remodel .pjs .pj:nth-child(n+3) h3{font-size:1.9rem!important}}
+.k-remodel .pjs .pjd{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#161410;color:#fff;overflow:hidden}.k-remodel .pjs .pjd[open]{display:flex;flex-direction:column}.k-remodel .pjs .pjd::backdrop{background:#161410}
+.k-remodel .pjs .pjh{display:flex;align-items:center;gap:14px;padding:10px 10px 10px 20px;flex:none}.k-remodel .pjs .pjh b{flex:1;font:600 1.7rem/1.05 var(--sf)}.k-remodel .pjs .pjh span{color:rgba(255,255,255,.75);font-size:1rem;white-space:nowrap}.k-remodel .pjs .pjx{width:48px;height:48px;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer}.k-remodel .pjs .pjx .ic{width:26px;height:26px}
+.k-remodel .pjs .pjd ul{flex:1;min-height:0;display:flex;list-style:none;margin:0;padding:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0}.k-remodel .pjs .pjd ul::-webkit-scrollbar{display:none}.k-remodel .pjs .pjd li{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;gap:14px}.k-remodel .pjs .pjd li img{display:block;width:100%;height:auto;max-height:calc(100% - 46px);object-fit:contain;min-height:0}.k-remodel .pjs .pjd li p{text-align:center;font-size:1.12rem;color:#fff;padding:0 20px;margin:0}
+.k-remodel .pjs .pjb{flex:none;display:flex;gap:10px;padding:12px 20px 18px;max-width:640px;width:100%;margin:0 auto}.k-remodel .pjs .pjb button{width:52px;min-height:52px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:1.3rem;cursor:pointer}.k-remodel .pjs .pjb button:disabled{opacity:.3}.k-remodel .pjs .pjb .btn{flex:1;min-height:52px}
+/* how a project goes: one line from the visit to the keys, their own building photos on it */
+.k-remodel .gos ol{list-style:none;counter-reset:g;margin:22px 0 0;padding:0}.k-remodel .gos li{counter-increment:g;position:relative;padding:0 0 26px 50px}.k-remodel .gos li:last-child{padding-bottom:0}.k-remodel .gos li::before{content:counter(g);position:absolute;left:0;top:-7px;width:34px;font:600 2.7rem/1 var(--sf);font-variant-numeric:lining-nums;color:var(--acc)}.k-remodel .gos li::after{content:"";position:absolute;left:11px;top:42px;bottom:12px;width:1px;background:var(--hi)}.k-remodel .gos li:last-child::after{display:none}
+.k-remodel .gos h3{font:600 1.9rem/1 var(--sf)!important;color:var(--ink)}.k-remodel .gos .got>p{margin-top:7px;font-size:1.1rem;line-height:1.42;color:#4b463d}.k-remodel .gos .gop{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:14px}.k-remodel .gos .gop img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.k-remodel .gos .gop img:not(:only-child){aspect-ratio:3/4}
+@media(min-width:900px){.k-remodel .gos ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:46px 30px;margin-top:34px}.k-remodel .gos li{grid-column:span 2;padding:20px 0 0;border-top:1px solid var(--hi);display:flex;flex-direction:column}.k-remodel .gos li:nth-child(-n+2){grid-column:span 3;padding-right:12%}.k-remodel .gos li::before{position:static;font-size:3.3rem;margin-bottom:10px}.k-remodel .gos li::after{display:none}.k-remodel .gos h3{font-size:2.2rem!important}.k-remodel .gos .gop{order:-1;margin:0 0 20px}.k-remodel .gos .gop img,.k-remodel .gos .gop img:not(:only-child){aspect-ratio:auto;height:290px}.k-remodel .gos li::before{order:-2}}
+/* book a visit: one calm form */
+.k-remodel .fpanel.vf{background:#fff;color:#23211d;border:1px solid #ddd5c6;border-radius:2px;padding:26px 22px 22px;box-shadow:none}
+.k-remodel .vf h3{font:600 2.2rem/1 var(--sf);color:#23211d;letter-spacing:-.01em;margin:0}
+.k-remodel .vf form{display:grid;gap:24px;margin-top:20px}.k-remodel .vq{display:grid;gap:11px;min-width:0}
+.k-remodel .vl{font:600 1.55rem/1.08 var(--sf);color:#23211d}
+.k-remodel .vc{display:flex;flex-wrap:wrap;gap:8px}.k-remodel .vc label{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #cfc5b2;border-radius:2px;font-size:1.02rem;font-weight:500;line-height:1.2;color:#37332b;cursor:pointer;background:#fff;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.k-remodel .vc input{position:absolute;width:1px;height:1px;min-height:0;opacity:0}.k-remodel .vc label:has(:checked){background:#211f1b;border-color:#211f1b;color:#fff}.k-remodel .vc label:has(:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.k-remodel .vc .mo{display:none}.k-remodel .vc:has([value=unsure]:checked) .mo,.k-remodel .vc .mo:has(:checked){display:flex}
+.k-remodel .vf textarea,.k-remodel .vr input:not([type=file]){display:block;width:100%;border:1px solid #cfc5b2;border-radius:2px;background:#fdfcfa;color:#23211d;font:400 1.06rem/1.4 var(--bf);padding:11px 13px;min-height:48px;margin:0}
+.k-remodel .vf textarea{min-height:104px;resize:vertical}.k-remodel .vf ::placeholder{color:#857d6f;opacity:1}.k-remodel .vf textarea:focus,.k-remodel .vr input:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+.k-remodel .vs{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;padding:9px 0 9px 13px;border-left:2px solid var(--hi);font-size:1rem;color:#37332b}.k-remodel .vs[hidden]{display:none}.k-remodel .vs button{border:0;background:none;font:500 .95rem/1 var(--bf);color:#6b6252;text-decoration:underline;text-underline-offset:3px;padding:8px 0;cursor:pointer}
+.k-remodel .vr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.k-remodel .vr label{display:grid;gap:5px;font-weight:500;font-size:.98rem;color:#4a453b;min-width:0}.k-remodel .vr small{font-size:.9rem;color:#857d6f}
+.k-remodel .vp{position:relative;cursor:pointer}.k-remodel .vp input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.k-remodel .vp b{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px dashed #b9ad97;border-radius:2px;font:500 1.02rem/1.2 var(--bf);color:#4a453b;padding:0 6px;text-align:center}.k-remodel .vp:has(:focus-visible) b{outline:2px solid var(--acc)}
+.k-remodel .vb{display:grid;gap:9px}.k-remodel .vf .btn{width:100%;min-height:56px;background:var(--hi);color:#211f1b;border-radius:2px;font-size:1.1rem}.k-remodel .vf .fine{margin:0;color:#6b6252;font-size:1rem;text-align:center}
+.k-remodel .vf .ok{background:#f3eee3;color:#23211d;border-radius:2px;margin-top:16px;font-size:1.02rem;line-height:1.45}
+/* in the sheet the button stays in reach; with the keyboard up it goes back into the form */
+.k-remodel .qs .fpanel.vf{border:0;padding:6px 20px 0}.k-remodel .qs .vf form{margin-top:12px;gap:20px}
+.k-remodel .qs .vb{position:sticky;bottom:0;background:#fff;margin:0 -20px;padding:10px 20px 14px;box-shadow:0 -10px 18px -12px rgba(33,31,27,.28);z-index:2}.k-remodel .qs .vf .ok{margin:0 0 18px}.k-remodel .qs .vf .ok[style*=block]{order:-1}
+@media(max-height:470px){.k-remodel .qs .vb{position:static;box-shadow:none}}
+@media(max-width:340px){.k-remodel .vc label{padding:0 11px;font-size:.98rem}.k-remodel .vr{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:760px){.k-remodel .fpanel.vf{padding:36px 38px 30px}.k-remodel .qs .fpanel.vf{padding:8px 34px 0}.k-remodel .qs .vb{margin:0 -34px;padding:12px 34px 18px}.k-remodel .vf h3{font-size:2.7rem}}
+.k-remodel .contact:has(.vf){border:0;padding:0;background:none;box-shadow:none}.k-remodel .vc[data-two]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.k-remodel .vc[data-two] label{justify-content:center;text-align:center;padding:4px 8px}
+@media(max-width:759px){.k-remodel .fpanel.vf{padding:24px 18px 20px}.k-remodel .qs .fpanel.vf{padding:6px 20px 0}}
+.k-remodel:has(#vform) .qx.pg{display:none}
 </style>
 {{#if schema}}<script type="application/ld+json">{{json schema}}</script>
 {{/if}}</head>
@@ -1298,6 +1347,7 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
 {{/each}}  </div></div>
 {{/if}}</section>
 {{/each}}{{/if}}
+{{#if view.home}}{{#if strip}}<div class="mv" id="mv" role="group" aria-label="Our recent work"><div class="mvt">{{#each strip}}<figure><button type="button" aria-label="See this photo big: {{photo.caption}}"><img src="{{photo.file}}" alt="{{photo.alt}}" width="{{photo.width}}" height="{{photo.height}}" loading="lazy" decoding="async"></button></figure>{{/each}}</div></div>{{/if}}{{/if}}
 {{#if view.home}}{{#if mess}}<section class="ms" id="mess">
   <div class="wrap">
     <div class="mshd"><h2>{{mess.h2}}</h2><p>{{mess.intro}}</p></div>
@@ -1308,7 +1358,7 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
     </div>
   </div>
 </section>{{/if}}{{/if}}
-{{#if view.home}}{{#if gold}}{{#if stats}}<div class="wrap ogs"><ul>{{#each stats}}<li><b>{{big}}{{#if star}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>{{/if}}</b><span>{{label}}</span></li>{{/each}}</ul></div>{{/if}}{{/if}}{{/if}}{{#if view.qtop}}<section class="qx{{#if view.home}}{{else}} pg{{/if}}" id="quote">
+{{#if view.home}}{{#if gold}}{{#if stats}}<div class="wrap ogs"><ul>{{#each stats}}<li><b>{{big}}{{#if star}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>{{/if}}</b><span>{{label}}</span></li>{{/each}}</ul></div>{{/if}}{{/if}}{{/if}}{{#if quote.visit}}{{else}}{{#if view.qtop}}<section class="qx{{#if view.home}}{{else}} pg{{/if}}" id="quote">
   <div class="wrap"><div class="card">
     <form onsubmit="quote(event,'ok1')" id="qx" novalidate><input type="hidden" name="notes">
       <fieldset class="on">
@@ -1333,10 +1383,23 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
     <p class="fine">Rather talk? Call or text <a href="tel:{{phone.tel}}">{{phone.display}}</a></p>
   </div></div>
 </section>
-{{/if}}
+{{/if}}{{/if}}
 {{#if creds}}{{#if view.creds}}<section class="creds" aria-label="Licenses and certificates"><div class="wrap"><ul>
 {{#each creds}}  <li>{{#if file}}<img src="{{file}}" alt="" width="88" height="88" loading="lazy" decoding="async">{{else}}<i class="m"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{icon}}"/></svg></i>{{/if}}<div><b>{{title}}</b><span>{{text}}</span>{{#if href}} <a href="{{href}}" target="_blank" rel="noopener">{{#if link}}{{link}}{{else}}Check it{{/if}}</a>{{/if}}</div></li>
 {{/each}}</ul></div></section>
+{{/if}}{{/if}}{{#if view.home}}{{#if projects}}<section class="sec pjs" id="work">
+  <div class="wrap">
+    <div class="sh"><h2>{{projects.h2}}</h2>{{#if projects.intro}}<p>{{projects.intro}}</p>{{/if}}</div>
+    <div class="pjg">
+{{#each projects.items}}      <article class="pj">
+        <button type="button" aria-label="See all photos: {{title}}">{{#each photos}}{{#if @first}}<img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async">{{/if}}{{/each}}<span>{{count}} photos</span></button>
+        <div class="pjt"><small>{{kind}}</small><h3>{{title}}</h3><p>{{text}}</p>{{#if said}}<blockquote>{{said}}<cite>{{by}}</cite></blockquote>{{/if}}</div>
+        <template>{{#each photos}}<li><img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" decoding="async"><p>{{caption}}</p></li>{{/each}}</template>
+      </article>
+{{/each}}    </div>
+  </div>
+  <dialog class="pjd" id="pjd" aria-label="Project photos"><div class="pjh"><b></b><span></span><button type="button" class="pjx" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><ul tabindex="0" aria-label="Photos, swipe for more"></ul><div class="pjb"><button type="button" data-d="-1" aria-label="Previous photo">&larr;</button><button type="button" data-d="1" aria-label="Next photo">&rarr;</button><a class="btn btn-acc" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}{{kit.est}}{{/if}}</a></div></dialog>
+</section>
 {{/if}}{{/if}}{{#if view.services}}{{#if view.home}}{{#if kit.layers}}<section class="sec jsv" id="services">
   <div class="wrap">
     <div class="sh"><h2>{{services.h2}}</h2><p>{{services.intro}}</p></div>
@@ -1353,7 +1416,7 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
 {{#each services.items}}      <div class="tc{{#if photo}}{{else}} np{{/if}}">
         <figure>{{#if photo}}<img src="{{photo}}" alt="{{photoAlt}}"{{#if position}} style="object-position:{{position}}"{{/if}} width="900" height="1125" loading="lazy" decoding="async">{{/if}}</figure>
         <a class="cv" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}} aria-label="More about {{title}}"><span class="ar" aria-hidden="true"><svg class="ic" focusable="false"><use href="#i-arrow"/></svg></span></a>
-        <div>{{#if pic}}<i class="pi" style="--m:url(/{{kit.dir}}/i-{{pic}}.webp)" aria-hidden="true"></i>{{/if}}<h3>{{title}}</h3><a class="gq" href="{{view.q}}" onclick="pick('{{value}}')">{{kit.est}}</a></div>
+        <div>{{#if pic}}<i class="pi" style="--m:url(/{{kit.dir}}/i-{{pic}}.webp)" aria-hidden="true"></i>{{/if}}<h3>{{title}}</h3>{{#if services.plain}}<p>{{short}}</p>{{else}}<a class="gq" href="{{view.q}}" onclick="pick('{{value}}')">{{kit.est}}</a>{{/if}}</div>
       </div>
 {{/each}}    </div>
     <p class="tcd" aria-hidden="true"><span></span><b></b></p>
@@ -1406,7 +1469,7 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
 </section>
 {{/if}}{{/if}}
 <!-- home: their photos after the claim -->
-{{#if view.home}}{{#if view.work}}{{#if gallery}}<section class="sec" id="work">
+{{#if view.home}}{{#if view.work}}{{#if gallery}}{{#if projects}}{{else}}<section class="sec" id="work">
   <div class="wrap">
     <div class="sh ctr" style="text-align:center"><span class="tag">{{gallery.eyebrow}}</span><h2>{{gallery.h2}}</h2><p>{{gallery.intro}}</p></div>
     <div class="gal{{#if view.all}} all{{/if}}">
@@ -1415,7 +1478,7 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
 {{/each}}{{/if}}    </div>
 {{#if gallery.note}}    <p class="gal-note">{{gallery.note}}</p>
 {{/if}}  </div>
-</section>
+</section>{{/if}}
 {{/if}}{{/if}}
 {{/if}}
 {{#if view.how}}{{#if room}}<section class="sec yd rm" id="room">
@@ -1469,6 +1532,12 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
   </div>
 </section>{{/if}}{{/if}}{{/if}}
 
+{{#if view.how}}{{#if goes}}<section class="sec gos" id="how">
+  <div class="wrap">
+    <div class="sh"><h2>{{goes.h2}}</h2>{{#if goes.intro}}<p>{{goes.intro}}</p>{{/if}}</div>
+    <ol>{{#each goes.items}}<li><div class="got"><h3>{{title}}</h3><p>{{text}}</p>{{#if said}}<blockquote>{{said}}<cite>{{by}}</cite></blockquote>{{/if}}</div>{{#if photos}}<div class="gop">{{#each photos}}<img src="{{file}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy" decoding="async">{{/each}}</div>{{/if}}</li>{{/each}}</ol>
+  </div>
+</section>{{/if}}{{/if}}
 {{#if view.about}}<section class="sec" id="about" style="padding-top:0">
   <div class="wrap">
     <div class="ab-top">
@@ -1584,6 +1653,22 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
         <p>{{#if view.qtop}}Or fill in the short form at the top of this page.{{else}}Or fill in the short form.{{/if}}</p>
         <a class="btn" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Get my free estimate{{/if}}</a>
       </div>
+{{else}}{{#if quote.visit}}      <div class="fpanel vf" id="qcard">
+        <h3>{{quote.title}}</h3>
+        <form onsubmit="visit(event)" id="vform">
+          <input type="hidden" name="notes" value="">
+          <div class="vq"><span class="vl" id="vwhat">{{quote.what}}</span>
+            <div class="vc" role="group" aria-labelledby="vwhat">{{#each quote.chips}}<label><input type="checkbox" name="service" value="{{value}}">{{label}}</label>{{/each}}{{#if quote.more}}{{#each quote.more}}<label class="mo"><input type="checkbox" name="service" value="{{value}}">{{label}}</label>{{/each}}{{/if}}<label><input type="checkbox" name="service" value="unsure">Something else</label></div>
+            <textarea name="about" rows="3" aria-labelledby="vwhat" placeholder="{{quote.placeholder}}"></textarea>
+            <p class="vs" hidden><span></span><button type="button">Remove</button></p>
+          </div>
+          <div class="vq"><span class="vl" id="vwhen">{{quote.whenask}}</span>
+            <div class="vc" role="group" aria-labelledby="vwhen" data-two>{{#each quote.when}}<label><input type="checkbox" name="when" value="{{this}}">{{this}}</label>{{/each}}</div></div>
+          <div class="vr"><label>Your name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label>Town or ZIP<input name="zip" autocomplete="postal-code"></label><label class="vp"><span>Photo <small>(optional)</small></span><input type="file" accept="image/*" multiple><b>Add a photo</b></label></div>
+          <div class="vb"><button type="submit" class="btn btn-acc">{{quote.button}}</button><p class="fine">{{quote.after}}</p></div>
+        </form>
+        <div class="ok" id="ok2" role="status" data-after="{{quote.after}}"></div>
+      </div>
 {{else}}      <div class="fpanel" id="qcard">
         <h3>Get started!</h3>
         <form onsubmit="quote(event,'ok2')">
@@ -1597,7 +1682,7 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
         </form>
         <div class="ok" id="ok2" role="status"></div>
       </div>
-{{/if}}    </div>
+{{/if}}{{/if}}    </div>
   </div>
 </section>{{/if}}
 </main>
@@ -1701,6 +1786,32 @@ document.querySelectorAll('.tcr').forEach(row=>{const h=row.nextElementSibling,c
   B.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(s){e.preventDefault();const n=B[(i+s+B.length)%B.length];n.focus();pick(n)}})});
   h.addEventListener('click',()=>tick(+cur.dataset.o,!M.classList.contains('dry')));pick(cur,true);
   if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();const s=document.createElement('script');s.src='/plumb-kit/mess-1.js';s.async=true;s.onload=()=>{if(window.messWater){messWater(v,cur.dataset.k);if(M.classList.contains('dry'))messStop(true)}};document.body.append(s)}},{rootMargin:'500px'});o.observe(M)}}}
+/* their photos go round by themselves; a finger holds them and pushes them on */
+{const s=document.getElementById('mv');if(s&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const tr=s.firstElementChild,it=[...tr.children];if(it.length>2){it.forEach(f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('button').tabIndex=-1;c.querySelector('button').addEventListener('click',()=>f.querySelector('button').click());tr.append(c)});s.classList.add('auto');
+  let x=0,half=0,last=0,down=false,px=0,moved=0,vel=0,on=false,id=0;const m=()=>{half=it.length?tr.children[it.length].offsetLeft-tr.children[0].offsetLeft:0},wrap=()=>{if(half>0){while(x<=-half)x+=half;while(x>0)x-=half}},draw=()=>{tr.style.transform='translate3d('+x+'px,0,0)'};
+  const tick=n=>{id=requestAnimationFrame(tick);const dt=Math.min(.05,(n-last)/1000);last=n;if(!down){if(Math.abs(vel)>8){x+=vel*dt;vel*=Math.pow(.08,dt)}else x-=32*dt}wrap();draw()};
+  m();addEventListener('resize',m);addEventListener('load',m);
+  new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v===on)return;on=v;cancelAnimationFrame(id);if(on){m();last=performance.now();id=requestAnimationFrame(tick)}},{rootMargin:'120px'}).observe(s);
+  s.addEventListener('pointerdown',e=>{down=true;px=e.clientX;moved=0;vel=0});addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-px;px=e.clientX;x+=d;moved+=Math.abs(d);vel=d*50;wrap();draw()});const up=()=>{down=false};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  s.addEventListener('click',e=>{if(moved>8){e.preventDefault();e.stopPropagation()}},true);s.addEventListener('dragstart',e=>e.preventDefault())}}}
+/* a project opens with all its photos: swipe, arrows, Escape */
+{const W=document.getElementById('work'),P=document.getElementById('pjd');if(P&&P.showModal){const u=P.querySelector('ul'),n=P.querySelector('.pjh span'),t=P.querySelector('.pjh b'),B=[...P.querySelectorAll('[data-d]')];let back='';
+  const at=()=>Math.round(u.scrollLeft/(u.clientWidth||1)),say=()=>{const i=at(),c=u.children.length;n.textContent=(i+1)+' / '+c;B[0].disabled=i<1;B[1].disabled=i>=c-1},go=d=>u.scrollTo({left:(at()+d)*u.clientWidth,behavior:'smooth'});
+  W.querySelectorAll('.pj').forEach(a=>a.querySelector('button').addEventListener('click',()=>{u.replaceChildren(a.querySelector('template').content.cloneNode(true));t.textContent=a.querySelector('h3').textContent;back=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';P.showModal();u.scrollLeft=0;say()}));
+  u.addEventListener('scroll',say,{passive:true});B.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)));P.querySelector('.pjx').addEventListener('click',()=>P.close());
+  P.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}});P.addEventListener('close',()=>{document.documentElement.style.overflow=back;u.replaceChildren()});
+  P.querySelector('.btn').addEventListener('click',()=>P.close(),true)}}
+/* book a visit (remodel): what they think about, when it suits them, who to call. All of it goes out as one request */
+{const F=document.getElementById('vform');if(F){/* inner pages always bring the three-step form along: here there is one form only */document.querySelectorAll('.qx.pg').forEach(x=>x.remove());const n=F.elements.notes,s=F.querySelector('.vs'),fi=F.querySelector('[type=file]'),fb=F.querySelector('.vp b'),ft=fb.textContent,ok=document.getElementById('ok2');
+  /* the style they liked further up stands in the form, and can go again */
+  const liked=()=>{s.hidden=!n.value;s.firstElementChild.textContent=n.value};new MutationObserver(liked).observe(n,{attributes:true,attributeFilter:['value']});s.lastElementChild.addEventListener('click',()=>{n.value='';liked()});
+  const files=()=>{const k=fi.files.length;fb.textContent=k?k+' photo'+(k>1?'s':'')+' added':ft};fi.addEventListener('change',files);
+  const cf=F.elements.when,first=[...cf].pop();F.addEventListener('change',e=>{if(e.target.name!=='when'||!e.target.checked)return;[...cf].forEach(x=>{if(x!==e.target&&(x===first||e.target===first))x.checked=false})});
+  window.visit=async e=>{e.preventDefault();SVC.unsure='Something else';const keep=n.value,when=[...cf].filter(x=>x.checked).map(x=>x.value).join(', '),about=F.elements.about.value.trim();
+    n.value=[about,keep,when&&'Best time: '+when].filter(Boolean).join('\n');s.hidden=!keep;s.firstElementChild.textContent=keep;const p=quote(e,'ok2');await p;await 0;
+    const sent=/^Thanks/.test(ok.textContent);n.value=sent?'':keep;liked();if(sent){ok.lastChild.textContent=' '+ok.dataset.after+' Sooner? Call '+PHONE+'.';files()}};
+  /* the sheet's heading */
+  const h=()=>{const b=document.querySelector('.qs .qsh b'),m=document.querySelector('.qs .qsh small');if(!b)return;const f=()=>{if(/estimate$/.test(b.textContent)){b.textContent=F.previousElementSibling.textContent;m.textContent='No obligation'}};new MutationObserver(f).observe(b,{childList:true,characterData:true,subtree:true})};setTimeout(h)}}
 /* the wall of junk: tap what has to go, the button counts, the form opens with exactly that */
 {const W=document.querySelector('.jw'),g=document.getElementById('jq');if(W&&g){const T=[...W.querySelectorAll('button')],t0=g.textContent,on=()=>T.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.v);
   W.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');const n=on().length;g.textContent=n?t0+' for '+n:t0});
@@ -1738,7 +1849,7 @@ if(QX){QX.closest('.qx').classList.add('js');
   const D=document.createElement('dialog');D.className='qs';D.setAttribute('aria-label','{{kit.est}}');D.innerHTML='<div class="qsh"><div><small></small><b></b></div><button type="button" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="qx js"></div>';document.body.append(D);
   const mark=document.createElement('div'),sm=D.querySelector('small'),nm=D.querySelector('b');let html=''
   const R=()=>[...card.querySelectorAll('input[name=service]')],lab=v=>{const r=R().find(x=>x.value===v);return r?r.parentElement.textContent.trim().replace(/&/g,'&amp;'):SVC[v]||''};
-  const name=(v,l)=>{sm.textContent=v?'{{kit.est}} for':'{{#if kit.free}}Free, no obligation{{else}}Tell us what you need{{/if}}';nm.innerHTML=v?l||lab(v):'{{#if kit.free}}Get a free estimate{{else}}Get an estimate{{/if}}'};
+  const name=(v,l)=>{sm.textContent=v?'{{kit.est}} for':'{{#if kit.free}}Free, no obligation{{else}}Tell us what you need{{/if}}';nm.innerHTML=v?l||lab(v):'{{#if quote.visit}}Book a free visit{{else}}{{#if kit.free}}Get a free estimate{{else}}Get an estimate{{/if}}{{/if}}'};
   /* the tapped button stays where it is on the screen, whatever the form above it does */
   let tap=null,at=0;const pin=()=>{if(tap&&tap.isConnected){const d=tap.getBoundingClientRect().top-at;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})}};
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#quote"]');if(a&&!D.open){tap=a;at=a.getBoundingClientRect().top}},true);
@@ -1786,7 +1897,7 @@ async function quote(e,id){
   try{
     const r=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:{{json slug}},name:v('name'),phone:v('phone'),email:v('email'),address:[v('address'),v('zip')].filter(Boolean).join(' '),service:picked.join(', '),notes:v('notes'),attachments})});
     if(!r.ok)throw new Error(String(r.status));
-    said(ok,'Thanks'+(name?', '+name:'')+'! Your request is in.',' We will get back to you soon with your {{#if kit.free}}free {{/if}}estimate. Need us sooner? Call '+PHONE+'.');
+    said(ok,'Thanks'+(name?', '+name:'')+'! Your request is in.',' We will get back to you soon {{#if quote.visit}}to set the time{{else}}with your {{#if kit.free}}free {{/if}}estimate{{/if}}. Need us sooner? Call '+PHONE+'.');
     f.reset();if(input)dropped(input);
   }catch(_){
     said(ok,'Sorry, that did not go through.',' Please call or text us at '+PHONE+'.');

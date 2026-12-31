@@ -36,14 +36,21 @@ One page with five kits (31 December 2026), generated once from `garden`, so it 
   same with the water off) and `-map` (where it flows); `plumb-kit/mess-1.js` makes it run.
   The steps are a phone call, not a texted photo: `steps { h2, call: true, who, items[3] { title, text, by, photo } }`,
   the first one without a photo (it shows the call), the second best with a real review about how fast they came.
-- **remodel** has no house either: `room` is a new kitchen in four styles, and the same for a bathroom; a tap changes the
-  picture and the style goes into the notes of the estimate. `room { h2, intro, tabs, service, rooms[] { rk, name, service,
-  styles[] { label, alt, photo, chip } } }`, pictures `remodel-kit/room-<kitchen|bath>-<green|white|wood|dark>` (and `-s` for
-  the small ones): copy the block from `a-1-construction-house`. Only kitchens or only bathrooms: one entry in `rooms`, no
-  `tabs`. The intro says that it is an example; their own jobs are in the gallery. No old room, no line to slide (the owner:
-  "it makes it buggy"). No `steps`: nobody gets a remodel quote from a photo, the estimate is a visit.
-  The hero is clean: their best room untouched (`images.hero` and `heroMobile` the same wide photo, about 3:2, 1400 or more),
-  the words on a light panel under it, or beside it on a laptop.
+- **remodel** is a page to research on, not to order from (the owner: "people look at the site and research more, they
+  usually do not know what's up, so appointments"). No drawings or icons anywhere, no form under the hero, no "free
+  estimate". What it has, in this order:
+  - the hero is their best photo, whole, 3:2, nothing on it (`images.hero` and `heroMobile` the same file);
+  - `strip[] { photo { file, alt, width, height, caption } }`: 6 to 8 of their good wide photos that go round by themselves;
+  - `projects { h2, intro, items[] { kind, title, text, count, said, by, photos[] } }`: 4 to 6 projects, the best kitchen
+    first, each with all its photos; only put photos together that clearly show the same job;
+  - `services` with `plain: true` and one line in `short`, no `pic`;
+  - `room`: a new kitchen or bathroom in four styles (made pictures, the intro says it is an example; copy the block from
+    `a-1-construction-house`);
+  - `goes { h2, intro, items[5] { title, text, photos[], said, by } }`: how a project goes, from the visit to the keys, with
+    their real building photos and reviews; no `steps`;
+  - `quote { visit: true, label: "Book a visit", ... }` and `hero.cta` "Book a free visit": one contact form at the end and in the
+    sheet (what they think about, when to come by, name, phone). Only call the visit free when they say so; the times in
+    `quote.when` must fit their opening hours.
 - **plumb**: the phone number is the main button in the hero, the free estimate comes second. `alert { text, cta }` is
   the strip on top: only say 24/7 when they really answer day and night. For a septic company use the lower half.
 - **electric**: `key` panel, outlets, charger, light, wiring (also heater, furnace, shower, sink); `pic` panel, outlet, light,

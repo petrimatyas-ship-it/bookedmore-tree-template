@@ -61,6 +61,8 @@ export function resolveAssets(data) {
   // the big before and after photo (pressure-washing `wash`)
   for (const w of [d.wash?.first, ...(d.wash?.items ?? [])]) for (const k of ["before", "after", "thumb"]) if (w?.[k]) w[k] = full(base, w[k]);
   for (const g of d.gallery?.groups ?? []) for (const ph of g.photos ?? []) ph.file = full(base, ph.file);
+  // the remodelers' page (works): photos that go round, the projects, how one goes
+  for (const x of [...(Array.isArray(d.strip) ? d.strip : []), ...(d.goes?.items ?? []), ...(d.projects?.items ?? [])]) for (const ph of [x?.photo, ...(x?.photos ?? [])]) if (ph?.file) ph.file = full(base, ph.file);
   if (d.area?.map?.file) d.area.map.file = full(base, d.area.map.file);
   for (const c of d.creds ?? []) if (c?.file) c.file = full(base, c.file);
   for (const b of d.badges?.items ?? []) if (b?.file) b.file = full(base, b.file);
