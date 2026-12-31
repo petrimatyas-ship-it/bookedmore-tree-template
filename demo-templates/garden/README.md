@@ -20,6 +20,10 @@ from the `trees` page, so it reads **the trees data** (`demo-templates/trees/REA
   (`lib/garden-look.ts`). `title` is their word for it, up to about 14 letters ("Lawn mowing", "New lawn", "Walks washed");
   `text` one plain line; `service` is what "Get a price" picks. 5 to 14 items; look at it at 360px: no two labels on
   top of each other. Fewer than four: leave `yard` out.
+  The picture moves (`garden-kit/alive-1.js`, loaded when it comes near): wind in the plants, waterfall, pond, fire,
+  sprinkler, bulbs, clouds, drawn live over `garden.webp`, so there is no loop to see and no video to load. Nothing to set.
+  `alive-map.webp` says what the wind moves (red), falls (green) and ripples (blue); `alive-off.webp` holds the two spots
+  with the sprinkler and the fire off. A changed picture needs new ones of all three, and new names.
 - `mulch { h2, intro, service, items[] { label, photo, chip, alt } }`: one bed of theirs in four colours, the first one
   their real photo (`draw.mjs ... edit` for the others), the chips `chip-*.webp` of the Coreas site. For companies that
   do mulch and have a good bed photo; optional, after the garden.
