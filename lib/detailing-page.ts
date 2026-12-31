@@ -10,6 +10,7 @@ import { lookFields } from "@/lib/roof-looks";
 import { paintFields } from "@/lib/paint-look";
 import { handyFields } from "@/lib/handy-look";
 import { freshFields } from "@/lib/fresh-look";
+import { gardenFields } from "@/lib/garden-look";
 import { yardsFields } from "@/lib/yards-look";
 import { photoFields } from "@/lib/handy-photos";
 
@@ -38,6 +39,8 @@ import { photoFields } from "@/lib/handy-photos";
  *                      jobs are the menu, a tapped one goes into the form)
  *   trees              demo-templates/trees/template.html (tree services: the roofing page with a treeline, a big
  *                      tree by a house to tap and a cut trunk; reads the roofing data)
+ *   garden             demo-templates/garden/template.html (landscapers: the headline on a stone slab or the November
+ *                      page in gold, a whole garden to tap; reads the trees data)
  *   garden             demo-templates/garden/template.html (landscapers: the headline on a stone slab, a tired yard
  *                      that gets fixed with a tap; reads the trees data)
  *   yards              demo-templates/yards/template.html (landscapers: their yards as the page, "photos" or
@@ -96,8 +99,7 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
   if (name === "trees" || name === "garden") Object.assign(viewed, lookFields("peak"));
   // the painting page's second look (demo-templates/painting/README.md, "The brush look")
   if (name === "painting") Object.assign(viewed, paintFields(data));
-  // garden, look gold: the old landscaping page, better (demo-templates/garden/README.md)
-  if (name === "garden") Object.assign(viewed, { gold: data.look === "gold" });
+  if (name === "garden") Object.assign(viewed, gardenFields(viewed as Record<string, unknown>, data.look));
   if (name === "handyman") Object.assign(viewed, handyFields(viewed as Record<string, unknown>));
   if (name === "handyman-photos" || name === "fresh-wash") Object.assign(viewed, photoFields(viewed as Record<string, unknown>));
   if (name === "yards") Object.assign(viewed, yardsFields(viewed as Record<string, unknown>));
