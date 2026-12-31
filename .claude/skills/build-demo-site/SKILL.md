@@ -311,6 +311,8 @@ without a template change, say so in the warnings.
   (no price on it) and the locked pages open `/<slug>/live`, the owner's
   offer page, where the $99 is.
   Nothing to set; never put another price on a site.
+- **It is their own website, so it speaks as them**: "we", "our", "us" (or "I" for a one-man business) in the about
+  section and everywhere else, never "they" or "the company" (the owner, 31 December 2026).
 - **Hero words** are the first thing the owner reads, and the part builds
   most often get wrong. Write them last, once you know the business, and
   hold them to this:

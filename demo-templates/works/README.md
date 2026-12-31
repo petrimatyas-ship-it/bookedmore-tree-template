@@ -3,6 +3,7 @@
 One page with five kits (31 December 2026), generated once from `garden`, so it reads **the garden data**
 (`demo-templates/garden/README.md`; no `mulch`, no `look`) plus:
 
+- `about.paras` speak as the business: "we", "our" (or "I" for one man), never "they".
 - `kit`: `remodel`, `fence`, `concrete`, `junk`, `plumb` (plumbing and septic) or `electric` (the plumber's house with
   its own edge; the light runs along the wires instead of the water). It sets everything a trade needs of its own: the material
   the second line of the headline stands on (marble, cedar boards, cast concrete, torn cardboard, riveted steel), the
@@ -51,7 +52,7 @@ One page with five kits (31 December 2026), generated once from `garden`, so it 
   - `goes { h2, intro, items[5] { title, text, photos[], said, by } }`: how a project goes, from the visit to the keys, with
     their real building photos and reviews; no `steps`;
   - `quote { visit: true, label: "Book a visit", ... }` and `hero.cta` "Book a free visit": one contact form at the end and in the
-    sheet (what they think about, when to come by, name, phone). Only call the visit free when they say so; the times in
+    sheet, three short steps: what they think about, when to come by (a tap goes on), name and phone. Only call the visit free when they say so; the times in
     `quote.when` must fit their opening hours.
 - **plumb**: the phone number is the main button in the hero, the free estimate comes second. `alert { text, cta }` is
   the strip on top: only say 24/7 when they really answer day and night. For a septic company use the lower half.
