@@ -35,8 +35,10 @@ One page with five kits (31 December 2026), generated once from `garden`, so it 
     it and the red dots beat, the list of problems stands straight after the hero, the steps are "You call. We come." on
     dark with reviews about nights and weekends, and the number again. `urgent: false` for work in houses: the free
     estimate is the main button, nothing beats, the steps are calm, and the list of problems comes after them;
-  - in houses, a real copper pipe with a valve runs right across the page between the photos and the steps
-    (`plumb-kit/pipe-1.webp`, comes by itself);
+  - in houses, "What pipes are in your house?" breaks the page between the photos and the steps: five real-looking pipes
+    from edge to edge (`plumb-kit/pipe-<key>.webp`), tap one and read if it is fine, with the free estimate filled in. It
+    comes by itself; `pipes { service, drains }` says which services the estimate picks (`drains` for cast iron),
+    `pipes: false` leaves it out. The words are in `lib/works-look.ts`;
   - a light, slim header with a small logo and the plain name (`images.darkLogo { file }`: a light version of a black logo for
     the dark footer);
   - the hero is one of their photos, whole, at work (a pump truck with a man rather than a parked pickup), then
