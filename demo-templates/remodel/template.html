@@ -609,7 +609,7 @@ body.hp{--hf:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
 .big.kit{min-height:660px}.big.kit>picture>img{object-position:50% 0}.big.kit::after{inset:32% 0 0;background:linear-gradient(transparent,rgba(10,11,12,.8) 55%)}@media(min-width:760px){.big.kit{align-items:center;min-height:560px}.big.kit>picture>img{object-position:100% 30%}.big.kit::after{inset:0;background:linear-gradient(90deg,rgba(10,11,12,.82),rgba(10,11,12,.5) 45%,transparent 66%)}.big.kit .wrap{padding-bottom:70px}.big.kit h2{font-size:min(8.4vw,6.6rem);max-width:5.2em}.big.kit p{max-width:20em}}
 
 /* ---- remodelers and builders: an architect's sheet. White paper, one sturdy typeface, square corners like the drawing,
-   their photos large, and one floor plan to walk through ---- */
+   their photos large ---- */
 body.rm{--hf:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:var(--hf);--r:4px;--bg2:#eff1f0;--line:#d9dddb;--soft:#4c5553}
 .rm h1,.rm h2,.rm h3,.rm h4{font-stretch:112%;font-weight:680;letter-spacing:-.025em;line-height:1.04}
 .rm h2{font-size:clamp(2.05rem,8.6vw,3.7rem)}.rm h3{font-size:1.45rem}
@@ -629,19 +629,11 @@ body.rm{--hf:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
 .ba i{position:absolute;z-index:1;left:var(--x);top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:1px;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.3)}.ba i .ic{width:20px;height:20px}.ba i .ic:first-child{transform:rotate(180deg)}.ba:has(input:focus-visible) i{outline:3px solid var(--red)}
 .ba span{position:absolute;bottom:16px;padding:7px 13px;background:#fff;color:var(--ink);font-weight:700;border-radius:4px;pointer-events:none}.ba .bl{left:20px}.ba .al{right:20px}
 @media(min-width:900px){.rv2{padding-top:96px}.ba{margin:40px auto 0;max-width:min(1500px,calc(100vw - 40px))}}
-/* the floor plan */
+/* the rooms: a name to tap, their photo of one */
 .plan{background:var(--ink);color:#fff}.plan h2,.plan h3{color:#fff}.plan .sh p{color:rgba(255,255,255,.78)}
-.pld{margin-top:22px}.fp{display:block;width:100%;max-width:620px;height:auto;margin:0 auto;overflow:visible;font-family:var(--hf)}
-.fp .fl{fill:transparent;transition:fill .2s}.fp .art *{fill:none;stroke:rgba(255,255,255,.4);stroke-width:1.1;stroke-linejoin:round;vector-effect:none}.fp .rf .art *{stroke:rgba(255,255,255,.17)}
-.rm-r{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}.rm-r.out .fl{stroke:rgba(255,255,255,.5);stroke-width:1.4;stroke-dasharray:6 5}
-.nms{pointer-events:none}.nm rect{fill:#fff}.nm text{fill:var(--ink);font-weight:700;font-size:12.6px}.rm-r .ph-r{opacity:0;transition:opacity .45s}
-.rm-r[aria-pressed=true] .ph-r,.fp.all .ph-r{opacity:1}.nm.on rect{fill:var(--red)}.nm.on text{fill:var(--on)}.rm-r[aria-pressed=true] .art *{stroke:rgba(255,255,255,.8)}
-@media(hover:hover){.rm-r:hover .fl{fill:rgba(255,255,255,.1)}}.rm-r:focus-visible .fl{stroke:#fff;stroke-width:3;stroke-dasharray:none}
-.walls{pointer-events:none}.walls path{fill:none;stroke:#fff}.walls .w1{stroke-width:6;stroke-linejoin:miter}.walls .w2{stroke-width:4}.fp .gap{stroke:var(--ink)!important;stroke-width:7!important}.walls .w3{stroke-width:1.2;opacity:.75}.walls .w4{stroke:var(--ink);stroke-width:2}
-.whole{display:block;width:min(100%,620px);margin:14px auto 0;min-height:52px;border:0;border-radius:5px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);color:#fff;font-weight:700;cursor:pointer}.whole[aria-pressed=true]{background:#fff;color:var(--ink)}
-.pps{margin-top:20px}.pp[hidden]{display:none}.pp img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px}.pp>div{padding-top:18px}.pp h3{font-size:1.75rem}.pp p{margin-top:8px;color:rgba(255,255,255,.82);font-size:1.08rem;line-height:1.45}.pp .btn{margin-top:18px;width:calc(100% - 62px)}
-.pp:not([hidden]){animation:ppi .4s ease-out}@keyframes ppi{from{opacity:.2}}@media(prefers-reduced-motion:reduce){.pp:not([hidden]){animation:none}.rm-r .ph-r{transition:none}}
-@media(min-width:960px){.plg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 72px;align-items:start}.plg .sh{grid-column:2}.pld{grid-column:1;grid-row:1/3;margin:0}.pps{grid-column:2;margin:0}.pp .btn{width:auto;padding:0 30px}.pp img{aspect-ratio:3/2}.fp{max-width:none}.nm text{font-size:11px}}
+.sty{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sty button{border:0;border-radius:5px;min-height:46px;padding:0 16px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;cursor:pointer}.sty [aria-pressed=true]{background:#fff;color:var(--ink)}
+.stp{margin-top:18px}.st1[hidden]{display:none}.st1 img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px}.st1 h3{font-size:1.75rem;margin-top:18px}.st1 p{margin-top:8px;color:rgba(255,255,255,.82);font-size:1.08rem;line-height:1.45}.st1 .btn{margin-top:18px;width:calc(100% - 62px)}
+@media(min-width:900px){.stp{margin-top:28px}.st1:not([hidden]){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 56px;align-items:end}.st1 img{aspect-ratio:3/2}.st1 h3{font-size:2.8rem}.st1 p{font-size:1.2rem}.st1 .btn{width:auto;padding:0 30px}}
 /* how it goes: a job from the walk-through to the keys, with photos of theirs from that point */
 .hw ol{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:38px}.hw li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px 0}.hw li>b{font-size:1.5rem;line-height:1.1;font-weight:700;color:var(--tx)}.hw h3{font-size:1.5rem}.hw p{margin-top:7px;color:var(--soft);font-size:1.08rem;line-height:1.46}
 .hw blockquote{margin:14px 0 0;color:var(--ink);font-weight:550;line-height:1.42}.hw cite{display:block;margin-top:5px;font-style:normal;font-weight:400;font-size:.94rem;color:var(--soft)}.hw figure{grid-column:1/-1;margin:0}.hw figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px}.hw figcaption{margin-top:8px;font-size:.96rem;color:var(--soft)}
@@ -726,10 +718,10 @@ body.rm{--hf:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
   <div class="ba" style="--x:50%;--ar:{{reveal.ratio}}"><img src="{{reveal.after}}" alt="{{reveal.alt}}, after" loading="lazy" decoding="async"><img class="b" src="{{reveal.before}}" alt="{{reveal.alt}}, before" loading="lazy" decoding="async"><span class="bl">Before</span><span class="al">After</span><i aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg><svg class="ic"><use href="#i-arrow"/></svg></i><input type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div>
 </section>{{/if}}
 {{#if plan}}<section class="sec plan" id="plan">
-  <div class="wrap plg">
+  <div class="wrap">
     <div class="sh"><h2>{{plan.h2}}</h2><p>{{plan.intro}}</p></div>
-    <div class="pld">{{plan.svg}}{{#if plan.whole}}<button type="button" class="whole" aria-pressed="false" data-plan="whole">{{plan.whole.title}}</button>{{/if}}</div>
-    <div class="pps" aria-live="polite">{{#each plan.items}}<div class="pp" id="pp-{{key}}"{{#if shown}}{{else}} hidden{{/if}}>{{#if photo}}<img src="{{photo}}" alt="{{alt}}" width="1000" height="750" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}>{{/if}}<div><h3>{{title}}</h3><p>{{text}}</p><a class="btn btn-red" href="#quote" onclick="pick('{{service}}')">Get a free estimate</a></div></div>{{/each}}</div>
+    <div class="sty" role="group" aria-label="Rooms">{{#each plan.items}}<button type="button" data-sty="{{key}}" aria-pressed="{{on}}">{{label}}</button>{{/each}}</div>
+    <div class="stp" aria-live="polite">{{#each plan.items}}<div class="st1" data-st="{{key}}"{{#if shown}}{{else}} hidden{{/if}}><img src="{{photo}}" alt="{{alt}}" width="1200" height="800" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}><div><h3>{{title}}</h3><p>{{text}}</p><a class="btn btn-red" href="#quote" onclick="pick('{{service}}')">Get a free estimate</a></div></div>{{/each}}</div>
   </div>
 </section>{{/if}}
 {{else}}<section class="phero">
@@ -1145,10 +1137,8 @@ function liked(){const L=[...LIKED].map(n=>JOBS[n-1]);document.querySelectorAll(
   let sx=null;v.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});v.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)go(d<0?1:-1)})}}
 {const w=document.querySelector('.wall');if(w){const all=document.getElementById('wmore'),open=()=>{w.classList.add('open');if(all)all.hidden=true};if(all)all.addEventListener('click',open);
   document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.dataset.tag)open();w.querySelectorAll('.tile').forEach(t=>t.classList.toggle('off',!!b.dataset.tag&&t.dataset.tag!==b.dataset.tag))}))}}
-/* the floor plan: a tap on a room fills it with their photo and says what they do there */
-{const s=document.querySelector('.fp');if(s){const all=[...document.querySelectorAll('[data-plan]')];const to=(k,go)=>{all.forEach(b=>b.setAttribute('aria-pressed',b.dataset.plan===k));s.classList.toggle('all',k==='whole');s.querySelectorAll('.nm').forEach(n=>n.classList.toggle('on',n.dataset.name===k));
-  document.querySelectorAll('.pp').forEach(p=>p.hidden=p.id!=='pp-'+k);const r=document.getElementById('pp-'+k).getBoundingClientRect(),need=Math.min(r.top-innerHeight*.45,r.bottom+90-innerHeight);if(go&&need>0)scrollBy({top:need,behavior:reduceMotion?'auto':'smooth'})};
-  s.querySelector('.nm').classList.add('on');all.forEach(b=>{b.addEventListener('click',()=>to(b.dataset.plan,true));if(b.tagName!=='BUTTON')b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();to(b.dataset.plan)}})})}}
+/* a tap on a name shows their photo of it and what they do there */
+{const B=[...document.querySelectorAll('[data-sty]')];B.forEach(b=>b.addEventListener('click',()=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.st1').forEach(p=>p.hidden=p.dataset.st!==b.dataset.sty)}))}
 document.querySelectorAll('.ba input').forEach(i=>i.addEventListener('input',()=>i.parentNode.style.setProperty('--x',i.value+'%')));
 
 document.querySelectorAll('form.qx').forEach(f=>{f.classList.add('js');

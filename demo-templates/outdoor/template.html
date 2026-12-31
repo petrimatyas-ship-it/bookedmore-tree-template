@@ -623,19 +623,17 @@ body.hp{--hf:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
 .od .grp .gh{border-color:var(--ink)}
 
 /* ---- fences, decks, concrete: daylight. One of their jobs across the whole screen, the words on the ground of it, and
-   the thing they build drawn in front of a house in every style ---- */
+   the styles they build, each a photo of theirs ---- */
 body.od{--hf:'Epilogue',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf:var(--hf);--r:12px;--bg2:#eff2ec;--line:#d8ded3;--soft:#4b554b}
 .od h1,.od h2,.od h3,.od h4{font-weight:750;letter-spacing:-.04em;line-height:1.03}.od h2{font-size:clamp(2.15rem,9vw,4rem)}.od .btn,.od .add{border-radius:10px}.od .burger{border-radius:10px}.od .btn{padding-top:16px}.od .chips button,.od .cities span{border-radius:9px}
 .oh{position:relative;isolation:isolate;overflow:hidden;color:#fff;display:flex;align-items:flex-end;background:var(--ink)}.oh-p img{position:absolute;inset:0 0 auto;width:100%;height:88vw;object-fit:cover;z-index:-2}.oh::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 62vw,var(--ink) 87vw)}
 .oh .wrap{width:100%;padding-top:75vw;padding-bottom:26px}.oh .kick{font-size:1.02rem}.oh h1{color:#fff;font-size:clamp(2.7rem,13.4vw,4rem);line-height:.98;margin-top:8px}.oh h1 span{display:block}.oh p{margin-top:12px;font-size:1.13rem;line-height:1.4;max-width:30em}.oh .btns{display:flex;gap:10px;margin-top:20px}.oh .btns .btn{padding-left:16px;padding-right:16px}.oh .btns .btn-red{flex:1}
 .oh .rate{display:flex;flex-wrap:nowrap;white-space:nowrap;align-items:center;gap:9px;margin-top:16px;color:#fff;font-weight:600}.oh .rate .st{display:flex;gap:2px}.oh .rate .st .ic{width:18px;height:18px}
 @media(min-width:760px){.oh-p img{inset:0;height:100%}.oh .wrap{padding-top:120px}.oh{min-height:clamp(560px,calc(100vh - 116px),860px)}.oh::after{background:linear-gradient(90deg,color-mix(in srgb,var(--ink-d) 88%,transparent),color-mix(in srgb,var(--ink-d) 50%,transparent) 46%,transparent 74%)}.oh .wrap{padding-bottom:80px}.oh h1{font-size:clamp(4rem,7.4vw,7.4rem)}.oh p{font-size:1.32rem;margin-top:20px}.oh .btns{margin-top:30px}.oh .btns .btn-red{flex:none;padding:0 30px}.oh .rate{margin-top:24px}}
-/* the picker */
-.pk2{background:var(--bg2)}.scn{display:block;width:100%;height:auto}.scn .v{display:none}.scn .v.on{display:block}.scn .grow{transform:scaleY(var(--s));transition:transform .45s cubic-bezier(.3,1.2,.5,1)}
-.scw{margin:22px -20px 0;overflow:hidden;background:#cfe6f2}.sty{display:flex;gap:8px;margin:14px -20px 0;padding:0 20px 4px;overflow-x:auto;scrollbar-width:none}.sty button{flex:none;border:0;border-radius:9px;min-height:50px;padding:4px 17px 0;background:#fff;color:var(--ink);font-weight:700;cursor:pointer}.sty [aria-pressed=true]{background:var(--ink);color:#fff}
-.hts{display:flex;align-items:center;gap:8px;margin-top:12px}.hts b{margin-right:6px}.hts button{flex:1;max-width:96px;min-height:46px;border:0;border-radius:9px;padding-top:4px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer}.hts [aria-pressed=true]{background:var(--red);color:var(--on)}
-.stp{margin-top:20px}.st1[hidden]{display:none}.st1 img{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;border-radius:12px}.st1 h3{font-size:1.75rem;margin-top:18px}.st1 p{margin-top:8px;color:var(--soft);font-size:1.08rem;line-height:1.45}.stp>.btn{margin-top:18px;width:calc(100% - 62px)}
-@media(min-width:960px){.pkg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0 56px;align-items:start}.pkg .sh{grid-column:1/-1;margin-bottom:32px}.pkl{grid-column:1}.scw{margin:0;border-radius:16px}.sty{margin:16px 0 0;padding:0;flex-wrap:wrap}.stp{margin:0}.stp>.btn{width:auto;padding:4px 30px 0}.st1 img{aspect-ratio:4/3}.st1 h3{font-size:2.2rem}}
+/* the styles: a name to tap, their photo of one */
+.pk2{background:var(--bg2)}.sty{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sty button{border:0;border-radius:9px;min-height:48px;padding:4px 16px 0;background:#fff;color:var(--ink);font-weight:700;cursor:pointer}.sty [aria-pressed=true]{background:var(--ink);color:#fff}
+.stp{margin-top:16px}.st1[hidden]{display:none}.st1 img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}.st1 h3{font-size:1.75rem;margin-top:18px}.st1 p{margin-top:8px;color:var(--soft);font-size:1.08rem;line-height:1.45}.st1 .btn{margin-top:18px;width:calc(100% - 62px)}
+@media(min-width:900px){.stp{margin-top:28px}.st1:not([hidden]){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 56px;align-items:end}.st1 img{aspect-ratio:3/2}.st1 h3{font-size:2.8rem}.st1 p{font-size:1.2rem}.st1 .btn{width:auto;padding:4px 30px 0}}
 .od .hw figure img,.od .gi,.od .aph img{border-radius:12px}.od .hw li>b{display:grid;place-items:center;width:34px;height:34px;padding-top:3px;border-radius:50%;background:var(--red);color:var(--on);font-size:1.1rem}
 </style>
 {{#if schema}}<script type="application/ld+json">{{json schema}}</script>
@@ -714,13 +712,10 @@ body.od{--hf:'Epilogue',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--s
   <div class="ba" style="--x:50%;--ar:{{reveal.ratio}}"><img src="{{reveal.after}}" alt="{{reveal.alt}}, after" loading="lazy" decoding="async"><img class="b" src="{{reveal.before}}" alt="{{reveal.alt}}, before" loading="lazy" decoding="async"><span class="bl">Before</span><span class="al">After</span><i aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg><svg class="ic"><use href="#i-arrow"/></svg></i><input type="range" min="0" max="100" value="50" aria-label="Slide between before and after"></div>
 </section>{{/if}}
 {{#if picker}}<section class="sec pk2" id="picker">
-  <div class="wrap pkg">
+  <div class="wrap">
     <div class="sh"><h2>{{picker.h2}}</h2><p>{{picker.intro}}</p></div>
-    <div class="pkl"><div class="scw">{{picker.svg}}</div>
-      <div class="sty" role="group" aria-label="Style">{{#each picker.items}}<button type="button" data-sty="{{key}}" aria-pressed="{{on}}">{{label}}</button>{{/each}}</div>
-{{#if picker.heights}}      <div class="hts" role="group" aria-label="Height"><b>Height</b>{{#each picker.heights}}<button type="button" data-h="{{h}}" data-s="{{s}}" aria-pressed="{{on}}">{{h}} ft</button>{{/each}}</div>
-{{/if}}    </div>
-    <div class="stp" aria-live="polite">{{#each picker.items}}<div class="st1" data-st="{{key}}" data-svc="{{service}}" data-name="{{title}}"{{#if shown}}{{else}} hidden{{/if}}>{{#if photo}}<img src="{{photo}}" alt="{{alt}}" width="1000" height="690" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}>{{/if}}<h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}<button type="button" class="btn btn-red" id="stgo">Get a free estimate</button></div>
+    <div class="sty" role="group" aria-label="Style">{{#each picker.items}}<button type="button" data-sty="{{key}}" aria-pressed="{{on}}">{{label}}</button>{{/each}}</div>
+    <div class="stp" aria-live="polite">{{#each picker.items}}<div class="st1" data-st="{{key}}"{{#if shown}}{{else}} hidden{{/if}}><img src="{{photo}}" alt="{{alt}}" width="1200" height="800" loading="lazy" decoding="async"{{#if position}} style="object-position:{{position}}"{{/if}}><div><h3>{{title}}</h3><p>{{text}}</p><a class="btn btn-red" href="#quote" data-wish="{{title}}" data-svc2="{{service}}">Get a free estimate</a></div></div>{{/each}}</div>
   </div>
 </section>{{/if}}
 {{else}}<section class="phero">
@@ -1136,11 +1131,9 @@ function liked(){const L=[...LIKED].map(n=>JOBS[n-1]);document.querySelectorAll(
   let sx=null;v.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});v.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)go(d<0?1:-1)})}}
 {const w=document.querySelector('.wall');if(w){const all=document.getElementById('wmore'),open=()=>{w.classList.add('open');if(all)all.hidden=true};if(all)all.addEventListener('click',open);
   document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.dataset.tag)open();w.querySelectorAll('.tile').forEach(t=>t.classList.toggle('off',!!b.dataset.tag&&t.dataset.tag!==b.dataset.tag))}))}}
-/* the picker: a style (and a height) drawn in front of the house, and taken into the form */
-{const s=document.querySelector('.scn');if(s){const B=[...document.querySelectorAll('[data-sty]')],Q=[...document.querySelectorAll('[data-h]')];const on=(L,b)=>L.forEach(x=>x.setAttribute('aria-pressed',x===b));
-  B.forEach(b=>b.addEventListener('click',()=>{on(B,b);s.querySelectorAll('.v').forEach(v=>v.classList.toggle('on',v.dataset.v===b.dataset.sty));document.querySelectorAll('.st1').forEach(p=>p.hidden=p.dataset.st!==b.dataset.sty);b.scrollIntoView({block:'nearest',inline:'center',behavior:reduceMotion?'auto':'smooth'})}));
-  Q.forEach(b=>b.addEventListener('click',()=>{on(Q,b);s.querySelector('.grow').style.setProperty('--s',b.dataset.s)}));
-  document.getElementById('stgo').addEventListener('click',()=>{const p=document.querySelector('.st1:not([hidden])'),h=Q.find(b=>b.getAttribute('aria-pressed')==='true');wish(p.dataset.name+(h?', '+h.dataset.h+' ft':''));pick(p.dataset.svc);document.querySelector('#hero a[href="#quote"]').click()})}}
+/* a tap on a name shows their photo of it and what they do there */
+{const B=[...document.querySelectorAll('[data-sty]')];B.forEach(b=>b.addEventListener('click',()=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.st1').forEach(p=>p.hidden=p.dataset.st!==b.dataset.sty)}))}
+document.querySelectorAll('[data-wish]').forEach(a=>a.addEventListener('click',()=>{wish(a.dataset.wish);pick(a.dataset.svc2)}));
 document.querySelectorAll('.ba input').forEach(i=>i.addEventListener('input',()=>i.parentNode.style.setProperty('--x',i.value+'%')));
 
 document.querySelectorAll('form.qx').forEach(f=>{f.classList.add('js');

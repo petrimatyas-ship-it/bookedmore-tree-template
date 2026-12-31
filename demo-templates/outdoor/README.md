@@ -7,16 +7,10 @@ Steps with photos (`steps.items[]`, up to five: `photo`, `alt`, `caption`, `said
 1. **Hero**: one of their jobs, whole. On phones the photo stands on top and the words under it, so the fence or the
    driveway has to be in the middle of `images.heroMobile` (about 9:8, 900 wide); `images.hero` about 1600 x 1100 with the
    job on the right. `h1a` and `h1b` one line each, up to about 13 letters ("A fence that" / "stays put.").
-2. **The picker** `picker { kind, h2, intro, items[], heights? }`: a drawn house with the thing they build in front of it.
-   `kind` and the styles (`items[].key`) that are drawn (`lib/outdoor-look.ts`):
-   - `fence`: `privacy`, `vinyl`, `picket`, `ranch` (four boards), `crossbuck`, `aluminum`, `chainlink`. Three heights with a
-     person and a dog beside them; `heights: [4, 6]` changes them (feet, the highest is on from the start), one height takes
-     the buttons away.
-   - `concrete`: `broom`, `smooth`, `aggregate`, `stamped`, `pavers`, `stained`
-   - `deck`: `wood`, `stained`, `composite`, `covered`, `screened`
-   `items[] { key, title, label?, text, service, photo, alt, position? }`: **only styles they really build**, each with their
-   own photo of it when there is one. Fewer than three: the picker stays away. What is picked ("Aluminum, 4 ft") goes into
-   the lead's notes. A company that does two kinds gets the one it does most; the other is in the services.
+2. **The styles** `picker { h2, intro, items[] }`: names to tap ("Privacy", "Aluminum", "Pavers", "Composite"), each with a
+   large photo of theirs, one line about it and a button. `items[] { key, title, label?, text, service, photo, alt,
+   position? }`: only styles they really build, each with **their own photo** of it; without one it is left out, and fewer
+   than three take the section away. What was picked goes into the lead's notes. No drawings (the owner took them out).
 3. Their jobs, services, steps, about, reviews, area, FAQ, form.
 
 First data: Brothers Fences (Jackson, GA) and JR Concrete (Brookhaven, GA), built locally to make the page; not published.

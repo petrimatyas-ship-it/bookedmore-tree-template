@@ -8,8 +8,7 @@ Steps with photos (`steps.items[]`, up to five: `photo`, `alt`, `caption`, `said
    thing on the screen. "Any hour", "24/7" and "on the way" only when they say they are open around the clock; otherwise
    words that hold for them ("Fixed today." only if they promise it).
 2. **What's wrong?** `now { trades[], items?, h2?, intro? }`: a tap on a problem says what to do right now, with the phone
-   number under it, and a house cut open shows where. `trades`: one or more of `plumbing`, `septic`, `electric`; the
-   drawing shows the pipes, the tank and the wires of those only. `items[] { key, service }` picks the problems and the
+   number under it. No drawing. `trades`: one or more of `plumbing`, `septic`, `electric`. `items[] { key, service }` picks the problems and the
    service each one ticks:
    - plumbing: `leak`, `toilet`, `drain`, `hotwater` · septic: `sewage`, `wetyard`, `pump` · electric: `burning`, `breaker`,
      `outage`, `outlet`
