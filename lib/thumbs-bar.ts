@@ -31,7 +31,7 @@ export function thumbsBar(slug: string): string {
 .mbn-th-f[hidden]{display:none}
 .mbn-th-f input{flex:1;min-width:0;height:38px;border:1px solid rgba(15,23,42,.15);border-radius:10px;padding:0 10px;font:500 15px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#0f172a;background:#fff}
 .mbn-th-f button{height:38px;padding:0 14px;border:0;border-radius:10px;background:#0f172a;color:#fff;font:600 14px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer}
-@media(min-width:900px){.mbn-th{left:auto;right:96px;bottom:22px;width:400px}}
+@media(min-width:900px){.mbn-th{left:auto;right:114px;bottom:22px;width:400px}}
 @media(prefers-reduced-motion:reduce){.mbn-th{transition:none}}
 </style>
 <script>

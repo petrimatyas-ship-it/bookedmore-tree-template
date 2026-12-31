@@ -311,6 +311,8 @@ without a template change, say so in the warnings.
   (no price on it) and the locked pages open `/<slug>/live`, the owner's
   offer page, where the $99 is.
   Nothing to set; never put another price on a site.
+- **The chat button** dresses itself (`lib/chat-button.ts`): a speech bubble in the material of the trade, chosen by
+  template, kit and `assistant.trade`. Nothing to set; a clear `assistant.trade` ("roofing", "tree service") is enough.
 - **It is their own website, so it speaks as them**: "we", "our", "us" (or "I" for a one-man business) in the about
   section and everywhere else, never "they" or "the company" (the owner, 31 December 2026).
 - **Hero words** are the first thing the owner reads, and the part builds
