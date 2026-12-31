@@ -14,6 +14,8 @@ import { gardenFields } from "@/lib/garden-look";
 import { yardsFields } from "@/lib/yards-look";
 import { photoFields } from "@/lib/handy-photos";
 import { remodelFields } from "@/lib/remodel-look";
+import { outdoorFields } from "@/lib/outdoor-look";
+import { calloutFields } from "@/lib/callout-look";
 
 /**
  * The demo templates rendered at request time, for sites the Replymint site
@@ -48,6 +50,11 @@ import { remodelFields } from "@/lib/remodel-look";
  *                      "magazine"; reads the handyman-photos data)
  *   remodel            demo-templates/remodel/template.html (remodelers and builders: their rooms to tap,
  *                      their jobs step by step; reads the handyman-photos data)
+ *   outdoor            demo-templates/outdoor/template.html (fences, decks, concrete: the styles they build to tap;
+ *                      reads the handyman-photos data)
+ *   junk               demo-templates/junk/template.html (junk removal: their colour, loud; the same data)
+ *   callout            demo-templates/callout/template.html (plumbers, septic, electricians: the phone number, and what
+ *                      to do until they come; the same data)
  *   fresh-wash         demo-templates/fresh-wash/template.html (pressure washing, bright: a wall half washed,
  *                      a pressure gauge to tap; reads the handyman-photos data)
  *   handyman           demo-templates/handyman/template.html (handymen: a house with its
@@ -60,7 +67,7 @@ import { remodelFields } from "@/lib/remodel-look";
  *                      pressure-washing data)
  */
 
-export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "lawn", "roofing", "contractor", "cleaning", "painting", "handyman", "handyman-photos", "remodel", "fresh-wash", "yards", "trees", "garden", "window-cleaning"] as const;
+export const TEMPLATES = ["detailing", "pressure-washing", "landscaping", "lawn", "roofing", "contractor", "cleaning", "painting", "handyman", "handyman-photos", "remodel", "outdoor", "junk", "callout", "fresh-wash", "yards", "trees", "garden", "window-cleaning"] as const;
 export type TemplateName = (typeof TEMPLATES)[number];
 
 export const isTemplate = (v: unknown): v is TemplateName => typeof v === "string" && (TEMPLATES as readonly string[]).includes(v);
@@ -105,7 +112,9 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
   if (name === "garden") Object.assign(viewed, gardenFields(viewed as Record<string, unknown>, data.look));
   if (name === "handyman") Object.assign(viewed, handyFields(viewed as Record<string, unknown>));
   if (name === "handyman-photos" || name === "fresh-wash") Object.assign(viewed, photoFields(viewed as Record<string, unknown>));
-  if (name === "remodel") Object.assign(viewed, remodelFields(viewed as Record<string, unknown>));
+  if (name === "remodel" || name === "junk") Object.assign(viewed, remodelFields(viewed as Record<string, unknown>));
+  if (name === "outdoor") Object.assign(viewed, outdoorFields(viewed as Record<string, unknown>));
+  if (name === "callout") Object.assign(viewed, calloutFields(viewed as Record<string, unknown>));
   if (name === "yards") Object.assign(viewed, yardsFields(viewed as Record<string, unknown>));
   if (name === "fresh-wash") Object.assign(viewed, freshFields(viewed as Record<string, unknown>));
   let html = brandName(render(templateHtml(name), viewed) as string, viewed as Record<string, unknown>);
