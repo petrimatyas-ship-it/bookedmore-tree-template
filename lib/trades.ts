@@ -2,7 +2,7 @@
  * The trades that share one page (kit `general` of demo-templates/works, 31 December 2026; the owner: "for all other trades
  * ... just customize one template"). Each brings a real-looking picture that runs across the page and a few questions with
  * our advice, the way the plumber has his pipes. The advice is the same for every company, so it is right; the data only says
- * which services the estimate picks, which questions do not fit (`ask.leave`), or brings its own (`ask.items`) for a trade
+ * which services the estimate picks (`ask.service`, or `ask.services` by question), which questions do not fit (`ask.leave`), or brings its own (`ask.items`) for a trade
  * that is not here.
  */
 type Ask = { key: string; tone: "bad" | "mid" | "fine" | "none"; title: string; look: string; verdict: string; text: string; ask: boolean; install?: boolean; img?: string };
@@ -87,7 +87,7 @@ export const TRADES: Record<string, Trade> = {
     q("loud", "none", "It is loud", "It squeaks and rattles", "Not urgent.", "Often it is worn rollers. Better to fix it before something breaks."),
   ] },
   tint: { strip: "tint-1", h: 195, h2: "What bothers you?", intro: "Tap it, and see which film helps.", items: [
-    q("heat", "none", "It gets too hot", "Rooms or cars in the sun", "Heat film.", "It keeps a good part of the heat outside, and you still see out."),
+    q("heat", "none", "It gets too hot", "Rooms on the sunny side", "Heat film.", "It keeps a good part of the heat outside, and you still see out."),
     q("glare", "none", "The sun is on the screen", "Offices and living rooms", "A darker film.", "It takes the glare away. We bring samples you can hold against the glass."),
     q("privacy", "none", "People can look in", "Ground floor, bathrooms, doors", "Mirror or frosted.", "Mirror film works by day. At night, with the light on, only frosted hides you."),
     q("fade", "none", "Floors and sofas fade", "Next to big windows", "Any good film helps.", "It stops most of the UV light. Fading gets slower, it does not stop."),
@@ -101,7 +101,7 @@ export const TRADES: Record<string, Trade> = {
   ] },
 };
 
-type Own = { service?: string; install?: string; leave?: string[]; h2?: string; intro?: string; items?: Partial<Ask>[] };
+type Own = { service?: string; install?: string; leave?: string[]; services?: Record<string, string>; h2?: string; intro?: string; items?: Partial<Ask>[] };
 /** The questions of this trade, in the shape of the plumber's pipes. Null when there is nothing to ask. */
 export function tradeAsk(trade: unknown, own: Own | undefined) {
   const t = typeof trade === "string" && Object.keys(TRADES).includes(trade) ? TRADES[trade] : null;
@@ -109,6 +109,6 @@ export function tradeAsk(trade: unknown, own: Own | undefined) {
   if (!h2 || items.length < 2) return null;
   return {
     h2, intro: own?.intro ?? t?.intro ?? "Tap it.", service: own?.service ?? "", strip: t?.strip ? `/general-kit/${t.strip}.webp` : "", stripH: String(t?.h ?? 0), foot: "Not sure?", photoNote: "Photo attached.",
-    items: items.map((i) => ({ key: "", tone: "none", look: "", verdict: "", text: "", ask: true, h: "150", ...i, img: i.img ? `/general-kit/${i.img}.webp` : "", service: (i.install && own?.install) || (own?.service ?? ""), note: `${i.title}.` })),
+    items: items.map((i) => ({ key: "", tone: "none", look: "", verdict: "", text: "", ask: true, h: "150", ...i, img: i.img ? `/general-kit/${i.img}.webp` : "", service: own?.services?.[i.key ?? ""] || (i.install && own?.install) || (own?.service ?? ""), note: `${i.title}.` })),
   };
 }

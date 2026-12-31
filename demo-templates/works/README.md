@@ -74,7 +74,7 @@ One page with a kit for each trade (31 December 2026), generated once from `gard
   `trade`: `hvac`, `flooring`, `siding`, `gutters`, `epoxy`, `foundation`, `turf`, `movers`, `pest`, `pool`, `cleaning` (houses and offices), `garage` (garage doors), `tint`,
   `appliance`. The trade brings a picture that runs across the page and four or five questions with our advice
   (`lib/trades.ts`), each with the estimate filled in.
-  - `ask { service, install?, leave? }`: which service the estimate picks (`install` for a new system or floor), and the `key`s
+  - `ask { service, install?, leave? }`: which service the estimate picks (`install` for a new system or floor; `services { <key of the question>: <service> }` when they differ), and the `key`s
     of questions about things this company does not do, to leave out.
   - a trade that is not in the list: leave `trade` out and write your own `ask { h2, intro, service, items[4] { title, look,
     verdict, text, tone } }` (`tone`: `bad`, `mid`, `fine` or `none`). True, short advice, never a diagnosis or a price.
@@ -94,5 +94,5 @@ theirs leaves `photo` out and shows the kit's own edge picture. Say "free estima
 are kept a year by browsers: a changed one needs a new name.
 
 Examples: `a-1-construction-house` (remodel), `brothers-fences-yard` (fence), `jr-concrete-driveway` (concrete),
-`chucky-ducks-junk` (junk), `fair-air-hvac` (general, hvac), `steady-flo-plumbing` (plumb, urgent),
+`chucky-ducks-junk` (junk), `fair-air-hvac` (general, hvac; one for each other trade is named in the builder's table), `steady-flo-plumbing` (plumb, urgent),
 `come-and-plumb-it-plumber` (plumb, in houses), `jaes-electric` (electric).
