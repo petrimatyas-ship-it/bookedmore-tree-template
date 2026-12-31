@@ -7,9 +7,11 @@ from the `trees` page, so it reads **the trees data** (`demo-templates/trees/REA
 - `hero.h1` + `hero.mark`: two short lines, `mark` stands on a limestone slab (up to about 14 letters, it does not wrap).
 - `images.heroMobile` (about 1080 x 1900): one of their yards with sky or trees on top, the house or the bed in the upper
   half and grass below, because the words stand on the lower half. `images.hero`: the same or another one, about 1600 wide.
-- `services.items[].photo`: the photo **is** the button (an arrow in the corner says so; it opens the service's page, or
-  the form when the site has no pages), so take the best photo of each service, about 900 x 1100, with the subject in the
-  upper two thirds. Under it only `title` and `short` (up to about 24 letters). A card without a photo shows the plant
+- `services.items[].photo` fills the card: a tap on it (the arrow says so) opens the service's page, the small "Get a price"
+  under the title opens the form in a sheet right there. Take the best photo of each service, about 900 x 1100, with the
+  subject in the upper two thirds; `title` up to about 16 letters. **Landscaping first**: beds, planting, patios before
+  mowing, and a hero with plants, stone or a bed in it, not only a lawn (the owner: "it feels lawn, but it's a landscape
+  company"). A card without a photo shows the plant
   border. `pic` (also in `quote.services[]` and `yard.items[]`): `mow`, `trim`, `mulch`, `plant`, `patio`, `wall`,
   `sod`, `water`, `light`, `flowers`, `rake`, `bed`, `snow`, `gutter`, `wash`, `drain`.
 - `yard { h2, intro, items[] { key, title, text, service, pic } }`: one picture of a whole landscaped garden, cut open like
