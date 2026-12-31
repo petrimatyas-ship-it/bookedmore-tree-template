@@ -392,6 +392,21 @@ dark on the white header, lines a little thicker if they fade, never redrawn
 into something else. Say in the warnings that the logo is drawn, so the
 owner can ask for the real one.
 
+**The name in the header looks like their logo, never like the template.** Set
+`data.brand` (`lib/brand-name.ts` lists the fields) from the lettering of their
+own logo: open the logo large, find the Google font closest to it (render three
+or four side by side and compare), and set the words as they stand there: the
+big word on top, the small one under it spaced out, slanted when it leans,
+their colours, a line on both sides when the logo has one. A dark logo or a
+black one gets a dark `bar`. The mark beside it must not say the name again: cut
+the emblem free of its lettering. No logo of theirs: pick lettering that fits
+the business (a heavy condensed one for a roofer, a light one for a garden
+designer), not the page's own font. With a wide logo that already says the name
+(`logoWide`), leave `brand` out. Compare at 360px: the name and the menu button
+fit on one line. `domingo-tree-service-new` (solid, two lines),
+`515-surface-co-new` (chrome, slanted, a black bar) and `tree-top-techs-new`
+(thin) show three.
+
 Look at the contact sheets (Read the jpg) and at the full photos you
 consider. Choose deliberately: this is what the owner judges most.
 
