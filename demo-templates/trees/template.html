@@ -961,7 +961,7 @@ body.tr{--sf:'Barlow Condensed','Arial Narrow',sans-serif;--bf:'Barlow',system-u
 .qs{border:0;padding:0;margin:auto auto 0;width:100%;max-width:540px;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:#fff;color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.35)}.qs::backdrop{background:rgba(8,14,6,.62)}.qs[open]{animation:qsup .28s cubic-bezier(.2,.8,.3,1)}@keyframes qsup{from{transform:translateY(60px);opacity:0}}@media(prefers-reduced-motion:reduce){.qs[open]{animation:none}}
 .qsh{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--dk);color:#fff;padding:13px 10px 14px 20px}.qsh small{display:block;font:600 .92rem/1.2 var(--bf);opacity:.82}.qsh b{display:block;font:700 1.6rem/1.08 var(--sf);margin-top:2px}.gd .qsh b{font-weight:400}.go .qsh b{font-weight:500}.qsh button{flex:none;width:48px;height:48px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}.qsh .ic{width:26px;height:26px}
 .qs .qx.qx{background:none;padding:0;margin:0}.qs .card.card{margin:0;border:0;border-radius:0;box-shadow:none;padding:20px 20px 26px}.qs .fpanel.fpanel{margin:0;border-radius:0;padding:20px 20px 26px}.qs .fpanel h3{display:none}.tr .qs .qx .hd h2,.qs .qx .hd h2{font-size:1.5rem!important;line-height:1.1}@media(min-width:700px){.qs{margin:auto;border-radius:16px}.qs .qx .opts{grid-template-columns:1fr 1fr}.qs .qx .f.c3{grid-template-columns:1fr}.qs .opts label:last-child:nth-child(n){grid-column:auto}}
-.qx .nav.qn{display:none}.qs.pk .qx .nav.qn{display:flex;margin-top:14px}.qs.pk .qn .btn{flex:1}.qx,#qcard{scroll-margin-top:76px}
+.qx .nav.qn{margin-top:14px}.qx .qn .btn{flex:1}@media(min-width:760px){.qx .qn .btn{flex:0 1 260px}.qs .qx .qn .btn{flex:1}}.qx .qm{color:var(--soft);font-size:1.04rem;margin:-8px 0 12px}.qx .opts label{position:relative}.qx .opts label:has(input:checked)::after{content:'';position:absolute;right:10px;top:7px;width:5px;height:10px;border:solid var(--hi);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}.qx,#qcard{scroll-margin-top:76px}
 </style>
 {{#if schema}}<script type="application/ld+json">{{json schema}}</script>
 {{/if}}</head>
@@ -1094,7 +1094,9 @@ body.tr{--sf:'Barlow Condensed','Arial Narrow',sans-serif;--bf:'Barlow',system-u
     <form onsubmit="quote(event,'ok1')" id="qx" novalidate>
       <fieldset class="on">
         <div class="hd"><h2>{{#if quote.ask}}{{quote.ask}}{{else}}What does your tree need?{{/if}}</h2><span class="n">Step 1 of 3</span></div>
-        <div class="opts">{{#each quote.services}}<label><input type="radio" name="service" value="{{value}}" id="pk-{{value}}">{{#if pic}}<i class="pi" style="--m:url(/tree-kit/i-{{pic}}.webp)" aria-hidden="true"></i>{{/if}}{{label}}</label>{{/each}}<label><input type="radio" name="service" value="unsure">Not sure yet</label></div>
+        <p class="qm">Tap everything you need.</p>
+        <div class="opts">{{#each quote.services}}<label><input type="checkbox" name="service" value="{{value}}" id="pk-{{value}}">{{#if pic}}<i class="pi" style="--m:url(/tree-kit/i-{{pic}}.webp)" aria-hidden="true"></i>{{/if}}{{label}}</label>{{/each}}<label><input type="checkbox" name="service" value="unsure">Not sure yet</label></div>
+        <div class="nav qn"><button type="button" class="btn btn-acc nx" data-go="1">Next</button></div>
       </fieldset>
       <fieldset>
         <div class="hd"><h2>Where is the house?</h2><span class="n">Step 2 of 3</span></div>
@@ -1436,21 +1438,23 @@ document.querySelectorAll('.tcr').forEach(row=>{const h=row.nextElementSibling,c
 const QX=document.getElementById('qx');
 function step(n,focus){if(!QX)return;const f=QX.querySelectorAll('fieldset');f.forEach((x,i)=>x.classList.toggle('on',i===n));if(focus){const i=f[n].querySelector('input:not([type=radio])');if(i)i.focus({preventScroll:true})}}
 if(QX){QX.closest('.qx').classList.add('js');
-  QX.addEventListener('click',e=>{const l=e.target.closest('.opts input');if(l&&e.detail!==0)setTimeout(()=>step(1,true),160);const b=e.target.closest('[data-go]');if(b){const to=+b.dataset.go,at=[...QX.querySelectorAll('fieldset')].findIndex(x=>x.classList.contains('on'));if(to>at){for(const i of QX.querySelectorAll('fieldset')[at].querySelectorAll('input'))if(!i.reportValidity())return}step(to,true)}});
+  QX.addEventListener('click',e=>{const l=e.target.closest('.opts input');if(l&&l.checked)QX.querySelectorAll('.opts input').forEach(x=>{if(x!==l&&(l.value==='unsure'||x.value==='unsure'))x.checked=false});const b=e.target.closest('[data-go]');if(b){const to=+b.dataset.go,at=[...QX.querySelectorAll('fieldset')].findIndex(x=>x.classList.contains('on'));if(to>at){for(const i of QX.querySelectorAll('fieldset')[at].querySelectorAll('input'))if(!i.reportValidity())return}step(to,true)}});
   QX.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const at=[...QX.querySelectorAll('fieldset')].findIndex(x=>x.classList.contains('on'));if(at<2){e.preventDefault();if(at===0)step(1,true);else QX.querySelector('[data-go="2"]').click()}})}
 /* a price button opens the form right where it was tapped, with what it is for on top; closing it leaves the page as it was
    (the owner, 31 December 2026: a tap in the picture threw people up the page to a ZIP question) */
 {const card=QX?QX.closest('.card'):document.getElementById('qcard');if(card&&window.HTMLDialogElement){
   const D=document.createElement('dialog');D.className='qs';D.setAttribute('aria-label','Free estimate');D.innerHTML='<div class="qsh"><div><small></small><b></b></div><button type="button" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="qx js"></div>';document.body.append(D);
-  const mark=document.createElement('div'),sm=D.querySelector('small'),nm=D.querySelector('b'),nx=document.createElement('div');let html='';if(QX){nx.className='nav qn';nx.innerHTML='<button type="button" class="btn btn-acc nx" data-go="1">Next</button>';QX.querySelector('fieldset').append(nx)}
-  const name=(v,l)=>{sm.textContent=v?'Free estimate for':'Free, no obligation';nm.innerHTML=v?l||SVC[v]||'':'Get a free estimate';D.classList.toggle('pk',!!v)};
+  const mark=document.createElement('div'),sm=D.querySelector('small'),nm=D.querySelector('b');let html=''
+  const R=()=>[...card.querySelectorAll('input[name=service]')],lab=v=>{const r=R().find(x=>x.value===v);return r?r.parentElement.textContent.trim().replace(/&/g,'&amp;'):SVC[v]||''};
+  const name=(v,l)=>{sm.textContent=v?'Free estimate for':'Free, no obligation';nm.innerHTML=v?l||lab(v):'Get a free estimate'};
   /* the tapped button stays where it is on the screen, whatever the form above it does */
   let tap=null,at=0;const pin=()=>{if(tap&&tap.isConnected){const d=tap.getBoundingClientRect().top-at;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})}};
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#quote"]');if(a&&!D.open){tap=a;at=a.getBoundingClientRect().top}},true);
-  const open=(v,l)=>{if(D.open)return;mark.style.cssText='height:'+card.offsetHeight+'px;margin-top:'+getComputedStyle(card).marginTop;card.before(mark);D.lastElementChild.append(card);/* always from the first step, with what was tapped already picked (the owner) */if(QX){step(0);if(!v)QX.querySelectorAll('[name=service]').forEach(r=>r.checked=false)}name(v,l);html=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';D.showModal();pin()};
+  const open=(v,l)=>{if(D.open)return;mark.style.cssText='height:'+card.offsetHeight+'px;margin-top:'+getComputedStyle(card).marginTop;card.before(mark);D.lastElementChild.append(card);/* always from the first step, with what was tapped already picked (the owner) */if(QX)step(0);R().forEach(r=>r.checked=r.value===v);name(v,l);html=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';D.showModal();pin()};
   D.addEventListener('close',()=>{document.documentElement.style.overflow=html;mark.replaceWith(card);pin()});
   D.addEventListener('click',e=>{if(e.target===D||e.target.closest('.qsh button'))D.close()});
-  D.addEventListener('change',e=>{if(e.target.name==='service'){const v=e.target.value;name(v&&v!=='unsure'?v:'')}});
+  /* the heading follows what is picked: its name, or how many */
+  D.addEventListener('change',e=>{if(e.target.name!=='service')return;if(e.target.tagName==='SELECT')return name(e.target.value);setTimeout(()=>{const p=R().filter(x=>x.checked&&x.value!=='unsure').map(x=>x.value);name(p[0]||'',p.length>1?p.length+' services':'')})});
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#quote"]');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();const m=/pick\('([^']+)'\)/.exec(a.getAttribute('onclick')||''),v=m?m[1]:a.dataset.s||'',box=a.closest('.yc,.pop,.yt li,.lay li'),l=box&&box.querySelector('b');open(v,l?l.innerHTML:'')})}}
 /* the photos picked for the quote after the hero */
 function dropped(i){const n=document.getElementById('dropn');if(n)n.textContent=i.files.length?i.files.length+' photo'+(i.files.length>1?'s':'')+' added':'Optional, but it helps'}

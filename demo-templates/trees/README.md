@@ -32,4 +32,4 @@ The **roofing** data (`demo-templates/roofing/README.md`), without `look`, plus:
 
 The oak, the board, the log slices, the icons and the treeline are made pictures (`public/tree-kit/`), the
 same for everyone. Never put a made picture in their gallery, services or hero.
-- Every price button and every "Get a free estimate" opens the quote box as a sheet where it was tapped, with the name of the thing on top, from the first step with it already picked (31 December 2026); nothing to set
+- Every price button and every "Get a free estimate" opens the quote box as a sheet where it was tapped, with the name of the thing on top, from the first step with it already picked; several can be picked (31 December 2026); nothing to set
