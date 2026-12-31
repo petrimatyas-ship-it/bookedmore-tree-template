@@ -35,7 +35,8 @@ One page with five kits (31 December 2026), generated once from `garden`, so it 
     it and the red dots beat, the list of problems stands straight after the hero, the steps are "You call. We come." on
     dark with reviews about nights and weekends, and the number again. `urgent: false` for work in houses: the free
     estimate is the main button, nothing beats, the steps are calm, and the list of problems comes after them;
-  - a light, slim header with a small logo and the plain name;
+  - a light, slim header with a small logo and the plain name (`images.darkLogo { file }`: a light version of a black logo for
+    the dark footer);
   - the hero is one of their photos, whole, at work (a pump truck with a man rather than a parked pickup), then
     `hero.h1` "Call. We're on the way.", one line, and the number as the biggest button;
   - straight after it `mess { items[] { key, service } }`: "What's wrong?", our advice in numbered steps, call. `key`: `leak`,
@@ -75,4 +76,5 @@ theirs leaves `photo` out and shows the kit's own edge picture. Say "free estima
 are kept a year by browsers: a changed one needs a new name.
 
 Examples: `a-1-construction-house` (remodel), `brothers-fences-yard` (fence), `jr-concrete-driveway` (concrete),
-`chucky-ducks-junk` (junk), `steady-flo-plumbing` (plumb), `jaes-electric` (electric).
+`chucky-ducks-junk` (junk), `steady-flo-plumbing` (plumb, urgent),
+`come-and-plumb-it-plumber` (plumb, in houses), `jaes-electric` (electric).

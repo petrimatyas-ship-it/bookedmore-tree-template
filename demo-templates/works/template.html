@@ -1190,6 +1190,7 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
 /* electricians on a phone: the photo gets the room */
 @media(max-width:959px){.tr.gd.k-electric .rh.big .rh-g{min-height:0!important}.tr.gd.k-electric .rh.big .rh-p{flex:none!important;height:clamp(180px,calc(100svh - 462px),74vw);min-height:0!important}}
 .wk.k-plumb.urgent:not(.k-electric) #about{padding-top:34px!important}@media(min-width:900px){.wk.k-plumb.urgent:not(.k-electric) #about{padding-top:60px!important}}
+/* calmfix */.k-plumb .mi.now summary i{background:#d7222a}.wk.k-plumb:not(.urgent):not(.k-electric) .ms{padding-bottom:30px!important}.wk.k-plumb:not(.urgent):not(.k-electric) #about{padding-top:16px!important}@media(min-width:900px){.wk.k-plumb:not(.urgent):not(.k-electric) .ms{padding-bottom:56px!important}}
 /* photos that go round by themselves, right under the hero */
 .mv{overflow-x:auto;overflow-y:hidden;background:var(--cream);padding:6px 0 10px;scrollbar-width:none}.mv::-webkit-scrollbar{display:none}.mv.auto{overflow:hidden;overflow:clip;touch-action:pan-y;cursor:grab}.mvt{display:flex;gap:8px;width:max-content;will-change:transform}.mv figure{flex:none;margin:0}.mv button{display:block;border:0;padding:0;background:none;cursor:inherit;-webkit-tap-highlight-color:transparent}.mv img{display:block;height:clamp(150px,44vw,300px);width:auto;border-radius:2px;-webkit-user-drag:none;user-select:none}
 /* the hero is the photo: whole, nothing on it, nothing cut into it */
@@ -1832,7 +1833,7 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
   <div class="wrap">
     <div class="fg">
       <div>
-        <a class="brand" href="{{#if view.page}}{{pages.home}}{{else}}#top{{/if}}"><img{{#if images.footLogo}} class="fl"{{/if}} src="{{#if images.footLogo}}{{images.footLogo.file}}{{else}}{{images.heroLogo.file}}{{/if}}" alt="" width="{{images.heroLogo.width}}" height="{{images.heroLogo.height}}" loading="lazy"><span class="wm">{{name}}<small>{{tagline}}</small></span></a>
+        <a class="brand" href="{{#if view.page}}{{pages.home}}{{else}}#top{{/if}}"><img{{#if images.footLogo}} class="fl"{{/if}} src="{{#if images.darkLogo}}{{images.darkLogo.file}}{{else}}{{#if images.footLogo}}{{images.footLogo.file}}{{else}}{{images.heroLogo.file}}{{/if}}{{/if}}" alt="" width="{{images.heroLogo.width}}" height="{{images.heroLogo.height}}" loading="lazy"><span class="wm">{{name}}<small>{{tagline}}</small></span></a>
         <em>{{footer.motto}}</em>
         <a class="btn btn-acc" href="{{view.q}}">{{#if hero.cta}}{{hero.cta}}{{else}}Get my free estimate{{/if}}</a>
       </div>
