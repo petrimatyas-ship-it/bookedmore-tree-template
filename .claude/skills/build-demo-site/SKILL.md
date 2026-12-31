@@ -392,6 +392,10 @@ dark on the white header, lines a little thicker if they fade, never redrawn
 into something else. Say in the warnings that the logo is drawn, so the
 owner can ask for the real one.
 
+**Say "free estimate", never "price"**, on buttons and in the steps ("Free
+estimate for hedge trimming", "Get a free estimate"), the owner's word for it;
+"free quote" when that is what they say themselves.
+
 **The name in the header looks like their logo, never like the template.** Set
 `data.brand` (`lib/brand-name.ts` lists the fields) from the lettering of their
 own logo: open the logo large, find the Google font closest to it (render three

@@ -83,6 +83,6 @@ export function handyFields(data: Record<string, unknown>): Record<string, unkno
     };
   }
   const steps = data.steps as { items?: object[] } | undefined;
-  if (steps?.items) out.steps = { ...steps, items: steps.items.slice(0, 3).map((s, i) => ({ ...s, n: i + 1, s1: i === 0, s2: i === 1, s3: i === 2 })), chat: { ask: "Can you fix this?", yes: "Yes. Anything else while I am there?", more: "The door next to it sticks too", price: "Got it. Here is your price for both.", ...(data.steps as { chat?: object }).chat } };
+  if (steps?.items) out.steps = { ...steps, items: steps.items.slice(0, 3).map((s, i) => ({ ...s, n: i + 1, s1: i === 0, s2: i === 1, s3: i === 2 })), chat: { ask: "Can you fix this?", yes: "Yes. Anything else while I am there?", more: "The door next to it sticks too", price: "Got it. Here is your free estimate for both.", ...(data.steps as { chat?: object }).chat } };
   return out;
 }

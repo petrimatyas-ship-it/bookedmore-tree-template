@@ -7,7 +7,7 @@ from the `trees` page, so it reads **the trees data** (`demo-templates/trees/REA
 - `hero.h1` + `hero.mark`: two short lines, `mark` stands on a limestone slab (up to about 14 letters, it does not wrap).
 - `images.heroMobile` (about 1080 x 1900): one of their yards with sky or trees on top, the house or the bed in the upper
   half and grass below, because the words stand on the lower half. `images.hero`: the same or another one, about 1600 wide.
-- `services.items[].photo` fills the card: a tap on it (the arrow says so) opens the service's page, the small "Get a price"
+- `services.items[].photo` fills the card: a tap on it (the arrow says so) opens the service's page, the small "Free estimate"
   under the title opens the form in a sheet right there. Take the best photo of each service, about 900 x 1100, with the
   subject in the upper two thirds; `title` up to about 16 letters. **Landscaping first**: beds, planting, patios before
   mowing, and a hero with plants, stone or a bed in it, not only a lawn (the owner: "it feels lawn, but it's a landscape
@@ -20,7 +20,7 @@ from the `trees` page, so it reads **the trees data** (`demo-templates/trees/REA
   label stands: `hedge`, `fence`, `pergola`, `firepit`, `patio`, `pots`, `steps`, `flowers`, `wall`, `pond`, `lawn`, `beds`,
   `tree`, `mulch`, `plants`, `sprinkler`, `path`, `lights`, `boulders`, `soil`, `irrigation`, `drain`, `edging`
   (`lib/garden-look.ts`). `title` is their word for it, up to about 14 letters ("Lawn mowing", "New lawn", "Walks washed");
-  `text` one plain line; `service` is what "Get a price" picks. 5 to 14 items; look at it at 360px: no two labels on
+  `text` one plain line; `service` is what "Free estimate" picks. 5 to 14 items; look at it at 360px: no two labels on
   top of each other. Fewer than four: leave `yard` out.
   The picture moves (`garden-kit/alive-1.js`, loaded when it comes near): wind in the plants, waterfall, pond, fire,
   sprinkler, bulbs, clouds, drawn live over `garden.webp`, so there is no loop to see and no video to load. Nothing to set.

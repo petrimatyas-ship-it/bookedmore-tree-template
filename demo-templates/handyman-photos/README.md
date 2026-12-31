@@ -32,7 +32,7 @@ about, reviews, areas, FAQ, contact) are the shared ones and take the same data 
 5. **The tool belt**, the thing to play with: a leather roll with a real tool per service and a marker arrow
    ("Try it out", gone after the first tap) above the tools. The first tool is up from the start. What it is for
    stands **below** the leather (the owner tried a bubble above the tools and took it back): the name, up to three
-   concrete jobs (`asks`, else `points`) and "Get a price", which opens the form with that job ticked. A tap
+   concrete jobs (`asks`, else `points`) and "Free estimate", which opens the form with that job ticked. A tap
    scrolls down just far enough to see it. `belt: {title, hint}` ("Paul brings the tools."). `tool` is
    one of `hammer`, `saw`, `drill`, `level`, `wrench`, `brush`, `shears`, `screwdriver`; left out,
    `lib/handy-photos.ts` picks it from the title. Five to eight services. The tools are shared, in

@@ -1124,7 +1124,7 @@ body.tr{--sf:'Barlow Condensed','Arial Narrow',sans-serif;--bf:'Barlow',system-u
         <figure>{{#if photo}}<img src="{{photo}}" alt="{{photoAlt}}"{{#if position}} style="object-position:{{position}}"{{/if}} width="900" height="900" loading="lazy" decoding="async">{{/if}}</figure>
         <div>{{#if pic}}<i class="pi" style="--m:url(/tree-kit/i-{{pic}}.webp)" aria-hidden="true"></i>{{/if}}<h3>{{title}}</h3>
         <p>{{#if short}}{{short}}{{else}}{{text}}{{/if}}</p>
-        <a class="btn btn-acc" href="{{view.q}}" onclick="pick('{{value}}')">Get a price</a><a class="lm" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div>
+        <a class="btn btn-acc" href="{{view.q}}" onclick="pick('{{value}}')">Free estimate</a><a class="lm" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div>
       </article>
 {{/each}}    </div>
     <p class="tcd" aria-hidden="true"><span></span><b></b></p>
@@ -1196,7 +1196,7 @@ body.tr{--sf:'Barlow Condensed','Arial Narrow',sans-serif;--bf:'Barlow',system-u
       <div class="cutb" id="cutb"><svg class="cut" viewBox="0 0 500 500" role="img" aria-label="{{materials.alt}}"><g class="ly" data-l="0"><image href="/tree-kit/yard.webp" x="0" y="0" width="500" height="500"/></g><g class="dot" data-l="1"><circle class="hl" cx="106" cy="92" r="21"/><circle cx="106" cy="92" r="15"/><path d="M99 92h14M106 85v14"/></g><g class="dot" data-l="2"><circle class="hl" cx="402" cy="282" r="21"/><circle cx="402" cy="282" r="15"/><path d="M395 282h14M402 275v14"/></g><g class="dot" data-l="3"><circle class="hl" cx="146" cy="300" r="21"/><circle cx="146" cy="300" r="15"/><path d="M139 300h14M146 293v14"/></g><g class="dot" data-l="4"><circle class="hl" cx="76" cy="452" r="21"/><circle cx="76" cy="452" r="15"/><path d="M69 452h14M76 445v14"/></g></svg>
         <div class="pop" id="pop" aria-live="polite"><div></div><button type="button" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
       </div>
-      <ul class="lay">{{#each materials.layers}}<li data-l="{{n}}"><button type="button" aria-expanded="false" aria-controls="pop"><i>{{n}}</i><b>{{title}}</b></button><div><p>{{text}}</p><a class="gp" href="{{view.q}}" onclick="pick('{{service}}')">Get a price</a></div></li>{{/each}}</ul>
+      <ul class="lay">{{#each materials.layers}}<li data-l="{{n}}"><button type="button" aria-expanded="false" aria-controls="pop"><i>{{n}}</i><b>{{title}}</b></button><div><p>{{text}}</p><a class="gp" href="{{view.q}}" onclick="pick('{{service}}')">Free estimate</a></div></li>{{/each}}</ul>
     </div>
   </div>
 </section>{{/if}}{{/if}}
@@ -1441,9 +1441,9 @@ if(QX){QX.closest('.qx').classList.add('js');
 /* a price button opens the form right where it was tapped, with what it is for on top; closing it leaves the page as it was
    (the owner, 31 December 2026: a tap in the picture threw people up the page to a ZIP question) */
 {const card=QX?QX.closest('.card'):document.getElementById('qcard');if(card&&window.HTMLDialogElement){
-  const D=document.createElement('dialog');D.className='qs';D.setAttribute('aria-label','Get a price');D.innerHTML='<div class="qsh"><div><small></small><b></b></div><button type="button" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="qx js"></div>';document.body.append(D);
+  const D=document.createElement('dialog');D.className='qs';D.setAttribute('aria-label','Free estimate');D.innerHTML='<div class="qsh"><div><small></small><b></b></div><button type="button" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="qx js"></div>';document.body.append(D);
   const mark=document.createElement('div'),sm=D.querySelector('small'),nm=D.querySelector('b'),nx=document.createElement('div');let html='';if(QX){nx.className='nav qn';nx.innerHTML='<button type="button" class="btn btn-acc nx" data-go="1">Next</button>';QX.querySelector('fieldset').append(nx)}
-  const name=(v,l)=>{sm.textContent=v?'Get a price for':'Free, no obligation';nm.innerHTML=v?l||SVC[v]||'':'Get a free estimate';D.classList.toggle('pk',!!v)};
+  const name=(v,l)=>{sm.textContent=v?'Free estimate for':'Free, no obligation';nm.innerHTML=v?l||SVC[v]||'':'Get a free estimate';D.classList.toggle('pk',!!v)};
   /* the tapped button stays where it is on the screen, whatever the form above it does */
   let tap=null,at=0;const pin=()=>{if(tap&&tap.isConnected){const d=tap.getBoundingClientRect().top-at;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})}};
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#quote"]');if(a&&!D.open){tap=a;at=a.getBoundingClientRect().top}},true);
