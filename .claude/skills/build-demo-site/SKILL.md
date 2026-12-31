@@ -135,7 +135,7 @@ By what they actually do (Google category first, then their site):
 | window cleaning, window washing, glass cleaning | `window-cleaning` | reads the same data as `pressure-washing`; the pressure-washing page in the look of the big window cleaning brands (sky blue, navy, pills); see `demo-templates/window-cleaning/README.md` |
 | lawn care, lawn mowing, lawn maintenance, fertilizing and aeration (also when they do some beds and mulch) | `lawn` | reads landscaping data plus its own fields: read `demo-templates/lawn/README.md` first and copy `luxury-lawn-new`. Their logo's green (or its other bright colour) as `colors.hi`; the seasons and the soil layers only with services they offer, right for their region |
 | landscapers who build: hardscaping, patios, retaining walls, landscape design, planting | `landscaping` | as the template comes (gold, serif) |
-| tree service, tree removal, arborist, stump grinding | `landscaping` | tree-service setup below |
+| tree service, tree removal, arborist, stump grinding | `trees` | read `demo-templates/trees/README.md` first and copy `domingo-tree-service-new` (many photos, a whole site) or `tree-top-techs-new` (few photos). A climber in the whole tree on the hero; the board, the oak and the icons come with the page |
 | roofing contractor, roof repair, storm and hail restoration, exterior contractor | `roofing` | reads landscaping data plus its own fields: read `demo-templates/roofing/README.md` first. Their logo's two colours; licenses and certificates looked up and shown; the insurance section only when they say they do it; a whole site with service and area pages. Leave `look` out (the save hands out the next one) unless another roofer in the same town has it |
 | painters, painting contractors, interior/exterior/cabinet painting, drywall and paint | `painting` | reads the same data as `pressure-washing`; `colors.cta` is their one brand colour (the block in the headline, the buttons); set `items[].photo` on every service that has one (the panel beside the rows swaps to it); look up and show their licenses, certificates and the paint they use (their posts name it); there are two looks and the save hands out the next one, so leave `look` out (unless another painter in the same town has it already: then ask for the other, `"first"` or `"brush"`) and write the data to fit both: `hero.h1b` at most 16 letters, `steps.h2b` at most 12, three `steps.items` each with a `more`; see `demo-templates/painting/README.md` |
 | handyman, home repair, home maintenance, with **eight or more good photos** of their jobs (look on Google, their site and Facebook first) | `handyman-photos` | read `demo-templates/handyman-photos/README.md` first and copy `swan-city-home-services`. Their photos are the menu; the hero is their best finished job, **never a photo of the person** |
@@ -162,15 +162,12 @@ The only reasons to report `skipped` are a business you cannot find at
 all, or one that is not a local service business. Do not use the
 `contractor` template.
 
-Tree-service setup (the owner's choices for Tree Top Techs): `style:
-"direct"` (small rounded corners, heavy condensed capitals), dark green `colors {
-acc: "#1e5530", accD: "#143d22", accL: "#e3eee5", cream: "#f1f5f1" }`
-(always green for a tree service: the shades of their logo when it has greens, never another colour), `quote.top: { photos:
-"Photos of the tree" }` with no `h2` or `intro`, so the free quote form
-alone comes straight after the hero (the chat stays in its bubble),
-`reviews.ask: "Happy with your tree work?"`.
+Tree services: always green (the shades of their logo when it has greens, never
+another colour), the dark header with the light logo, short lines on the cards, the
+tree icons, the steps as a text with their own photos. `demo-templates/trees/README.md`
+has it all.
 
-On `landscaping` and `lawn` (tree services, landscapers, lawn care), build the whole site, not
+On `trees`, `landscaping` and `lawn` (tree services, landscapers, lawn care), build the whole site, not
 one page: `pages: true`, every service with its own `page` (lead, paras,
 points and 2 or 4 of its photos), `gallery.more` with the rest of their
 work photos, `pageHeads` (a different photo for each page's heading) and
@@ -195,8 +192,8 @@ node scripts/site-kit/example.mjs <slug> $W/example.json
 | `swan-city-home-services` | handyman-photos | a handyman with great photos and no website: a job on the hero, the tool belt, the wall of jobs, a logo redrawn from his shirt |
 | `luxury-lawn-new` | lawn | a mowing company with 9 photos: every photo once, their yard sign on the first step, the Google pill on the hero |
 | `coreas-landscaping-services` | landscaping | |
-| `tree-top-techs` | landscaping | the tree-service setup, phone hero |
-| `domingo-tree-service` | landscaping | the tree-service setup as a whole site (`pages: true`), their logo's greens |
+| `domingo-tree-service-new` | trees | a tree service with many photos, a whole site with area pages, a green logo cut free with a light version |
+| `tree-top-techs-new` | trees | a tree service with few photos: the crane with their name, the climber in their shirt |
 | `7-oaks-roofing-new` | roofing | a roofer with a light-on-dark logo (`headerDark`, `logoWide`), certificates, the claim section |
 | `sublime-construction-new` | roofing | a roofer who also remodels, a logo that is only a mark |
 | `hawk-roofing-restorations` | landscaping | a roofer: direct style, navy, whole site with area pages |
