@@ -6,9 +6,9 @@ practical, not the painter's soft one: their own colour in one solid block, big 
 from a label maker, plates held by screws, buttons with an edge.
 
 - **The house** is the hero. Tapping a room brings the house closer to it and opens a card: what they do
-  there, "Get a price" and "Learn more". The headline is a question ("What needs fixing?").
+  there, "Free estimate" and "Learn more". The headline is a question ("What needs fixing?").
 - **Rooms, not a list of services.** The same rooms follow with a picture each and "Add"; a bar then
-  says "Get a price for 2 jobs".
+  says "Free estimate for 2 jobs".
 - A tapped room zooms in as it is. No broken-then-fixed effect there: the owner tried it and took it out.
 - **The form** opens as a sheet over the page wherever "Get a free estimate" is tapped, with those rooms
   ticked; the same form is at the end.
@@ -37,7 +37,7 @@ Data: the same as `pressure-washing`, plus
   bedroom, not "Bedroom", with one line about that place. Leave out rooms nothing of theirs belongs to.
 - `rooms.fold: true` (**use this**): under the house come their **real services** (`services.items`: "Hurricane prep",
   "Lawn care"), never the rooms ("Kitchen", "Living room"), each a row that opens with its picture, `points`, `said`
-  and "Get a price"; the form offers the same list. The rooms are only the spots on the house. A service without a
+  and "Free estimate"; the form offers the same list. The rooms are only the spots on the house. A service without a
   `photo` gets the picture of the room it belongs to, or `pic` (`/f/handyman-kit/w1080/svc-storm.webp` for storm
   shutters). `short` is its name in the row and the form. The title then reads like "What David does."
 - `rooms.cards: true`: all rooms as equal cards (the kit's pictures, theirs where a room has a `photo`), no

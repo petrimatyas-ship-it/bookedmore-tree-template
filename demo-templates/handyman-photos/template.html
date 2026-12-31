@@ -788,7 +788,7 @@ body.hp{--hf:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
   <div class="wrap"><div class="sh"><h2>{{belt.title}}</h2></div></div>
   <div class="belt" style="--n:{{belt.count}}"><div class="tryit" aria-hidden="true">{{belt.hint}}<svg viewBox="0 0 46 58"><path d="M36 4C44 24 32 40 13 50M12 34 11 51 28 52"/></svg></div><div class="tls" role="tablist" aria-label="Services">{{#each belt.items}}<button type="button" class="tl" role="tab" data-svp="{{value}}" aria-controls="svp-{{value}}" aria-label="{{title}}" aria-selected="{{sel}}" style="--r:{{r}};--t:{{tilt}}deg;--i:{{i}}"><img src="/f/handyman-kit/w1080/belt-{{tool}}.webp" alt="" width="{{tw}}" height="900" loading="lazy" decoding="async"></button>{{/each}}</div><div class="lea" aria-hidden="true">{{#each belt.items}}<span style="--r:{{r}}">{{short}}</span>{{/each}}</div></div>
   <div class="wrap" aria-live="polite">
-{{#each belt.items}}    <div class="svp" id="svp-{{value}}" role="tabpanel" data-room="{{value}}"{{#if @first}}{{else}} hidden{{/if}}><div><h3>{{title}}</h3><ul>{{#each asks}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul></div><div class="acts"><a class="btn btn-red" href="#quote" onclick="pick('{{value}}')">Get a price</a></div></div>
+{{#each belt.items}}    <div class="svp" id="svp-{{value}}" role="tabpanel" data-room="{{value}}"{{#if @first}}{{else}} hidden{{/if}}><div><h3>{{title}}</h3><ul>{{#each asks}}<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{{this}}</li>{{/each}}</ul></div><div class="acts"><a class="btn btn-red" href="#quote" onclick="pick('{{value}}')">Free estimate</a></div></div>
 {{/each}}  </div>
 </section>{{/if}}
 
@@ -1013,7 +1013,7 @@ body.hp{--hf:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--sf
       <p class="fine">Rather talk? Call or text <a href="tel:{{phone.tel}}">{{phone.display}}</a></p>
 </div></dialog>
 <dialog id="jv" aria-label="Job photo"><div class="jv-i"><img alt=""></div><div class="jv-t"><small></small><h3></h3><p></p><div class="acts"><button type="button" class="btn btn-red"></button><button type="button" class="nx" data-d="-1" aria-label="Photo before"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button><button type="button" class="nx" data-d="1" aria-label="Next photo"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button></div></div><button type="button" class="ex" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></dialog>
-<div class="lb" id="lb"><button type="button" class="btn btn-red">Get a price</button></div>
+<div class="lb" id="lb"><button type="button" class="btn btn-red">Free estimate</button></div>
 {{/if}}
 
 <footer>
@@ -1098,7 +1098,7 @@ function step(f,n,focus){const s=f.querySelectorAll('fieldset');s.forEach((x,i)=
 const at=f=>[...f.querySelectorAll('fieldset')].findIndex(x=>x.classList.contains('on'));
 /* the ticked jobs: the button says how many, the next step repeats them, and the form in the sheet, the one at the end and the rooms stay the same */
 const JOBS={{json jobs.data}},LIKED=new Set();
-function list(f){const c=[...f.querySelectorAll('.opts input:checked')],b=f.querySelector('.opts+.nav .btn'),n=c.length+[...LIKED].reduce((s,j)=>{const v=JOBS[j-1].service;s.n+=s.seen[v]||!c.some(i=>i.value===v)?1:0;s.seen[v]=1;return s},{n:0,seen:{}}).n;const w=n?'Get a price for '+n+(n===1?' job':' jobs'):'Next';b.textContent=w;const lb=document.getElementById('lb');if(lb){lb.classList.toggle('on',n>0);if(n)lb.firstElementChild.textContent=w}
+function list(f){const c=[...f.querySelectorAll('.opts input:checked')],b=f.querySelector('.opts+.nav .btn'),n=c.length+[...LIKED].reduce((s,j)=>{const v=JOBS[j-1].service;s.n+=s.seen[v]||!c.some(i=>i.value===v)?1:0;s.seen[v]=1;return s},{n:0,seen:{}}).n;const w=n?'Free estimate for '+n+(n===1?' job':' jobs'):'Next';b.textContent=w;const lb=document.getElementById('lb');if(lb){lb.classList.toggle('on',n>0);if(n)lb.firstElementChild.textContent=w}
   document.querySelectorAll('.pk').forEach(r=>{const y=c.some(i=>i.value===r.dataset.room);if(r.classList.contains('on')!==y){r.classList.toggle('on',y);r.querySelector('.add span').textContent=y?'On your list':'Add to my list';r.querySelector('.add').setAttribute('aria-pressed',y)}});f.querySelector('.pkd').textContent=c.map(i=>i.parentNode.textContent.trim()).join(', ')}
 /* the photos are the menu: tap a job, see it big, and take it into the form as "like this one" */
 function like(n,on){n=+n||JOBS.findIndex(j=>j.id===n)+1;if(!n)return;const j=JOBS[n-1],i=document.querySelector('#quote .opts input[value="'+j.service+'"]');
