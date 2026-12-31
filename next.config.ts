@@ -54,7 +54,7 @@ const nextConfig: NextConfig = {
   },
   // the pressure washing page's hero: kept by the browser, a new picture gets a new name
   async headers() {
-    return ["/wash-kit/:file*", "/tree-kit/:file*", "/garden-kit/:file*", "/works-kit/:file*", "/chat-kit/:file*", "/remodel-kit/:file*", "/fence-kit/:file*", "/concrete-kit/:file*", "/junk-kit/:file*", "/plumb-kit/:file*"].map((source) => ({ source, headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }));
+    return ["/wash-kit/:file*", "/tree-kit/:file*", "/garden-kit/:file*", "/works-kit/:file*", "/remodel-kit/:file*", "/fence-kit/:file*", "/concrete-kit/:file*", "/junk-kit/:file*", "/plumb-kit/:file*"].map((source) => ({ source, headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }));
   },
   async redirects() {
     return [
@@ -79,7 +79,7 @@ const nextConfig: NextConfig = {
         ...ownDomains
           .filter(([, slug]) => pageOf(slug) === `/${slug}`)
           .map(([host, slug]) => ({
-            source: `/:path((?!api/|_next/|f/|wash-kit/|tree-kit/|garden-kit/|(?:works|chat|remodel|fence|concrete|junk|plumb)-kit/|${slug}(?:/|$)|robots\\.txt|sitemap\\.xml|favicon\\.ico).+)`,
+            source: `/:path((?!api/|_next/|f/|wash-kit/|tree-kit/|garden-kit/|(?:works|remodel|fence|concrete|junk|plumb)-kit/|${slug}(?:/|$)|robots\\.txt|sitemap\\.xml|favicon\\.ico).+)`,
             has: [{ type: "host" as const, value: host.replace(/\./g, "\\.") }],
             destination: `/${slug}/:path`
           })),
