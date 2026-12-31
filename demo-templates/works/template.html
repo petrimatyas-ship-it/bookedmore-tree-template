@@ -1202,6 +1202,15 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
 /* a logo is never cut, also not at its corners */
 .wk.k-plumb:not(.k-electric) .brand img{border-radius:0!important}
 @media(min-width:900px){.pp:nth-of-type(2) .ppi{height:90px}.pp:nth-of-type(3) .ppi{height:96px}.pp:nth-of-type(5) .ppi{height:138px}}
+/* onebg: work in houses, one white page; the pipes, what is wrong (the same sand) and the dark strip are the breaks */
+.tr.wk.k-plumb:not(.k-electric):not(.urgent){--sand:#e9e4da}
+.tr.wk.k-plumb:not(.k-electric):not(.urgent) :is(.hm .psv + .qx,.hm .qx,.sec,#reviews,.pps + .cll,.cll){background:#fff!important}
+.tr.wk.k-plumb:not(.k-electric):not(.urgent) .pps,.tr.wk.k-plumb:not(.k-electric):not(.urgent) .pps ~ .ms,.tr.wk.k-plumb:not(.k-electric):not(.urgent) .ms{background:var(--sand)!important}
+.wk.k-plumb:not(.k-electric):not(.urgent) .ms .mi{border:0!important}.wk.k-plumb:not(.k-electric):not(.urgent) .ms .msi{color:#4d4a44}
+.tr.wk.k-plumb:not(.k-electric):not(.urgent) .hm .qx .card{border:1.500px solid #dfe3e8!important;box-shadow:none!important}
+.wk.k-plumb:not(.k-electric):not(.urgent) :is(.rv,.rvask,.cll blockquote){background:#f5f2ec!important;border:0!important}
+.wk.k-plumb:not(.k-electric):not(.urgent) .ms + #about{padding-top:34px!important}@media(min-width:900px){.wk.k-plumb:not(.k-electric):not(.urgent) .ms + #about{padding-top:64px!important}}
+@media(min-width:900px){.wk.k-plumb:not(.k-electric):not(.urgent) .mls{min-height:318px;align-content:start}}
 /* photos that go round by themselves, right under the hero */
 .mv{overflow-x:auto;overflow-y:hidden;background:var(--cream);padding:6px 0 10px;scrollbar-width:none}.mv::-webkit-scrollbar{display:none}.mv.auto{overflow:hidden;overflow:clip;touch-action:pan-y;cursor:grab}.mvt{display:flex;gap:8px;width:max-content;will-change:transform}.mv figure{flex:none;margin:0}.mv button{display:block;border:0;padding:0;background:none;cursor:inherit;-webkit-tap-highlight-color:transparent}.mv img{display:block;height:clamp(150px,44vw,300px);width:auto;border-radius:2px;-webkit-user-drag:none;user-select:none}
 /* the hero is the photo: whole, nothing on it, nothing cut into it */

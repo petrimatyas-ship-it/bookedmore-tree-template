@@ -39,6 +39,8 @@ One page with five kits (31 December 2026), generated once from `garden`, so it 
     from edge to edge (`plumb-kit/pipe-<key>.webp`), tap one and read if it is fine, with the free estimate filled in. It
     comes by itself; `pipes { service, drains }` says which services the estimate picks (`drains` for cast iron),
     `pipes: false` leaves it out. The words are in `lib/works-look.ts`;
+  - in houses the page is one white, with three breaks: the pipes and "What's wrong?" on the same sand, and the dark strip
+    near the end (the owner: "make the background the same ... have a few breaks");
   - a light, slim header with a small logo and the plain name (`images.darkLogo { file }`: a light version of a black logo for
     the dark footer);
   - the hero is one of their photos, whole, at work (a pump truck with a man rather than a parked pickup), then
