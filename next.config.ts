@@ -54,7 +54,7 @@ const nextConfig: NextConfig = {
   },
   // the pressure washing page's hero: kept by the browser, a new picture gets a new name
   async headers() {
-    return ["/wash-kit/:file*", "/tree-kit/:file*", "/garden-kit/:file*", "/works-kit/:file*", "/remodel-kit/:file*", "/fence-kit/:file*", "/concrete-kit/:file*", "/junk-kit/:file*", "/plumb-kit/:file*"].map((source) => ({ source, headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }));
+    return ["/wash-kit/:file*", "/tree-kit/:file*", "/garden-kit/:file*", "/works-kit/:file*", "/general-kit/:file*", "/remodel-kit/:file*", "/fence-kit/:file*", "/concrete-kit/:file*", "/junk-kit/:file*", "/plumb-kit/:file*"].map((source) => ({ source, headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }));
   },
   async redirects() {
     return [

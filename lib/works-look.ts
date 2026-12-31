@@ -1,11 +1,13 @@
 /**
- * `works` (demo-templates/works/README.md): five trades on one page, each with a kit of its own in public/<kit>-kit/:
+ * `works` (demo-templates/works/README.md): several trades on one page, each with a kit of its own in public/<kit>-kit/:
  * the material its headline stands on (slab.webp), the edge that grows out of the dark section (border.webp), twelve
  * icons (i-*.webp) and one cut-open scene with everything the trade does (scene.webp). `data.kit` says which.
  *
  * `yard.items[].key` is a place in that scene: only what the business does gets a label. On `junk` a tap makes the thing
  * go away instead (`layers`), and what went is what the estimate is for.
  */
+import { tradeAsk } from "./trades";
+
 type Item = { key: string; title: string; text?: string; service?: string; pic?: string };
 type Layer = { key: string; file: string; x: string; y: string; w: string };
 type Kit = { box: [number, number, number, number]; fonts: string; colors: { acc: string; accD: string; accL: string; cream: string; hi: string }; alt: string; spots: Record<string, [number, number]>; call?: boolean; layers?: Layer[] };
@@ -62,6 +64,8 @@ const KITS: Record<string, Kit> = {
     spots: { faucet: [291, 990], sink: [291, 990], shower: [890, 548], toilet: [800, 728], vanity: [702, 655], heater: [688, 1062], panel: [914, 922], pipes: [527, 900], leak: [493, 702], repipe: [600, 1080], drain: [690, 1237], septic: [500, 1400], pumping: [395, 1306], drainfield: [870, 1402], charger: [990, 1052], furnace: [800, 1146], light: [293, 488], outlets: [231, 632], wiring: [470, 900], vent: [553, 430], gas: [414, 1060], sewer: [527, 1290] },
   },
 };
+// Every other trade (lib/trades.ts): the calm plumber's page in their own colours, with their own picture and questions.
+KITS.general = { ...KITS.plumb, call: false, spots: {}, colors: { acc: "#1f4f82", accD: "#17202b", accL: "#eceff2", cream: "#ffffff", hi: "#1f5fae" } };
 // Electricians: the plumber's house, with their own edge, and the light runs along the wires instead of the water.
 const ELECTRIC = ["panel", "charger", "light", "outlets", "wiring", "heater", "furnace", "shower", "sink"];
 KITS.electric = { ...KITS.plumb, alt: "A house with its front wall off: the wires, outlets and lights in the walls, the breaker panel and a car charger", spots: Object.fromEntries(Object.entries(KITS.plumb.spots).filter(([k]) => ELECTRIC.includes(k))) };
@@ -101,15 +105,15 @@ export function worksFields(data: Record<string, unknown>, name: unknown): Recor
   const pipes = data.pipes as { service?: string; drains?: string } | undefined;
   const mess = data.mess as { items?: Mess[] } | undefined, broken = (mess?.items ?? []).filter((m) => m && Object.keys(MESS).includes(m.key)).map((m) => ({ service: "", ...MESS[m.key], ...m }));
   const colors = { ...kit.colors, ...(data.colors as object | undefined) };
-  const free = (data.quote as { free?: boolean } | undefined)?.free !== false, dir = key === "electric" ? "plumb" : key;
+  const free = (data.quote as { free?: boolean } | undefined)?.free !== false, dir = key === "electric" || key === "general" ? "plumb" : key;
   // a plumber whose edge is that they come at any hour (true), or one who works in houses (false): the README says what changes
-  const urgent = key === "plumb" && data.urgent === true;
+  const urgent = (key === "plumb" || key === "general") && data.urgent === true;
   return {
     gold: false,
     colors,
-    pipes: key === "plumb" && !urgent && data.pipes !== false ? { h2: "What pipes are in your house?", intro: "Look under a sink or next to the water heater. Then tap the one you see.", service: pipes?.service ?? "", items: PIPES.map((p) => ({ ...p, service: (p.key === "iron" && pipes?.drains) || (pipes?.service ?? ""), note: `My pipes: ${p.title.toLowerCase().replace("pex", "PEX")}.` })) } : null,
+    pipes: key === "general" ? tradeAsk(data.trade, data.ask as Parameters<typeof tradeAsk>[1]) : key === "plumb" && !urgent && data.pipes !== false ? { h2: "What pipes are in your house?", intro: "Look under a sink or next to the water heater. Then tap the one you see.", service: pipes?.service ?? "", strip: "", stripH: "", foot: "Not sure which one it is?", photoNote: "What pipes do I have? Photo attached.", items: PIPES.map((p) => ({ ...p, img: `/plumb-kit/pipe-${p.key}.webp`, service: (p.key === "iron" && pipes?.drains) || (pipes?.service ?? ""), note: `My pipes: ${p.title.toLowerCase().replace("pex", "PEX")}.` })) } : null,
     mess: mess && broken.length > 1 ? { h2: "What's wrong?", intro: "Tap it. We tell you what to do until we get there.", ...mess, items: broken } : null,
     yard: yard && items.length ? { service: items[0].service ?? "", ...yard, items } : null,
-    kit: { key, css: (dir === key ? `k-${key}` : `k-${dir} k-${key}`) + (urgent ? " urgent" : ""), urgent, dir: `${dir}-kit`, free, est: (data.quote as { label?: string } | undefined)?.label ?? (free ? "Free estimate" : "Estimate"), fonts: kit.fonts.replace(/&/g, "&amp;"), w: String(bw), h: String(bh), alt: kit.alt, call: Boolean(kit.call) && data.urgent !== false, layers: kit.layers ?? null },
+    kit: { key, css: (dir === key ? `k-${key}` : `k-${dir} k-${key}`) + (urgent ? " urgent" : ""), urgent, dir: `${dir}-kit`, free, est: (data.quote as { label?: string } | undefined)?.label ?? (free ? "Free estimate" : "Estimate"), fonts: kit.fonts.replace(/&/g, "&amp;"), w: String(bw), h: String(bh), alt: kit.alt, call: urgent || (Boolean(kit.call) && data.urgent !== false), layers: kit.layers ?? null },
   };
 }

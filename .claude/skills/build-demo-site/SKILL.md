@@ -146,12 +146,13 @@ By what they actually do (Google category first, then their site):
 | plumbers, septic, drains, water heaters, **who answer at any hour** (their site or Google says 24 hours) | `works`, `kit: "plumb"`, `urgent: true` | read `demo-templates/works/README.md` first and copy `steady-flo-plumbing`. Lean on the call: the number, "What's wrong?", reviews about nights and weekends. Never claim an hour they do not |
 | plumbers and septic, everyone else: mostly work in houses | `works`, `kit: "plumb"`, `urgent: false` | read `demo-templates/works/README.md` first and copy `come-and-plumb-it-plumber`. The free estimate first (`quote.free: false` when they do not offer one), the pipes come by themselves |
 | electricians | `works`, `kit: "electric"` | read `demo-templates/works/README.md` first and copy `jaes-electric` |
+| heating and air (HVAC), flooring, movers, pest control, pool service, house and office cleaning, garage doors, window film and tint, appliance repair | `works`, `kit: "general"`, `trade: "hvac"`, `"flooring"`, `"movers"`, `"pest"`, `"pool"`, `"cleaning"`, `"garage"`, `"tint"` or `"appliance"` | read `demo-templates/works/README.md` (**general**) first and copy `fair-air-hvac`. Their colours, their photos, `ask.service`; `ask.leave` for what they do not do |
 | handyman, home repair, home maintenance, with **eight or more good photos** of their jobs (look on Google, their site and Facebook first) | `handyman-photos` | read `demo-templates/handyman-photos/README.md` first and copy `swan-city-home-services`. Their photos are the menu; the hero is their best finished job, **never a photo of the person** |
 | handyman, home repair, home maintenance, with fewer or poor photos | `handyman` | the open house: read `demo-templates/handyman/README.md` first; `trulybroke-handyman-new` shows the data's shape. No face on the hero (leave `hero.face` out) |
-| **any other trade**: window tint and film, HVAC, flooring, movers, pest control, pool service, cleaners of anything | `pressure-washing` | the general contractor layout, in their colours (below) |
+| **any other trade**: locksmiths, gutters, siding, insulation, welding, upholstery, anything | `works`, `kit: "general"`, no `trade` | read `demo-templates/works/README.md` (**general**) first and copy `fair-air-hvac`; write four questions of their trade in `ask.items`. With fewer than five usable photos of theirs: `pressure-washing`, the general contractor layout in their colours (below) |
 
 Every trade gets a site. A trade not in the table is never a reason to
-skip: build it on `pressure-washing` as a general local contractor:
+skip. Where it goes to `pressure-washing`, it is a general local contractor:
 
 - `colors { blue, blueD, sky, cta, ctaD }` from their logo or their trade
   (a painter's brand colour, a tinter's slate), not the template's blue and red.
@@ -199,7 +200,7 @@ node scripts/site-kit/example.mjs <slug> $W/example.json
 | `ch-bross-painting` | painting | a painter: their orange as `colors.cta`, a photo on every service row |
 | `swan-city-home-services` | handyman-photos | a handyman with great photos and no website: a job on the hero, the tool belt, the wall of jobs, a logo redrawn from his shirt |
 | `luxury-lawn-new` | lawn | a mowing company with 9 photos: every photo once, their yard sign on the first step, the Google pill on the hero |
-| `a-1-construction-house`, `brothers-fences-yard`, `jr-concrete-driveway`, `chucky-ducks-junk`, `steady-flo-plumbing`, `come-and-plumb-it-plumber`, `jaes-electric` | works | one for each kit, two for plumbers |
+| `a-1-construction-house`, `brothers-fences-yard`, `jr-concrete-driveway`, `chucky-ducks-junk`, `steady-flo-plumbing`, `come-and-plumb-it-plumber`, `jaes-electric`, `fair-air-hvac` | works | one for each kit, two for plumbers |
 | `coreas-landscaping-new` | garden | a landscaper with many photos: seven labels in the garden, a whole site with a page per service |
 | `domingo-tree-service-new` | trees | a tree service with many photos, a whole site with area pages, a green logo cut free with a light version |
 | `tree-top-techs-new` | trees | a tree service with few photos: the crane with their name, the climber in their shirt |
