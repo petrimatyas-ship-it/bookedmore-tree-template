@@ -39,7 +39,8 @@ One page with five kits (31 December 2026), generated once from `garden`, so it 
 - **remodel** is a page to research on, not to order from (the owner: "people look at the site and research more, they
   usually do not know what's up, so appointments"). No drawings or icons anywhere, no form under the hero, no "free
   estimate". What it has, in this order:
-  - the hero is their best photo, whole, 3:2, nothing on it (`images.hero` and `heroMobile` the same file);
+  - the hero is their best photo as big as the screen allows, with only the town on it (`hero.kicker`); one short line in
+    `hero.lead` (about 38 letters), so the photo gets the room (`images.hero` and `heroMobile` the same 3:2 file);
   - `strip[] { photo { file, alt, width, height, caption } }`: 6 to 8 of their good wide photos that go round by themselves;
   - `projects { h2, intro, items[] { kind, title, text, count, said, by, photos[] } }`: 4 to 6 projects, the best kitchen
     first, each with all its photos; only put photos together that clearly show the same job;
