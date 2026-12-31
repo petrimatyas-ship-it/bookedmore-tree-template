@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="{{asset.icon}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{{#if lk.slope}}<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">{{else}}{{#if lk.frame}}<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">{{else}}<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">{{/if}}{{/if}}
+{{#if lk.slope}}{{#if gold}}<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Serif+Display:wght@500;600&display=swap" rel="stylesheet">{{else}}<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">{{/if}}{{else}}{{#if lk.frame}}{{#if gold}}<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Serif+Display:wght@500;600&display=swap" rel="stylesheet">{{else}}<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">{{/if}}{{else}}{{#if gold}}<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Serif+Display:wght@500;600&display=swap" rel="stylesheet">{{else}}<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">{{/if}}{{/if}}{{/if}}
 {{#if view.home}}{{#if hero.mark}}<link rel="preload" as="image" href="/garden-kit/stone.webp">
 {{/if}}{{/if}}<style>
 /* A roofer's page. The base is the landscaping page's machinery (same data, same pages); the look is the roofing layer at the end. */
@@ -968,12 +968,13 @@ body.gd{--sf:'Young Serif',Georgia,serif;--bf:'Figtree',system-ui,sans-serif;bac
 .tr.gd .rh-p::after{background:var(--cream);-webkit-mask:none;mask:none;display:none}
 @media(max-width:959px){.tr.gd .rh.big .rh-g{padding-bottom:26px}.tr.gd .rh.big .rh-t{text-align:center}.tr.gd .rh.big h1 span{margin-left:auto;margin-right:auto}.gd .stars{justify-content:center}.tr.gd .rh.big .gable::after{background:linear-gradient(rgba(12,22,6,0) 30%,rgba(12,22,6,.5) 55%,rgba(12,22,6,.88) 84%)}.tr.gd .hm .qx{background:var(--dk);padding-bottom:30px}}
 @media(min-width:960px){.tr.gd .rh.big h1{font-size:min(5.2vw,5rem)}.tr.gd .rh.big h1 span{margin-left:-.2em}.tr.gd .rh-t{padding-bottom:60px}}
-/* the services: tall photos with the words on them, like the old page, bigger and with less on them */
-.tr.gd .tc{position:relative;border:0;aspect-ratio:1/1.24;justify-content:flex-end;background:var(--dk);isolation:isolate}.tr.gd .tc figure{position:absolute;inset:0;aspect-ratio:auto;z-index:-1}.tr.gd .tc figure::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,18,5,0) 26%,rgba(10,18,5,.72) 48%,rgba(10,18,5,.94) 72%)}
-.tr.gd .tc>div{flex:none;padding:18px;grid-template-columns:54px 1fr;column-gap:13px;color:#fff}.tr.gd .tc i.pi{width:54px;height:54px;background-color:var(--hi)}.tr.gd .tc h3{color:#fff;font-size:1.62rem;line-height:1.05}.tr.gd .tc p{color:rgba(255,255,255,.88)}.tr.gd .tc .btn{margin-top:14px;grid-column:1/-1}.tr.gd .tc .lm{color:#fff}
+/* the services: the photo is the button; an arrow in the corner says so, two short lines under it */
+.tr.gd .tcr{align-items:stretch}.tr.gd .tc{position:relative;display:block;border:0;aspect-ratio:1/1.22;background:var(--dk);isolation:isolate;overflow:hidden;color:#fff}.tr.gd .tc figure{position:absolute;inset:0;aspect-ratio:auto;z-index:-1}.tr.gd .tc figure img{transition:transform .5s}.tr.gd .tc:hover figure img{transform:scale(1.04)}.tr.gd .tc figure::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,18,5,0) 58%,rgba(10,18,5,.7) 80%,rgba(10,18,5,.9))}
+.tr.gd .tc>div{position:absolute;left:0;right:0;bottom:0;padding:0 16px 15px;display:grid;grid-template-columns:42px 1fr;column-gap:12px;row-gap:1px;align-items:center}.tr.gd .tc>div:not(:has(.pi)){grid-template-columns:1fr}.tr.gd .tc i.pi{width:42px;height:42px;background-color:var(--hi);grid-row:1/3;align-self:center}.tr.gd .tc h3{color:#fff;font-size:1.5rem;line-height:1.08;text-shadow:0 1px 8px rgba(0,0,0,.5)}.tr.gd .tc p{color:rgba(255,255,255,.9);font-size:1rem;line-height:1.25}
+.tr.gd .tc .ar{position:absolute;right:12px;top:12px;width:46px;height:46px;border-radius:var(--r);background:var(--hi);color:var(--dk);display:grid;place-items:center;transition:transform .2s}.tr.gd .tc .ar .ic{width:25px;height:25px;stroke-width:2.6;transform:rotate(-45deg)}.tr.gd .tc:hover .ar{transform:scale(1.08)}
 .tr.gd .tc.np figure::before{inset:auto 0 0;height:88%;background:color-mix(in srgb,var(--acc) 62%,var(--dk));-webkit-mask:url(/garden-kit/border.webp) var(--bx,30%) 100%/auto 100% repeat-x;mask:url(/garden-kit/border.webp) var(--bx,30%) 100%/auto 100% repeat-x}.tr.gd .tc.np:last-child{--bx:78%}
-@media(min-width:640px){.tr.gd .tc{aspect-ratio:auto;min-height:430px}}
-@media(min-width:1000px){.tcr:has(.tc:nth-child(7):last-child){grid-template-columns:repeat(4,1fr)}.tcr:has(.tc:nth-child(7):last-child) .tc:first-child,.tcr:has(.tc:nth-child(5):last-child) .tc:first-child{grid-column:span 2}}
+@media(min-width:640px){.tr.gd .tc{aspect-ratio:auto;min-height:400px}}
+@media(min-width:1000px){.tr.gd .tc{min-height:430px}.tcr:has(.tc:nth-child(7):last-child){grid-template-columns:repeat(4,1fr)}.tcr:has(.tc:nth-child(7):last-child) .tc:first-child,.tcr:has(.tc:nth-child(5):last-child) .tc:first-child{grid-column:span 2}}
 /* the yard: dark green, a border of plants growing out of its top */
 .tr.gd .mat{position:relative;background:var(--dk);color:#fff;margin-top:clamp(70px,24vw,210px);padding-top:14px}.tr.gd .mat::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(92px,27vw,250px);background:var(--dk);-webkit-mask:url(/garden-kit/border.webp) 40% 100%/auto 100% repeat-x;mask:url(/garden-kit/border.webp) 40% 100%/auto 100% repeat-x}
 .tr.gd .mat h2{color:#fff}.tr.gd .mat .sh p{color:rgba(255,255,255,.84)}.gd .cutb{background:var(--dk)}.gd .fx image{opacity:0;transition:opacity 1s .35s}.gd .fx.did image{opacity:1}.gd .fx{pointer-events:none}.gd .dot.did circle:not(.hl){fill:#fff}.gd .dot.did .hl{animation:none;fill:rgba(255,255,255,.25)}.gd .dot .ck{display:none}.gd .dot.did .ck{display:block}.gd .dot.did .pl{display:none}.gd .dot.did.me path{transform:none}
@@ -982,13 +983,45 @@ body.gd{--sf:'Young Serif',Georgia,serif;--bf:'Figtree',system-ui,sans-serif;bac
 .gd .tx3,.gd .tx3 .tv{background:none}.gd .tx3 .tv{background:#e6e0cf}.gd .tx3 .tv.fx{background:none}.tr.gd .tx3 h3 b{width:54px;height:46px;background:url(/garden-kit/stone.webp) 22% 50%/560px auto;clip-path:polygon(12% 14%,38% 2%,71% 5%,95% 24%,99% 58%,84% 90%,52% 99%,18% 93%,1% 63%,3% 33%);text-shadow:0 1px 0 #fff8;color:#33301f;font-weight:400;font-size:1.45rem}.tr.gd .tx3 h3{font-size:1.6rem}
 .gd .dn{background-image:url(/garden-kit/stone.webp);background-position:50%;color:#33301f;font:400 1.7rem/1 var(--sf);text-transform:none;padding:.42em .95em .55em;transform:none}
 .gd .rv,.gd .ab .big img{border:0}
-@media(max-width:560px){.tr.gd .qx .hd h2{font-size:1.5rem;line-height:1.1}.tr.gd .tc{aspect-ratio:1/1.3}}
-@media(max-width:639px){.tr.gd .tc h3{font-size:1.5rem}.tr.gd .tc>div{padding:14px 15px 12px;column-gap:12px}.tr.gd .tc .btn{margin-top:12px;min-height:48px}}
+@media(max-width:560px){.tr.gd .qx .hd h2{font-size:1.5rem;line-height:1.1}}
 @media(max-width:959px){.tr.gd .rh.big .lead{margin-left:auto;margin-right:auto}.tr.gd .rh.big .btns{justify-content:center}}
+/* the card under the picture; seven names in the list */
+.tr.gd .pop{left:12px!important;right:12px;width:auto;max-width:none}.tr.gd .pop::before{display:block}.tr.gd .cutb{overflow:hidden}.tr.gd .lay{align-items:stretch}@media(max-width:959px){.tr.gd .lay{grid-template-columns:1fr 1fr;gap:8px}.tr.gd .lay li:last-child:nth-child(odd){grid-column:1/-1}.tr.gd .lay button{min-height:56px;padding-top:7px;padding-bottom:7px}.tr.gd .lay b{font-size:1.04rem}}
+/* the mulch in four colours */
+.gd .bed{position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;margin-top:22px;background:#2a2119}.gd .bed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}.gd .bed img.on{opacity:1}.gd .chs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.gd .chs button{border:2px solid transparent;background:none;padding:4px 4px 8px;border-radius:var(--r);font-weight:600;color:inherit;cursor:pointer;font-size:.98rem}.gd .chs button img{width:100%;height:auto;aspect-ratio:1.5/1;object-fit:cover;border-radius:calc(var(--r) - 3px);margin-bottom:6px}.gd .chs button[aria-pressed=true]{border-color:var(--hi)}.gd #mulgo{margin-top:14px;min-height:54px}
+@media(max-width:699px){.gd .bed{margin-left:-20px;margin-right:-20px;border-radius:0;aspect-ratio:1/1}.gd #mulgo{width:100%}}@media(min-width:960px){.gd .bed{aspect-ratio:21/9}.gd .chs{max-width:640px}}
+.tr.gd .lay i.pi{width:38px;height:38px;border-radius:0;background:var(--acc)}.tr.gd .lay li.did i.pi{-webkit-mask:none;mask:none;background:var(--hi);border-radius:50%;width:30px;height:30px;margin:4px;display:grid;place-items:center}
+@media(max-width:959px){.tr.gd .rh.in .rh-t{margin-top:14px}}
+@media(min-width:960px){.tr.gd .mat-g{grid-template-columns:min(56%,max(400px,calc(100vh - 300px))) minmax(0,1fr)}}
+
+/* ==== look "gold": the old landscaping page itself, better. Its gold, its serif, its header on the photo, its centred words
+   on a photo that fills the screen, its pill buttons; new photos, new services, new steps ==== */
+body.go{--sf:'Noto Serif Display','Noto Serif',Georgia,serif;--r:16px;--ink:#1c1b19;background:#fff}
+.go h1,.go h2,.go h3,.go .lay b,.go .pop b{font-weight:500;letter-spacing:-.01em}.go h2{font-weight:500;font-size:clamp(2.2rem,9.4vw,4rem);line-height:1.06}.go .btn{border-radius:999px}.go .tag{display:inline-block;font:600 .8rem/1 var(--bf);letter-spacing:.09em;color:var(--acc);border:0;padding:0;margin-bottom:12px}
+.go .sh,.tr.go .sh.ctr{text-align:center!important;margin-left:auto;margin-right:auto}
+/* the header on the photo, clear at the top, dark once the page moves */
+.tr.go.td header.top{position:sticky;background:rgba(20,19,15,.92);border:0}
+.tr.go .hm>.rh.big{margin-top:calc(var(--hh,69px)*-1)}.tr.go.attop header.top{background:linear-gradient(rgba(14,13,9,.72),rgba(14,13,9,.38) 60%,rgba(14,13,9,0))}.tr.go header.top{transition:background .25s;z-index:41}
+/* the hero: one photo, wide and tall, the words in the middle low */
+.tr.go .rh.big{background:#14130f}.tr.go .rh.big .rh-g{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(560px,calc(100svh - 34px),1000px);padding-bottom:34px}.tr.go .rh.big .rh-t{text-align:center;margin:0 auto;padding:0;z-index:2;max-width:min(900px,100%);min-width:0}
+.tr.go .rh.big .rh-p{position:absolute;inset:0;left:0;margin:0 calc(50% - 50vw);z-index:0}.tr.go .rh.big .gable{aspect-ratio:auto;height:100%}.tr.go .rh.big .gable::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,13,9,.16),rgba(14,13,9,0) 26%,rgba(14,13,9,.06) 42%,rgba(14,13,9,.6) 66%,rgba(14,13,9,.86))}
+.tr.go .rh.big h1{font-size:min(11.7vw,6.4rem);line-height:1.02;font-weight:500;letter-spacing:-.02em}.tr.go .rh.big h1 span{display:block;background:none;color:#f0c988;padding:0;margin:0;filter:none;text-shadow:0 2px 14px rgba(0,0,0,.45);font-size:1em}
+.tr.go .rh.big .kick{color:#fff}.tr.go .rh.big .lead{margin:14px auto 0;max-width:34ch;font-size:1.14rem}.tr.go .stars{justify-content:center}.tr.go .rh.big .btns{justify-content:center}.tr.go .rh.big .btn-ghost{background:rgba(14,13,9,.3)}.tr.go .stars .ic{fill:var(--hi);color:var(--hi)}
+@media(max-width:959px){.tr.go .rh.big .rh-g{padding-bottom:26px;min-height:clamp(560px,calc(100svh - 34px),800px)}.tr.go .hm .qx{background:none;padding-top:24px;padding-bottom:0}.tr.go .qx .card{border:1px solid var(--line);box-shadow:0 16px 40px -28px rgba(60,40,10,.5)}}
+@media(min-width:960px){.tr.go .rh.big .rh-g{padding-bottom:120px}.tr.go .rh.big .btns .btn{min-height:58px;padding:0 30px;font-size:1.08rem}}
+.tr.go .opts label{border-radius:14px}
+/* services: gold arrow in a ring; photo cards a touch rounder, like they were */
+.tr.go .tc .ar{border-radius:50%;background:#fff;color:#1c1b19}.tr.go .tc,.tr.go .tc.np{background:#24211a}.tr.go .tc.np figure::before{background:#4a4231}
+/* the mulch on dark, plants growing out of its top */
+.tr.go .mul{position:relative;background:var(--dk);color:#fff;margin-top:clamp(70px,24vw,190px);padding-top:16px}.tr.go .mul h2{color:#fff}.tr.go .mul .sh p{color:rgba(255,255,255,.82)}.tr.go .mul::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(92px,27vw,230px);background:var(--dk);-webkit-mask:url(/garden-kit/border.webp) 40% 100%/auto 100% repeat-x;mask:url(/garden-kit/border.webp) 40% 100%/auto 100% repeat-x}.go .mul .chs{margin-left:auto;margin-right:auto}.go .mul .wrap{text-align:center}
+/* the steps: big gold numbers in the page's serif */
+.tr.go .tx3 h3 b{background:none;clip-path:none;width:auto;height:auto;color:var(--acc);font:500 3rem/.8 var(--sf);text-shadow:none}.tr.go .tx3 .tv{background:var(--cream)}.tr.go .tx3 .tv.fx{background:none}.tr.go .bb.me{background:var(--acc)}.tr.go .dn{background:#fff;color:#1c1b19;border-radius:999px;font:500 1.35rem/1 var(--sf);padding:.5em 1em .58em;filter:none}
+.go .why2 img,.go .ab .big img,.go .ab .small img{border-radius:16px}.go .band .box{text-align:center;margin-left:auto;margin-right:auto}.go .band .btns{justify-content:center}.go .faq{margin-left:auto;margin-right:auto}
+@media(min-width:960px){.tr.go .rh.big .gable::after{background:linear-gradient(rgba(14,13,9,.3),rgba(14,13,9,.05) 24%,rgba(14,13,9,.28) 45%,rgba(14,13,9,.66) 70%,rgba(14,13,9,.82))}.tr.go .rh.big .lead{max-width:none}}
 </style>
 {{#if schema}}<script type="application/ld+json">{{json schema}}</script>
 {{/if}}</head>
-<body class="tr gd {{#if images.footLogo}}td {{/if}}{{#if lk}}lk-{{look}} {{/if}}{{#if logoWide}}lw {{/if}}{{#if headerDark}}td{{/if}}"{{#if colors}} style="--acc:{{colors.acc}};--acc-d:{{colors.accD}};--acc-l:{{colors.accL}};--cream:{{colors.cream}};--dk:{{colors.accD}}{{#if colors.hi}};--hi:{{colors.hi}}{{/if}}"{{/if}}>
+<body class="tr gd {{#if gold}}go {{#if view.home}}attop {{/if}}{{/if}}{{#if images.footLogo}}td {{/if}}{{#if lk}}lk-{{look}} {{/if}}{{#if logoWide}}lw {{/if}}{{#if headerDark}}td{{/if}}"{{#if colors}} style="--acc:{{colors.acc}};--acc-d:{{colors.accD}};--acc-l:{{colors.accL}};--cream:{{colors.cream}};--dk:{{colors.accD}}{{#if colors.hi}};--hi:{{colors.hi}}{{/if}}"{{/if}}>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
 <symbol id="i-text" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
@@ -1114,7 +1147,7 @@ body.gd{--sf:'Young Serif',Georgia,serif;--bf:'Figtree',system-ui,sans-serif;bac
 {{/each}}{{/if}}
 {{#if view.qtop}}<section class="qx{{#if view.home}}{{else}} pg{{/if}}" id="quote">
   <div class="wrap"><div class="card">
-    <form onsubmit="quote(event,'ok1')" id="qx" novalidate>
+    <form onsubmit="quote(event,'ok1')" id="qx" novalidate><input type="hidden" name="notes">
       <fieldset class="on">
         <div class="hd"><h2>{{#if quote.ask}}{{quote.ask}}{{else}}What does your yard need?{{/if}}</h2><span class="n">Step 1 of 3</span></div>
         <div class="opts">{{#each quote.services}}<label><input type="radio" name="service" value="{{value}}" id="pk-{{value}}">{{#if pic}}<i class="pi" style="--m:url(/garden-kit/i-{{pic}}.webp)" aria-hidden="true"></i>{{/if}}{{label}}</label>{{/each}}<label><input type="radio" name="service" value="unsure">Not sure yet</label></div>
@@ -1143,12 +1176,11 @@ body.gd{--sf:'Young Serif',Georgia,serif;--bf:'Figtree',system-ui,sans-serif;bac
   <div class="wrap">
     <div class="sh"><h2>{{services.h2}}</h2><p>{{services.intro}}</p></div>
     <div class="tcr">
-{{#each services.items}}      <article class="tc{{#if photo}}{{else}} np{{/if}}">
-        <figure>{{#if photo}}<img src="{{photo}}" alt="{{photoAlt}}"{{#if position}} style="object-position:{{position}}"{{/if}} width="900" height="900" loading="lazy" decoding="async">{{/if}}</figure>
-        <div>{{#if pic}}<i class="pi" style="--m:url(/garden-kit/i-{{pic}}.webp)" aria-hidden="true"></i>{{/if}}<h3>{{title}}</h3>
-        <p>{{#if short}}{{short}}{{else}}{{text}}{{/if}}</p>
-        <a class="btn btn-acc" href="{{view.q}}" onclick="pick('{{value}}')">Get a price</a><a class="lm" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="#" data-lock="{{title}}" data-svc="1"{{/if}}>Learn more</a></div>
-      </article>
+{{#each services.items}}      <a class="tc{{#if photo}}{{else}} np{{/if}}" {{#if pages}}href="{{pages.services}}/{{value}}"{{else}}href="{{view.q}}" onclick="pick('{{value}}')"{{/if}}>
+        <figure>{{#if photo}}<img src="{{photo}}" alt="{{photoAlt}}"{{#if position}} style="object-position:{{position}}"{{/if}} width="900" height="1125" loading="lazy" decoding="async">{{/if}}</figure>
+        <span class="ar" aria-hidden="true"><svg class="ic" focusable="false"><use href="#i-arrow"/></svg></span>
+        <div>{{#if pic}}<i class="pi" style="--m:url(/garden-kit/i-{{pic}}.webp)" aria-hidden="true"></i>{{/if}}<h3>{{title}}</h3><p>{{#if short}}{{short}}{{else}}{{text}}{{/if}}</p></div>
+      </a>
 {{/each}}    </div>
     <p class="tcd" aria-hidden="true"><span></span><b></b></p>
   </div>
@@ -1216,13 +1248,19 @@ body.gd{--sf:'Young Serif',Georgia,serif;--bf:'Figtree',system-ui,sans-serif;bac
   <div class="wrap">
     <div class="sh"><h2>{{materials.h2}}</h2>{{#if materials.intro}}<p>{{materials.intro}}</p>{{/if}}</div>
     <div class="mat-g">
-      <div class="cutb" id="cutb"><svg class="cut" viewBox="0 0 500 500" role="img" aria-label="{{materials.alt}}"><g class="ly" data-l="0"><image href="/garden-kit/yard.webp" width="500" height="500"/></g><g class="fx" data-l="1"><image href="/garden-kit/fix-1.webp" width="500" height="500"/></g><g class="fx" data-l="2"><image href="/garden-kit/fix-2.webp" width="500" height="500"/></g><g class="fx" data-l="4"><image href="/garden-kit/fix-4.webp" width="500" height="500"/></g><g class="fx" data-l="3"><image href="/garden-kit/fix-3.webp" width="500" height="500"/></g><g class="dot" data-l="1"><circle class="hl" cx="122" cy="284" r="21"/><circle cx="122" cy="284" r="15"/><path class="pl" d="M115 284h14M122 277v14"/><path class="ck" d="m115 285 5 5 9-11"/></g><g class="dot" data-l="2"><circle class="hl" cx="424" cy="308" r="21"/><circle cx="424" cy="308" r="15"/><path class="pl" d="M417 308h14M424 301v14"/><path class="ck" d="m417 309 5 5 9-11"/></g><g class="dot" data-l="3"><circle class="hl" cx="268" cy="372" r="21"/><circle cx="268" cy="372" r="15"/><path class="pl" d="M261 372h14M268 365v14"/><path class="ck" d="m261 373 5 5 9-11"/></g><g class="dot" data-l="4"><circle class="hl" cx="62" cy="432" r="21"/><circle cx="62" cy="432" r="15"/><path class="pl" d="M55 432h14M62 425v14"/><path class="ck" d="m55 433 5 5 9-11"/></g></svg>
+      <div class="cutb" id="cutb"><svg class="cut" viewBox="0 0 500 500" role="img" aria-label="{{materials.alt}}"><g class="ly" data-l="0"><image href="/garden-kit/yard-7.webp" width="500" height="500"/></g><g class="fx" data-l="6"><image href="/garden-kit/fix7-6.webp" width="500" height="500"/></g><g class="fx" data-l="1"><image href="/garden-kit/fix7-1.webp" width="500" height="500"/></g><g class="fx" data-l="2"><image href="/garden-kit/fix7-2.webp" width="500" height="500"/></g><g class="fx" data-l="7"><image href="/garden-kit/fix7-7.webp" width="500" height="500"/></g><g class="fx" data-l="3"><image href="/garden-kit/fix7-3.webp" width="500" height="500"/></g><g class="fx" data-l="5"><image href="/garden-kit/fix7-5.webp" width="500" height="500"/></g><g class="fx" data-l="4"><image href="/garden-kit/fix7-4.webp" width="500" height="500"/></g><g class="dot" data-l="1"><circle class="hl" cx="112" cy="296" r="21"/><circle cx="112" cy="296" r="15"/><path class="pl" d="M105 296h14M112 289v14"/><path class="ck" d="m105 297 5 5 9-11"/></g><g class="dot" data-l="2"><circle class="hl" cx="462" cy="316" r="21"/><circle cx="462" cy="316" r="15"/><path class="pl" d="M455 316h14M462 309v14"/><path class="ck" d="m455 317 5 5 9-11"/></g><g class="dot" data-l="3"><circle class="hl" cx="415" cy="386" r="21"/><circle cx="415" cy="386" r="15"/><path class="pl" d="M408 386h14M415 379v14"/><path class="ck" d="m408 387 5 5 9-11"/></g><g class="dot" data-l="4"><circle class="hl" cx="236" cy="398" r="21"/><circle cx="236" cy="398" r="15"/><path class="pl" d="M229 398h14M236 391v14"/><path class="ck" d="m229 399 5 5 9-11"/></g><g class="dot" data-l="5"><circle class="hl" cx="66" cy="424" r="21"/><circle cx="66" cy="424" r="15"/><path class="pl" d="M59 424h14M66 417v14"/><path class="ck" d="m59 425 5 5 9-11"/></g><g class="dot" data-l="6"><circle class="hl" cx="300" cy="131" r="21"/><circle cx="300" cy="131" r="15"/><path class="pl" d="M293 131h14M300 124v14"/><path class="ck" d="m293 132 5 5 9-11"/></g><g class="dot" data-l="7"><circle class="hl" cx="352" cy="316" r="21"/><circle cx="352" cy="316" r="15"/><path class="pl" d="M345 316h14M352 309v14"/><path class="ck" d="m345 317 5 5 9-11"/></g></svg>
         <div class="pop" id="pop" aria-live="polite"><div></div><button type="button" aria-label="Close"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
       </div>
-      <ul class="lay">{{#each materials.layers}}<li data-l="{{n}}"><button type="button" aria-expanded="false" aria-controls="pop"><i>{{n}}</i><b>{{title}}</b></button><div><p>{{text}}</p><a class="gp" href="{{view.q}}" onclick="pick('{{service}}')">Get a price</a></div></li>{{/each}}</ul>
+      <ul class="lay">{{#each materials.layers}}<li data-l="{{n}}"><button type="button" aria-expanded="false" aria-controls="pop">{{#if pic}}<i class="pi" style="--m:url(/garden-kit/i-{{pic}}.webp)"></i>{{else}}<i>{{n}}</i>{{/if}}<b>{{title}}</b></button><div><p>{{text}}</p><a class="gp" href="{{view.q}}" onclick="pick('{{service}}')">Get a price</a></div></li>{{/each}}</ul>
     </div>
     <p class="alld">{{#if materials.done}}{{materials.done}}{{else}}Now do yours.{{/if}} <a class="btn btn-acc" href="{{view.q}}">Get a free estimate</a></p>
   </div>
+</section>{{/if}}{{/if}}
+{{#if view.how}}{{#if mulch}}<section class="sec mul" id="mulch">
+  <div class="wrap"><div class="sh"><h2>{{mulch.h2}}</h2>{{#if mulch.intro}}<p>{{mulch.intro}}</p>{{/if}}</div>
+    <div class="bed">{{#each mulch.items}}<img src="{{photo}}" alt="{{#if @first}}{{alt}}{{/if}}" width="1400" height="933"{{#if @first}} class="on"{{/if}} loading="lazy" decoding="async">{{/each}}</div>
+    <div class="chs" role="group" aria-label="Mulch colour">{{#each mulch.items}}<button type="button" data-w="{{label}}"{{#if @first}} aria-pressed="true"{{else}} aria-pressed="false"{{/if}}><img src="{{chip}}" alt="" width="160" height="138" loading="lazy" decoding="async">{{label}}</button>{{/each}}</div>
+    <a class="btn btn-acc" href="{{view.q}}" id="mulgo" data-s="{{mulch.service}}">I want this one</a></div>
 </section>{{/if}}{{/if}}
 {{#if view.how}}<section class="sec tx3" id="how">
   <div class="wrap">
@@ -1444,18 +1482,22 @@ function pick(v){qopen(false);const c=document.getElementById('pk-'+v);if(c){c.c
 /* the services on a phone: a dot per card */
 document.querySelectorAll('.tcr').forEach(row=>{const h=row.nextElementSibling,cs=[...row.children];if(cs.length<2)return;h.firstChild.innerHTML=cs.map(()=>'<i></i>').join('');const is=[...h.firstChild.children],up=()=>{const x=row.scrollLeft+row.clientWidth*.3;let k=0;cs.forEach((c,i)=>{if(c.offsetLeft-row.offsetLeft<=x)k=i});if(row.scrollLeft+row.clientWidth>row.scrollWidth-4)k=cs.length-1;is.forEach((d,i)=>d.classList.toggle('on',i===k));h.lastChild.textContent=(k+1)+' of '+cs.length};row.addEventListener('scroll',up,{passive:true});up()});
 /* the yard: a tap on a spot brings it closer, fixes it and opens its bubble */
-{const m=document.getElementById('materials'),box=document.getElementById('cutb');if(m&&box){m.classList.add('js');const svg=box.querySelector('.cut'),pop=document.getElementById('pop'),all=[...m.querySelectorAll('[data-l]')];let cur='';
+{const m=document.getElementById('materials'),box=document.getElementById('cutb');if(m&&box){m.querySelectorAll('.dot').forEach(d=>{if(m.querySelector('li[data-l="'+d.dataset.l+'"]'))return;m.querySelector('.fx[data-l="'+d.dataset.l+'"]').classList.add('did');d.remove()});m.classList.add('js');const svg=box.querySelector('.cut'),pop=document.getElementById('pop'),all=[...m.querySelectorAll('[data-l]')];let cur='';
   const show=n=>{cur=n;all.forEach(e=>{const on=e.dataset.l===n;e.classList.toggle('me',on);if(e.tagName==='LI')e.firstElementChild.setAttribute('aria-expanded',on)});
     if(!n){box.classList.remove('on');svg.style.transform='';box.style.height=svg.clientHeight+'px';return}
-    m.querySelectorAll('.fx[data-l="'+n+'"],.dot[data-l="'+n+'"],li[data-l="'+n+'"]').forEach(e=>e.classList.add('did'));if(!m.querySelector('.fx:not(.did)'))m.classList.add('full');const li=m.querySelector('li[data-l="'+n+'"]'),c=svg.querySelector('.dot[data-l="'+n+'"] circle'),k=svg.clientWidth/svg.viewBox.baseVal.width,W=box.clientWidth,z=W<600?1.5:1.3;
+    m.querySelectorAll('.fx[data-l="'+n+'"],.dot[data-l="'+n+'"],li[data-l="'+n+'"]').forEach(e=>e.classList.add('did'));if(!m.querySelector('.fx:not(.did)'))m.classList.add('full');const li=m.querySelector('li[data-l="'+n+'"]'),c=svg.querySelector('.dot[data-l="'+n+'"] circle'),k=svg.clientWidth/svg.viewBox.baseVal.width,W=box.clientWidth,z=W<600?1.35:1.15;
     pop.firstElementChild.innerHTML='<b>'+li.querySelector('b').innerHTML+'</b>'+li.lastElementChild.innerHTML;
-    const x=(c.cx.baseVal.value-svg.viewBox.baseVal.x)*k*z,y=(c.cy.baseVal.value-svg.viewBox.baseVal.y)*k*z,r=21*k*z,h0=svg.clientHeight,ty=Math.max(h0*(1-z),Math.min(0,(W<600?92:130)-y)),tx=Math.max(W-svg.clientWidth*z,Math.min(0,W/2-x)),px=x+tx,up=y+ty+r+15+pop.offsetHeight>h0+30,py=up?Math.max(8,y+ty-r-15-pop.offsetHeight):y+ty+r+15,pw=pop.offsetWidth,l=Math.max(12,Math.min(W-pw-12,px-pw/2));
+    const x=(c.cx.baseVal.value-svg.viewBox.baseVal.x)*k*z,y=(c.cy.baseVal.value-svg.viewBox.baseVal.y)*k*z,r=21*k*z,h0=svg.clientHeight,ty=Math.max(h0*(1-z),Math.min(0,(W<600?92:130)-y)),tx=Math.max(W-svg.clientWidth*z,Math.min(0,W/2-x)),px=x+tx,up=false,py=h0+10,pw=pop.offsetWidth,l=Math.max(12,Math.min(W-pw-12,px-pw/2));
     if(!box.style.height)box.style.height=svg.clientHeight+'px';
     pop.classList.toggle('up',up);pop.style.left=l+'px';pop.style.top=py+'px';pop.style.setProperty('--ax',Math.max(20,Math.min(pw-20,px-l))+'px');
     svg.style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')';box.offsetHeight;const H=Math.max(svg.clientHeight,py+pop.offsetHeight+16),t=box.getBoundingClientRect().top,low=t+H+14-innerHeight,by=t<96?t-96:low>0?Math.min(low,t-96):0;box.style.height=H+'px';box.classList.add('on');if(by)scrollBy({top:by,behavior:'smooth'})};
   m.addEventListener('click',e=>{const a=e.target.closest('a');if(a){if(a.dataset.lock&&a.closest('.pop')){e.preventDefault();m.querySelector('li[data-l="'+cur+'"] a').click()}return}if(e.target.closest('.pop button'))return show('');if(e.target.closest('.pop'))return;const t=e.target.closest('[data-l]');if(t&&t.dataset.l!=='0')show(t.dataset.l===cur?'':t.dataset.l)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)show('')});
   let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;show('');box.style.height=''}})}}
+{{#if gold}}{{#if view.home}}/* the header is clear while it lies on the hero */
+{const h=document.querySelector('header.top'),f=()=>document.body.classList.toggle('attop',scrollY<innerHeight*.5),z=()=>document.body.style.setProperty('--hh',h.offsetHeight+'px');addEventListener('scroll',f,{passive:true});addEventListener('resize',z);f();z()}
+{{/if}}{{/if}}/* pick your mulch: the same bed in another colour; the picked one goes along with the form */
+{const m=document.getElementById('mulch');if(m){const B=[...m.querySelectorAll('.chs button')],P=[...m.querySelectorAll('.bed img')],g=document.getElementById('mulgo');let at=0;B.forEach((b,i)=>b.addEventListener('click',()=>{at=i;B.forEach((x,k)=>x.setAttribute('aria-pressed',k===i));P.forEach((x,k)=>x.classList.toggle('on',k===i));g.textContent='I want the '+b.dataset.w.toLowerCase()+' one'}));g.addEventListener('click',()=>{const n=document.querySelector('#qx [name=notes]');if(n)n.value='Mulch colour: '+B[at].dataset.w;pick(g.dataset.s)})}}
 /* the quote box: a service, a ZIP, then name and phone */
 const QX=document.getElementById('qx');
 function step(n,focus){if(!QX)return;const f=QX.querySelectorAll('fieldset');f.forEach((x,i)=>x.classList.toggle('on',i===n));if(focus){const i=f[n].querySelector('input:not([type=radio])');if(i)i.focus({preventScroll:true})}}
