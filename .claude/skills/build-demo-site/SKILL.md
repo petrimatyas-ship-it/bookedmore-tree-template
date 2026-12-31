@@ -244,6 +244,13 @@ without a template change, say so in the warnings.
   the words; the phone decides, a laptop may get another one. None good: try
   other crops or other photos. Copy the kept `try/` file to `site/` under its
   own name and put the printed block in `images.hero` / `images.heroMobile`.
+- **A good photo that is too small** (`hero-try.mjs` says so): make it sharper with
+  `node scripts/site-kit/draw.mjs $W/site/<name>.png - upscale <in.jpg> portrait`
+  (about 4 cents and 20 seconds; the input under 2 MB), for the hero and at most two
+  more a site. Compare it with the original: nothing may be added, moved or gone. It
+  makes up what it cannot see, so **never use its version of a face**: a photo where a
+  face can be made out stays as it is, or keeps the original face laid over it. The
+  same for writing on a truck, a sign or a shirt.
 - **Customers' review photos count as theirs**: Google reviews often carry
   the best before/after shots of their jobs (the `r` photos). Use them like
   listing photos.
