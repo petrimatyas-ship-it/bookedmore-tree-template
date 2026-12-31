@@ -135,11 +135,13 @@ export async function POST(request: Request) {
         }
         return NextResponse.json({ error: `OpenAI ${r.status}: ${text}`, model, tried, skipped }, { status: 502 });
       }
-      const data = (await r.json()) as { data?: { b64_json?: string }[] };
+      const data = (await r.json()) as { data?: { b64_json?: string }[]; usage?: { input_tokens?: number; output_tokens?: number } };
       const b64 = data.data?.[0]?.b64_json;
       if (!b64) return NextResponse.json({ error: "OpenAI sent no picture.", model, tried, skipped }, { status: 502 });
       working = model;
-      return new NextResponse(new Uint8Array(Buffer.from(b64, "base64")), { status: 200, headers: { "Content-Type": "image/png", "X-Model": model, "Cache-Control": "no-store" } });
+      // what the picture used, so its price can be told: "<input> in, <output> out"
+      const used = data.usage ? `${data.usage.input_tokens ?? 0} in, ${data.usage.output_tokens ?? 0} out` : "";
+      return new NextResponse(new Uint8Array(Buffer.from(b64, "base64")), { status: 200, headers: { "Content-Type": "image/png", "X-Model": model, "X-Tokens": used, "Cache-Control": "no-store" } });
     }
     const req = isDalle
       ? { model, prompt, size: size === "1024x1536" ? "1024x1792" : size === "1024x1024" ? "1024x1024" : "1792x1024", n: 1 }

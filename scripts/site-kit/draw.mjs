@@ -40,7 +40,7 @@ if (!k) {
     process.exit(1);
   }
   writeFileSync(out, Buffer.from(await r.arrayBuffer()));
-  console.log("saved", out, "by", r.headers.get("x-model"));
+  console.log("saved", out, "by", r.headers.get("x-model"), r.headers.get("x-tokens") ? `(${r.headers.get("x-tokens")} tokens)` : "");
   process.exit(0);
 }
 if (!["low", "medium", "high"].includes(quality)) {
