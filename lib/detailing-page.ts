@@ -5,6 +5,7 @@ import { render } from "@/scripts/render-template.mjs";
 import { resolveAssets } from "@/scripts/detailing-assets.mjs";
 import { thumbsBar } from "./thumbs-bar";
 import { withView } from "@/scripts/site-pages.mjs";
+import { brandName } from "@/lib/brand-name";
 import { lookFields } from "@/lib/roof-looks";
 import { paintFields } from "@/lib/paint-look";
 import { handyFields } from "@/lib/handy-look";
@@ -97,7 +98,7 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
   if (name === "handyman-photos" || name === "fresh-wash") Object.assign(viewed, photoFields(viewed as Record<string, unknown>));
   if (name === "yards") Object.assign(viewed, yardsFields(viewed as Record<string, unknown>));
   if (name === "fresh-wash") Object.assign(viewed, freshFields(viewed as Record<string, unknown>));
-  let html = render(templateHtml(name), viewed) as string;
+  let html = brandName(render(templateHtml(name), viewed) as string, viewed as Record<string, unknown>);
   // The templates keep a preview out of Google; on its own domain the page is the customer's real
   // site and may be indexed (19 December 2026: tgpaint.com went live still carrying "noindex").
   if (viewed.ownDomain) html = html.replace(/<meta name="robots" content="noindex, nofollow">/g, '<meta name="robots" content="index, follow">');
