@@ -26,16 +26,17 @@ One page with five kits (31 December 2026), generated once from `garden`, so it 
   the kit (`off-*.webp`).
   Its services are a wall instead of the swiping cards (the owner wanted another look): all photos at once, names on torn
   cardboard, a tap marks what has to go and the button counts them. Six services look best, each with its own clear photo.
-- **plumb** has no house (the owner: "you call a plumber when something is shit, not for fancy"; urgency is what counts).
-  The hero says one thing, the number is right under it: `hero.h1` "Call us." / `mark` "We're on it.", `hero.trust[]
-  { icon: "check", text }` three short true facts (24/7, Licensed, Flat rate). `mess { items[] { key, service } }` instead
-  of `yard`: they pick what is wrong, see the real mess with the water running, tick off what to do until the plumber
-  comes (the valve in the picture ticks its step and stops the water), and the number is under it. `key`: `burst`,
-  `toilet`, `drain`, `heater`, `septic`, only what this company fixes, at least two, the most common first. Words and
-  advice are in `lib/works-look.ts`, the same for every plumber. Pictures `plumb-kit/mess-<key>.webp`, `-off.webp` (the
-  same with the water off) and `-map` (where it flows); `plumb-kit/mess-1.js` makes it run.
-  The steps are a phone call, not a texted photo: `steps { h2, call: true, who, items[3] { title, text, by, photo } }`,
-  the first one without a photo (it shows the call), the second best with a real review about how fast they came.
+- **plumb** has no house (the owner: "you call a plumber when something is shit, not for fancy"). Straight to the point:
+  - the hero is their truck, `hero.h1` "Call us." / `mark` "We're on it.", one short `lead` and the number as a big button.
+    No `alert`, no `trust`, nothing else;
+  - straight after it `mess { items[] { key, service } }`: what is wrong, our advice, call. A list of plain problems; the
+    open one shows the mess with the water running (small), three things to tick off until the plumber comes, and the
+    number. The valve in the picture ticks its step and stops the water. `key`: `burst`, `toilet`, `drain`, `heater`,
+    `septic` (red dot, cannot wait), `clog`, `cold` (grey, no picture); only what this company fixes, the most common
+    first. Words and advice are in `lib/works-look.ts`, the same for every plumber. Pictures `plumb-kit/mess-<key>.webp`,
+    `-off.webp` (the same with the water off) and `-map` (where it flows); `plumb-kit/mess-1.js` makes it run;
+  - the steps are a phone call, not a texted photo: `steps { h2, call: true, who, items[3] { title, text, by, photo } }`,
+    the first one without a photo (it shows the call), the second best with a real review about how fast they came.
 - **remodel** is a page to research on, not to order from (the owner: "people look at the site and research more, they
   usually do not know what's up, so appointments"). No drawings or icons anywhere, no form under the hero, no "free
   estimate". What it has, in this order:

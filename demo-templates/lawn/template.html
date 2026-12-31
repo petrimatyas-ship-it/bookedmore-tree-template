@@ -958,7 +958,7 @@ h2{font-size:clamp(1.75rem,5.2vw,2.9rem);line-height:1.08}
 <symbol id="art-call" viewBox="0 0 200 140"><path d="M14 126h172"/><path d="M34 126V74l44-32 44 32v52"/><path d="M24 80 78 40l54 40" class="h" stroke-width="5"/><path d="M66 126V98h24v28M48 84h16v14H48zM98 84h16v14H98z"/><rect class="w" x="136" y="30" width="42" height="74" rx="7"/><path d="M150 38h14M148 92h18"/><path class="h" d="M146 58h22M146 68h16M146 78h20"/><path d="M128 22a34 34 0 0 1 22-10M120 14a44 44 0 0 1 14-8" stroke-width="2"/></symbol>
 <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></symbol>
 </svg>
-{{#if ownDomain}}{{else}}<div class="demo-ribbon"><a class="mk" href="/{{slug}}/live" data-track="make-live">How it works &rarr;</a></div>{{/if}}
+{{#if banner}}<div class="demo-ribbon"><a class="mk" href="/{{slug}}/live" data-track="make-live">How it works &rarr;</a></div>{{/if}}
 {{#if alert}}<div class="alert"><div class="wrap"><span>{{alert.text}}</span><a href="tel:{{phone.tel}}">{{#if alert.cta}}{{alert.cta}}{{else}}{{phone.display}}{{/if}}</a></div></div>
 {{/if}}<header class="top">
   <div class="wrap">

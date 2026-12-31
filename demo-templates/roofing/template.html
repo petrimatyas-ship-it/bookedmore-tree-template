@@ -944,7 +944,7 @@ footer em{font-style:normal;color:rgba(255,255,255,.86)}
 <symbol id="art-roof" viewBox="0 0 200 140"><path d="M10 126h180"/><path d="M32 126V72M168 126V72M20 74 70 28h60l50 46z"/><path class="h" d="M14 77 68 26h64l54 51" stroke-width="5"/><path d="M58 40h84M46 51h108M34 62h132M78 28v12M100 28v12M122 28v12M66 40v11M90 40v11M112 40v11M134 40v11M56 51v11M80 51v11M104 51v11M128 51v11M150 51v11M46 62v11M70 62v11M94 62v11M118 62v11M142 62v11" stroke-width="1.6"/><path d="M88 126V92h24v34M48 90h22v18H48zM130 90h22v18h-22zM59 90v18M141 90v18"/><path d="M22 126v-22M12 90h22v14H12z" class="w"/><path class="h" d="M172 14v-8M186 20l6-6M190 34h8M158 20l-6-6" stroke-width="2.4"/><circle class="h" cx="172" cy="30" r="9"/></symbol>
 <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></symbol>
 </svg>
-{{#if ownDomain}}{{else}}<div class="demo-ribbon"><a class="mk" href="/{{slug}}/live" data-track="make-live">How it works &rarr;</a></div>{{/if}}
+{{#if banner}}<div class="demo-ribbon"><a class="mk" href="/{{slug}}/live" data-track="make-live">How it works &rarr;</a></div>{{/if}}
 {{#if alert}}<div class="alert"><div class="wrap"><span>{{alert.text}}</span><a href="tel:{{phone.tel}}">{{#if alert.cta}}{{alert.cta}}{{else}}{{phone.display}}{{/if}}</a></div></div>
 {{/if}}<header class="top">
   <div class="wrap">
