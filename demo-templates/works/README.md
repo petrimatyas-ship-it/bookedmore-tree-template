@@ -27,17 +27,17 @@ One page with five kits (31 December 2026), generated once from `garden`, so it 
   the kit (`off-*.webp`).
   Its services are a wall instead of the swiping cards (the owner wanted another look): all photos at once, names on torn
   cardboard, a tap marks what has to go and the button counts them. Six services look best, each with its own clear photo.
-- **plumb** has no house (the owner: "you call a plumber when something is shit, not for fancy"). Straight to the point:
-  - the hero is their truck, `hero.h1` "Call us." / `mark` "We're on it.", one short `lead` and the number as a big button.
-    No `alert`, no `trust`, nothing else;
-  - straight after it `mess { items[] { key, service } }`: what is wrong, our advice, call. A list of plain problems; the
-    open one shows the mess with the water running (small), three things to tick off until the plumber comes, and the
-    number. The valve in the picture ticks its step and stops the water. `key`: `burst`, `toilet`, `drain`, `heater`,
-    `septic` (red dot, cannot wait), `clog`, `cold` (grey, no picture); only what this company fixes, the most common
-    first. Words and advice are in `lib/works-look.ts`, the same for every plumber. Pictures `plumb-kit/mess-<key>.webp`,
-    `-off.webp` (the same with the water off) and `-map` (where it flows); `plumb-kit/mess-1.js` makes it run;
-  - the steps are a phone call, not a texted photo: `steps { h2, call: true, who, items[3] { title, text, by, photo } }`,
-    the first one without a photo (it shows the call), the second best with a real review about how fast they came.
+- **plumb** was started over on 31 December 2026 (the owner: "straight to the point ... the checklist straight after the
+  hero: this is shit, okay, this is our advice, call us"). No drawn or moving pictures anywhere:
+  - a light, slim header with a small logo and the plain name;
+  - the hero is one of their photos, whole, at work (a pump truck with a man rather than a parked pickup), then
+    `hero.h1` "Call. We're on the way.", one line, and the number as the biggest button;
+  - straight after it `mess { items[] { key, service } }`: "What's wrong?", our advice in numbered steps, call. `key`: `leak`,
+    `toilet`, `sewage` (red, cannot wait), `drain`, `hot`, `yard`, `pump` (grey, with "Not urgent? Send it to us"). Only what
+    this company fixes. The words are in `lib/works-look.ts`, the same for every plumber;
+  - `services.groups[] { name, items[] }`: a plain list that opens (Plumbing, Septic), no photo cards;
+  - `steps { h2, call: true, items[3] { title, text, said, by } }`: you call, we tell you the cost, we fix it, with real
+    reviews about how fast they came; no `why`.
 - **remodel** is a page to research on, not to order from (the owner: "people look at the site and research more, they
   usually do not know what's up, so appointments"). No drawings or icons anywhere, no form under the hero, no "free
   estimate". What it has, in this order:
@@ -54,8 +54,6 @@ One page with five kits (31 December 2026), generated once from `garden`, so it 
   - `quote { visit: true, label: "Book a visit", ... }` and `hero.cta` "Book a free visit": one contact form at the end and in the
     sheet, three short steps: what they think about, when to come by (a tap goes on), name, phone and email (optional). Only call the visit free when they say so; the times in
     `quote.when` must fit their opening hours.
-- **plumb**: the phone number is the main button in the hero, the free estimate comes second. `alert { text, cta }` is
-  the strip on top: only say 24/7 when they really answer day and night. For a septic company use the lower half.
 - **electric**: `key` panel, outlets, charger, light, wiring (also heater, furnace, shower, sink); `pic` panel, outlet, light,
   wire, charger, generator. The number first, like `plumb`.
 - `quote.free: false` when they do not offer free estimates: every button then says "Estimate" (and `hero.cta` "Get an

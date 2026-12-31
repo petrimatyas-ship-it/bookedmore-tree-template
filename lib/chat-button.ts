@@ -6,7 +6,7 @@
  */
 type Look = { bg: string; ink: string; form: "round" | "soft" };
 
-const HI = { bg: "var(--hi)", ink: "var(--dk)" }, RED = { bg: "var(--red)", ink: "var(--on,#fff)" };
+const HI = { bg: "var(--hi)", ink: "var(--hi-ink,var(--dk))" }, RED = { bg: "var(--red)", ink: "var(--on,#fff)" };
 const LOOKS: Record<string, Look> = {
   works: { ...HI, form: "soft" },
   garden: { ...HI, form: "round" },

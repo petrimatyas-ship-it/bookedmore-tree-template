@@ -65,19 +65,17 @@ const KITS: Record<string, Kit> = {
 // Electricians: the plumber's house, with their own edge, and the light runs along the wires instead of the water.
 const ELECTRIC = ["panel", "charger", "light", "outlets", "wiring", "heater", "furnace", "shower", "sink"];
 KITS.electric = { ...KITS.plumb, alt: "A house with its front wall off: the wires, outlets and lights in the walls, the breaker panel and a car charger", spots: Object.fromEntries(Object.entries(KITS.plumb.spots).filter(([k]) => ELECTRIC.includes(k))) };
-// `mess` (plumb): what can be broken. The words are ours, the same for every plumber, so the advice is right; the data only
-// says which ones they fix and what the estimate picks. x, y: where to tap, in % of the picture; sh, sg: how far it moves up on a laptop
-// and on a phone; now: it cannot wait (the red dot);
-// off: the step that stops the water (the valve in the picture ticks it).
+// `mess` (plumb): what is wrong, our advice, call. The words are ours, the same for every plumber, so the advice is right;
+// the data only says which ones they fix and what the estimate picks. now: it cannot wait (the red dot).
 type Mess = { key: string; service?: string };
-const MESS: Record<string, { title: string; now: boolean; img: string; steps: [string, string, string]; off: number; tap: string; x: number; y: number; sh: number; sg: number }> = {
-  burst: { title: "Water is leaking", now: true, img: "burst", steps: ["Turn the valve to the right.", "Open a faucet in the house.", "Stay away from wet outlets."], off: 0, tap: "Shut it off", x: 94, y: 29.5, sh: 3, sg: 13 },
-  toilet: { title: "The toilet runs over", now: true, img: "toilet", steps: ["Do not flush again.", "Shut the valve behind it.", "Keep everyone out of it."], off: 1, tap: "Shut it off", x: 12, y: 36, sh: 14, sg: 22 },
-  drain: { title: "Dirty water comes up", now: true, img: "drain", steps: ["Stop all water: sinks, washer.", "Do not flush any toilet.", "Keep kids and pets out of it."], off: 0, tap: "Stop all water", x: 69, y: 36, sh: 6, sg: 17 },
-  heater: { title: "The water heater leaks", now: true, img: "heater", steps: ["Turn off its power or gas.", "Shut the cold valve on top.", "Stay back, the water is hot."], off: 1, tap: "Shut it off", x: 52, y: 80, sh: 50, sg: 63 },
-  septic: { title: "Wet, smelly yard", now: true, img: "septic", steps: ["Use as little water as you can.", "Keep kids and pets off it.", "Do not drive over it."], off: 0, tap: "", x: 47, y: 62, sh: 32, sg: 42 },
-  clog: { title: "It will not drain", now: false, img: "", steps: ["Stop using that drain.", "No drain cleaner, it hurts pipes.", "See if other drains are slow too."], off: -1, tap: "", x: 50, y: 50, sh: 0, sg: 0 },
-  cold: { title: "No hot water", now: false, img: "", steps: ["Check the breaker once.", "Look for water under the tank.", "Smell gas? Get out, then call."], off: -1, tap: "", x: 50, y: 50, sh: 0, sg: 0 },
+const MESS: Record<string, { title: string; now: boolean; steps: string[] }> = {
+  leak: { title: "Water is leaking", now: true, steps: ["Turn off the main water valve. It is where the water pipe comes into the house, or at the meter.", "Open a faucet to let the pressure out.", "Stay away from water that is near outlets or the electric panel."] },
+  toilet: { title: "The toilet is overflowing", now: true, steps: ["Don't flush again.", "Turn the small valve behind the toilet to the right until it stops.", "Keep the lid open so you can see the water go down."] },
+  sewage: { title: "Sewage is coming up", now: true, steps: ["Stop using every sink, toilet, shower and washer.", "Keep children and pets away from it.", "Don't open the tank. The gas in it is dangerous."] },
+  drain: { title: "It won't drain", now: false, steps: ["Stop running water into it.", "Leave the drain cleaner out. It can burn whoever opens the pipe."] },
+  hot: { title: "No hot water", now: false, steps: ["Smell gas? Leave the house and call the gas company from outside.", "Water under the tank? Turn off the cold water valve above it."] },
+  yard: { title: "The yard is wet or smells", now: false, steps: ["Use as little water as you can.", "Keep children and pets off the wet spot.", "Don't drive or park on it."] },
+  pump: { title: "The tank needs pumping", now: false, steps: ["Most tanks need it every 3 to 5 years.", "If you know where the lid is, tell us. If not, we find it."] },
 };
 export const WORKS_KITS = Object.keys(KITS);
 
@@ -97,7 +95,7 @@ export function worksFields(data: Record<string, unknown>, name: unknown): Recor
   return {
     gold: false,
     colors,
-    mess: mess && broken.length > 1 ? { h2: "What is wrong?", intro: "Tap it. Do this until we get there.", ...mess, items: broken.map((m) => ({ ...m, list: m.steps.join("|") })) } : null,
+    mess: mess && broken.length > 1 ? { h2: "What's wrong?", intro: "Tap it. We tell you what to do until we get there.", ...mess, items: broken } : null,
     yard: yard && items.length ? { service: items[0].service ?? "", ...yard, items } : null,
     kit: { key, css: dir === key ? `k-${key}` : `k-${dir} k-${key}`, dir: `${dir}-kit`, free, est: (data.quote as { label?: string } | undefined)?.label ?? (free ? "Free estimate" : "Estimate"), fonts: kit.fonts.replace(/&/g, "&amp;"), w: String(bw), h: String(bh), alt: kit.alt, call: Boolean(kit.call), layers: kit.layers ?? null },
   };
