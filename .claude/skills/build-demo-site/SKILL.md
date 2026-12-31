@@ -398,8 +398,12 @@ own logo: open the logo large, find the Google font closest to it (render three
 or four side by side and compare), and set the words as they stand there: the
 big word on top, the small one under it spaced out, slanted when it leans,
 their colours, a line on both sides when the logo has one. A dark logo or a
-black one gets a dark `bar`. The mark beside it must not say the name again: cut
-the emblem free of its lettering. Thin or tiny lettering in the logo looks weak in a header
+black one gets a dark `bar`. **Their logo stays whole
+and as it is**: never crop a part out of it, never redraw it, never drop its
+words because the name stands beside it (the owner: "if they have a logo, don't
+fuck it up"). The only changes allowed are taking off a flat background and, on
+a dark header, a light version of the same drawing. A mark that stands free of
+its words in their own logo may stand alone. Thin or tiny lettering in the logo looks weak in a header
 (the owner turned it down): take a strong font that has the shapes of the emblem
 instead. No logo of theirs: pick lettering that fits
 the business (a heavy condensed one for a roofer, a light one for a garden
