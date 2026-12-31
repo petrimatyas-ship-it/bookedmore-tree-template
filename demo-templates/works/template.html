@@ -1669,7 +1669,7 @@ body.k-plumb{--sf:'Saira Condensed','Arial Narrow',sans-serif;--bf:'Figtree',sys
             <div class="vc">{{#each quote.when}}<label><input type="radio" name="when" value="{{this}}">{{this}}</label>{{/each}}</div>
             <button type="button" class="vk" data-to="0">Back</button></fieldset>
           <fieldset><legend class="vl">{{quote.who}}</legend>
-            <div class="vr"><label>Your name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label class="w"><span>Anything we should know? <small>(optional)</small></span><textarea name="about" rows="2" placeholder="{{quote.placeholder}}"></textarea></label></div>
+            <div class="vr"><label>Your name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label class="w"><span>Email <small>(optional)</small></span><input name="email" type="email" autocomplete="email"></label><label class="w"><span>Anything we should know? <small>(optional)</small></span><textarea name="about" rows="2" placeholder="{{quote.placeholder}}"></textarea></label></div>
             <button type="submit" class="btn btn-acc">{{quote.button}}</button><p class="fine">{{quote.after}}</p>
             <button type="button" class="vk" data-to="1">Back</button></fieldset>
         </form>
