@@ -399,13 +399,15 @@ or four side by side and compare), and set the words as they stand there: the
 big word on top, the small one under it spaced out, slanted when it leans,
 their colours, a line on both sides when the logo has one. A dark logo or a
 black one gets a dark `bar`. The mark beside it must not say the name again: cut
-the emblem free of its lettering. No logo of theirs: pick lettering that fits
+the emblem free of its lettering. Thin or tiny lettering in the logo looks weak in a header
+(the owner turned it down): take a strong font that has the shapes of the emblem
+instead. No logo of theirs: pick lettering that fits
 the business (a heavy condensed one for a roofer, a light one for a garden
 designer), not the page's own font. With a wide logo that already says the name
 (`logoWide`), leave `brand` out. Compare at 360px: the name and the menu button
 fit on one line. `domingo-tree-service-new` (solid, two lines),
 `515-surface-co-new` (chrome, slanted, a black bar) and `tree-top-techs-new`
-(thin) show three.
+(slab letters with the feet of the T's in their tree) show three.
 
 Look at the contact sheets (Read the jpg) and at the full photos you
 consider. Choose deliberately: this is what the owner judges most.
