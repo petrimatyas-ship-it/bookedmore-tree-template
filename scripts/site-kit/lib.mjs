@@ -1,6 +1,8 @@
 // Shared bits for the site kit (see .claude/skills/build-demo-site/SKILL.md).
 import { createRequire } from "node:module";
-import { execFile } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
+import { createServer } from "node:http";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { promisify } from "node:util";
 import { readFile, unlink, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -72,4 +74,45 @@ export function key() {
   const k = (process.env.SITE_MAKER_KEY || "").trim();
   if (!k) throw new Error("SITE_MAKER_KEY is not set in this environment.");
   return k;
+}
+
+/** Sites rendered as the demo site renders them (pages.mts): [{ template, data, home? }] → [Map of page path → html]. */
+export function renderPages(jobs) {
+  const r = spawnSync("npx", ["--yes", "tsx", path.join(ROOT, "scripts/site-kit/pages.mts")], { cwd: ROOT, input: JSON.stringify(jobs), encoding: "utf8", maxBuffer: 512 * 1024 * 1024 });
+  if (r.status !== 0) throw new Error(`The page does not render: ${(/(?:Error|error): (.*)/.exec(r.stderr) ?? [])[1] ?? r.stderr.slice(-600)}`);
+  return JSON.parse(r.stdout).map((pages) => new Map(Object.entries(pages)));
+}
+
+const TYPES = { ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".avif": "image/avif", ".gif": "image/gif", ".ico": "image/x-icon", ".svg": "image/svg+xml", ".css": "text/css", ".js": "text/javascript" };
+const STORE = "https://loopfinity2.petrimatyas.workers.dev/api/site-files";
+/**
+ * Serves rendered pages with their pictures from the folders given (first match wins), shared ones from
+ * public/, and the kits' pictures (/f/<kit>/...) from the store. `html(path)` answers a page or undefined.
+ * Returns { url, close }.
+ */
+export async function servePages(html, folders) {
+  const pub = path.join(ROOT, "public"), kits = new Map();
+  const server = createServer((req, res) => {
+    const u = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    const page = html(u);
+    if (page !== undefined) return res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(page);
+    const type = { "content-type": TYPES[path.extname(u)] ?? "application/octet-stream" };
+    const kit = /^\/f\/([a-z0-9-]+)\/(?:w\d+\/)?([\w.-]+)$/.exec(u);
+    if (kit) {
+      const from = `${STORE}/${kit[1]}/${kit[2]}`;
+      if (!kits.has(from)) kits.set(from, promisify(execFile)("curl", ["-sfL", "-m", "30", from], { encoding: "buffer", maxBuffer: 64 * 1024 * 1024 }).then((r) => r.stdout, () => null));
+      return void kits.get(from).then((b) => (b ? res.writeHead(200, type).end(b) : res.writeHead(404).end()));
+    }
+    const file = u.startsWith("/a/") ? folders.map((d) => path.join(d, path.basename(u))).find((f) => existsSync(f)) : path.join(pub, path.normalize(u));
+    if (!file || (!u.startsWith("/a/") && !file.startsWith(pub)) || !existsSync(file) || !statSync(file).isFile()) return res.writeHead(404).end();
+    res.writeHead(200, type).end(readFileSync(file));
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  return { url: `http://127.0.0.1:${server.address().port}/`, close: () => server.close() };
+}
+
+/** Runs `job` over `list`, a few at a time. */
+export async function few(list, n, job) {
+  const rest = [...list.entries()];
+  await Promise.all(Array.from({ length: Math.min(n, rest.length) }, async () => { for (let x; (x = rest.shift()); ) await job(x[1], x[0]); }));
 }

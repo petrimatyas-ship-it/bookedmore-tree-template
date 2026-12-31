@@ -230,6 +230,20 @@ without a template change, say so in the warnings.
   crane, a long clean driveway), use it as `images.heroMobile` (phones)
   and a wide one as `images.hero`. On `painting` the hero is their photo
   strip (the gallery), so `images.hero` only shows when there is no gallery.
+- **Try the hero, never guess it.** Go through every photo they have and pick
+  the best three (up to five): plainly their trade in one second (a climber in
+  a tree, a finished roof against the sky, a clean house in daylight, a striped
+  lawn), bright, sharp, theirs, with sky or something calm where the words go,
+  the person or the thing that matters not cut off. What the template's README
+  says about its hero comes first (no person on `handyman-photos`). With the
+  words in `site.json`, before step 6, run
+  `node scripts/site-kit/hero-try.mjs $W g04 s09@47,30,1.4 g24@45,35`
+  (`@x,y` what must stay in view, a third number zooms in on it) and Read
+  `shots/hero-try.jpg`: each one on a phone and a laptop with the real words.
+  Keep the one where you see the trade first and nothing important is under
+  the words; the phone decides, a laptop may get another one. None good: try
+  other crops or other photos. Copy the kept `try/` file to `site/` under its
+  own name and put the printed block in `images.hero` / `images.heroMobile`.
 - **Customers' review photos count as theirs**: Google reviews often carry
   the best before/after shots of their jobs (the `r` photos). Use them like
   listing photos.
@@ -394,7 +408,7 @@ Write `$W/build.mts` that builds `$W/site.json` as
 node scripts/site-kit/preview.mjs $W
 ```
 
-It renders every page (all of them on a whole site) exactly as the demo site will and checks 390px and
+(The hero is already chosen with `hero-try.mjs`, step 3.) It renders every page (all of them on a whole site) exactly as the demo site will and checks 390px and
 1440px wide for script errors, broken pictures and sideways scroll
 (fix every one), then saves `shots/top-390.png`, `shots/top-1440.png` and
 the whole page in pieces (`shots/page-<w>-<n>.png`). Read every piece.
