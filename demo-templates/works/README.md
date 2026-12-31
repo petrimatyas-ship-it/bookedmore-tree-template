@@ -24,6 +24,14 @@ One page with five kits (31 December 2026), generated once from `garden`, so it 
 - **junk**: a tap makes the thing disappear and puts it on the list for the estimate. `yard.hint`, `yard.note` (the box
   under it, before the first tap) and `yard.service`; the items need no `text`. The layers that hide things are part of
   the kit (`off-*.webp`).
+- **plumb** has no house (the owner: "you call a plumber when something is shit, not for fancy"). `mess { items[] { key,
+  service } }` instead of `yard`: right after the hero they pick what is broken, see the real mess with the water running,
+  shut it off with one tap, and the number is under it. `key`: `burst`, `toilet`, `drain`, `heater`, `septic`, only what
+  this company fixes, at least two, the most common first. Words and advice are in `lib/works-look.ts`, the same for every
+  plumber. Pictures `plumb-kit/mess-<key>.webp`, `-off.webp` (the same with the water off) and `-map` (where it flows);
+  `plumb-kit/mess-1.js` makes it run. The headline says what they feel: "Big mess?" / "Call us now."
+- **remodel** has no house either: `room` (see the remodel example's data) is one old kitchen that turns into a new one
+  when a style is tapped, and the same for a bathroom if they do those.
 - **plumb**: the phone number is the main button in the hero, the free estimate comes second. `alert { text, cta }` is
   the strip on top: only say 24/7 when they really answer day and night. For a septic company use the lower half.
 - **electric**: `key` panel, outlets, charger, light, wiring (also heater, furnace, shower, sink); `pic` panel, outlet, light,
