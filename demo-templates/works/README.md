@@ -71,7 +71,7 @@ One page with a kit for each trade (31 December 2026), generated once from `gard
     `quote.when` must fit their opening hours.
 - **general** is every other trade (the owner: "for all other trades ... just customize one template"): the calm plumber's page
   (`urgent: false` above: hero, `services.groups`, photos, `steps` with `call: true`, about in "we"; no `yard`, no `mess`) with
-  `trade`: `hvac`, `flooring`, `movers`, `pest`, `pool`, `cleaning` (houses and offices), `garage` (garage doors), `tint`,
+  `trade`: `hvac`, `flooring`, `siding`, `gutters`, `epoxy`, `foundation`, `turf`, `movers`, `pest`, `pool`, `cleaning` (houses and offices), `garage` (garage doors), `tint`,
   `appliance`. The trade brings a picture that runs across the page and four or five questions with our advice
   (`lib/trades.ts`), each with the estimate filled in.
   - `ask { service, install?, leave? }`: which service the estimate picks (`install` for a new system or floor), and the `key`s
