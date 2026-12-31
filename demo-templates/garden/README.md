@@ -35,6 +35,8 @@ from the `trees` page, so it reads **the trees data** (`demo-templates/trees/REA
 
 ## Two looks
 
+New landscapers get **stone** (the owner's choice, 31 December 2026); gold only when he asks for it.
+
 - **stone** (no `look`): the headline on a limestone slab, dark green, the quote box right after the hero, plants growing
   out of the garden section. `coreas-landscaping-new`.
 - **`look: "gold"`**: the landscaping page of November, better: `alert { text: town, cta: phone }` as the gold bar on top,
