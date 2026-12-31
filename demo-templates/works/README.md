@@ -30,8 +30,11 @@ One page with five kits (31 December 2026), generated once from `garden`, so it 
   this company fixes, at least two, the most common first. Words and advice are in `lib/works-look.ts`, the same for every
   plumber. Pictures `plumb-kit/mess-<key>.webp`, `-off.webp` (the same with the water off) and `-map` (where it flows);
   `plumb-kit/mess-1.js` makes it run. The headline says what they feel: "Big mess?" / "Call us now."
-- **remodel** has no house either: `room` (see the remodel example's data) is one old kitchen that turns into a new one
-  when a style is tapped, and the same for a bathroom if they do those.
+- **remodel** has no house either: `room` is one old kitchen that turns into a new one when a style is tapped, with a line
+  to slide between old and new, and the same for a bathroom. `room { h2, intro, tabs, service, old, alt, rooms[] { rk, name,
+  service, old, styles[] { label, photo, chip } } }`, pictures `remodel-kit/room-<kitchen|bath>-<old|white|wood|green|dark>`
+  (and `-s` for the small ones): copy the block from `a-1-construction-house`. Only kitchens or only bathrooms: one entry
+  in `rooms`, no `tabs`. The intro says that it is an example; their own jobs are in the gallery.
 - **plumb**: the phone number is the main button in the hero, the free estimate comes second. `alert { text, cta }` is
   the strip on top: only say 24/7 when they really answer day and night. For a septic company use the lower half.
 - **electric**: `key` panel, outlets, charger, light, wiring (also heater, furnace, shower, sink); `pic` panel, outlet, light,
