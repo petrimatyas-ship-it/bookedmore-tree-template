@@ -49,10 +49,17 @@ One page with a kit for each trade (31 December 2026), generated once from `gard
   - straight after it `mess { items[] { key, service } }`: "What's wrong?", our advice in numbered steps, call. `key`: `leak`,
     `toilet`, `sewage` (red, cannot wait), `drain`, `hot`, `yard`, `pump` (grey, with "Not urgent? Send it to us"). Only what
     this company fixes. The words are in `lib/works-look.ts`, the same for every plumber;
-  - `services.groups[] { name, items[] }`: a plain list that opens (Plumbing, Septic); the open one shows its photo
-    (`photo`, 16:10). The form comes after it;
-  - `steps { h2, call: true, items[3] { title, text, said, by } }`: you call, we tell you the cost, we fix it, with real
-    reviews about how fast they came; no `why`.
+  - services are photo cards to swipe on a phone, a grid on a laptop (the plain list that opened was taken out on
+    1 January 2027: "the services are not good"). Six cards look best, each with its own photo (16:10), one line and three
+    `page.points`; `services.groups` only switches this page on, `services.items` is what shows. The form comes after them;
+  - steps when `urgent`: `steps { h2, intro, call: true, items[3] { title, text, said, by } }`: you call, we come, we fix it,
+    with real reviews about how fast they came; no `why`.
+  - steps for everyone else, also on **general**: "Text us a photo", three steps as a chat on a phone (the owner: "use the
+    1 2 3 with the phone, that's very good"). The words of each trade are in `lib/trades.ts`. You bring `steps { done { file,
+    alt } }`: a finished job of theirs, upright crops best. `steps.ask { file, alt }`: only a real "before" of theirs (a green
+    pool, a bare floor), then also `steps.chat { ask, how, answer }` to match it; without one a camera stands there. A trade
+    without words of its own needs `h2`, `chat { ask, how, answer, price }`, `one`, `two`, `three { title, text }` too.
+    Companies that don't take texts: `steps.call: true` with calm words instead.
 - **remodel** is a page to research on, not to order from (the owner: "people look at the site and research more, they
   usually do not know what's up, so appointments"). No drawings or icons anywhere, no form under the hero, no "free
   estimate". What it has, in this order:
@@ -70,7 +77,7 @@ One page with a kit for each trade (31 December 2026), generated once from `gard
     sheet, three short steps: what they think about, when to come by (a tap goes on), name, phone and email (optional). Only call the visit free when they say so; the times in
     `quote.when` must fit their opening hours.
 - **general** is every other trade (the owner: "for all other trades ... just customize one template"): the calm plumber's page
-  (`urgent: false` above: hero, `services.groups`, photos, `steps` with `call: true`, about in "we"; no `yard`, no `mess`) with
+  (`urgent: false` above: hero, service cards, photos, the chat steps, about in "we"; no `yard`, no `mess`) with
   `trade`: `hvac`, `flooring`, `siding`, `gutters`, `epoxy`, `foundation`, `turf`, `movers`, `pest`, `pool`, `cleaning` (houses and offices), `garage` (garage doors), `tint`,
   `appliance`. The trade brings a picture that runs across the page and four or five questions with our advice
   (`lib/trades.ts`), each with the estimate filled in.

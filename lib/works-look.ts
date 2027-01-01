@@ -6,7 +6,7 @@
  * `yard.items[].key` is a place in that scene: only what the business does gets a label. On `junk` a tap makes the thing
  * go away instead (`layers`), and what went is what the estimate is for.
  */
-import { tradeAsk } from "./trades";
+import { tradeAsk, tradeSteps } from "./trades";
 
 type Item = { key: string; title: string; text?: string; service?: string; pic?: string };
 type Layer = { key: string; file: string; x: string; y: string; w: string };
@@ -109,6 +109,7 @@ export function worksFields(data: Record<string, unknown>, name: unknown): Recor
   // a plumber whose edge is that they come at any hour (true), or one who works in houses (false): the README says what changes
   const urgent = (key === "plumb" || key === "general") && data.urgent === true;
   return {
+    ...(key === "plumb" || key === "general" ? { steps: tradeSteps(key === "plumb" ? "plumb" : data.trade, data.steps as Parameters<typeof tradeSteps>[1], free) } : {}),
     gold: false,
     colors,
     pipes: key === "general" ? tradeAsk(data.trade, data.ask as Parameters<typeof tradeAsk>[1]) : key === "plumb" && !urgent && data.pipes !== false ? { h2: "What pipes are in your house?", intro: "Look under a sink or next to the water heater. Then tap the one you see.", service: pipes?.service ?? "", strip: "", stripH: "", foot: "Not sure which one it is?", photoNote: "What pipes do I have? Photo attached.", items: PIPES.map((p) => ({ ...p, img: `/plumb-kit/pipe-${p.key}.webp`, service: (p.key === "iron" && pipes?.drains) || (pipes?.service ?? ""), note: `My pipes: ${p.title.toLowerCase().replace("pex", "PEX")}.` })) } : null,
