@@ -135,8 +135,8 @@ const CHATS: Record<string, [string, string, string, string, string, string]> = 
   tint: ["From photo to shade", "The sun is too much in here", "Which way do the windows face?", "West", "Done.", "We put the film on"],
   appliance: ["From photo to fixed", "There is water under my washer", "Turn it off. How old is it?", "About 6 years", "Works again.", "We fix it"],
 };
-// trades with a typical customer's photo in public/general-kit/ask-<trade>-1.webp
-const ASKS: string[] = [];
+// a typical customer's photo for each trade, public/general-kit/ask-<trade>-1.webp: made once, the same on every site
+const ASKS = Object.keys(CHATS);
 
 type Pic = { file: string; alt?: string; width?: number; height?: number; label?: string };
 type Steps = { call?: boolean; h2?: string; ask?: Pic; done?: Pic; chat?: Record<string, string>; one?: { title?: string; text?: string }; two?: { title?: string; text?: string }; three?: { title?: string; text?: string } };
@@ -147,7 +147,7 @@ export function tradeSteps(trade: unknown, steps: Steps | undefined, free: boole
   const pic = (x: Pic) => ({ alt: "", width: 900, height: 900, label: c[4], ...x });
   return {
     eyebrow: "How it works", h2: c[0], ...steps, done: pic(steps.done),
-    ask: steps.ask ? pic(steps.ask) : ASKS.includes(trade as string) ? pic({ file: `/general-kit/ask-${trade}-1.webp` }) : null,
+    ask: steps.ask ? pic(steps.ask) : ASKS.includes(trade as string) ? pic({ file: `/general-kit/ask-${trade}-1.webp`, alt: "A customer's photo", width: 720, height: 720 }) : null,
     chat: { ask: c[1], how: c[2], answer: c[3], price: free ? "Thanks. Here is your free estimate." : "Thanks. Here is what it would cost.", ...steps.chat },
     one: { title: "Send a photo", text: "Text it to us. One photo is enough.", ...steps.one },
     two: { title: free ? "Get a free estimate" : "Get an estimate", text: "We ask what we need to know, and you know the cost first.", ...steps.two },

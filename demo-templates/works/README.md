@@ -57,7 +57,8 @@ One page with a kit for each trade (31 December 2026), generated once from `gard
   - steps for everyone else, also on **general**: "Text us a photo", three steps as a chat on a phone (the owner: "use the
     1 2 3 with the phone, that's very good"). The words of each trade are in `lib/trades.ts`. You bring `steps { done { file,
     alt } }`: a finished job of theirs, upright crops best. `steps.ask { file, alt }`: only a real "before" of theirs (a green
-    pool, a bare floor), then also `steps.chat { ask, how, answer }` to match it; without one a camera stands there. A trade
+    pool, a bare floor), then also `steps.chat { ask, how, answer }` to match it; without one the trade's own typical customer photo
+    stands there (`general-kit/ask-<trade>-1.webp`, made once). A trade
     without words of its own needs `h2`, `chat { ask, how, answer, price }`, `one`, `two`, `three { title, text }` too.
     Companies that don't take texts: `steps.call: true` with calm words instead.
 - **remodel** is a page to research on, not to order from (the owner: "people look at the site and research more, they

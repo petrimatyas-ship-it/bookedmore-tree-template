@@ -270,8 +270,7 @@ without a template change, say so in the warnings.
   give each one spot, the best first; look for more before you repeat
   one (every page of their Google photos, Facebook posts, stills of
   their YouTube videos, their yard sign or truck). Where they still run
-  short, leave out a photo the template can do without, then a drawn
-  picture for a general spot (never in the gallery, never as a job of theirs).
+  short, leave out a photo the template can do without.
   If they really have no more, repeating one is fine: keep the two far apart.
 - **"Proud of our work"** gallery: their best job photos, best first.
   Fill the grid exactly: detailing 13, 9, 5 or 3; pressure-washing,
@@ -281,13 +280,11 @@ without a template change, say so in the warnings.
   them, not the first sheet. The templates show the gallery and the reviews
   right under the hero on the home page, where prospects actually look
   (they open on a phone and rarely scroll past halfway); nothing to set.
-- **Generated pictures** stay the fallback only, for a service card with no
-  photo of theirs (below); never for the gallery.
+- **No generated pictures for a normal site** (1 January 2027, the owner builds ten or more a day and pays for each
+  one): the pages bring theirs, made once. Only two things may be made, each named in the warnings: a logo for a business
+  that has none, and at most **one** picture when a page cannot stand without it. Never for the gallery, never as a job of theirs.
 - **Service cards** get the photo of theirs that shows that service. None
-  fits: on `landscaping`, no photo (the card shows its icon); otherwise
-  `node scripts/site-kit/draw.mjs` may make one (a service card only,
-  never the hero, gallery or about, at most five, each named in the
-  warnings) and if it can't, leave the photo out.
+  fits: leave the photo out, the card works without.
 - **Reviews**: their real Google reviews, 5-star, first name and
   initial only (`reviewItems` in `../loopfinity/lib/site-maker-model.ts`).
   The review box and "Read them on Google" both open their listing:
