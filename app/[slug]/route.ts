@@ -1,5 +1,7 @@
+import { after } from "next/server";
 import { getSite } from "@/lib/db";
 import { isTemplate, renderVisit } from "@/lib/detailing-page";
+import { readyPictures } from "@/lib/pictures";
 import { ownDomainSlug, ownSiteData, pageHeaders } from "@/lib/own-domains";
 
 /**
@@ -23,5 +25,6 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   const own = ownDomainSlug(request) === slug;
   const html = renderVisit(isTemplate(site.template) ? site.template : "detailing", own ? ownSiteData(request, site.data) : site.data);
   if (html === null) return notFound();
+  after(() => readyPictures(slug, html));
   return new Response(html, { headers: pageHeaders(own, slug) });
 }

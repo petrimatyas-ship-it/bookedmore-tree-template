@@ -79,7 +79,7 @@ const nextConfig: NextConfig = {
         ...ownDomains
           .filter(([, slug]) => pageOf(slug) === `/${slug}`)
           .map(([host, slug]) => ({
-            source: `/:path((?!api/|_next/|f/|wash-kit/|tree-kit/|garden-kit/|(?:works|remodel|fence|concrete|junk|plumb)-kit/|${slug}(?:/|$)|robots\\.txt|sitemap\\.xml|favicon\\.ico).+)`,
+            source: `/:path((?!api/|_next/|f/|wash-kit/|tree-kit/|garden-kit/|(?:works|general|remodel|fence|concrete|junk|plumb)-kit/|${slug}(?:/|$)|robots\\.txt|sitemap\\.xml|favicon\\.ico).+)`,
             has: [{ type: "host" as const, value: host.replace(/\./g, "\\.") }],
             destination: `/${slug}/:path`
           })),

@@ -12,6 +12,7 @@ import { paintFields } from "@/lib/paint-look";
 import { handyFields } from "@/lib/handy-look";
 import { freshFields } from "@/lib/fresh-look";
 import { gardenFields } from "@/lib/garden-look";
+import { fastPictures } from "@/lib/fast-pictures";
 import { worksFields } from "@/lib/works-look";
 import { yardsFields } from "@/lib/yards-look";
 import { photoFields } from "@/lib/handy-photos";
@@ -139,6 +140,7 @@ export function renderSite(name: TemplateName, data: Record<string, unknown>, pa
     html = withPageSeo(html, viewed, ownUrl, path.replace(/^\/+|\/+$/g, ""));
   }
   // A preview asks for a thumbs up or down (lib/thumbs-bar.ts); a site on its own domain does not.
+  html = fastPictures(html);
   const slug = typeof viewed.slug === "string" ? viewed.slug : "";
   return viewed.ownDomain || !slug || !html.includes("</body>") ? html : html.replace("</body>", thumbsBar(slug) + "</body>");
 }
