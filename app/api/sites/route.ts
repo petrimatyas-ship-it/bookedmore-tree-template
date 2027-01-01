@@ -1,6 +1,7 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { readdirSync } from "fs";
 import path from "path";
+import { readyPictures } from "@/lib/pictures";
 import { freshPages } from "@/lib/own-domains";
 import { announce } from "@/lib/site-urls";
 import { deleteSite, getEngagement, getSite, nextCount, putSite, SLUG_RE, type StoredSite } from "@/lib/db";
@@ -67,9 +68,12 @@ export async function POST(request: Request) {
     data.look = before?.template === "painting" ? (before.data.look ?? "first") : paintTurn(await nextCount("paint-look"), data);
   }
   // Every page rendered once before storing, so a site with a gap is refused, not shown broken.
+  let pages = "";
   for (const path of sitePaths(data)) {
     try {
-      if (renderSite(template, data, path) === null) return no(`Invalid data: no page at /${path}.`, 400);
+      const html = renderSite(template, data, path);
+      pages += html ?? "";
+      if (html === null) return no(`Invalid data: no page at /${path}.`, 400);
     } catch (e) {
       return no(`Invalid data${path ? ` (/${path})` : ""}: ${(e as Error).message}`, 400);
     }
@@ -79,6 +83,8 @@ export async function POST(request: Request) {
   await putSite(site);
   const fresh = await freshPages(slug);
   const announced = await announce(site);
+  // its pictures, ready before the prospect opens the link
+  after(() => readyPictures(slug, pages, true));
   return NextResponse.json({ url: new URL(`/${slug}`, request.url).toString(), fresh, announced, ...(template === "roofing" || template === "painting" ? { look: data.look } : {}) });
 }
 
