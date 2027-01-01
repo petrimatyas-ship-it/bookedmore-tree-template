@@ -6,7 +6,7 @@
 //   (paints the photo again, larger: it changes faces and lettering, so not for a business's own photos; those get sharpen.py)
 //   (a flat logo on a transparent background, for a business with no logo of its own; through the demo site only)
 // A last-resort picture from OpenAI's image model, for a service card none of their photos fits. Never for
-// the hero, the work gallery or the about section, at most five a site, and every one named in the report's
+// the hero, the work gallery or the about section, at most one a site (the owner pays for each), and named in the report's
 // warnings. Drawn by the demo site (POST /api/draw, bearer SITE_MAKER_KEY; DEMO_ORIGIN for another instance),
 // which holds the OpenAI key; with OPENAI_API_KEY set here it asks OpenAI directly instead
 // (quality SITE_MAKER_IMAGE_QUALITY, low by default, about $0.005 each).
