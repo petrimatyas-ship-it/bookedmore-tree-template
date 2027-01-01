@@ -112,3 +112,45 @@ export function tradeAsk(trade: unknown, own: Own | undefined) {
     items: items.map((i) => ({ key: "", tone: "none", look: "", verdict: "", text: "", ask: true, h: "150", ...i, img: i.img ? `/general-kit/${i.img}.webp` : "", service: own?.services?.[i.key ?? ""] || (i.install && own?.install) || (own?.service ?? ""), note: `${i.title}.` })),
   };
 }
+
+/**
+ * "Text us a photo": the three steps as a chat on a phone (the owner: "use the 1 2 3 with the phone, that's very good").
+ * `[headline, the customer's words, what we ask, their answer, label on the finished job, title of step 3]`; the data brings
+ * `steps.done`, a finished job of their own, and may bring `steps.ask`, a real "before" of theirs, or its own words.
+ */
+const CHATS: Record<string, [string, string, string, string, string, string]> = {
+  plumb: ["From photo to fixed", "It drips under the sink", "Close the valve under it. Does it still drip?", "No, it stopped", "Done.", "We fix it"],
+  hvac: ["From photo to fixed", "There is ice on my AC", "Turn it off and let it thaw. How old is it?", "About 12 years", "Runs again.", "We fix it"],
+  flooring: ["From photo to new floor", "What would a new floor in here cost?", "How big is the room, about?", "12 by 14 feet", "Done.", "We put it in"],
+  siding: ["From photo to new siding", "Can you fix this, or is it time for new?", "Is it only this side?", "The back looks the same", "Done.", "We put it up"],
+  gutters: ["From photo to dry walls", "My gutter looks like this", "We can help. One floor or two?", "One floor", "Done.", "We put it up"],
+  epoxy: ["From photo to new floor", "Can this floor still look good?", "Yes. One car or two?", "Two", "Done.", "We coat it"],
+  foundation: ["From photo to solid", "Is this crack a bad one?", "Could be. Do any doors stick?", "Yes, the back door", "Done.", "We fix it"],
+  turf: ["From photo to green", "Can this be green all year?", "Yes. Do you have dogs?", "Two of them", "Done.", "We lay it"],
+  movers: ["From photo to moved", "Can you move all of this?", "Yes. Are there stairs?", "Second floor", "All in.", "We move it"],
+  pest: ["From photo to gone", "What do I do about these?", "Don't spray them. Where did you see them?", "In the kitchen", "Gone.", "We take care of it"],
+  pool: ["From green to clear", "Can you save this?", "Yes. Does the pump still run?", "It does", "Clear again.", "We clean it"],
+  cleaning: ["From photo to clean", "Can you help with this?", "Yes. How many bedrooms?", "Three, and two baths", "Clean.", "We clean it"],
+  garage: ["From photo to fixed", "It hangs like this now", "Please don't open it. Is a car inside?", "Yes, mine", "Done.", "We fix it"],
+  tint: ["From photo to shade", "The sun is too much in here", "Which way do the windows face?", "West", "Done.", "We put the film on"],
+  appliance: ["From photo to fixed", "There is water under my washer", "Turn it off. How old is it?", "About 6 years", "Works again.", "We fix it"],
+};
+// trades with a typical customer's photo in public/general-kit/ask-<trade>-1.webp
+const ASKS: string[] = [];
+
+type Pic = { file: string; alt?: string; width?: number; height?: number; label?: string };
+type Steps = { call?: boolean; h2?: string; ask?: Pic; done?: Pic; chat?: Record<string, string>; one?: { title?: string; text?: string }; two?: { title?: string; text?: string }; three?: { title?: string; text?: string } };
+/** The steps of a trade filled up with its chat. Steps as a phone call (`call`) and pages without a finished job stay as they are. */
+export function tradeSteps(trade: unknown, steps: Steps | undefined, free: boolean) {
+  const c = typeof trade === "string" && Object.keys(CHATS).includes(trade) ? CHATS[trade] : null;
+  if (!steps || steps.call || !steps.done || !c) return steps;
+  const pic = (x: Pic) => ({ alt: "", width: 900, height: 900, label: c[4], ...x });
+  return {
+    eyebrow: "How it works", h2: c[0], ...steps, done: pic(steps.done),
+    ask: steps.ask ? pic(steps.ask) : ASKS.includes(trade as string) ? pic({ file: `/general-kit/ask-${trade}-1.webp` }) : null,
+    chat: { ask: c[1], how: c[2], answer: c[3], price: free ? "Thanks. Here is your free estimate." : "Thanks. Here is what it would cost.", ...steps.chat },
+    one: { title: "Send a photo", text: "Text it to us. One photo is enough.", ...steps.one },
+    two: { title: free ? "Get a free estimate" : "Get an estimate", text: "We ask what we need to know, and you know the cost first.", ...steps.two },
+    three: { title: c[5], text: "On the day we said, and we clean up after.", ...steps.three },
+  };
+}
